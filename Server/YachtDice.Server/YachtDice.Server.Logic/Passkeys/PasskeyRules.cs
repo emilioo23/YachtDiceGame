@@ -290,9 +290,11 @@ namespace YachtDice.Server.Logic.Passkeys
 
             public bool TryReadSignature(int partSize, out byte[] signature)
             {
-                byte[] r = null;
-                byte[] s = null;
-                bool hasParts = TryReadSequence() && TryReadInteger(partSize, out r) && TryReadInteger(partSize, out s);
+                byte[] firstPart = null;
+                byte[] secondPart = null;
+                bool hasParts = TryReadSequence()
+                    && TryReadInteger(partSize, out firstPart)
+                    && TryReadInteger(partSize, out secondPart);
                 bool isValid = hasParts && IsAtEnd;
 
                 signature = null;
@@ -300,8 +302,8 @@ namespace YachtDice.Server.Logic.Passkeys
                 if (isValid)
                 {
                     signature = new byte[partSize * PartCount];
-                    Array.Copy(r, 0, signature, 0, partSize);
-                    Array.Copy(s, 0, signature, partSize, partSize);
+                    Array.Copy(firstPart, 0, signature, 0, partSize);
+                    Array.Copy(secondPart, 0, signature, partSize, partSize);
                 }
 
                 return isValid;

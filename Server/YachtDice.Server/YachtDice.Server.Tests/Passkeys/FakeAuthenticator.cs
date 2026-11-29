@@ -139,14 +139,14 @@ namespace YachtDice.Server.Tests.Passkeys
         public static byte[] ToDer(byte[] fixedSignature)
         {
             int half = fixedSignature.Length / PartsInSignature;
-            byte[] r = ToDerInteger(fixedSignature.Take(half).ToArray());
-            byte[] s = ToDerInteger(fixedSignature.Skip(half).ToArray());
+            byte[] firstPart = ToDerInteger(fixedSignature.Take(half).ToArray());
+            byte[] secondPart = ToDerInteger(fixedSignature.Skip(half).ToArray());
             var der = new MemoryStream();
 
             der.WriteByte(DerSequence);
-            der.WriteByte((byte)(r.Length + s.Length));
-            der.Write(r, 0, r.Length);
-            der.Write(s, 0, s.Length);
+            der.WriteByte((byte)(firstPart.Length + secondPart.Length));
+            der.Write(firstPart, 0, firstPart.Length);
+            der.Write(secondPart, 0, secondPart.Length);
 
             return der.ToArray();
         }
