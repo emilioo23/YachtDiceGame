@@ -243,13 +243,19 @@ namespace YachtDice.Server.Logic.Passkeys
             {
                 ClientData clientData = Read(clientDataJson);
 
-                isValid = clientData != null
-                    && clientData.Type == expectedType
-                    && clientData.Challenge == PasskeyRules.Encode(expectedChallenge)
-                    && clientData.Origin == PasskeyRules.Origin;
+                isValid = clientData != null && MatchesExpected(clientData, expectedType, expectedChallenge);
             }
 
             return isValid;
+        }
+
+        private static bool MatchesExpected(ClientData clientData, string expectedType, byte[] expectedChallenge)
+        {
+            bool hasExpectedType = clientData.Type == expectedType;
+            bool hasExpectedChallenge = clientData.Challenge == PasskeyRules.Encode(expectedChallenge);
+            bool hasExpectedOrigin = clientData.Origin == PasskeyRules.Origin;
+
+            return hasExpectedType && hasExpectedChallenge && hasExpectedOrigin;
         }
 
         private static bool TryConvert(string padded, out byte[] data)
@@ -286,8 +292,8 @@ namespace YachtDice.Server.Logic.Passkeys
             {
                 byte[] r = null;
                 byte[] s = null;
-                bool isValid = TryReadSequence() && TryReadInteger(partSize, out r)
-                    && TryReadInteger(partSize, out s) && IsAtEnd;
+                bool hasParts = TryReadSequence() && TryReadInteger(partSize, out r) && TryReadInteger(partSize, out s);
+                bool isValid = hasParts && IsAtEnd;
 
                 signature = null;
 
@@ -317,8 +323,9 @@ namespace YachtDice.Server.Logic.Passkeys
             private bool TryReadInteger(int partSize, out byte[] value)
             {
                 int length = 0;
-                bool isValid = TryReadTag(IntegerTag) && TryReadLength(out length)
-                    && length > 0 && length <= _data.Length - _position;
+                bool hasHeader = TryReadTag(IntegerTag) && TryReadLength(out length);
+                bool fitsInData = length > 0 && length <= _data.Length - _position;
+                bool isValid = hasHeader && fitsInData;
 
                 value = null;
 

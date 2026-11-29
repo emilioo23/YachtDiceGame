@@ -69,10 +69,10 @@ namespace YachtDice.Server.Host
 
         private static bool IsConfigurationFailure(Exception exception)
         {
-            return exception is InvalidOperationException
-                || exception is ArgumentException
-                || exception is IOException
-                || exception is XmlException;
+            bool isInvalidSetting = exception is InvalidOperationException || exception is ArgumentException;
+            bool isUnreadableFile = exception is IOException || exception is XmlException;
+
+            return isInvalidSetting || isUnreadableFile;
         }
 
         private static void WarmUpDatabase(IServiceProvider provider, AppLogger logger)

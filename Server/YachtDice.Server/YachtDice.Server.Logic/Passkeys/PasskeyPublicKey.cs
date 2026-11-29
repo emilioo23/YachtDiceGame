@@ -141,23 +141,31 @@ namespace YachtDice.Server.Logic.Passkeys
 
         private static bool IsValidEllipticKey(CoseFields fields)
         {
-            bool isElliptic = fields.KeyType is long && (long)fields.KeyType == EllipticKeyType
-                && fields.Algorithm is long && (long)fields.Algorithm == PasskeyRules.EcdsaAlgorithm;
+            bool isElliptic = IsNumber(fields.KeyType, EllipticKeyType)
+                && IsNumber(fields.Algorithm, PasskeyRules.EcdsaAlgorithm);
+            bool isP256 = IsNumber(fields.CurveOrModulus, P256Curve);
+            bool hasP256Coordinates = HasLength(fields.XOrExponent, P256PartSize) && HasLength(fields.Y, P256PartSize);
 
-            return isElliptic
-                && fields.CurveOrModulus is long && (long)fields.CurveOrModulus == P256Curve
-                && HasLength(fields.XOrExponent, P256PartSize)
-                && HasLength(fields.Y, P256PartSize);
+            return isElliptic && isP256 && hasP256Coordinates;
         }
 
         private static bool IsValidRsaKey(CoseFields fields)
         {
-            bool isRsa = fields.KeyType is long && (long)fields.KeyType == RsaKeyType
-                && fields.Algorithm is long && (long)fields.Algorithm == PasskeyRules.RsaAlgorithm;
+            bool isRsa = IsNumber(fields.KeyType, RsaKeyType) && IsNumber(fields.Algorithm, PasskeyRules.RsaAlgorithm);
+            bool hasModulus = HasContent(fields.CurveOrModulus);
+            bool hasExponent = HasContent(fields.XOrExponent);
 
-            return isRsa
-                && fields.CurveOrModulus is byte[] && ((byte[])fields.CurveOrModulus).Length > 0
-                && fields.XOrExponent is byte[] && ((byte[])fields.XOrExponent).Length > 0;
+            return isRsa && hasModulus && hasExponent;
+        }
+
+        private static bool IsNumber(object value, long expected)
+        {
+            return value is long && (long)value == expected;
+        }
+
+        private static bool HasContent(object value)
+        {
+            return value is byte[] && ((byte[])value).Length > 0;
         }
 
         private static bool HasLength(object value, int length)

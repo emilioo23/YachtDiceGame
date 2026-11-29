@@ -419,10 +419,12 @@ namespace YachtDice.Server.Logic.Passkeys
             {
                 var map = new CborReader(attestationObject).ReadItem() as Dictionary<object, object>;
 
-                isValid = map != null
-                    && map.TryGetValue(AttestationAuthDataKey, out object authData)
-                    && authData is byte[]
-                    && AuthenticatorData.TryParse((byte[])authData, out data);
+                object authData = null;
+                bool hasAuthData = map != null
+                    && map.TryGetValue(AttestationAuthDataKey, out authData)
+                    && authData is byte[];
+
+                isValid = hasAuthData && AuthenticatorData.TryParse((byte[])authData, out data);
             }
             catch (FormatException)
             {
@@ -516,10 +518,13 @@ namespace YachtDice.Server.Logic.Passkeys
 
         private static bool IsSignatureValid(ParsedAssertion parsed, PasskeyRecord record)
         {
-            return IsHandleValid(parsed.UserHandle, record.PlayerId)
-                && PasskeyRules.TryDecode(record.PublicKey, out byte[] coseKey)
-                && PasskeyPublicKey.TryParse(coseKey, out PasskeyPublicKey key)
-                && key.Verify(parsed.SignedData, parsed.Signature);
+            byte[] coseKey = null;
+            PasskeyPublicKey key = null;
+            bool hasKey = IsHandleValid(parsed.UserHandle, record.PlayerId)
+                && PasskeyRules.TryDecode(record.PublicKey, out coseKey)
+                && PasskeyPublicKey.TryParse(coseKey, out key);
+
+            return hasKey && key.Verify(parsed.SignedData, parsed.Signature);
         }
 
         private static byte[] BuildSignedData(byte[] authenticatorBytes, byte[] clientData)
