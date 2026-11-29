@@ -186,9 +186,9 @@ namespace YachtDice.Server.Tests.Services
         [Fact]
         public void RunWithData_DataPresent_ReturnsTheResultOfTheOperation()
         {
-            string result = _service.RunWithData(PlayerName, () => OperationResult);
+            string textResult = _service.RunWithData(PlayerName, () => OperationResult);
 
-            Assert.Equal(OperationResult, result);
+            Assert.Equal(OperationResult, textResult);
         }
 
         [Fact]
