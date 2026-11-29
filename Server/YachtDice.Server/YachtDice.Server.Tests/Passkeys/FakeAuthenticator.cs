@@ -155,7 +155,12 @@ namespace YachtDice.Server.Tests.Passkeys
         {
             Func<byte, bool> isZero = item => item == 0;
             byte[] trimmed = value.SkipWhile(isZero).ToArray();
-            byte[] content = trimmed.Length == 0 ? new byte[] { 0 } : trimmed;
+            byte[] content = trimmed;
+
+            if (trimmed.Length == 0)
+            {
+                content = new byte[] { 0 };
+            }
 
             if ((content[0] & DerHighBit) != 0)
             {

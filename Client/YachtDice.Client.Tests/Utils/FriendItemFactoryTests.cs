@@ -27,12 +27,13 @@ namespace YachtDice.Client.Tests.Utils
         private readonly string[] _friendNames = { CesarName, AnaName, BetoName };
         private readonly string[] _onlineNames = { LowerCaseBetoName };
         private readonly FriendPresence _anyPresence = new FriendPresence(AnyStatus, true);
-        private readonly Dictionary<string, int> _friends = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
-        {
-            { CesarName, CesarAvatarId },
-            { AnaName, AnaAvatarId },
-            { BetoName, BetoAvatarId }
-        };
+        private readonly Dictionary<string, int> _friends =
+            new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
+            {
+                { CesarName, CesarAvatarId },
+                { AnaName, AnaAvatarId },
+                { BetoName, BetoAvatarId }
+            };
 
         private static FriendPresence OnlinePresence =>
             new FriendPresence(Strings.MainMenu_Friends_StatusOnline, true);
