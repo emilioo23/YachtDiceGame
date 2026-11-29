@@ -746,7 +746,7 @@
 
                                                     <TextBlock Text="{Binding Status}"
                                                                FontSize="11"
-                                                               Foreground="#D9A400"/>
+                                                               Foreground="{StaticResource BrushGoldDark}"/>
                                                 </StackPanel>
 
                                             </StackPanel>

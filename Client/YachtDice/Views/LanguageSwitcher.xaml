@@ -9,7 +9,7 @@
     <Grid>
         <ToggleButton x:Name="LanguageToggleButton"
                       Click="LanguageToggleButton_Click"
-                      Background="#FAF7F0"
+                      Background="{DynamicResource BrushCream}"
                       BorderThickness="0"
                       Padding="10,5"
                       Cursor="Hand">
@@ -31,9 +31,9 @@
                            FontFamily="Oswald"
                            FontWeight="SemiBold"
                            FontSize="15"
-                           Foreground="#2d6a4f"
+                           Foreground="{DynamicResource BrushText}"
                            VerticalAlignment="Center"/>
-                <TextBlock Text="{x:Static properties:Strings.Global_SymbolDropdown}" Margin="6,0,0,0" FontSize="16" Foreground="#2d6a4f" VerticalAlignment="Center"/>
+                <TextBlock Text="{x:Static properties:Strings.Global_SymbolDropdown}" Margin="6,0,0,0" FontSize="16" Foreground="{DynamicResource BrushText}" VerticalAlignment="Center"/>
             </StackPanel>
         </ToggleButton>
 
@@ -43,10 +43,10 @@
                StaysOpen="False"
                AllowsTransparency="True"
                VerticalOffset="6">
-            <Border Background="#FAF7F0"
+            <Border Background="{DynamicResource BrushCream}"
                     CornerRadius="10"
                     Padding="4"
-                    BorderBrush="#d4a017"
+                    BorderBrush="{DynamicResource BrushGold}"
                     BorderThickness="1">
                 <Border.Effect>
                     <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.25"/>
