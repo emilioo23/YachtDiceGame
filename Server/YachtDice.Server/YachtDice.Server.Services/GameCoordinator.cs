@@ -35,9 +35,9 @@ namespace YachtDice.Server.Services
 
         private const int ComputerMoveSeconds = 2;
 
-        private readonly LogicGame.IGameManager _gameManager;
-        private readonly LogicGame.IGameResultRecorder _resultRecorder;
-        private readonly LogicGame.IGameCheckpointService _checkpoints;
+        private readonly LogicGame.GameManager _gameManager;
+        private readonly LogicGame.GameResultRecorder _resultRecorder;
+        private readonly LogicGame.GameCheckpointService _checkpoints;
 
         private readonly ConcurrentDictionary<string, LogicRooms.RoomSettings> _roomSettings =
             new ConcurrentDictionary<string, LogicRooms.RoomSettings>();
@@ -60,9 +60,9 @@ namespace YachtDice.Server.Services
         /// <param name="resultRecorder">Saves the result of each game that finishes.</param>
         /// <param name="checkpoints">Saves the games in progress for a restart of the server.</param>
         public GameCoordinator(
-            LogicGame.IGameManager gameManager,
-            LogicGame.IGameResultRecorder resultRecorder,
-            LogicGame.IGameCheckpointService checkpoints)
+            LogicGame.GameManager gameManager,
+            LogicGame.GameResultRecorder resultRecorder,
+            LogicGame.GameCheckpointService checkpoints)
         {
             _gameManager = gameManager
                 ?? throw new ArgumentNullException(nameof(gameManager),

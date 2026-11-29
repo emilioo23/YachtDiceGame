@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
@@ -97,7 +97,6 @@
     <Compile Include="Game\GameActionStatus.cs" />
     <Compile Include="Game\GameCheckpointService.cs" />
     <Compile Include="Game\GameManager.cs" />
-    <Compile Include="Game\IGameCheckpointService.cs" />
     <Compile Include="Game\SavedGame.cs" />
     <Compile Include="Game\SavedPlayer.cs" />
     <Compile Include="Game\GameParticipant.cs" />
@@ -106,8 +105,6 @@
     <Compile Include="Game\GameSnapshot.cs" />
     <Compile Include="Game\GameTurn.cs" />
     <Compile Include="Game\IDieRoller.cs" />
-    <Compile Include="Game\IGameManager.cs" />
-    <Compile Include="Game\IGameResultRecorder.cs" />
     <Compile Include="Game\PlayerSnapshot.cs" />
     <Compile Include="Game\RandomDieRoller.cs" />
     <Compile Include="Game\ScoreCalculator.cs" />

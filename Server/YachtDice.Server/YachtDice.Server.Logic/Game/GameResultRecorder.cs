@@ -15,7 +15,7 @@ namespace YachtDice.Server.Logic.Game
     /// abandoned and cannot be the winner. Each saved player also gets the experience earned in the game;
     /// the level is not saved because it is calculated from the experience.
     /// </summary>
-    public sealed class GameResultRecorder : IGameResultRecorder
+    public sealed class GameResultRecorder
     {
         private const int NoExperience = 0;
         private const int NoBonusPoints = 0;
@@ -37,7 +37,13 @@ namespace YachtDice.Server.Logic.Game
                     LogMessages.NullGameHistoryRepositoryMessage);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Saves the result of a finished game for the registered players who took part in it.
+        /// </summary>
+        /// <param name="settings">Settings of the room where the game was played.</param>
+        /// <param name="snapshot">Final state of the game.</param>
+        /// <exception cref="System.ArgumentNullException">The settings or the snapshot are null.</exception>
+        /// <exception cref="Data.Exceptions.DataAccessException">The result could not be saved.</exception>
         public void Record(RoomSettings settings, GameSnapshot snapshot)
         {
             if (settings == null)

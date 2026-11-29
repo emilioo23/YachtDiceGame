@@ -11,7 +11,7 @@ namespace YachtDice.Server.Logic.Game
     /// Saves the games in progress of registered players after every move, so they can go on after a restart of
     /// the server. A state is saved only when it is newer than the last one that was sent to the database.
     /// </summary>
-    public sealed class GameCheckpointService : IGameCheckpointService
+    public sealed class GameCheckpointService
     {
         private const int FirstDiePosition = 1;
         private const int NoPoints = 0;
@@ -42,7 +42,14 @@ namespace YachtDice.Server.Logic.Game
                     LogMessages.GameCheckpointNullDependencyMessage);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Starts saving the game of a room if every player has an account. Games with guests or computer players
+        /// are not saved, because those players cannot be found again after the restart.
+        /// </summary>
+        /// <param name="room">Room whose game just started.</param>
+        /// <returns>True if the game of the room will be saved.</returns>
+        /// <exception cref="System.ArgumentNullException">The room is null.</exception>
+        /// <exception cref="Data.Exceptions.DataAccessException">The accounts could not be checked.</exception>
         public bool Track(RoomDetails room)
         {
             if (room == null)
@@ -66,7 +73,13 @@ namespace YachtDice.Server.Logic.Game
             return canBeSaved;
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Saves the current state of a game whose room is being saved. A finished game is not saved.
+        /// </summary>
+        /// <param name="roomCode">Code of the room.</param>
+        /// <param name="snapshot">Current state of the game.</param>
+        /// <exception cref="System.ArgumentNullException">The snapshot is null.</exception>
+        /// <exception cref="Data.Exceptions.DataAccessException">The game could not be saved.</exception>
         public void Save(string roomCode, GameSnapshot snapshot)
         {
             if (snapshot == null)
@@ -96,7 +109,11 @@ namespace YachtDice.Server.Logic.Game
             }
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Stops saving the game of a room and removes what was saved, for example because the game finished.
+        /// </summary>
+        /// <param name="roomCode">Code of the room.</param>
+        /// <exception cref="Data.Exceptions.DataAccessException">The saved game could not be removed.</exception>
         public void Forget(string roomCode)
         {
             bool isTracked;
@@ -113,7 +130,11 @@ namespace YachtDice.Server.Logic.Game
             }
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Reads every saved game so the server can restore it, and keeps saving those games.
+        /// </summary>
+        /// <returns>The saved games, or an empty list if there is none.</returns>
+        /// <exception cref="Data.Exceptions.DataAccessException">The saved games could not be read.</exception>
         public List<SavedGame> LoadAll()
         {
             List<SavedGame> games = _checkpointRepository.FindAll().Select(ToSavedGame).ToList();
