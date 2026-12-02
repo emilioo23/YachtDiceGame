@@ -17,14 +17,14 @@ namespace YachtDice.Server.Services
     {
         private const int CleanupIntervalSeconds = 3600;
 
-        private readonly LogicAuth.IRegistrationService _registrationLogic;
+        private readonly LogicAuth.RegistrationService _registrationLogic;
         private TurnClock _cleanupClock;
 
         /// <summary>
         /// Initializes a new instance of the PlayerRegistrationService class.
         /// </summary>
         /// <param name="registrationLogic">The registration logic service.</param>
-        public PlayerRegistrationService(LogicAuth.IRegistrationService registrationLogic)
+        public PlayerRegistrationService(LogicAuth.RegistrationService registrationLogic)
         {
             _registrationLogic = registrationLogic
                 ?? throw new ArgumentNullException(nameof(registrationLogic),

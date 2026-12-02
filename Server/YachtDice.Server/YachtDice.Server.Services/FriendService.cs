@@ -19,7 +19,7 @@ namespace YachtDice.Server.Services
     public class FriendService : ServiceBase, Contracts.IFriendService
     {
         private readonly LogicFriends.IFriendshipService _friendshipService;
-        private readonly LogicFriends.IRoomInvitationService _invitationService;
+        private readonly LogicFriends.RoomInvitationService _invitationService;
         private readonly IPlayerNotifier _notifier;
 
         /// <summary>
@@ -30,7 +30,7 @@ namespace YachtDice.Server.Services
         /// <param name="notifier">The component that warns the players who are online.</param>
         public FriendService(
             LogicFriends.IFriendshipService friendshipService,
-            LogicFriends.IRoomInvitationService invitationService,
+            LogicFriends.RoomInvitationService invitationService,
             IPlayerNotifier notifier)
         {
             _friendshipService = friendshipService

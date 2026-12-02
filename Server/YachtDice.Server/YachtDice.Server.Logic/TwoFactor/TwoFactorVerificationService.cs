@@ -15,7 +15,7 @@ namespace YachtDice.Server.Logic.TwoFactor
     /// Validates the verification codes and sends them again when the player asks for it. A code with the shape
     /// of a backup code is checked against the backup codes of the player instead of the code sent by email.
     /// </summary>
-    public class TwoFactorVerificationService : IVerificationService
+    public class TwoFactorVerificationService
     {
         private readonly AppLogger _logger;
         private readonly IPlayerRepository _playerRepository;

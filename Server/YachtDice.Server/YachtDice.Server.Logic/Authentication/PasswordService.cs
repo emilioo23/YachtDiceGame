@@ -14,7 +14,7 @@ namespace YachtDice.Server.Logic.Authentication
     /// <summary>
     /// Recovers and changes the passwords of the accounts.
     /// </summary>
-    public class PasswordService : IPasswordRecoveryService
+    public class PasswordService
     {
         private const string EmailSubjectResourceKey = "PasswordReset_EmailSubject";
         private const string EmailBodyResourceKey = "PasswordReset_EmailBody";

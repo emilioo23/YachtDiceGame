@@ -21,7 +21,7 @@ namespace YachtDice.Server.Services
         private const int InfractionsToWarnHost = 3;
         private const int FirstCharacterIndex = 0;
 
-        private readonly LogicRooms.IRoomManager _roomManager;
+        private readonly LogicRooms.RoomManager _roomManager;
         private readonly LogicModeration.OffensiveWordFilter _wordFilter;
 
         private readonly CallbackRegistry<Contracts.IChatCallback> _callbacks =
@@ -33,7 +33,7 @@ namespace YachtDice.Server.Services
         /// Initializes a new instance of the ChatService class.
         /// </summary>
         /// <param name="roomManager">The rules and the state of the rooms. It is shared with the room service.</param>
-        public ChatService(LogicRooms.IRoomManager roomManager, LogicModeration.OffensiveWordFilter wordFilter)
+        public ChatService(LogicRooms.RoomManager roomManager, LogicModeration.OffensiveWordFilter wordFilter)
         {
             _roomManager = roomManager
                 ?? throw new ArgumentNullException(nameof(roomManager), LogMessages.ChatNullDependencyMessage);

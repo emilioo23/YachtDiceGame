@@ -14,7 +14,7 @@ namespace YachtDice.Server.Logic.TwoFactor
     /// Lets a player turn the two-step verification on or off and create the backup codes that replace the code
     /// sent by email.
     /// </summary>
-    public class TwoFactorSettingsService : ITwoFactorSettingsService
+    public class TwoFactorSettingsService
     {
         private const int VisibleLocalPartChars = 2;
         private const int FirstCharacterIndex = 0;

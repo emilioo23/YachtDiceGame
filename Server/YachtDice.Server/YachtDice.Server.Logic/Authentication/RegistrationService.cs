@@ -12,7 +12,7 @@ namespace YachtDice.Server.Logic.Authentication
     /// <summary>
     /// Validates and registers new players synchronously.
     /// </summary>
-    public class RegistrationService : IRegistrationService
+    public class RegistrationService
     {
         private const int DefaultAvatarId = 1;
         private const int HoursToVerifyEmail = 48;
