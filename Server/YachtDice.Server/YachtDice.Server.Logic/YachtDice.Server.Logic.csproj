@@ -97,12 +97,15 @@
     <Compile Include="Game\GameActionStatus.cs" />
     <Compile Include="Game\GameCheckpointService.cs" />
     <Compile Include="Game\GameManager.cs" />
+    <Compile Include="Game\IGameCheckpointService.cs" />
     <Compile Include="Game\GameParticipant.cs" />
     <Compile Include="Game\GameResultRecorder.cs" />
     <Compile Include="Game\GamePlayer.cs" />
     <Compile Include="Game\GameSnapshot.cs" />
     <Compile Include="Game\GameTurn.cs" />
     <Compile Include="Game\IDieRoller.cs" />
+    <Compile Include="Game\IGameManager.cs" />
+    <Compile Include="Game\IGameResultRecorder.cs" />
     <Compile Include="Game\PlayerSnapshot.cs" />
     <Compile Include="Game\RandomDieRoller.cs" />
     <Compile Include="Game\ScoreCalculator.cs" />

@@ -121,9 +121,9 @@ namespace YachtDice.Server.Host.Composition
             services.AddSingleton(CreateRoomManager);
             services.AddTransient<KickHistoryService>();
             services.AddTransient<IDieRoller, RandomDieRoller>();
-            services.AddTransient<GameResultRecorder>();
-            services.AddSingleton<GameManager>();
-            services.AddSingleton<GameCheckpointService>();
+            services.AddTransient<IGameResultRecorder, GameResultRecorder>();
+            services.AddSingleton<IGameManager, GameManager>();
+            services.AddSingleton<IGameCheckpointService, GameCheckpointService>();
             services.AddSingleton<GameCoordinator>();
         }
 

@@ -9,7 +9,7 @@ namespace YachtDice.Server.Logic.Game
     /// Keeps the games that are being played and runs each action while it holds a lock, so two players
     /// can never change the same game at the same time.
     /// </summary>
-    public sealed class GameManager
+    public sealed class GameManager : IGameManager
     {
         private readonly object _syncRoot = new object();
         private readonly Dictionary<string, YachtGame> _games =
@@ -30,13 +30,7 @@ namespace YachtDice.Server.Logic.Game
                 ?? throw new ArgumentNullException(nameof(turnDuration), LogMessages.NullTurnDurationMessage);
         }
 
-        /// <summary>
-        /// Starts the game of a room. If the room already had a game, the new one replaces it.
-        /// </summary>
-        /// <param name="roomCode">Code of the room.</param>
-        /// <param name="participants">Players of the game, in the order of the turns.</param>
-        /// <param name="speed">Speed chosen for the game, which sets the time of each turn.</param>
-        /// <returns>The state of the new game.</returns>
+        /// <inheritdoc />
         public GameSnapshot Start(string roomCode, IEnumerable<GameParticipant> participants, GameSpeed speed)
         {
             var game = new YachtGame(participants, _dieRoller, _turnDuration.GetSeconds(speed));
@@ -52,45 +46,25 @@ namespace YachtDice.Server.Logic.Game
             return snapshot;
         }
 
-        /// <summary>
-        /// Gets the state of the game of a room for a player who takes part in it.
-        /// </summary>
-        /// <param name="member">Room and identifier of the player.</param>
-        /// <returns>The state of the game, or the reason why it could not be read.</returns>
+        /// <inheritdoc />
         public GameActionResult GetState(RoomMember member)
         {
             return Execute(member.RoomCode, game => CheckMember(game, member.PlayerId));
         }
 
-        /// <summary>
-        /// Rolls the dice for the player whose turn it is.
-        /// </summary>
-        /// <param name="member">Room and identifier of the player who rolls.</param>
-        /// <param name="heldDice">One value for each die: true if the die keeps its value.</param>
-        /// <returns>The state of the game after the roll, or the reason why it was rejected.</returns>
+        /// <inheritdoc />
         public GameActionResult Roll(RoomMember member, IReadOnlyList<bool> heldDice)
         {
             return Execute(member.RoomCode, game => game.Roll(member.PlayerId, heldDice));
         }
 
-        /// <summary>
-        /// Writes the points of the current dice in a box and passes the turn.
-        /// </summary>
-        /// <param name="member">Room and identifier of the player who chooses the box.</param>
-        /// <param name="category">Box to use.</param>
-        /// <returns>The state of the game after the move, or the reason why it was rejected.</returns>
+        /// <inheritdoc />
         public GameActionResult Score(RoomMember member, ScoreCategory category)
         {
             return Execute(member.RoomCode, game => game.Score(member.PlayerId, category));
         }
 
-        /// <summary>
-        /// Plays the turn of the current player because the time is over. Nothing happens if the turn
-        /// already changed, which means that the player played in time.
-        /// </summary>
-        /// <param name="turn">Turn that ran out of time, with the code of its room and its number.</param>
-        /// <returns>The state of the game after the move, or the reason why nothing was done.</returns>
-        /// <exception cref="System.ArgumentNullException">The turn is null.</exception>
+        /// <inheritdoc />
         public GameActionResult AutoPlay(GameTurn turn)
         {
             if (turn == null)
@@ -101,11 +75,7 @@ namespace YachtDice.Server.Logic.Game
             return Execute(turn.RoomCode, game => PlayIfSameTurn(game, turn.TurnNumber, game.AutoPlay));
         }
 
-        /// <summary>
-        /// Plays one move of the computer player whose turn it is, if the turn did not change meanwhile.
-        /// </summary>
-        /// <param name="turn">Room and number of the turn of the computer player.</param>
-        /// <returns>The state after the move, or the reason why the move was not played.</returns>
+        /// <inheritdoc />
         public GameActionResult PlayComputerMove(GameTurn turn)
         {
             if (turn == null)
@@ -118,53 +88,31 @@ namespace YachtDice.Server.Logic.Game
                 game => PlayIfSameTurn(game, turn.TurnNumber, game.PlayComputerMove));
         }
 
-        /// <summary>
-        /// Marks that a player is not connected to the game.
-        /// </summary>
-        /// <param name="member">Room and identifier of the player who left.</param>
-        /// <returns>The state of the game, or the reason why it could not be read.</returns>
+        /// <inheritdoc />
         public GameActionResult MarkAbsent(RoomMember member)
         {
             return Execute(member.RoomCode, game => ChangePresence(game, member.PlayerId, false));
         }
 
-        /// <summary>
-        /// Takes an absent player out of the game for good because the player did not come back in time. The
-        /// player loses. If only one player is left, the game finishes and that player wins.
-        /// </summary>
-        /// <param name="member">Room and identifier of the player who did not return.</param>
-        /// <returns>The state of the game, or the reason why it could not be read.</returns>
+        /// <inheritdoc />
         public GameActionResult Forfeit(RoomMember member)
         {
             return Execute(member.RoomCode, game => ForfeitPlayer(game, member.PlayerId));
         }
 
-        /// <summary>
-        /// Marks that a player came back to the game.
-        /// </summary>
-        /// <param name="member">Room and identifier of the player who returned.</param>
-        /// <returns>The state of the game, or the reason why it could not be read.</returns>
+        /// <inheritdoc />
         public GameActionResult MarkPresent(RoomMember member)
         {
             return Execute(member.RoomCode, game => ChangePresence(game, member.PlayerId, true));
         }
 
-        /// <summary>
-        /// Removes a player from the game for good, for example because the host kicked the player.
-        /// </summary>
-        /// <param name="member">Room and identifier of the player to remove.</param>
-        /// <returns>The state of the game, or the reason why it could not be read.</returns>
+        /// <inheritdoc />
         public GameActionResult Remove(RoomMember member)
         {
             return Execute(member.RoomCode, game => RemovePlayer(game, member.PlayerId));
         }
 
-        /// <summary>
-        /// Puts back a game that was saved before the server stopped. Every player starts absent.
-        /// </summary>
-        /// <param name="saved">Saved game, with the identifiers that the room gave to the players.</param>
-        /// <returns>The state of the restored game.</returns>
-        /// <exception cref="System.ArgumentNullException">The saved game is null.</exception>
+        /// <inheritdoc />
         public GameSnapshot Restore(GameSnapshot saved)
         {
             if (saved == null)
@@ -185,10 +133,7 @@ namespace YachtDice.Server.Logic.Game
             return snapshot;
         }
 
-        /// <summary>
-        /// Deletes the game of a room, for example because the room was closed.
-        /// </summary>
-        /// <param name="roomCode">Code of the room.</param>
+        /// <inheritdoc />
         public void End(string roomCode)
         {
             lock (_syncRoot)
