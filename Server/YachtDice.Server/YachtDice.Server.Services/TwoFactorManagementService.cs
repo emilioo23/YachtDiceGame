@@ -18,9 +18,9 @@ namespace YachtDice.Server.Services
     [ServiceBehavior(InstanceContextMode = InstanceContextMode.Single, ConcurrencyMode = ConcurrencyMode.Single)]
     public class TwoFactorManagementService : ServiceBase, Contracts.ITwoFactorManagementService
     {
-        private readonly LogicTwoFactor.TwoFactorSettingsService _settingsService;
+        private readonly LogicTwoFactor.ITwoFactorSettingsService _settingsService;
         private readonly LogicAuthentication.PasswordService _passwordChangeService;
-        private readonly LogicPasskeys.PasskeyService _passkeyService;
+        private readonly LogicPasskeys.IPasskeyService _passkeyService;
 
         /// <summary>
         /// Initializes a new instance of the TwoFactorManagementService class.
@@ -32,9 +32,9 @@ namespace YachtDice.Server.Services
         /// <param name="passkeyService">The service that registers the passkeys and logs in with them.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
         public TwoFactorManagementService(
-            LogicTwoFactor.TwoFactorSettingsService settingsService,
+            LogicTwoFactor.ITwoFactorSettingsService settingsService,
             LogicAuthentication.PasswordService passwordChangeService,
-            LogicPasskeys.PasskeyService passkeyService)
+            LogicPasskeys.IPasskeyService passkeyService)
         {
             _settingsService = settingsService
                 ?? throw new ArgumentNullException(nameof(settingsService),

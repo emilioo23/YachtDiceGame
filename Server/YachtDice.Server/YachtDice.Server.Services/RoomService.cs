@@ -19,7 +19,7 @@ namespace YachtDice.Server.Services
     {
         private const int ExpiredRoomsCheckSeconds = 60;
 
-        private readonly LogicRooms.RoomManager _roomManager;
+        private readonly LogicRooms.IRoomManager _roomManager;
         private readonly GameCoordinator _gameCoordinator;
         private readonly LogicRooms.KickHistoryService _kickHistoryService;
 
@@ -35,7 +35,7 @@ namespace YachtDice.Server.Services
         /// <param name="gameCoordinator">The games of the rooms. It is shared with the game service.</param>
         /// <param name="kickHistoryService">The history where the expulsions are saved.</param>
         public RoomService(
-            LogicRooms.RoomManager roomManager,
+            LogicRooms.IRoomManager roomManager,
             GameCoordinator gameCoordinator,
             LogicRooms.KickHistoryService kickHistoryService)
         {

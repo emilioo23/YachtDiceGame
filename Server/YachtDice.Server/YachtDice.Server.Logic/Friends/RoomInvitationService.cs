@@ -12,12 +12,12 @@ namespace YachtDice.Server.Logic.Friends
     /// Rules to invite a friend to a room: only a player who is inside the room can invite, and only a friend.
     /// The invitations that reach a registered friend are saved, so the friend can see them later in a list.
     /// </summary>
-    public class RoomInvitationService
+    public class RoomInvitationService : IRoomInvitationService
     {
         private const int InvitationLifetimeHours = 24;
         private const int MaxReceivedInvitations = 20;
 
-        private readonly RoomManager _roomManager;
+        private readonly IRoomManager _roomManager;
         private readonly IFriendshipService _friendshipService;
         private readonly IRoomInviteRepository _inviteRepository;
 
@@ -28,7 +28,7 @@ namespace YachtDice.Server.Logic.Friends
         /// <param name="friendshipService">The friendships, to know who is a friend of whom.</param>
         /// <param name="inviteRepository">The repository where the invitations are saved.</param>
         public RoomInvitationService(
-            RoomManager roomManager,
+            IRoomManager roomManager,
             IFriendshipService friendshipService,
             IRoomInviteRepository inviteRepository)
         {
@@ -43,12 +43,7 @@ namespace YachtDice.Server.Logic.Friends
                     LogMessages.RoomInvitationNullDependencyMessage);
         }
 
-        /// <summary>
-        /// Checks whether the player can invite the friend to the room.
-        /// </summary>
-        /// <param name="sender">Room and identifier that the room gave to the player who invites.</param>
-        /// <param name="friendName">Name of the friend to invite.</param>
-        /// <returns>The outcome of the check and the name that the room shows for the player who invites.</returns>
+        /// <inheritdoc />
         public InvitationResult CheckInvitation(RoomMember sender, string friendName)
         {
             InvitationResult result;
@@ -65,12 +60,7 @@ namespace YachtDice.Server.Logic.Friends
             return result;
         }
 
-        /// <summary>
-        /// Saves an invitation that reached a friend, if both players have an account.
-        /// </summary>
-        /// <param name="senderName">Name of the player who invited.</param>
-        /// <param name="friendName">Name of the friend who was invited.</param>
-        /// <param name="roomCode">Code of the room.</param>
+        /// <inheritdoc />
         public void SaveInvitation(string senderName, string friendName, string roomCode)
         {
             int senderId = _friendshipService.FindPlayerId(senderName);
@@ -89,11 +79,7 @@ namespace YachtDice.Server.Logic.Friends
             }
         }
 
-        /// <summary>
-        /// Gets the invitations that the player received in the last day, from the newest to the oldest.
-        /// </summary>
-        /// <param name="displayName">Name of the player.</param>
-        /// <returns>The invitations, or an empty list if there is none.</returns>
+        /// <inheritdoc />
         public List<ReceivedInvitation> GetReceivedInvitations(string displayName)
         {
             int playerId = _friendshipService.FindPlayerId(displayName);
@@ -113,12 +99,7 @@ namespace YachtDice.Server.Logic.Friends
             return invitations;
         }
 
-        /// <summary>
-        /// Tells whether two players take part in the same game that is in progress.
-        /// </summary>
-        /// <param name="firstName">Name of one of the players.</param>
-        /// <param name="secondName">Name of the other player.</param>
-        /// <returns><c>true</c> if both play the same game now; a blank name gives <c>false</c>.</returns>
+        /// <inheritdoc />
         public bool ArePlayingTogether(string firstName, string secondName)
         {
             return _roomManager.ArePlayingTogether(firstName, secondName);

@@ -15,9 +15,9 @@ namespace YachtDice.Server.Services
     [ServiceBehavior(InstanceContextMode = InstanceContextMode.Single, ConcurrencyMode = ConcurrencyMode.Single)]
     public class AuthenticationService : ServiceBase, Contracts.IAuthenticationService
     {
-        private readonly LogicAuth.LoginService _loginService;
-        private readonly LogicTwoFactor.TwoFactorVerificationService _verificationService;
-        private readonly LogicAuth.PasswordService _passwordRecoveryService;
+        private readonly LogicAuth.ILoginService _loginService;
+        private readonly LogicAuth.IVerificationService _verificationService;
+        private readonly LogicAuth.IPasswordRecoveryService _passwordRecoveryService;
 
         /// <summary>
         /// Initializes a new instance of the AuthenticationService class.
@@ -26,9 +26,9 @@ namespace YachtDice.Server.Services
         /// <param name="verificationService">The service responsible for two-factor verification.</param>
         /// <param name="passwordRecoveryService">The service responsible for recovering a forgotten password.</param>
         public AuthenticationService(
-            LogicAuth.LoginService loginService,
-            LogicTwoFactor.TwoFactorVerificationService verificationService,
-            LogicAuth.PasswordService passwordRecoveryService)
+            LogicAuth.ILoginService loginService,
+            LogicAuth.IVerificationService verificationService,
+            LogicAuth.IPasswordRecoveryService passwordRecoveryService)
         {
             _loginService = loginService
                 ?? throw new ArgumentNullException(nameof(loginService),

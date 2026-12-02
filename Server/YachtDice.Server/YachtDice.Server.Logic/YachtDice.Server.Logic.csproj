@@ -47,6 +47,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Authentication\ILoginService.cs" />
+    <Compile Include="Authentication\IPasswordRecoveryService.cs" />
+    <Compile Include="Authentication\IRegistrationService.cs" />
+    <Compile Include="Authentication\IVerificationService.cs" />
     <Compile Include="Authentication\LoginCredentials.cs" />
     <Compile Include="Authentication\LoginLock.cs" />
     <Compile Include="Authentication\LoginAttempts.cs" />
@@ -79,6 +83,7 @@
     <Compile Include="Friends\FriendshipService.cs" />
     <Compile Include="Friends\IFriendshipService.cs" />
     <Compile Include="Friends\IPlayerIdFinder.cs" />
+    <Compile Include="Friends\IRoomInvitationService.cs" />
     <Compile Include="Friends\InvitationResult.cs" />
     <Compile Include="Friends\InvitationStatus.cs" />
     <Compile Include="Friends\ReceivedInvitation.cs" />
@@ -110,6 +115,7 @@
     <Compile Include="Moderation\OffensiveWordFilter.cs" />
     <Compile Include="Passkeys\AuthenticatorData.cs" />
     <Compile Include="Passkeys\CborReader.cs" />
+    <Compile Include="Passkeys\IPasskeyService.cs" />
     <Compile Include="Passkeys\PasskeyAssertion.cs" />
     <Compile Include="Passkeys\PasskeyAttestation.cs" />
     <Compile Include="Passkeys\PasskeyChallenge.cs" />
@@ -153,6 +159,7 @@
     <Compile Include="Rooms\KickHistoryService.cs" />
     <Compile Include="Rooms\ComputerDifficulty.cs" />
     <Compile Include="Rooms\GameSpeed.cs" />
+    <Compile Include="Rooms\IRoomManager.cs" />
     <Compile Include="Rooms\RoomAccess.cs" />
     <Compile Include="Rooms\RoomApplicant.cs" />
     <Compile Include="Rooms\RoomDetails.cs" />
@@ -167,6 +174,7 @@
     <Compile Include="Security\SessionRegistry.cs" />
     <Compile Include="TwoFactor\BackupCodeCreation.cs" />
     <Compile Include="TwoFactor\BackupCodeCreationStatus.cs" />
+    <Compile Include="TwoFactor\ITwoFactorSettingsService.cs" />
     <Compile Include="TwoFactor\CodeDelivery.cs" />
     <Compile Include="TwoFactor\ResendCodeStatus.cs" />
     <Compile Include="TwoFactor\TwoFactorActivationResult.cs" />

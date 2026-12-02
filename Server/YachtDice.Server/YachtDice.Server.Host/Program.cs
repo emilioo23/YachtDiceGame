@@ -109,7 +109,7 @@ namespace YachtDice.Server.Host
                 serviceHosts.Add(new ServiceHost(provider.GetRequiredService(serviceType)));
             }
 
-            gameCoordinator.RestoreSavedGames(provider.GetRequiredService<RoomManager>());
+            gameCoordinator.RestoreSavedGames(provider.GetRequiredService<IRoomManager>());
             serviceHosts.ForEach(serviceHost => serviceHost.Open());
 
             return gameCoordinator;

@@ -242,7 +242,7 @@ namespace YachtDice.Server.Services
         /// <param name="roomManager">The rooms, where the room of each game is put back.</param>
         /// <returns>How many games were restored.</returns>
         /// <exception cref="ArgumentNullException">The room manager is null.</exception>
-        public int RestoreSavedGames(LogicRooms.RoomManager roomManager)
+        public int RestoreSavedGames(LogicRooms.IRoomManager roomManager)
         {
             if (roomManager == null)
             {

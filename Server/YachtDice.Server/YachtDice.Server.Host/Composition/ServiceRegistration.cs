@@ -101,12 +101,14 @@ namespace YachtDice.Server.Host.Composition
         private static void AddAccountComponents(IServiceCollection services)
         {
             services.AddTransient<TwoFactorVerificationService>();
+            services.AddTransient<IVerificationService, TwoFactorVerificationService>();
+            services.AddTransient<IPasswordRecoveryService, PasswordService>();
             services.AddTransient<AccountLockNotifier>();
             services.AddTransient(CreateLoginService);
             services.AddTransient<PasswordService>();
-            services.AddTransient<PasskeyService>();
-            services.AddTransient<TwoFactorSettingsService>();
-            services.AddTransient<RegistrationService>();
+            services.AddTransient<IPasskeyService, PasskeyService>();
+            services.AddTransient<ITwoFactorSettingsService, TwoFactorSettingsService>();
+            services.AddTransient<IRegistrationService, RegistrationService>();
             services.AddTransient<AvatarService>();
             services.AddTransient<IAvatarLookup, AvatarService>();
             services.AddTransient<PlayerStatisticsService>();
@@ -129,7 +131,7 @@ namespace YachtDice.Server.Host.Composition
         {
             services.AddTransient(CreateFriendshipService);
             services.AddTransient<IPlayerIdFinder>(provider => provider.GetRequiredService<IFriendshipService>());
-            services.AddTransient<RoomInvitationService>();
+            services.AddTransient<IRoomInvitationService, RoomInvitationService>();
             services.AddSingleton<PresenceService>();
             services.AddSingleton<IPlayerNotifier>(GetPresenceService);
         }
@@ -157,7 +159,7 @@ namespace YachtDice.Server.Host.Composition
             return service;
         }
 
-        private static LoginService CreateLoginService(IServiceProvider provider)
+        private static ILoginService CreateLoginService(IServiceProvider provider)
         {
             LoginService loginService = ActivatorUtilities.CreateInstance<LoginService>(provider);
             var lockNotifier = provider.GetRequiredService<AccountLockNotifier>();
@@ -167,7 +169,7 @@ namespace YachtDice.Server.Host.Composition
             return loginService;
         }
 
-        private static RoomManager CreateRoomManager(IServiceProvider provider)
+        private static IRoomManager CreateRoomManager(IServiceProvider provider)
         {
             RoomManager roomManager = ActivatorUtilities.CreateInstance<RoomManager>(provider);
 

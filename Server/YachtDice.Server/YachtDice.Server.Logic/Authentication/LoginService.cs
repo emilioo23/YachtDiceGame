@@ -14,7 +14,7 @@ namespace YachtDice.Server.Logic.Authentication
     /// <summary>
     /// Checks the player's credentials and starts the two-step verification when the player has it turned on.
     /// </summary>
-    public class LoginService
+    public class LoginService : ILoginService
     {
         private const char EmailSeparator = '@';
         private const string TimingEqualizerPassword = "password-used-only-to-take-the-same-time";

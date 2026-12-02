@@ -18,7 +18,7 @@ namespace YachtDice.Server.Logic.Passkeys
     /// because the authenticator checks the face, the fingerprint or the PIN, also the player; so the login with
     /// a passkey does not ask for the code of the email.
     /// </summary>
-    public class PasskeyService
+    public class PasskeyService : IPasskeyService
     {
         private const string DeviceNameFormat = "{0} {1}";
         private const string DateFormat = "yyyy-MM-dd";
