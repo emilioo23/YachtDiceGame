@@ -23,6 +23,7 @@ namespace YachtDice.Server.Tests.Game
         private const int FriendAccountId = 2;
         private const int TurnSeconds = 60;
         private const int OneRollMade = 1;
+        private const int TwoRollsLeft = 2;
         private const int OneSave = 1;
         private const int FirstDiePosition = 1;
 
@@ -151,17 +152,28 @@ namespace YachtDice.Server.Tests.Game
                 new
                 {
                     RoomCode = room.Code,
-                    CurrentPlayerName = HostName,
-                    RollsMade = OneRollMade,
+                    RollsLeft = TwoRollsLeft,
                     Dice = LittleStraightDice,
                     HeldDice = NoHeldDice,
                     Players = new[] { new { Name = HostName }, new { Name = FriendName } }
                 }
             };
 
-            List<SavedGame> games = new GameCheckpointService(_players, _checkpoints).LoadAll();
+            List<GameSnapshot> games = new GameCheckpointService(_players, _checkpoints).LoadAll();
 
             Assert.Equivalent(gamesExpected, games);
+        }
+
+        [Fact]
+        public void LoadAll_SavedGame_MarksThePlayerWithTheTurnAsTheCurrentPlayer()
+        {
+            RoomDetails room = CreateRoom(FriendName);
+            _service.Track(room);
+            _service.Save(room.Code, StartAndRoll(room));
+
+            GameSnapshot game = new GameCheckpointService(_players, _checkpoints).LoadAll().Single();
+
+            Assert.Equal(game.Players.First().PlayerId, game.CurrentPlayerId);
         }
 
         [Fact]

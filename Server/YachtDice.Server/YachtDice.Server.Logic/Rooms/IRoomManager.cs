@@ -70,7 +70,7 @@ namespace YachtDice.Server.Logic.Rooms
         /// <param name="saved">Saved game.</param>
         /// <returns>True if the room was restored; false if a room with that code already exists.</returns>
         /// <exception cref="System.ArgumentNullException">The saved game is null.</exception>
-        bool TryRestoreRoom(SavedGame saved);
+        bool TryRestoreRoom(GameSnapshot saved);
 
         /// <summary>
         /// Takes the player out of the room. If the player was the host, the next player becomes the host. If

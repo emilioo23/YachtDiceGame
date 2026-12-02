@@ -35,7 +35,6 @@ namespace YachtDice.Server.Tests.Game
         private const int LongerTurnSeconds = 60;
         private const int ShorterTurnSeconds = 30;
         private const int NoExperience = 0;
-        private const int OneRollMade = 1;
 
         private static readonly int[] LittleStraightDice = { 1, 2, 3, 4, 5 };
         private static readonly int[] LittleStraightThenTwoSixes = { 1, 2, 3, 4, 5, 6, 6 };
@@ -766,22 +765,30 @@ namespace YachtDice.Server.Tests.Game
             Assert.Throws<ArgumentNullException>(() => manager.Restore(null));
         }
 
-        private static SavedGame CreateSavedGame()
+        private static GameSnapshot CreateSavedGame()
         {
-            var saved = new SavedGame
+            var saved = new GameSnapshot
             {
                 RoomCode = RoomCode,
                 Settings = new RoomSettings { Speed = GameSpeed.Normal },
-                CurrentPlayerName = FirstName,
-                RollsMade = OneRollMade
+                CurrentPlayerId = FirstId,
+                RollsLeft = TwoRollsLeft
             };
-            var firstPlayer = new SavedPlayer { PlayerId = FirstId, Name = FirstName };
+            var firstPlayer = new PlayerSnapshot(FirstId, FirstName, false);
 
             firstPlayer.Scores.Add(new ScoreEntry(ScoreCategory.LittleStraight, true, LittleStraightPoints));
             saved.Players.Add(firstPlayer);
-            saved.Players.Add(new SavedPlayer { PlayerId = SecondId, Name = SecondName });
-            saved.Dice.AddRange(LittleStraightDice);
-            saved.HeldDice.AddRange(NoHeldDice);
+            saved.Players.Add(new PlayerSnapshot(SecondId, SecondName, false));
+
+            foreach (int die in LittleStraightDice)
+            {
+                saved.Dice.Add(die);
+            }
+
+            foreach (bool isHeld in NoHeldDice)
+            {
+                saved.HeldDice.Add(isHeld);
+            }
 
             return saved;
         }

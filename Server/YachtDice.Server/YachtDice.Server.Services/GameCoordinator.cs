@@ -253,7 +253,7 @@ namespace YachtDice.Server.Services
 
             try
             {
-                foreach (LogicGame.SavedGame saved in _checkpoints.LoadAll())
+                foreach (LogicGame.GameSnapshot saved in _checkpoints.LoadAll())
                 {
                     if (roomManager.TryRestoreRoom(saved))
                     {
@@ -391,15 +391,15 @@ namespace YachtDice.Server.Services
             }
         }
 
-        private void ResumeSavedGame(LogicGame.SavedGame saved)
+        private void ResumeSavedGame(LogicGame.GameSnapshot saved)
         {
-            Func<LogicGame.SavedPlayer, bool> isStillPlaying = player => !player.HasForfeited;
+            Func<LogicGame.PlayerSnapshot, bool> isStillPlaying = player => !player.HasForfeited;
 
             _gameManager.Restore(saved);
             _roomSettings[saved.RoomCode] = saved.Settings;
             _savedGames.TryRemove(saved.RoomCode, out _);
 
-            foreach (LogicGame.SavedPlayer player in saved.Players.Where(isStillPlaying))
+            foreach (LogicGame.PlayerSnapshot player in saved.Players.Where(isStillPlaying))
             {
                 var member = new LogicRooms.RoomMember(saved.RoomCode, player.PlayerId);
 

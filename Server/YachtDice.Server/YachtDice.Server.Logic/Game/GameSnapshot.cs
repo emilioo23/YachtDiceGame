@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using YachtDice.Server.Logic.Rooms;
 
 namespace YachtDice.Server.Logic.Game
 {
@@ -19,7 +20,20 @@ namespace YachtDice.Server.Logic.Game
             HeldDice = new List<bool>();
             Players = new List<PlayerSnapshot>();
             Options = new List<ScoreEntry>();
+            RoomCode = string.Empty;
         }
+
+        /// <summary>
+        /// Gets or sets the code of the room of the game. It is only filled in for a game that was saved before
+        /// the server stopped, with the same code that the players used before the restart.
+        /// </summary>
+        public string RoomCode { get; set; }
+
+        /// <summary>
+        /// Gets or sets the settings of the room of the game. It is only filled in for a game that was saved
+        /// before the server stopped.
+        /// </summary>
+        public RoomSettings Settings { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the game already ended.

@@ -165,7 +165,7 @@ namespace YachtDice.Server.Logic.Game
         /// <param name="saved">Saved game, with the identifiers that the room gave to the players.</param>
         /// <returns>The state of the restored game.</returns>
         /// <exception cref="System.ArgumentNullException">The saved game is null.</exception>
-        public GameSnapshot Restore(SavedGame saved)
+        public GameSnapshot Restore(GameSnapshot saved)
         {
             if (saved == null)
             {

@@ -16,6 +16,8 @@ namespace YachtDice.Server.Tests.Rooms
     /// </summary>
     public class RoomManagerTests
     {
+        private const string SavedHostId = "saved-host";
+        private const string SavedPlayerId = "saved-player";
         private const string GuestName = "Invitado";
         private const string SecondGuestName = "Invitado 2";
         private const string ThirdGuestName = "Invitado 3";
@@ -83,7 +85,7 @@ namespace YachtDice.Server.Tests.Rooms
         [Fact]
         public void TryRestoreRoom_PlayerComesBack_GetsTheIdentifierThatTheGameUses()
         {
-            SavedGame saved = CreateSavedGame(false);
+            GameSnapshot saved = CreateSavedGame(false);
             _manager.TryRestoreRoom(saved);
 
             RoomResult joinResult = _manager.Join(SavedRoomCode, PlayerName);
@@ -1368,16 +1370,19 @@ namespace YachtDice.Server.Tests.Rooms
             return _manager.StartGame(new RoomMember(code, host.PlayerId));
         }
 
-        private static SavedGame CreateSavedGame(bool hasPlayerForfeited)
+        private static GameSnapshot CreateSavedGame(bool hasPlayerForfeited)
         {
-            var saved = new SavedGame
+            var saved = new GameSnapshot
             {
                 RoomCode = SavedRoomCode,
                 Settings = new RoomSettings { MaxPlayers = TwoPlayers }
             };
 
-            saved.Players.Add(new SavedPlayer { Name = HostName });
-            saved.Players.Add(new SavedPlayer { Name = PlayerName, HasForfeited = hasPlayerForfeited });
+            saved.Players.Add(new PlayerSnapshot(SavedHostId, HostName, false));
+            saved.Players.Add(new PlayerSnapshot(SavedPlayerId, PlayerName, false)
+            {
+                HasForfeited = hasPlayerForfeited
+            });
 
             return saved;
         }

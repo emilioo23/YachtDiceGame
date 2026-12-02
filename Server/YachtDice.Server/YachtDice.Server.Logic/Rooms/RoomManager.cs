@@ -168,7 +168,7 @@ namespace YachtDice.Server.Logic.Rooms
         }
 
         /// <inheritdoc />
-        public bool TryRestoreRoom(SavedGame saved)
+        public bool TryRestoreRoom(GameSnapshot saved)
         {
             if (saved == null)
             {
@@ -698,14 +698,12 @@ namespace YachtDice.Server.Logic.Rooms
             }
         }
 
-        private GameRoom CreateRestoredRoom(SavedGame saved)
+        private GameRoom CreateRestoredRoom(GameSnapshot saved)
         {
             var room = new GameRoom(saved.RoomCode, saved.Settings, DateTime.UtcNow) { IsStarted = true };
 
-            foreach (SavedPlayer player in saved.Players)
+            foreach (PlayerSnapshot player in saved.Players)
             {
-                player.PlayerId = GameRoom.CreatePlayerId();
-
                 if (!player.HasForfeited)
                 {
                     room.AddAbsentPlayer(CreateApplicant(player.Name), player.PlayerId);

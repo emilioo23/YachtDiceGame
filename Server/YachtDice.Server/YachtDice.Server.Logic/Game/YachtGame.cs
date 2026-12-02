@@ -91,7 +91,7 @@ namespace YachtDice.Server.Logic.Game
         /// <param name="dieRoller">Rolls the dice of the game.</param>
         /// <param name="turnSeconds">Seconds that a player has to play a turn.</param>
         /// <returns>The restored game.</returns>
-        public static YachtGame Restore(SavedGame saved, IDieRoller dieRoller, int turnSeconds)
+        public static YachtGame Restore(GameSnapshot saved, IDieRoller dieRoller, int turnSeconds)
         {
             IEnumerable<GameParticipant> participants =
                 saved.Players.Select(player => new GameParticipant(player.PlayerId, player.Name));
@@ -317,37 +317,31 @@ namespace YachtDice.Server.Logic.Game
             }
         }
 
-        private void LoadPlayers(IReadOnlyList<SavedPlayer> savedPlayers)
+        private void LoadPlayers(IList<PlayerSnapshot> savedPlayers)
         {
             for (var index = 0; index < _players.Count; index++)
             {
-                SavedPlayer saved = savedPlayers[index];
+                PlayerSnapshot saved = savedPlayers[index];
 
-                _players[index].Card.Restore(saved.Scores, saved.YachtBonusCount);
+                _players[index].Card.Restore(saved.Scores, saved.YachtBonus / ScoreCard.YachtBonusPoints);
                 _players[index].HasForfeited = saved.HasForfeited;
                 _players[index].IsPresent = false;
                 TurnNumber += saved.Scores.Count;
             }
         }
 
-        private static bool IsSavedCurrentPlayer(GamePlayer player, string currentPlayerName)
+        private void LoadTurn(GameSnapshot saved)
         {
-            bool hasSavedName = string.Equals(player.Name, currentPlayerName, StringComparison.OrdinalIgnoreCase);
-
-            return !player.HasForfeited && hasSavedName;
-        }
-
-        private void LoadTurn(SavedGame saved)
-        {
-            Predicate<GamePlayer> isCurrentPlayer = player => IsSavedCurrentPlayer(player, saved.CurrentPlayerName);
+            int rollsMade = RollsPerTurn - saved.RollsLeft;
+            Predicate<GamePlayer> isCurrentPlayer = player => player.PlayerId == saved.CurrentPlayerId;
             _turnIndex = _players.FindIndex(isCurrentPlayer);
             bool hasDice = _turnIndex != NoPlayerIndex
-                && saved.RollsMade > NoRolls
+                && rollsMade > NoRolls
                 && saved.Dice.Count == DiceHand.DiceCount;
 
             if (hasDice)
             {
-                _rollsMade = Math.Min(saved.RollsMade, RollsPerTurn);
+                _rollsMade = Math.Min(rollsMade, RollsPerTurn);
                 saved.Dice.CopyTo(_dice, 0);
                 saved.HeldDice.CopyTo(_heldDice, 0);
             }
