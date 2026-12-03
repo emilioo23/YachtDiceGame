@@ -166,18 +166,6 @@ namespace YachtDice.Gateway
         }
 
         /// <summary>
-        /// Asks the server how many passkeys the player has.
-        /// </summary>
-        /// <param name="sessionToken">Token of the session of the player.</param>
-        /// <returns>The number of passkeys.</returns>
-        public async Task<int> CountPasskeysAsync(string sessionToken)
-        {
-            int passkeyCount = await ExecuteAsync(client => client.CountPasskeys(sessionToken));
-
-            return passkeyCount;
-        }
-
-        /// <summary>
         /// Asks the server for the passkeys that the player has.
         /// </summary>
         /// <param name="sessionToken">Token of the session of the player.</param>

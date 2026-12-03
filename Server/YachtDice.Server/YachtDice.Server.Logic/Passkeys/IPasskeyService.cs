@@ -24,13 +24,6 @@ namespace YachtDice.Server.Logic.Passkeys
         PasskeyRegistrationStatus CompleteRegistration(string displayName, PasskeyAttestation attestation);
 
         /// <summary>
-        /// Counts the passkeys of a player.
-        /// </summary>
-        /// <param name="displayName">Name of the player of the session.</param>
-        /// <returns>The number of passkeys; zero if the player does not exist.</returns>
-        int CountPasskeys(string displayName);
-
-        /// <summary>
         /// Issues the challenge to log in with a passkey. The player is not known yet.
         /// </summary>
         /// <returns>The challenge.</returns>

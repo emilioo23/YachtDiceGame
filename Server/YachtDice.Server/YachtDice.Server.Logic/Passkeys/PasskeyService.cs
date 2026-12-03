@@ -112,24 +112,6 @@ namespace YachtDice.Server.Logic.Passkeys
         }
 
         /// <summary>
-        /// Counts the passkeys of a player.
-        /// </summary>
-        /// <param name="displayName">Name of the player of the session.</param>
-        /// <returns>The number of passkeys; zero if the player does not exist.</returns>
-        public int CountPasskeys(string displayName)
-        {
-            Player player = FindPlayer(displayName);
-            int count = 0;
-
-            if (player != null)
-            {
-                count = _passkeyRepository.FindByPlayer(player.Id).Count;
-            }
-
-            return count;
-        }
-
-        /// <summary>
         /// Lists the passkeys of a player.
         /// </summary>
         /// <param name="displayName">Name of the player of the session.</param>

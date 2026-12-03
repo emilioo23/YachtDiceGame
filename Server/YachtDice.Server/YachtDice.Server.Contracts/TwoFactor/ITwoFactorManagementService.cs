@@ -118,15 +118,6 @@ namespace YachtDice.Server.Contracts.TwoFactor
             PasskeyAttestationData attestation);
 
         /// <summary>
-        /// Counts the passkeys that the player has registered.
-        /// </summary>
-        /// <param name="sessionToken">Token of the session of the player.</param>
-        /// <returns>The number of passkeys.</returns>
-        [OperationContract]
-        [FaultContract(typeof(ServiceFault))]
-        int CountPasskeys(string sessionToken);
-
-        /// <summary>
         /// Lists the passkeys that the player has registered.
         /// </summary>
         /// <param name="sessionToken">Token of the session of the player.</param>

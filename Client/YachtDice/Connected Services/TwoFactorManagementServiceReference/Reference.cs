@@ -1302,10 +1302,6 @@ namespace YachtDice.TwoFactorManagementServiceReference {
         [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/ITwoFactorManagementService/CompletePasskeyRegistrationServiceFaultFault", Name="ServiceFault")]
         YachtDice.TwoFactorManagementServiceReference.PasskeyRegistrationResultCode CompletePasskeyRegistration(string sessionToken, YachtDice.TwoFactorManagementServiceReference.PasskeyAttestationData attestation);
 
-        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/ITwoFactorManagementService/CountPasskeys", ReplyAction="urn:yachtdice:contracts/ITwoFactorManagementService/CountPasskeysResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/ITwoFactorManagementService/CountPasskeysServiceFaultFault", Name="ServiceFault")]
-        int CountPasskeys(string sessionToken);
-
         [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/ITwoFactorManagementService/ListPasskeys", ReplyAction="urn:yachtdice:contracts/ITwoFactorManagementService/ListPasskeysResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/ITwoFactorManagementService/ListPasskeysServiceFaultFault", Name="ServiceFault")]
         YachtDice.TwoFactorManagementServiceReference.PasskeyInfoData[] ListPasskeys(string sessionToken);
@@ -1392,10 +1388,6 @@ namespace YachtDice.TwoFactorManagementServiceReference {
 
         public YachtDice.TwoFactorManagementServiceReference.PasskeyRegistrationResultCode CompletePasskeyRegistration(string sessionToken, YachtDice.TwoFactorManagementServiceReference.PasskeyAttestationData attestation) {
             return base.Channel.CompletePasskeyRegistration(sessionToken, attestation);
-        }
-
-        public int CountPasskeys(string sessionToken) {
-            return base.Channel.CountPasskeys(sessionToken);
         }
 
         public YachtDice.TwoFactorManagementServiceReference.PasskeyInfoData[] ListPasskeys(string sessionToken) {

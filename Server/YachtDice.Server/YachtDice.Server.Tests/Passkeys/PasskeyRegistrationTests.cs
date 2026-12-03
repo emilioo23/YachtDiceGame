@@ -13,7 +13,6 @@ namespace YachtDice.Server.Tests.Passkeys
         private const string UnknownName = "nobody";
         private const string OtherRelyingParty = "other.example";
         private const string GarbageText = "AAAA";
-        private const int OnePasskey = 1;
         private static readonly byte[] OtherChallenge = { 1, 2, 3 };
 
         private readonly PasskeyTestContext _context = new PasskeyTestContext();
@@ -270,20 +269,6 @@ namespace YachtDice.Server.Tests.Passkeys
         {
             Assert.Throws<ArgumentNullException>(
                 () => _context.Service.CompleteRegistration(PasskeyTestContext.DisplayName, null));
-        }
-
-        [Fact]
-        public void CountPasskeys_PlayerWithOnePasskey_ReturnsOne()
-        {
-            using (FakeAuthenticator authenticator = new FakeAuthenticator())
-            {
-                int passkeyCountExpected = OnePasskey;
-                _context.Register(authenticator, new AuthenticatorOptions());
-
-                int passkeyCountResult = _context.Service.CountPasskeys(PasskeyTestContext.DisplayName);
-
-                Assert.Equal(passkeyCountExpected, passkeyCountResult);
-            }
         }
 
         [Fact]

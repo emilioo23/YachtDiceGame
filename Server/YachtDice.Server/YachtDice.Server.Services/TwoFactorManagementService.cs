@@ -203,18 +203,6 @@ namespace YachtDice.Server.Services
         }
 
         /// <summary>
-        /// Counts the passkeys that the player has registered.
-        /// </summary>
-        /// <param name="sessionToken">Token of the session of the player.</param>
-        /// <returns>The number of passkeys.</returns>
-        public int CountPasskeys(string sessionToken)
-        {
-            int passkeyCount = ExecuteForPlayer(sessionToken, playerName => _passkeyService.CountPasskeys(playerName));
-
-            return passkeyCount;
-        }
-
-        /// <summary>
         /// Lists the passkeys that the player has registered.
         /// </summary>
         /// <param name="sessionToken">Token of the session of the player.</param>
