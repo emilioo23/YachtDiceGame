@@ -1147,6 +1147,12 @@
         public const string ProfileWrongPasswordLogFormat = "Account deletion with a wrong password for player {0}.";
 
         /// <summary>
+        /// Log entry: The account of a player could not be read; the log names the player as a generic player.
+        /// </summary>
+        public const string PlayerNotIdentifiedLogMessage =
+            "The account of a player could not be read; the log names the player as a generic player.";
+
+        /// <summary>
         /// Log entry: Player {0} registered a passkey.
         /// </summary>
         public const string RegisteredLogFormat = "Player {0} registered a passkey.";

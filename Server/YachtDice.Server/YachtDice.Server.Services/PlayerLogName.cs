@@ -1,6 +1,7 @@
 ﻿using System.Globalization;
 using YachtDice.Server.Data.Exceptions;
 using YachtDice.Server.Data.Logging;
+using YachtDice.Server.Logic.Logging;
 
 namespace YachtDice.Server.Services
 {
@@ -13,6 +14,8 @@ namespace YachtDice.Server.Services
     /// </summary>
     public static class PlayerLogName
     {
+        private static readonly AppLogger _logger = new AppLogger(typeof(PlayerLogName));
+
         /// <summary>
         /// Gets the text that identifies the player in a line of the log.
         /// </summary>
@@ -32,8 +35,9 @@ namespace YachtDice.Server.Services
                     description = string.Format(CultureInfo.InvariantCulture, LogMessages.KnownFormat, playerId);
                 }
             }
-            catch (DataAccessException)
+            catch (DataAccessException ex)
             {
+                _logger.Warning(ex, LogMessages.PlayerNotIdentifiedLogMessage);
                 description = LogMessages.UnknownText;
             }
 
