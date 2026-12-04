@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System.Linq;
+using System.Windows;
 using System.Windows.Input;
 using YachtDice.Resources;
 using YachtDice.Utils;
@@ -24,18 +25,30 @@ namespace YachtDice.Views
         }
 
         /// <summary>
-        /// Shows a message over a window and waits until the player closes it.
+        /// Shows a message over a window and waits until the player closes it. If the same message is already
+        /// open over the window, for example because two calls failed at the same time, it is not shown again.
         /// </summary>
         /// <param name="owner">Window over which the dialog is shown.</param>
         /// <param name="message">Text of the message.</param>
         public static void ShowMessage(Window owner, string message)
         {
-            var dialog = new CustomDialogWindow(new DialogContent { Message = message })
+            if (!IsMessageOpen(owner, message))
             {
-                Owner = owner
-            };
+                var dialog = new CustomDialogWindow(new DialogContent { Message = message })
+                {
+                    Owner = owner
+                };
 
-            dialog.ShowDialog();
+                dialog.ShowDialog();
+            }
+        }
+
+        private static bool IsMessageOpen(Window owner, string message)
+        {
+            bool hasOwner = owner != null;
+
+            return hasOwner && owner.OwnedWindows.OfType<CustomDialogWindow>().Any(
+                dialog => dialog.MessageText.Text == message);
         }
 
         /// <summary>
