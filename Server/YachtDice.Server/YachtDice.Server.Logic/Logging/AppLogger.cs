@@ -66,7 +66,7 @@ namespace YachtDice.Server.Logic.Logging
 
         /// <summary>
         /// Logs a failure that prevented an operation from completing. It writes what happened and the type of the
-        /// exception and of its original cause, and never the message of the exception, the stack trace or the
+        /// exception and of its original cause, the error of SQL Server when there is one, and never the message of the exception, the stack trace or the
         /// paths of the computer (see <see cref="AppLogger"/>).
         /// </summary>
         /// <param name="exception">Caught exception.</param>
@@ -81,7 +81,8 @@ namespace YachtDice.Server.Logic.Logging
         /// </summary>
         /// <param name="exception">Caught exception.</param>
         /// <param name="message">What was happening when the exception occurred.</param>
-        /// <returns>What happened, the types of the exceptions and the first 3 levels of the stack.</returns>
+        /// <returns>What happened, the types of the exceptions, the error of SQL Server when there is one and the
+        /// first 3 levels of the stack.</returns>
         /// <exception cref="ArgumentNullException">The exception is null.</exception>
         public static string Format(Exception exception, string message)
         {
@@ -93,6 +94,7 @@ namespace YachtDice.Server.Logic.Logging
             return string.Concat(
                 string.Format(CultureInfo.InvariantCulture, ErrorFormat, message, exception.GetType().Name),
                 DescribeCause(exception),
+                SqlErrorDescription.DescribeCause(exception.GetBaseException()),
                 DescribeStack(exception));
         }
 

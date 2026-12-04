@@ -115,6 +115,7 @@
     <Compile Include="Game\TurnDuration.cs" />
     <Compile Include="Game\YachtGame.cs" />
     <Compile Include="Logging\AppLogger.cs" />
+    <Compile Include="Logging\SqlErrorDescription.cs" />
     <Compile Include="Moderation\OffensiveWordFilter.cs" />
     <Compile Include="Passkeys\AuthenticatorData.cs" />
     <Compile Include="Passkeys\CborReader.cs" />

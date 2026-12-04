@@ -1288,5 +1288,46 @@
         /// Log entry: A wrong verification code was typed.
         /// </summary>
         public const string WrongLogMessage = "A wrong verification code was typed.";
+
+        /// <summary>
+        /// Log text: the login cannot open the database; it does not exist or the login has no user in it.
+        /// </summary>
+        public const string SqlDatabaseNotOpenedText =
+            "the login cannot open the database; it does not exist or the login has no user in it";
+
+        /// <summary>
+        /// Log text: Database: {0}. SQL error {1}.
+        /// </summary>
+        public const string SqlErrorFormat = " Database: {0}. SQL error {1}.";
+
+        /// <summary>
+        /// Log text: SQL Server rejected the user or the password of the login.
+        /// </summary>
+        public const string SqlLoginFailedText = "SQL Server rejected the user or the password of the login";
+
+        /// <summary>
+        /// Log text: a table of the database does not exist.
+        /// </summary>
+        public const string SqlMissingTableText = "a table of the database does not exist";
+
+        /// <summary>
+        /// Log text: SQL Server returned an error that is not classified.
+        /// </summary>
+        public const string SqlOtherErrorText = "SQL Server returned an error that is not classified";
+
+        /// <summary>
+        /// Log text: the login has no permission for the operation.
+        /// </summary>
+        public const string SqlPermissionDeniedText = "the login has no permission for the operation";
+
+        /// <summary>
+        /// Log text: SQL Server cannot be reached; it is stopped or the network is down.
+        /// </summary>
+        public const string SqlServerUnreachableText = "SQL Server cannot be reached; it is stopped or the network is down";
+
+        /// <summary>
+        /// Log text: SQL Server took too long to answer.
+        /// </summary>
+        public const string SqlTimeoutText = "SQL Server took too long to answer";
     }
 }

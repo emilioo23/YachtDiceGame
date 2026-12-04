@@ -1,0 +1,50 @@
+﻿using System;
+using Xunit;
+using YachtDice.Server.Logic.Logging;
+
+namespace YachtDice.Server.Tests.Logging
+{
+    /// <summary>
+    /// The log tells apart a database that cannot be opened, a missing table, a login without permissions and a
+    /// SQL Server that cannot be reached.
+    /// </summary>
+    public class SqlErrorDescriptionTests
+    {
+        private const int DatabaseNotOpenedNumber = 4060;
+        private const int MissingTableNumber = 208;
+        private const int PermissionDeniedNumber = 229;
+        private const int ServerNotFoundNumber = 2;
+        private const int UnclassifiedNumber = 547;
+        private const string DatabaseNotOpenedExpected =
+            " Database: the login cannot open the database; it does not exist or the login has no user in it."
+            + " SQL error 4060.";
+        private const string MissingTableExpected = " Database: a table of the database does not exist. SQL error 208.";
+        private const string PermissionDeniedExpected =
+            " Database: the login has no permission for the operation. SQL error 229.";
+        private const string ServerNotFoundExpected =
+            " Database: SQL Server cannot be reached; it is stopped or the network is down. SQL error 2.";
+        private const string UnclassifiedExpected =
+            " Database: SQL Server returned an error that is not classified. SQL error 547.";
+
+        [Theory]
+        [InlineData(DatabaseNotOpenedNumber, DatabaseNotOpenedExpected)]
+        [InlineData(MissingTableNumber, MissingTableExpected)]
+        [InlineData(PermissionDeniedNumber, PermissionDeniedExpected)]
+        [InlineData(ServerNotFoundNumber, ServerNotFoundExpected)]
+        [InlineData(UnclassifiedNumber, UnclassifiedExpected)]
+        public void Describe_SqlErrorNumber_WritesTheCauseAndTheNumber(int number, string expected)
+        {
+            string textResult = SqlErrorDescription.Describe(number);
+
+            Assert.Equal(expected, textResult);
+        }
+
+        [Fact]
+        public void DescribeCause_ExceptionThatIsNotFromSqlServer_WritesNothing()
+        {
+            string textResult = SqlErrorDescription.DescribeCause(new InvalidOperationException());
+
+            Assert.Equal(string.Empty, textResult);
+        }
+    }
+}
