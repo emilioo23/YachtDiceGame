@@ -41,6 +41,11 @@ namespace YachtDice.Server.Logic.Game
         public bool IsFinished { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the game was cancelled, so it ended without a winner.
+        /// </summary>
+        public bool IsAnnulled { get; set; }
+
+        /// <summary>
         /// Gets or sets the number of the snapshot. It grows every time a snapshot of the same game is made,
         /// so a client can tell which of two snapshots is the newest.
         /// </summary>

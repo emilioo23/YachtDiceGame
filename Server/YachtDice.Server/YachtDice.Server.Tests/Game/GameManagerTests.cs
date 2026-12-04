@@ -530,6 +530,67 @@ namespace YachtDice.Server.Tests.Game
         }
 
         [Fact]
+        public void Annul_TwoPlayerGame_FinishesTheGameWithoutAWinner()
+        {
+            GameManager manager = CreateManager(LittleStraightDice);
+            StartTwoPlayerGame(manager);
+            var gameEndExpected = new { IsFinished = true, IsAnnulled = true, FirstWins = false, SecondWins = false };
+
+            GameActionResult annulResult = manager.Annul(RoomCode);
+
+            var gameEndResult = new
+            {
+                annulResult.Snapshot.IsFinished,
+                annulResult.Snapshot.IsAnnulled,
+                FirstWins = FindPlayer(annulResult.Snapshot, FirstId).IsWinner,
+                SecondWins = FindPlayer(annulResult.Snapshot, SecondId).IsWinner
+            };
+            Assert.Equivalent(gameEndExpected, gameEndResult);
+        }
+
+        [Fact]
+        public void Annul_PlayerWithPoints_GivesNoExperienceToAnyPlayer()
+        {
+            GameManager manager = CreateManager(LittleStraightDice);
+            StartTwoPlayerGame(manager);
+            manager.Roll(new RoomMember(RoomCode, FirstId), NoHeldDice);
+            manager.Score(new RoomMember(RoomCode, FirstId), ScoreCategory.LittleStraight);
+            var experienceExpected = new { FirstExperience = NoExperience, SecondExperience = NoExperience };
+
+            GameActionResult annulResult = manager.Annul(RoomCode);
+
+            var experienceResult = new
+            {
+                FirstExperience = FindPlayer(annulResult.Snapshot, FirstId).ExperienceGained,
+                SecondExperience = FindPlayer(annulResult.Snapshot, SecondId).ExperienceGained
+            };
+            Assert.Equivalent(experienceExpected, experienceResult);
+        }
+
+        [Fact]
+        public void Annul_GameThatAlreadyFinished_DoesNotMarkItAsAnnulled()
+        {
+            GameManager manager = CreateManager(LittleStraightDice);
+            StartTwoPlayerGame(manager);
+            manager.MarkAbsent(new RoomMember(RoomCode, SecondId));
+            manager.Forfeit(new RoomMember(RoomCode, SecondId));
+
+            GameActionResult annulResult = manager.Annul(RoomCode);
+
+            Assert.False(annulResult.Snapshot.IsAnnulled);
+        }
+
+        [Fact]
+        public void Annul_UnknownRoom_ReturnsGameNotFound()
+        {
+            GameManager manager = CreateManager(LittleStraightDice);
+
+            GameActionResult annulResult = manager.Annul(UnknownRoomCode);
+
+            Assert.Equal(GameActionStatus.GameNotFound, annulResult.Status);
+        }
+
+        [Fact]
         public void MarkPresent_PlayerWhoForfeited_StaysOutOfTheGame()
         {
             GameManager manager = CreateManager(LittleStraightDice);

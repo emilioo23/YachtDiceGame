@@ -101,6 +101,12 @@ namespace YachtDice.Server.Logic.Game
         }
 
         /// <inheritdoc />
+        public GameActionResult Annul(string roomCode)
+        {
+            return Execute(roomCode, AnnulGame);
+        }
+
+        /// <inheritdoc />
         public GameActionResult MarkPresent(RoomMember member)
         {
             return Execute(member.RoomCode, game => ChangePresence(game, member.PlayerId, true));
@@ -203,6 +209,13 @@ namespace YachtDice.Server.Logic.Game
             }
 
             return status;
+        }
+
+        private static GameActionStatus AnnulGame(YachtGame game)
+        {
+            game.Annul();
+
+            return GameActionStatus.Success;
         }
 
         private static GameActionStatus RemovePlayer(YachtGame game, string playerId)

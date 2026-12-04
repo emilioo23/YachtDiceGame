@@ -71,6 +71,11 @@ namespace YachtDice.Server.Logic.Game
         public bool IsFinished { get; private set; }
 
         /// <summary>
+        /// Gets a value indicating whether the game was cancelled, so it ended without a winner.
+        /// </summary>
+        public bool IsAnnulled { get; private set; }
+
+        /// <summary>
         /// Tells whether a player takes part in the game. A player who forfeited is out of the game.
         /// </summary>
         /// <param name="playerId">Identifier of the player.</param>
@@ -228,6 +233,20 @@ namespace YachtDice.Server.Logic.Game
         }
 
         /// <summary>
+        /// Cancels the game because a player lost the connection and did not come back in time. Nobody wins and
+        /// nobody earns experience, because the player did not leave on purpose. It does nothing if the game
+        /// already ended.
+        /// </summary>
+        public void Annul()
+        {
+            if (!IsFinished)
+            {
+                FinishGame();
+                IsAnnulled = true;
+            }
+        }
+
+        /// <summary>
         /// Removes a player for good, for example because the host kicked the player. If only one player is
         /// left, the game finishes and that player wins, because nobody plays alone.
         /// </summary>
@@ -256,6 +275,7 @@ namespace YachtDice.Server.Logic.Game
             {
                 Version = _version,
                 IsFinished = IsFinished,
+                IsAnnulled = IsAnnulled,
                 CurrentPlayerId = GetCurrentPlayerId(),
                 IsComputerTurn = IsComputerTurn(),
                 TurnNumber = TurnNumber,
@@ -484,13 +504,18 @@ namespace YachtDice.Server.Logic.Game
 
             if (isOnePlayerLeft)
             {
-                _turnIndex = NoPlayerIndex;
-                _rollsMade = NoRolls;
-                TurnNumber++;
-                Array.Clear(_dice, 0, _dice.Length);
-                Array.Clear(_heldDice, 0, _heldDice.Length);
-                IsFinished = true;
+                FinishGame();
             }
+        }
+
+        private void FinishGame()
+        {
+            _turnIndex = NoPlayerIndex;
+            _rollsMade = NoRolls;
+            TurnNumber++;
+            Array.Clear(_dice, 0, _dice.Length);
+            Array.Clear(_heldDice, 0, _heldDice.Length);
+            IsFinished = true;
         }
 
         private void UpdateStatus()
@@ -609,7 +634,7 @@ namespace YachtDice.Server.Logic.Game
                 snapshot.Players.Add(CreatePlayerSnapshot(player));
             }
 
-            if (IsFinished)
+            if (IsFinished && !IsAnnulled)
             {
                 MarkWinners(snapshot);
                 AwardExperience(snapshot);
