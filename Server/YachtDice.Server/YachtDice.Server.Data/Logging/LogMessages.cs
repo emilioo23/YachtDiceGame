@@ -1279,10 +1279,12 @@
         public const string UnknownUsernameLogMessage = "Login attempt with a username that is not registered.";
 
         /// <summary>
-        /// Log entry: The database could not be warmed up; the first request will be slower.
+        /// Log entry: The server cannot connect to the database. Login, registration and every operation that needs
+        /// it will fail until the database is available.
         /// </summary>
         public const string WarmUpFailedLogMessage =
-            "The database could not be warmed up; the first request will be slower.";
+            "The server cannot connect to the database. Login, registration and every operation that needs it"
+            + " will fail until the database is available.";
 
         /// <summary>
         /// Log entry: A wrong verification code was typed.

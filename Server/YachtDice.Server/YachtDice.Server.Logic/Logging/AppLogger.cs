@@ -77,6 +77,17 @@ namespace YachtDice.Server.Logic.Logging
         }
 
         /// <summary>
+        /// Logs a failure that leaves the server unable to serve its players, with the same text as
+        /// <see cref="Error"/>.
+        /// </summary>
+        /// <param name="exception">Caught exception.</param>
+        /// <param name="message">What the server cannot do because of the failure.</param>
+        public void Fatal(Exception exception, string message)
+        {
+            _log.Fatal(AppLogger.Format(exception, message));
+        }
+
+        /// <summary>
         /// Builds the text of an error for the log.
         /// </summary>
         /// <param name="exception">Caught exception.</param>

@@ -83,7 +83,7 @@ namespace YachtDice.Server.Host
             }
             catch (DataAccessException ex)
             {
-                logger.Error(ex, LogMessages.WarmUpFailedLogMessage);
+                logger.Fatal(ex, LogMessages.WarmUpFailedLogMessage);
             }
         }
 
