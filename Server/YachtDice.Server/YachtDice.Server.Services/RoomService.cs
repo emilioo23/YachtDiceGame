@@ -505,7 +505,7 @@ namespace YachtDice.Server.Services
         {
             if (result.Room.IsStarted)
             {
-                _gameCoordinator.PlayerLeft(member);
+                _gameCoordinator.PlayerDisconnected(member);
             }
             else if (result.Room.IsEmpty)
             {

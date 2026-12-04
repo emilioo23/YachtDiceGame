@@ -1038,6 +1038,12 @@
         public const string FinishedLogFormat = "The game of room {0} finished.";
 
         /// <summary>
+        /// Log entry: The game of room {0} was annulled because a player lost the connection.
+        /// </summary>
+        public const string AnnulledLogFormat =
+            "The game of room {0} was annulled because a player lost the connection.";
+
+        /// <summary>
         /// Log entry: The games in progress could not be restored.
         /// </summary>
         public const string GamesNotRestoredLogMessage = "The games in progress could not be restored.";

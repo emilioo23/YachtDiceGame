@@ -19,7 +19,9 @@ namespace YachtDice.Server.Services
     /// out of time. The room service and the game service share one coordinator. The turn that runs out of
     /// time is played in a thread of the timer, so any error there only goes to the log, because an unhandled
     /// error in that thread would close the whole server. A player who leaves a game in progress has
-    /// <see cref="ReconnectSeconds"/> to come back; after that the player is out of the game and loses.
+    /// <see cref="ReconnectSeconds"/> to come back; after that the player is out of the game and loses. A
+    /// player who loses the connection has the same time, but if the player does not come back the game is
+    /// annulled and nobody wins, because the player did not choose to leave.
     /// </summary>
     public sealed class GameCoordinator
     {
@@ -168,22 +170,23 @@ namespace YachtDice.Server.Services
         }
 
         /// <summary>
-        /// Marks that a player left the game or lost the connection, and tells the others.
+        /// Marks that a player left the game on purpose, and tells the others. If the player does not come
+        /// back in time, the player loses.
         /// </summary>
         /// <param name="member">Room and identifier of the player who left.</param>
         public void PlayerLeft(LogicRooms.RoomMember member)
         {
-            _callbacks.Remove(member);
+            MarkAbsent(member, HandleReconnectExpired);
+        }
 
-            LogicGame.GameActionResult result = _gameManager.MarkAbsent(member);
-
-            Complete(member.RoomCode, result, Contracts.GameEventType.PlayerDisconnected);
-
-            if (result.Status == LogicGame.GameActionStatus.Success
-                && !result.Snapshot.IsFinished)
-            {
-                _reconnectTimer.Start(member, ReconnectSeconds, () => HandleReconnectExpired(member));
-            }
+        /// <summary>
+        /// Marks that a player lost the connection, and tells the others. If the player does not come back in
+        /// time, the game is annulled and nobody wins.
+        /// </summary>
+        /// <param name="member">Room and identifier of the player who lost the connection.</param>
+        public void PlayerDisconnected(LogicRooms.RoomMember member)
+        {
+            MarkAbsent(member, HandleDisconnectExpired);
         }
 
         /// <summary>
@@ -237,7 +240,7 @@ namespace YachtDice.Server.Services
 
         /// <summary>
         /// Puts back the games that were in progress when the server stopped. Each player has
-        /// <see cref="RestartReconnectSeconds"/> to come back before losing.
+        /// <see cref="RestartReconnectSeconds"/> to come back before the game is annulled.
         /// </summary>
         /// <param name="roomManager">The rooms, where the room of each game is put back.</param>
         /// <returns>How many games were restored.</returns>
@@ -279,12 +282,31 @@ namespace YachtDice.Server.Services
         {
             Contracts.GameEventType chosen = eventType;
 
-            if (snapshot.IsFinished)
+            if (snapshot.IsAnnulled)
+            {
+                chosen = Contracts.GameEventType.GameAnnulled;
+            }
+            else if (snapshot.IsFinished)
             {
                 chosen = Contracts.GameEventType.GameFinished;
             }
 
             return chosen;
+        }
+
+        private void MarkAbsent(LogicRooms.RoomMember member, Action<LogicRooms.RoomMember> onExpired)
+        {
+            _callbacks.Remove(member);
+
+            LogicGame.GameActionResult result = _gameManager.MarkAbsent(member);
+
+            Complete(member.RoomCode, result, Contracts.GameEventType.PlayerDisconnected);
+
+            if (result.Status == LogicGame.GameActionStatus.Success
+                && !result.Snapshot.IsFinished)
+            {
+                _reconnectTimer.Start(member, ReconnectSeconds, () => onExpired(member));
+            }
         }
 
         private Contracts.GameResultCode Complete(
@@ -312,7 +334,10 @@ namespace YachtDice.Server.Services
                 chosen = ChooseTurnEvent(result.Snapshot, eventType);
             }
 
-            if (chosen == Contracts.GameEventType.GameFinished)
+            bool isOver = chosen == Contracts.GameEventType.GameFinished
+                || chosen == Contracts.GameEventType.GameAnnulled;
+
+            if (isOver)
             {
                 _reconnectTimer.CancelRoom(roomCode);
                 SaveResult(roomCode, result.Snapshot);
@@ -327,7 +352,9 @@ namespace YachtDice.Server.Services
 
             if (isFirstTime && _roomSettings.TryGetValue(roomCode, out LogicRooms.RoomSettings settings))
             {
-                _logger.Info(string.Format(CultureInfo.InvariantCulture, LogMessages.FinishedLogFormat, roomCode));
+                string logFormat = snapshot.IsAnnulled ? LogMessages.AnnulledLogFormat : LogMessages.FinishedLogFormat;
+
+                _logger.Info(string.Format(CultureInfo.InvariantCulture, logFormat, roomCode));
 
                 try
                 {
@@ -403,7 +430,7 @@ namespace YachtDice.Server.Services
             {
                 var member = new LogicRooms.RoomMember(saved.RoomCode, player.PlayerId);
 
-                _reconnectTimer.Start(member, RestartReconnectSeconds, () => HandleReconnectExpired(member));
+                _reconnectTimer.Start(member, RestartReconnectSeconds, () => HandleDisconnectExpired(member));
             }
         }
 
@@ -444,6 +471,20 @@ namespace YachtDice.Server.Services
             LogicGame.GameActionResult result = _gameManager.Forfeit(member);
 
             CompleteTurn(member.RoomCode, result, Contracts.GameEventType.PlayerForfeited);
+
+            if (result.Status == LogicGame.GameActionStatus.Success)
+            {
+                ReconnectTimeExpired?.Invoke(member);
+            }
+        }
+
+        private void HandleDisconnectExpired(LogicRooms.RoomMember member)
+        {
+            _reconnectTimer.Cancel(member);
+
+            LogicGame.GameActionResult result = _gameManager.Annul(member.RoomCode);
+
+            CompleteTurn(member.RoomCode, result, Contracts.GameEventType.PlayerDisconnected);
 
             if (result.Status == LogicGame.GameActionStatus.Success)
             {

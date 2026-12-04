@@ -37,6 +37,12 @@ namespace YachtDice.Server.Contracts.Game
         GameFinished,
 
         [EnumMember]
-        PlayerForfeited
+        PlayerForfeited,
+
+        /// <summary>
+        /// The game was cancelled because a player lost the connection and did not come back in time.
+        /// </summary>
+        [EnumMember]
+        GameAnnulled
     }
 }
