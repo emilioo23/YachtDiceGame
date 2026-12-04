@@ -11,21 +11,26 @@ namespace YachtDice.Gateway
     internal static class ServerAddress
     {
         private const string ServerIpKey = "ServerIp";
-        private const string DefaultServerIp = "localhost";
 
         /// <summary>
-        /// Replaces the host of the endpoint with the server address of the application settings.
+        /// Replaces the host of the endpoint with the server address of the application settings. When the
+        /// setting is missing, the endpoint keeps the address written in its configuration, the one that the
+        /// installer fills in.
         /// </summary>
         /// <param name="endpoint">Endpoint of a generated WCF client.</param>
         public static void Apply(ServiceEndpoint endpoint)
         {
-            string serverIp = ConfigurationManager.AppSettings[ServerIpKey] ?? DefaultServerIp;
-            var builder = new UriBuilder(endpoint.Address.Uri) { Host = serverIp };
+            string serverIp = ConfigurationManager.AppSettings[ServerIpKey];
 
-            endpoint.Address = new EndpointAddress(
-                builder.Uri,
-                endpoint.Address.Identity,
-                endpoint.Address.Headers);
+            if (!string.IsNullOrWhiteSpace(serverIp))
+            {
+                var builder = new UriBuilder(endpoint.Address.Uri) { Host = serverIp };
+
+                endpoint.Address = new EndpointAddress(
+                    builder.Uri,
+                    endpoint.Address.Identity,
+                    endpoint.Address.Headers);
+            }
         }
     }
 }
