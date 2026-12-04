@@ -141,6 +141,13 @@ namespace YachtDice.Gateway
                 _logger.Error(ex, LogMessages.ServerFaultLogMessage);
                 throw new GatewayException(GetErrorCode(ex), LogMessages.ServerFaultMessage, ex);
             }
+            catch (EndpointNotFoundException ex)
+            {
+                DiscardClient(client);
+                _logger.Error(ex, LogMessages.ServerUnavailableLogMessage);
+                throw new GatewayException(GatewayErrorCode.ServerUnavailable, LogMessages.ServerUnavailableMessage,
+                    ex);
+            }
             catch (CommunicationException ex)
             {
                 DiscardClient(client);

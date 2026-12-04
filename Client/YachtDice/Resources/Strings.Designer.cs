@@ -394,7 +394,7 @@ namespace YachtDice.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a No se pudo conectar con el servidor. Revisa tu conexión a internet e inténtalo de nuevo..
+        ///   Busca una cadena traducida similar a No se pudo conectar con el servidor. Puede que esté apagado o que su dirección no sea correcta; inténtalo de nuevo en unos momentos..
         /// </summary>
         public static string Dialogs_ServerUnavailable {
             get {

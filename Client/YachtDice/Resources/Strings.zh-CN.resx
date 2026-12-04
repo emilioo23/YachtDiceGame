@@ -715,7 +715,7 @@
     <value>与服务器的连接已断开。网络或服务器出现故障，请稍后重试。</value>
   </data>
   <data name="Dialogs_ServerUnavailable" xml:space="preserve">
-    <value>无法连接到服务器。请检查网络连接后重试。</value>
+    <value>无法连接到服务器。服务器可能已关闭或地址不正确，请稍后重试。</value>
   </data>
   <data name="Dialogs_DatabaseUnavailable" xml:space="preserve">
     <value>服务器暂时无法查询数据。请稍后再试。</value>

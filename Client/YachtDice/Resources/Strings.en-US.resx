@@ -715,7 +715,7 @@
     <value>The connection with the server was lost. The network or the server went down; try again in a few moments.</value>
   </data>
   <data name="Dialogs_ServerUnavailable" xml:space="preserve">
-    <value>Could not connect to the server. Check your internet connection and try again.</value>
+    <value>Could not connect to the server. It may be off or its address may be wrong; try again in a few moments.</value>
   </data>
   <data name="Dialogs_DatabaseUnavailable" xml:space="preserve">
     <value>The server cannot reach its data right now. Try again later.</value>

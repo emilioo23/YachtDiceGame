@@ -715,7 +715,7 @@
     <value>A conexão com o servidor foi perdida. A rede ou o servidor caiu; tente novamente em alguns instantes.</value>
   </data>
   <data name="Dialogs_ServerUnavailable" xml:space="preserve">
-    <value>Não foi possível conectar ao servidor. Verifique sua conexão com a internet e tente novamente.</value>
+    <value>Não foi possível conectar ao servidor. Ele pode estar desligado ou o endereço pode estar errado; tente novamente em alguns instantes.</value>
   </data>
   <data name="Dialogs_DatabaseUnavailable" xml:space="preserve">
     <value>O servidor não consegue consultar seus dados neste momento. Tente mais tarde.</value>

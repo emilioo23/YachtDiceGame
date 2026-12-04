@@ -163,6 +163,13 @@ namespace YachtDice.Gateway
                 client.InnerChannel.Closed += (sender, e) => HandleConnectionLost(client);
                 SaveConnection(client, displayName, names);
             }
+            catch (EndpointNotFoundException ex)
+            {
+                client.Abort();
+                _logger.Error(ex, LogMessages.PresenceUnavailableLogMessage);
+                throw new GatewayException(GatewayErrorCode.ServerUnavailable, LogMessages.ServerUnavailableMessage,
+                    ex);
+            }
             catch (CommunicationException ex)
             {
                 client.Abort();
