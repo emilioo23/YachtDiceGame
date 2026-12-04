@@ -37,6 +37,11 @@ namespace YachtDice.Server.Data.Repositories
         public bool HasComputer { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the game was cancelled because a player lost the connection.
+        /// </summary>
+        public bool IsAnnulled { get; set; }
+
+        /// <summary>
         /// Gets the result of each registered player of the game.
         /// </summary>
         public IList<PlayerResultRecord> Players { get; }

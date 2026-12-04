@@ -119,6 +119,7 @@ namespace YachtDice.Server.Data.Repositories
                 .Take(maxGames)
                 .ToList();
             string computerType = RoomRecordType.Computer.ToString();
+            string annulledStatus = PlayerResultStatus.Annulled.ToString();
             Expression<Func<GameHistoryPlayer, bool>> isInRecentGames =
                 historyPlayer => gameIds.Contains(historyPlayer.GameId);
             Expression<Func<GameHistoryPlayer, PlayedGameRecord>> createRecord = historyPlayer => new PlayedGameRecord
@@ -129,6 +130,7 @@ namespace YachtDice.Server.Data.Repositories
                 PlayerName = historyPlayer.Player.DisplayName,
                 FinalScore = historyPlayer.FinalScore,
                 IsWinner = historyPlayer.IsWinner == true,
+                IsAnnulled = historyPlayer.Status == annulledStatus,
                 IsAgainstComputer = historyPlayer.GameHistory.Room.RoomType == computerType
             };
 
@@ -137,8 +139,9 @@ namespace YachtDice.Server.Data.Repositories
 
         private static List<GameHistoryPlayer> SelectByPlayerId(YachtDiceContext context, int playerId)
         {
+            string annulledStatus = PlayerResultStatus.Annulled.ToString();
             Expression<Func<GameHistoryPlayer, bool>> isSamePlayerId =
-                historyPlayer => historyPlayer.PlayerId == playerId;
+                historyPlayer => historyPlayer.PlayerId == playerId && historyPlayer.Status != annulledStatus;
             List<GameHistoryPlayer> history = context.GameHistoryPlayer
                 .Where(isSamePlayerId)
                 .ToList();
@@ -149,8 +152,10 @@ namespace YachtDice.Server.Data.Repositories
         private static List<GameHistoryPlayer> SelectComputerGames(YachtDiceContext context, int playerId)
         {
             string computerType = RoomRecordType.Computer.ToString();
+            string annulledStatus = PlayerResultStatus.Annulled.ToString();
             Expression<Func<GameHistoryPlayer, bool>> isComputerGameOfPlayer =
                 historyPlayer => historyPlayer.PlayerId == playerId
+                    && historyPlayer.Status != annulledStatus
                     && historyPlayer.GameHistory.Room.RoomType == computerType;
 
             return context.GameHistoryPlayer
@@ -302,7 +307,11 @@ namespace YachtDice.Server.Data.Repositories
 
         private static List<PlayerRankingRecord> QueryRanking(YachtDiceContext context)
         {
+            string annulledStatus = PlayerResultStatus.Annulled.ToString();
+            Expression<Func<GameHistoryPlayer, bool>> isCounted =
+                historyPlayer => historyPlayer.Status != annulledStatus;
             List<PlayerRankingRecord> ranking = context.GameHistoryPlayer
+                .Where(isCounted)
                 .GroupBy(historyPlayer => historyPlayer.PlayerId)
                 .Select(group => new
                 {

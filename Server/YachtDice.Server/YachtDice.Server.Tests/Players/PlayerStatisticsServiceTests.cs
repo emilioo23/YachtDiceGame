@@ -177,6 +177,26 @@ namespace YachtDice.Server.Tests.Players
         }
 
         [Fact]
+        public void GetRecentGames_AnnulledGame_ReturnsTheGameAsAnnulled()
+        {
+            AddAnnulledGame(FirstGameId, EndDate);
+
+            List<PlayedGameSummary> games = _service.GetRecentGames(PlayerName);
+
+            Assert.True(games[0].IsAnnulled);
+        }
+
+        [Fact]
+        public void GetRecentGames_FinishedGame_DoesNotReturnTheGameAsAnnulled()
+        {
+            AddGame(FirstGameId, EndDate, true);
+
+            List<PlayedGameSummary> games = _service.GetRecentGames(PlayerName);
+
+            Assert.False(games[0].IsAnnulled);
+        }
+
+        [Fact]
         public void GetRecentGames_PlayedGame_ReturnsTheScoreOfThePlayer()
         {
             AddGame(FirstGameId, EndDate, true);
@@ -315,6 +335,26 @@ namespace YachtDice.Server.Tests.Players
                 PlayerName = SecondOpponentName,
                 FinalScore = LowerOpponentScore,
                 IsWinner = false
+            });
+        }
+
+        private void AddAnnulledGame(int gameId, DateTime endDate)
+        {
+            AddRecord(gameId, endDate, new PlayedGameRecord
+            {
+                PlayerId = PlayerId,
+                PlayerName = PlayerName,
+                FinalScore = PlayerScore,
+                IsWinner = false,
+                IsAnnulled = true
+            });
+            AddRecord(gameId, endDate, new PlayedGameRecord
+            {
+                PlayerId = FirstOpponentId,
+                PlayerName = FirstOpponentName,
+                FinalScore = BestOpponentScore,
+                IsWinner = false,
+                IsAnnulled = true
             });
         }
 

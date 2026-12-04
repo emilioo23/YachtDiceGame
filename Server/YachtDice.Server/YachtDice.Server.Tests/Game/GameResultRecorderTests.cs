@@ -11,8 +11,8 @@ namespace YachtDice.Server.Tests.Game
 {
     /// <summary>
     /// Rules to save the result of a finished game: only the registered players are saved, the one who left
-    /// is marked as abandoned and cannot win, nothing is saved when no registered player took part, and the
-    /// experience earned is added to the account.
+    /// is marked as abandoned and cannot win, an annulled game is saved without a winner, nothing is saved
+    /// when no registered player took part, and the experience earned is added to the account.
     /// </summary>
     public class GameResultRecorderTests
     {
@@ -175,6 +175,23 @@ namespace YachtDice.Server.Tests.Game
             GameSnapshot snapshot = CreateSnapshot(
                 CreateWinner(BetoName, WinnerTotal, false),
                 CreatePlayer(AnaName, LoserTotal, true));
+
+            _recorder.Record(_settings, snapshot);
+
+            Assert.Equivalent(new[] { savedResultExpected }, _history.SavedResults, strict: true);
+        }
+
+        [Fact]
+        public void Record_AnnulledGame_SavesEveryPlayerAsAnnulledAndWithoutWinner()
+        {
+            GameResultRecord savedResultExpected = CreateExpectedResult(BetoId);
+            savedResultExpected.IsAnnulled = true;
+            savedResultExpected.Players.Add(CreateResult(BetoId, WinnerTotal, PlayerResultStatus.Annulled));
+            savedResultExpected.Players.Add(CreateResult(AnaId, LoserTotal, PlayerResultStatus.Annulled));
+            GameSnapshot snapshot = CreateSnapshot(
+                CreatePlayer(BetoName, WinnerTotal, true),
+                CreatePlayer(AnaName, LoserTotal, false));
+            snapshot.IsAnnulled = true;
 
             _recorder.Record(_settings, snapshot);
 

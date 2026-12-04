@@ -12,7 +12,8 @@ namespace YachtDice.Server.Logic.Game
     /// Saves the result of a finished game in the history. Only the registered players are saved: the server
     /// looks for each name of the game among the accounts, and the names that do not belong to any account,
     /// like the guests, are left out. A player who was not in the game when it finished is saved as
-    /// abandoned and cannot be the winner. Each saved player also gets the experience earned in the game;
+    /// abandoned and cannot be the winner. If the game was annulled, every saved player gets that status and
+    /// nobody is the winner. Each saved player also gets the experience earned in the game;
     /// the level is not saved because it is calculated from the experience.
     /// </summary>
     public sealed class GameResultRecorder : IGameResultRecorder
@@ -54,7 +55,8 @@ namespace YachtDice.Server.Logic.Game
             {
                 MaxPlayers = settings.MaxPlayers,
                 IsPrivate = settings.IsPrivate,
-                HasComputer = snapshot.Players.Any(player => player.IsComputer)
+                HasComputer = snapshot.Players.Any(player => player.IsComputer),
+                IsAnnulled = snapshot.IsAnnulled
             };
             var savedPlayerIds = new HashSet<int>();
 
@@ -85,7 +87,7 @@ namespace YachtDice.Server.Logic.Game
 
             if (account != null && savedPlayerIds.Add(account.Id))
             {
-                result.Players.Add(CreatePlayerResult(account, player));
+                result.Players.Add(CreatePlayerResult(account, player, result.IsAnnulled));
             }
         }
 
@@ -112,9 +114,21 @@ namespace YachtDice.Server.Logic.Game
             };
         }
 
-        private PlayerResultRecord CreatePlayerResult(Player account, PlayerSnapshot player)
+        private static PlayerResultStatus ChooseStatus(PlayerSnapshot player, bool isAnnulled)
         {
             PlayerResultStatus status = player.IsPresent ? PlayerResultStatus.Completed : PlayerResultStatus.Abandoned;
+
+            if (isAnnulled)
+            {
+                status = PlayerResultStatus.Annulled;
+            }
+
+            return status;
+        }
+
+        private PlayerResultRecord CreatePlayerResult(Player account, PlayerSnapshot player, bool isAnnulled)
+        {
+            PlayerResultStatus status = ChooseStatus(player, isAnnulled);
             int experience = (account.XP ?? NoExperience) + player.ExperienceGained;
 
             return new PlayerResultRecord

@@ -23,6 +23,11 @@ namespace YachtDice.Server.Logic.Players
         public bool IsWin { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the game was cancelled because a player lost the connection.
+        /// </summary>
+        public bool IsAnnulled { get; set; }
+
+        /// <summary>
         /// Gets or sets the score of the player.
         /// </summary>
         public int OwnScore { get; set; }

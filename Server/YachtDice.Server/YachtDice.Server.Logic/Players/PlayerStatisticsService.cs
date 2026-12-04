@@ -197,6 +197,7 @@ namespace YachtDice.Server.Logic.Players
                 GameId = own.GameId,
                 PlayedAt = own.EndDate ?? DateTime.MinValue,
                 IsWin = own.IsWinner,
+                IsAnnulled = own.IsAnnulled,
                 OwnScore = own.FinalScore,
                 BestOpponentScore = bestOpponentScore,
                 Opponents = string.Join(OpponentSeparator, opponents.Select(readName)),

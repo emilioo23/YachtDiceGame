@@ -13,6 +13,11 @@
         /// <summary>
         /// The player was not in the game when it finished.
         /// </summary>
-        Abandoned
+        Abandoned,
+
+        /// <summary>
+        /// The game was cancelled because a player lost the connection, so nobody won.
+        /// </summary>
+        Annulled
     }
 }

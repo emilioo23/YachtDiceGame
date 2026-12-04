@@ -28,6 +28,12 @@ namespace YachtDice.Server.Contracts.Players
         public bool IsWin { get; set; }
 
         /// <summary>
+        /// True if the game was cancelled because a player lost the connection, so nobody won.
+        /// </summary>
+        [DataMember]
+        public bool IsAnnulled { get; set; }
+
+        /// <summary>
         /// Score of the player.
         /// </summary>
         [DataMember]

@@ -409,6 +409,7 @@ namespace YachtDice.Server.Services
                 PlayedAt = game.PlayedAt,
                 GameId = game.GameId,
                 IsWin = game.IsWin,
+                IsAnnulled = game.IsAnnulled,
                 OwnScore = game.OwnScore,
                 BestOpponentScore = game.BestOpponentScore,
                 Opponents = game.Opponents,
