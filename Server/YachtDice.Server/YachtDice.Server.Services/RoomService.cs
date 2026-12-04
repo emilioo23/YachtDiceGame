@@ -48,6 +48,7 @@ namespace YachtDice.Server.Services
                 ?? throw new ArgumentNullException(nameof(kickHistoryService),
                     LogMessages.RoomServiceNullDependencyMessage);
             _gameCoordinator.ReconnectTimeExpired += ForgetPlayerWhoDidNotReturn;
+            _gameCoordinator.GameAnnulled += CloseAnnulledGame;
             _expiredRoomsCheck = StartExpiredRoomsCheck();
         }
 
@@ -445,6 +446,16 @@ namespace YachtDice.Server.Services
             if (result.Status == LogicRooms.RoomStatus.Success
                 && result.Room.IsEmpty
                 && !result.Room.AbsentPlayers.Any())
+            {
+                _gameCoordinator.EndGame(member.RoomCode);
+            }
+        }
+
+        private void CloseAnnulledGame(LogicRooms.RoomMember member)
+        {
+            LogicRooms.RoomResult result = _roomManager.ForgetAbsentPlayers(member.RoomCode);
+
+            if (result.Status == LogicRooms.RoomStatus.Success && result.Room.IsEmpty)
             {
                 _gameCoordinator.EndGame(member.RoomCode);
             }

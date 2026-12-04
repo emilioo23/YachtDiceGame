@@ -99,6 +99,14 @@ namespace YachtDice.Server.Logic.Rooms
         RoomResult ForgetAbsentPlayer(RoomMember member);
 
         /// <summary>
+        /// Forgets every absent player of a room whose game was annulled, so nobody waits to return to it and the
+        /// room is deleted when no person is left inside.
+        /// </summary>
+        /// <param name="roomCode">Code of the room.</param>
+        /// <returns>Whether the room exists and its state.</returns>
+        RoomResult ForgetAbsentPlayers(string roomCode);
+
+        /// <summary>
         /// Changes the options of the room. Only the host can do it, and only before the game starts.
         /// </summary>
         /// <param name="member">Room and identifier of the player who asks for the change.</param>

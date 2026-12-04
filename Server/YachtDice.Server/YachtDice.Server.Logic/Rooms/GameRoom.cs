@@ -296,6 +296,14 @@ namespace YachtDice.Server.Logic.Rooms
         }
 
         /// <summary>
+        /// Forgets every absent player for good, because the game ended and nobody can come back to it.
+        /// </summary>
+        public void ForgetAbsentPlayers()
+        {
+            _absentPlayers.Clear();
+        }
+
+        /// <summary>
         /// Brings back the absent player who has the name. The player keeps the identifier and the avatar.
         /// </summary>
         /// <param name="displayName">Name that the returning player shows.</param>

@@ -382,6 +382,34 @@ namespace YachtDice.Server.Tests.Rooms
         }
 
         [Fact]
+        public void ForgetAbsentPlayers_EveryPersonLostTheConnection_DeletesTheRoom()
+        {
+            RoomResult host = _manager.CreateRoom(HostName);
+            RoomResult player = _manager.Join(host.Room.Code, PlayerName);
+            StartWhenEveryoneIsReady(host);
+            _manager.Disconnect(new RoomMember(host.Room.Code, host.PlayerId));
+            _manager.Disconnect(new RoomMember(host.Room.Code, player.PlayerId));
+
+            _manager.ForgetAbsentPlayers(host.Room.Code);
+
+            RoomResult joinResult = _manager.Join(host.Room.Code, PlayerName);
+            Assert.Equal(RoomStatus.RoomNotFound, joinResult.Status);
+        }
+
+        [Fact]
+        public void ForgetAbsentPlayers_OnePersonIsStillInside_KeepsTheRoomWithoutAbsentPlayers()
+        {
+            RoomResult host = _manager.CreateRoom(HostName);
+            RoomResult player = _manager.Join(host.Room.Code, PlayerName);
+            StartWhenEveryoneIsReady(host);
+            _manager.Disconnect(new RoomMember(host.Room.Code, player.PlayerId));
+
+            RoomResult forgetResult = _manager.ForgetAbsentPlayers(host.Room.Code);
+
+            Assert.Empty(forgetResult.Room.AbsentPlayers);
+        }
+
+        [Fact]
         public void ForgetAbsentPlayer_UnknownRoom_ReturnsRoomNotFound()
         {
             RoomResult forgetResult = _manager.ForgetAbsentPlayer(new RoomMember(UnknownRoomCode, HostName));

@@ -86,6 +86,12 @@ namespace YachtDice.Server.Services
         public event Action<LogicRooms.RoomMember> ReconnectTimeExpired;
 
         /// <summary>
+        /// Raised when the game of a room was annulled because a player did not come back in time, so the room can
+        /// forget every absent player, since nobody can return to that game.
+        /// </summary>
+        public event Action<LogicRooms.RoomMember> GameAnnulled;
+
+        /// <summary>
         /// Creates the game of a room that just started and begins to count the first turn.
         /// </summary>
         /// <param name="room">State of the room, with the players who take part in the game.</param>
@@ -488,7 +494,7 @@ namespace YachtDice.Server.Services
 
             if (result.Status == LogicGame.GameActionStatus.Success)
             {
-                ReconnectTimeExpired?.Invoke(member);
+                GameAnnulled?.Invoke(member);
             }
         }
 

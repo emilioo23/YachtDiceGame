@@ -216,6 +216,14 @@ namespace YachtDice.Server.Logic.Rooms
         }
 
         /// <inheritdoc />
+        public RoomResult ForgetAbsentPlayers(string roomCode)
+        {
+            RoomResult result = ExecuteInRoom(roomCode, ForgetEveryAbsent);
+
+            return result;
+        }
+
+        /// <inheritdoc />
         public RoomResult UpdateSettings(RoomMember member, RoomSettings settings)
         {
             bool hasOffensiveName = settings?.Name != null && _wordFilter.ContainsOffensiveWord(settings.Name);
@@ -676,6 +684,14 @@ namespace YachtDice.Server.Logic.Rooms
             }
 
             return CreateResult(status, room);
+        }
+
+        private RoomResult ForgetEveryAbsent(GameRoom room)
+        {
+            room.ForgetAbsentPlayers();
+            DeleteIfEmpty(room, true);
+
+            return CreateResult(RoomStatus.Success, room);
         }
 
         private RoomResult ForgetAbsent(GameRoom room, string playerId)
