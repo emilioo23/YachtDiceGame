@@ -75,12 +75,25 @@ namespace YachtDice.Views
             return new HistoryRow
             {
                 IsWin = game.IsWin,
+                IsAnnulled = game.IsAnnulled,
                 GameId = game.GameId,
-                ResultText = game.IsWin ? Strings.History_Victory : Strings.History_Defeat,
+                ResultText = ReadResultText(game),
                 OpponentsText = string.Format(Strings.History_VersusFormat, ReadOpponents(game)),
                 ScoreText = ReadScore(game),
                 DateText = game.PlayedAt.ToLocalTime().ToString(DisplayFormats.ShortDateTime)
             };
+        }
+
+        private static string ReadResultText(GameHistoryEntry game)
+        {
+            string resultText = game.IsWin ? Strings.History_Victory : Strings.History_Defeat;
+
+            if (game.IsAnnulled)
+            {
+                resultText = Strings.History_Annulled;
+            }
+
+            return resultText;
         }
 
         private static string ReadOpponents(GameHistoryEntry game)

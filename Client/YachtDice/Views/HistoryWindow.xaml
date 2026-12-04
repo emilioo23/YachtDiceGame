@@ -67,6 +67,11 @@
                                                                 <Setter Property="Background"
                                                                         Value="{StaticResource BrushFeltLight}"/>
                                                             </DataTrigger>
+                                                            <DataTrigger Binding="{Binding IsAnnulled}"
+                                                                         Value="True">
+                                                                <Setter Property="Background"
+                                                                        Value="{StaticResource BrushTextMuted}"/>
+                                                            </DataTrigger>
                                                         </Style.Triggers>
                                                     </Style>
                                                 </Border.Style>

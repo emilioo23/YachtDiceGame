@@ -264,6 +264,7 @@
   <xs:complexType name="GameHistoryEntry">
     <xs:sequence>
       <xs:element minOccurs="0" name="BestOpponentScore" type="xs:int" />
+      <xs:element minOccurs="0" name="IsAnnulled" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsWin" type="xs:boolean" />
       <xs:element minOccurs="0" name="Opponents" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="OwnScore" type="xs:int" />

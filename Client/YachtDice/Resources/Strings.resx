@@ -1158,6 +1158,9 @@
   <data name="Game_Chat_PlayerForfeited" xml:space="preserve">
     <value>{0} no volvió a tiempo y quedó fuera de la partida.</value>
   </data>
+  <data name="Game_Annulled" xml:space="preserve">
+    <value>La partida se anuló porque un jugador perdió la conexión y no volvió a tiempo. No hay ganador.</value>
+  </data>
   <data name="Game_KickNoPlayers" xml:space="preserve">
     <value>No hay otros jugadores en la partida para expulsar.</value>
   </data>
@@ -1511,6 +1514,9 @@
   </data>
   <data name="History_Defeat" xml:space="preserve">
     <value>DERROTA</value>
+  </data>
+  <data name="History_Annulled" xml:space="preserve">
+    <value>Anulada por desconexión</value>
   </data>
   <data name="History_VersusFormat" xml:space="preserve">
     <value>Contra {0}</value>

@@ -970,6 +970,15 @@ namespace YachtDice.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a La partida se anuló porque un jugador perdió la conexión y no volvió a tiempo. No hay ganador..
+        /// </summary>
+        public static string Game_Annulled {
+            get {
+                return ResourceManager.GetString("Game_Annulled", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Esperando que {0} vuelva a la partida: {1} s.
         /// </summary>
         public static string Game_Reconnect_WaitingFormat {
@@ -2901,6 +2910,15 @@ namespace YachtDice.Resources {
         public static string History_Defeat {
             get {
                 return ResourceManager.GetString("History_Defeat", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Anulada por desconexión.
+        /// </summary>
+        public static string History_Annulled {
+            get {
+                return ResourceManager.GetString("History_Annulled", resourceCulture);
             }
         }
         

@@ -11,6 +11,11 @@
         public bool IsWin { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the game was cancelled because a player lost the connection.
+        /// </summary>
+        public bool IsAnnulled { get; set; }
+
+        /// <summary>
         /// Gets or sets the identifier of the game, to ask for its scorecards.
         /// </summary>
         public int GameId { get; set; }

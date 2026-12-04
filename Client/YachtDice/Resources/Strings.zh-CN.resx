@@ -1140,6 +1140,9 @@
   <data name="Game_Chat_PlayerForfeited" xml:space="preserve">
     <value>{0} 未能及时回来，已被移出对局。</value>
   </data>
+  <data name="Game_Annulled" xml:space="preserve">
+    <value>对局已作废：有玩家断线，且未能及时回来。没有获胜者。</value>
+  </data>
   <data name="Game_KickNoPlayers" xml:space="preserve">
     <value>对局中没有其他玩家可以踢出。</value>
   </data>
@@ -1493,6 +1496,9 @@
   </data>
   <data name="History_Defeat" xml:space="preserve">
     <value>失败</value>
+  </data>
+  <data name="History_Annulled" xml:space="preserve">
+    <value>因断线而作废</value>
   </data>
   <data name="History_VersusFormat" xml:space="preserve">
     <value>对手：{0}</value>

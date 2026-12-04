@@ -856,6 +856,9 @@ namespace YachtDice.PlayerServiceReference {
         private bool IsAgainstComputerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsAnnulledField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsWinField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -912,6 +915,19 @@ namespace YachtDice.PlayerServiceReference {
                 if ((this.IsAgainstComputerField.Equals(value) != true)) {
                     this.IsAgainstComputerField = value;
                     this.RaisePropertyChanged("IsAgainstComputer");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsAnnulled {
+            get {
+                return this.IsAnnulledField;
+            }
+            set {
+                if ((this.IsAnnulledField.Equals(value) != true)) {
+                    this.IsAnnulledField = value;
+                    this.RaisePropertyChanged("IsAnnulled");
                 }
             }
         }

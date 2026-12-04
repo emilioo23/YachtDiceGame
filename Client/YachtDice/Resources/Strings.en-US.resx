@@ -1158,6 +1158,9 @@
   <data name="Game_Chat_PlayerForfeited" xml:space="preserve">
     <value>{0} did not come back in time and is out of the match.</value>
   </data>
+  <data name="Game_Annulled" xml:space="preserve">
+    <value>The game was annulled because a player lost the connection and did not come back in time. There is no winner.</value>
+  </data>
   <data name="Game_KickNoPlayers" xml:space="preserve">
     <value>There are no other players in the match to expel.</value>
   </data>
@@ -1511,6 +1514,9 @@
   </data>
   <data name="History_Defeat" xml:space="preserve">
     <value>DEFEAT</value>
+  </data>
+  <data name="History_Annulled" xml:space="preserve">
+    <value>Annulled due to a disconnection</value>
   </data>
   <data name="History_VersusFormat" xml:space="preserve">
     <value>Against {0}</value>

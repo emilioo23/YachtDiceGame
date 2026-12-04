@@ -249,7 +249,11 @@ namespace YachtDice.Views
 
         private void ApplyChange(GameState state, GameEventType eventType)
         {
-            if (!_isClosed && _versionGate.TryAccept(state.Version))
+            if (!_isClosed && eventType == GameEventType.GameAnnulled)
+            {
+                LeaveBecauseAnnulled();
+            }
+            else if (!_isClosed && _versionGate.TryAccept(state.Version))
             {
                 AnnounceEvent(state, eventType);
                 ShowState(state);
@@ -742,6 +746,12 @@ namespace YachtDice.Views
             Func<RoomPlayer, bool> isSameId = player => player.Id == _playerId;
 
             return room.Players.Any(isSameId);
+        }
+
+        private void LeaveBecauseAnnulled()
+        {
+            CustomDialogWindow.ShowMessage(this, Strings.Game_Annulled);
+            WindowNavigator.SwitchTo(this, new MenuWindow(_roomGateway.Session));
         }
 
         private void LeaveBecauseKicked()
