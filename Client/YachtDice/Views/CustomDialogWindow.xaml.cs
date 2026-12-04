@@ -28,18 +28,16 @@ namespace YachtDice.Views
         /// Shows a message over a window and waits until the player closes it. If the same message is already
         /// open over the window, for example because two calls failed at the same time, it is not shown again.
         /// </summary>
-        /// <param name="owner">Window over which the dialog is shown.</param>
+        /// <param name="owner">Window over which the dialog is shown; if it is already closed, the dialog is
+        /// shown in the center of the screen.</param>
         /// <param name="message">Text of the message.</param>
         public static void ShowMessage(Window owner, string message)
         {
-            if (!IsMessageOpen(owner, message))
-            {
-                var dialog = new CustomDialogWindow(new DialogContent { Message = message })
-                {
-                    Owner = owner
-                };
+            Window usableOwner = FindUsableOwner(owner);
 
-                dialog.ShowDialog();
+            if (!IsMessageOpen(usableOwner, message))
+            {
+                CreateDialog(new DialogContent { Message = message }, usableOwner).ShowDialog();
             }
         }
 
@@ -51,11 +49,35 @@ namespace YachtDice.Views
                 dialog => dialog.MessageText.Text == message);
         }
 
+        private static Window FindUsableOwner(Window owner)
+        {
+            bool isShown = owner != null && PresentationSource.FromVisual(owner) != null;
+
+            return isShown ? owner : null;
+        }
+
+        private static CustomDialogWindow CreateDialog(DialogContent content, Window owner)
+        {
+            var dialog = new CustomDialogWindow(content);
+
+            if (owner == null)
+            {
+                dialog.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            }
+            else
+            {
+                dialog.Owner = owner;
+            }
+
+            return dialog;
+        }
+
         /// <summary>
         /// Asks the player to confirm an action and waits for the answer. The dialog has an accept button and
         /// a cancel button.
         /// </summary>
-        /// <param name="owner">Window over which the dialog is shown.</param>
+        /// <param name="owner">Window over which the dialog is shown; if it is already closed, the dialog is
+        /// shown in the center of the screen.</param>
         /// <param name="message">Question that the player must answer.</param>
         /// <returns>True if the player accepted; false if the player cancelled.</returns>
         public static bool Confirm(Window owner, string message)
@@ -66,12 +88,7 @@ namespace YachtDice.Views
                 PrimaryButtonText = Strings.Dialogs_ButtonOK,
                 SecondaryButtonText = Strings.Dialogs_ButtonCancel
             };
-            var dialog = new CustomDialogWindow(content)
-            {
-                Owner = owner
-            };
-
-            return dialog.ShowDialog() == true;
+            return CreateDialog(content, FindUsableOwner(owner)).ShowDialog() == true;
         }
 
         private void ShowButtonTexts(DialogContent dialogContent)
