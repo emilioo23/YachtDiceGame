@@ -105,7 +105,7 @@ namespace YachtDice.Server.Logic.Logging
             return string.Concat(
                 string.Format(CultureInfo.InvariantCulture, ErrorFormat, message, exception.GetType().Name),
                 DescribeCause(exception),
-                SqlErrorDescription.DescribeCause(exception.GetBaseException()),
+                SqlErrorDescription.DescribeCause(exception),
                 DescribeStack(exception));
         }
 

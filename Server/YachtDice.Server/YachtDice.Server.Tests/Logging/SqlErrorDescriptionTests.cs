@@ -16,6 +16,9 @@ namespace YachtDice.Server.Tests.Logging
         private const int PermissionDeniedNumber = 229;
         private const int RuleRejectedNumber = 547;
         private const int ServerNotFoundNumber = 2;
+        private const int ConnectionWaitTimeoutNumber = 258;
+        private const int HostNotFoundNumber = 11001;
+        private const int ConnectionRefusedNumber = 1225;
         private const int UnclassifiedNumber = 1205;
         private const string DatabaseNotOpenedExpected =
             " Database: the login cannot open the database; it does not exist or the login has no user in it."
@@ -31,6 +34,12 @@ namespace YachtDice.Server.Tests.Logging
             + " SQL error 547.";
         private const string ServerNotFoundExpected =
             " Database: SQL Server cannot be reached; it is stopped or the network is down. SQL error 2.";
+        private const string ConnectionWaitTimeoutExpected =
+            " Database: SQL Server cannot be reached; it is stopped or the network is down. SQL error 258.";
+        private const string HostNotFoundExpected =
+            " Database: SQL Server cannot be reached; it is stopped or the network is down. SQL error 11001.";
+        private const string ConnectionRefusedExpected =
+            " Database: SQL Server cannot be reached; it is stopped or the network is down. SQL error 1225.";
         private const string UnclassifiedExpected =
             " Database: SQL Server returned an error that is not classified. SQL error 1205.";
 
@@ -41,6 +50,9 @@ namespace YachtDice.Server.Tests.Logging
         [InlineData(PermissionDeniedNumber, PermissionDeniedExpected)]
         [InlineData(RuleRejectedNumber, RuleRejectedExpected)]
         [InlineData(ServerNotFoundNumber, ServerNotFoundExpected)]
+        [InlineData(ConnectionWaitTimeoutNumber, ConnectionWaitTimeoutExpected)]
+        [InlineData(HostNotFoundNumber, HostNotFoundExpected)]
+        [InlineData(ConnectionRefusedNumber, ConnectionRefusedExpected)]
         [InlineData(UnclassifiedNumber, UnclassifiedExpected)]
         public void Describe_SqlErrorNumber_WritesTheCauseAndTheNumber(int number, string expected)
         {
@@ -53,6 +65,16 @@ namespace YachtDice.Server.Tests.Logging
         public void DescribeCause_ExceptionThatIsNotFromSqlServer_WritesNothing()
         {
             string textResult = SqlErrorDescription.DescribeCause(new InvalidOperationException());
+
+            Assert.Equal(string.Empty, textResult);
+        }
+
+        [Fact]
+        public void DescribeCause_ChainWithoutErrorsOfSqlServer_WritesNothing()
+        {
+            var cause = new InvalidOperationException(string.Empty, new TimeoutException());
+
+            string textResult = SqlErrorDescription.DescribeCause(cause);
 
             Assert.Equal(string.Empty, textResult);
         }

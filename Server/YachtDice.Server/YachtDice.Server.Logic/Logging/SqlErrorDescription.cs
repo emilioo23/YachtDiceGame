@@ -20,8 +20,11 @@ namespace YachtDice.Server.Logic.Logging
         private const int MissingColumnNumber = 207;
         private const int MissingTableNumber = 208;
         private const int PermissionDeniedNumber = 229;
+        private const int ConnectionWaitTimeoutNumber = 258;
         private const int RuleRejectedNumber = 547;
+        private const int ConnectionRefusedNumber = 1225;
         private const int DatabaseNotOpenedNumber = 4060;
+        private const int HostNotFoundNumber = 11001;
         private const int LoginFailedNumber = 18456;
 
         private static readonly Dictionary<int, string> _causes = new Dictionary<int, string>
@@ -33,8 +36,11 @@ namespace YachtDice.Server.Logic.Logging
             { MissingColumnNumber, LogMessages.SqlMissingColumnText },
             { MissingTableNumber, LogMessages.SqlMissingTableText },
             { PermissionDeniedNumber, LogMessages.SqlPermissionDeniedText },
+            { ConnectionWaitTimeoutNumber, LogMessages.SqlServerUnreachableText },
             { RuleRejectedNumber, LogMessages.SqlRuleRejectedText },
+            { ConnectionRefusedNumber, LogMessages.SqlServerUnreachableText },
             { DatabaseNotOpenedNumber, LogMessages.SqlDatabaseNotOpenedText },
+            { HostNotFoundNumber, LogMessages.SqlServerUnreachableText },
             { LoginFailedNumber, LogMessages.SqlLoginFailedText }
         };
 
@@ -56,13 +62,22 @@ namespace YachtDice.Server.Logic.Logging
         }
 
         /// <summary>
-        /// Builds the text that explains the error of SQL Server that caused a failure, if there is one.
+        /// Builds the text that explains the error of SQL Server that caused a failure, if there is one. The error
+        /// is searched in the whole chain of inner exceptions, because when SQL Server cannot be reached the
+        /// deepest cause is an error of the network and not the error of SQL Server.
         /// </summary>
-        /// <param name="cause">Original cause of the failure.</param>
-        /// <returns>The explanation, or an empty text when the cause is not an error of SQL Server.</returns>
+        /// <param name="cause">Failure that was caught.</param>
+        /// <returns>The explanation, or an empty text when no error of SQL Server caused the failure.</returns>
         public static string DescribeCause(Exception cause)
         {
-            var sqlException = cause as SqlException;
+            Exception current = cause;
+
+            while (current != null && !(current is SqlException))
+            {
+                current = current.InnerException;
+            }
+
+            var sqlException = current as SqlException;
             string description = string.Empty;
 
             if (sqlException != null)
