@@ -33,13 +33,13 @@ namespace YachtDice.Server.Services
         }
 
         /// <summary>
-        /// Registers a new player.
+        /// Registers a new player and sends the verification code to the email.
         /// </summary>
         /// <param name="newPlayer">Data of the player who wants to register.</param>
-        /// <returns>A code indicating the result of the registration attempt.</returns>
-        public Contracts.RegisterResultCode RegisterPlayer(Contracts.Player newPlayer)
+        /// <returns>A code indicating the result of the registration attempt and the challenge of the code.</returns>
+        public Contracts.RegistrationData RegisterPlayer(Contracts.Player newPlayer)
         {
-            Contracts.RegisterResultCode result = Execute(newPlayer, () => ProcessRegistration(newPlayer));
+            Contracts.RegistrationData result = Execute(newPlayer, () => ProcessRegistration(newPlayer));
 
             return result;
         }
@@ -78,13 +78,44 @@ namespace YachtDice.Server.Services
             return entity;
         }
 
-        private Contracts.RegisterResultCode ProcessRegistration(Contracts.Player newPlayer)
+        private Contracts.RegistrationData ProcessRegistration(Contracts.Player newPlayer)
         {
             Data.Player logicPlayer = ToEntity(newPlayer);
             LogicAuth.RegistrationResult logicResult =
                 _registrationLogic.RegisterPlayer(logicPlayer, newPlayer.Password);
+            Contracts.RegistrationData registrationData;
 
-            return Mapping.EnumMapper.Map<LogicAuth.RegistrationResult, Contracts.RegisterResultCode>(logicResult);
+            if (logicResult == LogicAuth.RegistrationResult.Success)
+            {
+                registrationData = StartVerification(logicPlayer, newPlayer.CultureName);
+            }
+            else
+            {
+                registrationData = new Contracts.RegistrationData
+                {
+                    Code = Mapping.EnumMapper.Map<LogicAuth.RegistrationResult, Contracts.RegisterResultCode>(
+                        logicResult),
+                    ChallengeId = string.Empty
+                };
+            }
+
+            return registrationData;
+        }
+
+        private Contracts.RegistrationData StartVerification(Data.Player player, string cultureName)
+        {
+            CultureInfo culture = Mapping.CultureParser.Parse(cultureName);
+            LogicAuth.RegistrationVerification verification = _registrationLogic.SendVerificationCode(player, culture);
+
+            Sessions.StartPending(player.DisplayName, verification.ChallengeId);
+
+            return new Contracts.RegistrationData
+            {
+                Code = verification.IsCodeSent
+                    ? Contracts.RegisterResultCode.Success
+                    : Contracts.RegisterResultCode.CodeSendFailed,
+                ChallengeId = verification.ChallengeId
+            };
         }
     }
 }

@@ -37,5 +37,12 @@ namespace YachtDice.Server.Contracts.Players
         /// </summary>
         [DataMember]
         public string Password { get; set; }
+
+        /// <summary>
+        /// Name of the language of the player, for example "es-MX", to write the email with the verification
+        /// code in that language.
+        /// </summary>
+        [DataMember]
+        public string CultureName { get; set; }
     }
 }

@@ -8,7 +8,7 @@ namespace YachtDice.Server.Contracts.Players
     [DataContract(Namespace = ServiceNamespaces.Contracts)]
     public enum RegisterResultCode
     {
-        /// <summary>The player was registered.</summary>
+        /// <summary>The player was registered and the verification code was sent to the email.</summary>
         [EnumMember]
         Success,
 
@@ -48,6 +48,10 @@ namespace YachtDice.Server.Contracts.Players
 
         /// <summary>The first name or the last name has digits, symbols or is too short.</summary>
         [EnumMember]
-        InvalidName
+        InvalidName,
+
+        /// <summary>The player was registered but the verification code could not be sent to the email.</summary>
+        [EnumMember]
+        CodeSendFailed
     }
 }
