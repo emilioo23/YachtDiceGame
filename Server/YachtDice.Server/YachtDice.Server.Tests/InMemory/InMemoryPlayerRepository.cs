@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using YachtDice.Server.Data;
+using YachtDice.Server.Data.Exceptions;
 using YachtDice.Server.Data.Repositories;
 
 namespace YachtDice.Server.Tests.InMemory
@@ -13,6 +14,7 @@ namespace YachtDice.Server.Tests.InMemory
     internal sealed class InMemoryPlayerRepository : IPlayerRepository
     {
         private const int SingleResultCount = 1;
+        private const string AddFailedMessage = "The database rejected the player.";
 
         private readonly List<Player> _players = new List<Player>();
         private readonly HashSet<int> _playersWithTwoFactor = new HashSet<int>();
@@ -24,6 +26,17 @@ namespace YachtDice.Server.Tests.InMemory
         /// Gets the players saved so far.
         /// </summary>
         public IReadOnlyList<Player> Players => _players;
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the next save is rejected, as the unique indexes of the
+        /// database do when two players register the same email or username at the same time.
+        /// </summary>
+        public bool FailsOnAdd { get; set; }
+
+        /// <summary>
+        /// Gets or sets the player that another client saved just before the rejected save.
+        /// </summary>
+        public Player RivalPlayer { get; set; }
 
         /// <inheritdoc />
         public List<Player> FindByEmail(string email)
@@ -76,6 +89,16 @@ namespace YachtDice.Server.Tests.InMemory
         /// <inheritdoc />
         public void Add(Player player)
         {
+            if (FailsOnAdd)
+            {
+                if (RivalPlayer != null)
+                {
+                    _players.Add(RivalPlayer);
+                }
+
+                throw new DataAccessException(AddFailedMessage);
+            }
+
             _players.Add(player);
         }
 

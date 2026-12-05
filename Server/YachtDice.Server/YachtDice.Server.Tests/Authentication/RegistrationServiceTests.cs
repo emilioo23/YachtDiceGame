@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using Xunit;
 using YachtDice.Server.Data;
+using YachtDice.Server.Data.Exceptions;
 using YachtDice.Server.Logic.Authentication;
 using YachtDice.Server.Logic.Moderation;
 using YachtDice.Server.Logic.Players;
@@ -171,6 +172,58 @@ namespace YachtDice.Server.Tests.Authentication
             _service.RegisterPlayer(CreatePlayer(Username, Email), Password);
 
             Assert.Single(_players.Players);
+        }
+
+        [Fact]
+        public void RegisterPlayer_SameEmailSavedAtTheSameTime_ReturnsEmailAlreadyRegistered()
+        {
+            _players.FailsOnAdd = true;
+            _players.RivalPlayer = CreatePlayer(OtherUsername, Email);
+
+            RegistrationResult registrationResult = _service.RegisterPlayer(CreatePlayer(Username, Email), Password);
+
+            Assert.Equal(RegistrationResult.EmailAlreadyRegistered, registrationResult);
+        }
+
+        [Fact]
+        public void RegisterPlayer_SameUsernameSavedAtTheSameTime_ReturnsUsernameAlreadyTaken()
+        {
+            _players.FailsOnAdd = true;
+            _players.RivalPlayer = CreatePlayer(Username, OtherEmail);
+
+            RegistrationResult registrationResult = _service.RegisterPlayer(CreatePlayer(Username, Email), Password);
+
+            Assert.Equal(RegistrationResult.UsernameAlreadyTaken, registrationResult);
+        }
+
+        [Fact]
+        public void RegisterPlayer_SameEmailSavedAtTheSameTime_KeepsOnlyTheFirstPlayer()
+        {
+            _players.FailsOnAdd = true;
+            _players.RivalPlayer = CreatePlayer(OtherUsername, Email);
+
+            _service.RegisterPlayer(CreatePlayer(Username, Email), Password);
+
+            Assert.Single(_players.Players);
+        }
+
+        [Fact]
+        public void RegisterPlayer_SaveFailsWithoutDuplicate_ThrowsDataAccessException()
+        {
+            _players.FailsOnAdd = true;
+
+            Assert.Throws<DataAccessException>(() => _service.RegisterPlayer(CreatePlayer(Username, Email), Password));
+        }
+
+        [Fact]
+        public void RegisterPlayer_EmailWithOtherCase_ReturnsEmailAlreadyRegistered()
+        {
+            _players.Add(CreatePlayer(OtherUsername, Email));
+
+            RegistrationResult registrationResult =
+                _service.RegisterPlayer(CreatePlayer(Username, Email.ToUpperInvariant()), Password);
+
+            Assert.Equal(RegistrationResult.EmailAlreadyRegistered, registrationResult);
         }
 
         [Fact]
