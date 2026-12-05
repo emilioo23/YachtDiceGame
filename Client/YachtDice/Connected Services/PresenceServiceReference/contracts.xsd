@@ -37,6 +37,7 @@
       <xs:enumeration value="FriendRequestReceived" />
       <xs:enumeration value="FriendRequestAccepted" />
       <xs:enumeration value="FriendRemoved" />
+      <xs:enumeration value="SessionReplaced" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="PresenceEventType" nillable="true" type="tns:PresenceEventType" />

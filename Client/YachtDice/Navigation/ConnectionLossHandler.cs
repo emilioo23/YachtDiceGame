@@ -13,8 +13,8 @@ using YachtDice.Views;
 namespace YachtDice.Navigation
 {
     /// <summary>
-    /// Tells the player that the connection with the server was lost and takes them back to the login window,
-    /// without waiting for the server. Several connections can break together, but the player is told once.
+    /// Tells the player that the connection with the server was lost, or that the account logged in on another
+    /// computer, and takes them back to the login window without waiting for the server. Several connections can break together, but the player is told once.
     /// While a match is open, the window can register a recovery: the player goes back to the login window
     /// only if the recovery does not get the connection back. The application has one instance, shared by the
     /// windows through <see cref="ClientServices"/>.
@@ -68,6 +68,24 @@ namespace YachtDice.Navigation
             source.ConnectionLost += HandleConnectionLost;
         }
 
+        /// <summary>
+        /// Starts to listen to the session of the player. When the same account logs in on another computer, the
+        /// player is told and goes back to the login window, without trying to recover the connection.
+        /// </summary>
+        /// <param name="presence">Connection that receives the notice of the server.</param>
+        public void WatchSession(PresenceGateway presence)
+        {
+            presence.SessionReplaced -= HandleSessionReplaced;
+            presence.SessionReplaced += HandleSessionReplaced;
+        }
+
+        private void HandleSessionReplaced()
+        {
+            Application.Current.Dispatcher.BeginInvoke(
+                new Action<string>(ReturnToLogin),
+                Strings.Dialogs_SessionReplaced);
+        }
+
         private void HandleConnectionLost()
         {
             Application.Current.Dispatcher.BeginInvoke(new Func<Task>(HandleLossAsync));
@@ -79,7 +97,7 @@ namespace YachtDice.Navigation
 
             if (recovery == null)
             {
-                ReturnToLogin();
+                ReturnToLogin(Strings.Dialogs_ConnectionLost);
             }
             else if (_recoveryGate.TryEnter())
             {
@@ -95,13 +113,13 @@ namespace YachtDice.Navigation
 
                     if (!isRecovered)
                     {
-                        ReturnToLogin();
+                        ReturnToLogin(Strings.Dialogs_ConnectionLost);
                     }
                 }
             }
         }
 
-        private void ReturnToLogin()
+        private void ReturnToLogin(string message)
         {
             Window[] openWindows = Application.Current.Windows.OfType<Window>().ToArray();
 
@@ -109,7 +127,7 @@ namespace YachtDice.Navigation
             {
                 Window activeWindow = openWindows.FirstOrDefault(window => window.IsActive) ?? openWindows.Last();
 
-                CustomDialogWindow.ShowMessage(activeWindow, Strings.Dialogs_ConnectionLost);
+                CustomDialogWindow.ShowMessage(activeWindow, message);
                 new LoginWindow(_services).Show();
                 CloseWindows(openWindows);
                 _gate.Release();

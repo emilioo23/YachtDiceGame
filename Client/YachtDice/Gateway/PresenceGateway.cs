@@ -45,6 +45,12 @@ namespace YachtDice.Gateway
         public event Action ConnectionLost;
 
         /// <summary>
+        /// Event triggered when the same account logs in on another computer and the session of this one ends. It
+        /// can be raised from any thread.
+        /// </summary>
+        public event Action SessionReplaced;
+
+        /// <summary>
         /// Event triggered when a friend request arrives, is accepted or a friend is removed. It can be raised
         /// from any thread.
         /// </summary>
@@ -209,10 +215,35 @@ namespace YachtDice.Gateway
                 UpdateOnlinePlayers(displayName, eventType);
                 PlayersChanged?.Invoke();
             }
+            else if (eventType == PresenceEventType.SessionReplaced)
+            {
+                EndReplacedSession();
+            }
             else
             {
                 FriendsChanged?.Invoke();
             }
+        }
+
+        private void EndReplacedSession()
+        {
+            PresenceServiceClient client;
+
+            lock (_syncRoot)
+            {
+                client = _client;
+                _client = null;
+                _displayName = null;
+                _onlinePlayers.Clear();
+            }
+
+            if (client != null)
+            {
+                Task.Run(() => client.Abort());
+            }
+
+            PlayersChanged?.Invoke();
+            SessionReplaced?.Invoke();
         }
 
         private void HandleInvitationReceived(RoomInvitation invitation)

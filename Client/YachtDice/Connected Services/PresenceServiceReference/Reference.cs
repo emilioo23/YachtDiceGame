@@ -31,6 +31,9 @@ namespace YachtDice.PresenceServiceReference {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         FriendRemoved = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SessionReplaced = 5,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]

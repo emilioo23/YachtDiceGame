@@ -127,6 +127,7 @@ namespace YachtDice.Views
             {
                 await _session.Presence.ConnectAsync(playerName, _session.SessionToken);
                 _session.Services.ConnectionLoss.Watch(_session.Presence);
+                _session.Services.ConnectionLoss.WatchSession(_session.Presence);
             }
         }
 
