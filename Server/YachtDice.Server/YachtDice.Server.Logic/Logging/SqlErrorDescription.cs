@@ -8,7 +8,8 @@ namespace YachtDice.Server.Logic.Logging
 {
     /// <summary>
     /// Tells in the log why SQL Server rejected an operation, so a database that does not exist, a login without
-    /// permissions, a database without tables and a server that cannot be reached are told apart.
+    /// permissions, a database without tables or with an old structure and a server that cannot be reached are told
+    /// apart.
     /// </summary>
     public static class SqlErrorDescription
     {
@@ -16,8 +17,10 @@ namespace YachtDice.Server.Logic.Logging
         private const int TimeoutNumber = -2;
         private const int ServerNotFoundNumber = 2;
         private const int NetworkPathNotFoundNumber = 53;
+        private const int MissingColumnNumber = 207;
         private const int MissingTableNumber = 208;
         private const int PermissionDeniedNumber = 229;
+        private const int RuleRejectedNumber = 547;
         private const int DatabaseNotOpenedNumber = 4060;
         private const int LoginFailedNumber = 18456;
 
@@ -27,8 +30,10 @@ namespace YachtDice.Server.Logic.Logging
             { TimeoutNumber, LogMessages.SqlTimeoutText },
             { ServerNotFoundNumber, LogMessages.SqlServerUnreachableText },
             { NetworkPathNotFoundNumber, LogMessages.SqlServerUnreachableText },
+            { MissingColumnNumber, LogMessages.SqlMissingColumnText },
             { MissingTableNumber, LogMessages.SqlMissingTableText },
             { PermissionDeniedNumber, LogMessages.SqlPermissionDeniedText },
+            { RuleRejectedNumber, LogMessages.SqlRuleRejectedText },
             { DatabaseNotOpenedNumber, LogMessages.SqlDatabaseNotOpenedText },
             { LoginFailedNumber, LogMessages.SqlLoginFailedText }
         };

@@ -1319,6 +1319,12 @@
         public const string SqlLoginFailedText = "SQL Server rejected the user or the password of the login";
 
         /// <summary>
+        /// Log text: a column of the database does not exist; a script of the database was not applied.
+        /// </summary>
+        public const string SqlMissingColumnText =
+            "a column of the database does not exist; a script of the database was not applied";
+
+        /// <summary>
         /// Log text: a table of the database does not exist.
         /// </summary>
         public const string SqlMissingTableText = "a table of the database does not exist";
@@ -1327,6 +1333,12 @@
         /// Log text: SQL Server returned an error that is not classified.
         /// </summary>
         public const string SqlOtherErrorText = "SQL Server returned an error that is not classified";
+
+        /// <summary>
+        /// Log text: a rule of the database rejected the data; a script of the database was not applied.
+        /// </summary>
+        public const string SqlRuleRejectedText =
+            "a rule of the database rejected the data; a script of the database was not applied";
 
         /// <summary>
         /// Log text: the login has no permission for the operation.
