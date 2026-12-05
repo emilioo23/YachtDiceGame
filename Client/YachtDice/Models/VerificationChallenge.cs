@@ -25,5 +25,11 @@
         /// from the settings instead of a login.
         /// </summary>
         public bool IsActivation { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the code confirms the email of an account that has just been
+        /// registered, instead of a login.
+        /// </summary>
+        public bool IsRegistration { get; set; }
     }
 }

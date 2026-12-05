@@ -9,6 +9,7 @@
   </xs:element>
   <xs:complexType name="Player">
     <xs:sequence>
+      <xs:element minOccurs="0" name="CultureName" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="FirstName" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="LastName" nillable="true" type="xs:string" />
@@ -20,7 +21,7 @@
   <xs:element name="RegisterPlayerResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element minOccurs="0" name="RegisterPlayerResult" type="tns:RegisterResultCode" />
+        <xs:element minOccurs="0" name="RegisterPlayerResult" nillable="true" type="tns:RegistrationData" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -35,9 +36,18 @@
       <xs:enumeration value="InvalidUsername" />
       <xs:enumeration value="WeakPassword" />
       <xs:enumeration value="OffensiveUsername" />
+      <xs:enumeration value="InvalidName" />
+      <xs:enumeration value="CodeSendFailed" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="RegisterResultCode" nillable="true" type="tns:RegisterResultCode" />
+  <xs:complexType name="RegistrationData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ChallengeId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Code" type="tns:RegisterResultCode" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RegistrationData" nillable="true" type="tns:RegistrationData" />
   <xs:complexType name="ServiceFault">
     <xs:sequence>
       <xs:element minOccurs="0" name="Code" type="tns:ServiceErrorCode" />

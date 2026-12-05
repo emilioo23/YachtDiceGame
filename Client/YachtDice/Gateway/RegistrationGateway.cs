@@ -10,13 +10,13 @@ namespace YachtDice.Gateway
     public class RegistrationGateway : GatewayBase<PlayerRegistrationServiceClient, IPlayerRegistrationService>
     {
         /// <summary>
-        /// Registers a new player.
+        /// Registers a new player and asks the server to send the verification code to the email.
         /// </summary>
         /// <param name="newPlayer">Data of the new player.</param>
-        /// <returns>Outcome of the registration.</returns>
-        public async Task<RegisterResultCode> RegisterPlayerAsync(Player newPlayer)
+        /// <returns>Outcome of the registration and the challenge of the verification code.</returns>
+        public async Task<RegistrationData> RegisterPlayerAsync(Player newPlayer)
         {
-            RegisterResultCode result = await ExecuteAsync(client => client.RegisterPlayer(newPlayer));
+            RegistrationData result = await ExecuteAsync(client => client.RegisterPlayer(newPlayer));
 
             return result;
         }

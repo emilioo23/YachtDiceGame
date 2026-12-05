@@ -312,21 +312,42 @@ namespace YachtDice.Views
                 LastName = LastNameTextBox.Text.Trim(),
                 Username = UsernameTextBox.Text.Trim(),
                 Email = RegisterEmailTextBox.Text.Trim(),
-                Password = RegisterPasswordBox.Password
+                Password = RegisterPasswordBox.Password,
+                CultureName = App.CurrentCultureCode
             };
 
             var registrationGateway = new RegistrationGateway();
-            RegisterResultCode result = await registrationGateway.RegisterPlayerAsync(newPlayer);
+            RegistrationData registration = await registrationGateway.RegisterPlayerAsync(newPlayer);
 
-            if (result == RegisterResultCode.Success)
+            if (registration.Code == RegisterResultCode.Success)
             {
-                CustomDialogWindow.ShowMessage(this, Strings.Auth_SuccessRegister);
-                ShowLoginPanel();
+                OpenRegistrationVerificationWindow(newPlayer, registration.ChallengeId);
+            }
+            else if (registration.Code == RegisterResultCode.CodeSendFailed)
+            {
+                CustomDialogWindow.ShowMessage(this, Strings.Auth_RegisteredCodeNotSent);
+                OpenRegistrationVerificationWindow(newPlayer, registration.ChallengeId);
             }
             else
             {
-                CustomDialogWindow.ShowMessage(this, GetRegisterMessage(result));
+                CustomDialogWindow.ShowMessage(this, GetRegisterMessage(registration.Code));
             }
+        }
+
+        private void OpenRegistrationVerificationWindow(
+            RegistrationServiceReference.Player newPlayer,
+            string challengeId)
+        {
+            var session = new PlayerSession(newPlayer.Username, newPlayer.FirstName, _services);
+            var challenge = new VerificationChallenge
+            {
+                Email = newPlayer.Email,
+                Session = session,
+                ChallengeId = challengeId,
+                IsRegistration = true
+            };
+
+            WindowNavigator.SwitchTo(this, new TwoFactorWindow(challenge));
         }
 
         private void OpenVerificationWindow(string email, PlayerSession session, string challengeId)

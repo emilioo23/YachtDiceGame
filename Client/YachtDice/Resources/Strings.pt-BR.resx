@@ -175,7 +175,10 @@
     <value>Todos os campos são obrigatórios.</value>
   </data>
   <data name="Auth_SuccessRegister" xml:space="preserve">
-    <value>Cadastro realizado com sucesso. Na primeira vez que entrar enviaremos um código ao seu e-mail para confirmá-lo; se não confirmar em 48 horas, a conta é apagada.</value>
+    <value>Cadastro realizado com sucesso. Seu e-mail foi confirmado e você já pode entrar.</value>
+  </data>
+  <data name="Auth_RegisteredCodeNotSent" xml:space="preserve">
+    <value>Sua conta foi criada, mas não foi possível enviar o código. Peça um novo com o link de reenviar; se você não confirmar o e-mail em 48 horas, a conta é apagada.</value>
   </data>
   <data name="ForgotPassword_ErrorRequiredEmail" xml:space="preserve">
     <value>O e-mail é obrigatório.</value>
@@ -227,6 +230,9 @@
   </data>
   <data name="TwoFactor_Title" xml:space="preserve">
     <value>Verificação em duas etapas</value>
+  </data>
+  <data name="TwoFactor_RegistrationTitle" xml:space="preserve">
+    <value>Confirme seu e-mail</value>
   </data>
   <data name="TwoFactor_Subtitle" xml:space="preserve">
     <value>Digite o código de 6 dígitos enviado para</value>

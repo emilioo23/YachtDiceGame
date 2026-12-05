@@ -175,7 +175,10 @@
     <value>所有字段均为必填项。</value>
   </data>
   <data name="Auth_SuccessRegister" xml:space="preserve">
-    <value>注册成功。首次登录时我们会向你的邮箱发送验证码以确认邮箱；如果48小时内未确认，账号将被删除。</value>
+    <value>注册成功。你的邮箱已确认，现在可以登录了。</value>
+  </data>
+  <data name="Auth_RegisteredCodeNotSent" xml:space="preserve">
+    <value>账号已创建，但无法发送验证码。请使用重新发送链接获取新验证码；如果48小时内未确认邮箱，账号将被删除。</value>
   </data>
   <data name="ForgotPassword_ErrorRequiredEmail" xml:space="preserve">
     <value>请输入邮箱。</value>
@@ -227,6 +230,9 @@
   </data>
   <data name="TwoFactor_Title" xml:space="preserve">
     <value>两步验证</value>
+  </data>
+  <data name="TwoFactor_RegistrationTitle" xml:space="preserve">
+    <value>确认你的邮箱</value>
   </data>
   <data name="TwoFactor_Subtitle" xml:space="preserve">
     <value>请输入发送至以下地址的6位验证码</value>

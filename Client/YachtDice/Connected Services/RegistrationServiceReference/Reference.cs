@@ -23,6 +23,9 @@ namespace YachtDice.RegistrationServiceReference {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CultureNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string EmailField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -44,6 +47,19 @@ namespace YachtDice.RegistrationServiceReference {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CultureName {
+            get {
+                return this.CultureNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CultureNameField, value) != true)) {
+                    this.CultureNameField = value;
+                    this.RaisePropertyChanged("CultureName");
+                }
             }
         }
         
@@ -155,6 +171,70 @@ namespace YachtDice.RegistrationServiceReference {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         InvalidName = 9,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CodeSendFailed = 10,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RegistrationData", Namespace="urn:yachtdice:contracts")]
+    [System.SerializableAttribute()]
+    public partial class RegistrationData : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ChallengeIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private YachtDice.RegistrationServiceReference.RegisterResultCode CodeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ChallengeId {
+            get {
+                return this.ChallengeIdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ChallengeIdField, value) != true)) {
+                    this.ChallengeIdField = value;
+                    this.RaisePropertyChanged("ChallengeId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public YachtDice.RegistrationServiceReference.RegisterResultCode Code {
+            get {
+                return this.CodeField;
+            }
+            set {
+                if ((this.CodeField.Equals(value) != true)) {
+                    this.CodeField = value;
+                    this.RaisePropertyChanged("Code");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -245,7 +325,7 @@ namespace YachtDice.RegistrationServiceReference {
         [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IPlayerRegistrationService/RegisterPlayer", ReplyAction="urn:yachtdice:contracts/IPlayerRegistrationService/RegisterPlayerResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.RegistrationServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IPlayerRegistrationService/RegisterPlayerServiceFaultFaul" +
             "t", Name="ServiceFault")]
-        YachtDice.RegistrationServiceReference.RegisterResultCode RegisterPlayer(YachtDice.RegistrationServiceReference.Player newPlayer);
+        YachtDice.RegistrationServiceReference.RegistrationData RegisterPlayer(YachtDice.RegistrationServiceReference.Player newPlayer);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -275,7 +355,7 @@ namespace YachtDice.RegistrationServiceReference {
                 base(binding, remoteAddress) {
         }
         
-        public YachtDice.RegistrationServiceReference.RegisterResultCode RegisterPlayer(YachtDice.RegistrationServiceReference.Player newPlayer) {
+        public YachtDice.RegistrationServiceReference.RegistrationData RegisterPlayer(YachtDice.RegistrationServiceReference.Player newPlayer) {
             return base.Channel.RegisterPlayer(newPlayer);
         }
     }

@@ -175,7 +175,10 @@
     <value>All fields are required.</value>
   </data>
   <data name="Auth_SuccessRegister" xml:space="preserve">
-    <value>Registration successful. The first time you log in we will send a code to your email to confirm it; if you do not confirm it in 48 hours, the account is deleted.</value>
+    <value>Registration successful. Your email is confirmed and you can now log in.</value>
+  </data>
+  <data name="Auth_RegisteredCodeNotSent" xml:space="preserve">
+    <value>Your account was created, but we could not send the code. Ask for a new one with the resend link; if you do not confirm your email within 48 hours, the account is deleted.</value>
   </data>
   <data name="ForgotPassword_ErrorRequiredEmail" xml:space="preserve">
     <value>Email is required.</value>
@@ -227,6 +230,9 @@
   </data>
   <data name="TwoFactor_Title" xml:space="preserve">
     <value>Two-step verification</value>
+  </data>
+  <data name="TwoFactor_RegistrationTitle" xml:space="preserve">
+    <value>Confirm your email</value>
   </data>
   <data name="TwoFactor_Subtitle" xml:space="preserve">
     <value>Enter the 6-digit code sent to</value>

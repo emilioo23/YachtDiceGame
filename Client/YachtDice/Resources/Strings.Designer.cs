@@ -313,11 +313,20 @@ namespace YachtDice.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Registro exitoso. La primera vez que inicies sesión te mandaremos un código.
+        ///   Busca una cadena traducida similar a Registro exitoso. Tu correo quedó confirmado y ya puedes iniciar sesión..
         /// </summary>
         public static string Auth_SuccessRegister {
             get {
                 return ResourceManager.GetString("Auth_SuccessRegister", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Tu cuenta se creó, pero no pudimos enviar el código. Pide uno nuevo con el enlace de reenviar.
+        /// </summary>
+        public static string Auth_RegisteredCodeNotSent {
+            get {
+                return ResourceManager.GetString("Auth_RegisteredCodeNotSent", resourceCulture);
             }
         }
         
@@ -4017,6 +4026,15 @@ namespace YachtDice.Resources {
         public static string TwoFactor_Title {
             get {
                 return ResourceManager.GetString("TwoFactor_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Confirma tu correo.
+        /// </summary>
+        public static string TwoFactor_RegistrationTitle {
+            get {
+                return ResourceManager.GetString("TwoFactor_RegistrationTitle", resourceCulture);
             }
         }
         
