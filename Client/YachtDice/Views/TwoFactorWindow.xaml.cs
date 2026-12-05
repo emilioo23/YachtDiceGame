@@ -32,6 +32,7 @@ namespace YachtDice.Views
         private readonly PlayerSession _session;
         private readonly string _challengeId;
         private readonly bool _isActivation;
+        private readonly bool _isRegistration;
 
         private readonly AuthenticationGateway _authGateway = new AuthenticationGateway();
         private readonly TwoFactorManagementGateway _twoFactorGateway = new TwoFactorManagementGateway();
@@ -55,6 +56,7 @@ namespace YachtDice.Views
             _session = challenge.Session;
             _challengeId = challenge.ChallengeId;
             _isActivation = challenge.IsActivation;
+            _isRegistration = challenge.IsRegistration;
             _digitBoxes = new[]
             {
                 Digit1TextBox, Digit2TextBox, Digit3TextBox,
@@ -66,18 +68,26 @@ namespace YachtDice.Views
                 box.MaxLength = MaxDigitsPerBox;
             }
 
-            DestinationEmailTextBlock.Text = _email;
-
-            if (!_isActivation)
-            {
-                DestinationEmailTextBlock.Text = EmailMask.Mask(_email);
-                UseBackupCodeLink.Visibility = Visibility.Visible;
-            }
-
+            ShowDestination();
             BackupCodeTextBox.MaxLength = BackupCodeValidator.BackupCodeLength;
 
             LanguageSwitcherControl.ReopenWindowFunc = () => new TwoFactorWindow(challenge);
             Digit1TextBox.Focus();
+        }
+
+        private void ShowDestination()
+        {
+            DestinationEmailTextBlock.Text = _email;
+
+            if (_isRegistration)
+            {
+                TitleTextBlock.Text = Strings.TwoFactor_RegistrationTitle;
+            }
+            else if (!_isActivation)
+            {
+                DestinationEmailTextBlock.Text = EmailMask.Mask(_email);
+                UseBackupCodeLink.Visibility = Visibility.Visible;
+            }
         }
 
         private void DigitTextBox_PreviewTextInput(object sender, TextCompositionEventArgs e)
@@ -284,6 +294,11 @@ namespace YachtDice.Views
             {
                 CustomDialogWindow.ShowMessage(this, Strings.Settings_Security_TwoFactorEnabledMessage);
                 OpenSettingsWindow();
+            }
+            else if (_isRegistration)
+            {
+                CustomDialogWindow.ShowMessage(this, Strings.Auth_SuccessRegister);
+                WindowNavigator.SwitchTo(this, new LoginWindow(_session.Services));
             }
             else
             {

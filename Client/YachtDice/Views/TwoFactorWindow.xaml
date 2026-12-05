@@ -23,7 +23,8 @@
         <Border Style="{StaticResource CardPanel}" Width="400" VerticalAlignment="Center" HorizontalAlignment="Center">
             <StackPanel>
 
-                <TextBlock Text="{x:Static properties:Strings.TwoFactor_Title}"
+                <TextBlock x:Name="TitleTextBlock"
+                           Text="{x:Static properties:Strings.TwoFactor_Title}"
                            FontFamily="{StaticResource FontBodySemibold}"
                            FontSize="15" FontWeight="Bold"
                            Foreground="{StaticResource BrushFeltLight}"
