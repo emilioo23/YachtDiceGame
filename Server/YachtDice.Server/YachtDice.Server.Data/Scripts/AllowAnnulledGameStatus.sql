@@ -1,10 +1,10 @@
-USE YachtDiceDB;
+﻿USE YachtDiceDB;
 GO
 
 -- Permite el estado Annulled en la tabla GameHistoryPlayer, que es como se guarda una partida anulada porque un
--- jugador perdio la conexion y no volvio a tiempo.
+-- jugador perdió la conexión y no volvió a tiempo.
 -- Es necesario solo si la tabla tiene un CHECK sobre Status que no acepta Annulled; si no lo tiene, no cambia nada.
--- Es seguro de correr varias veces: solo reemplaza el CHECK si todavia no acepta Annulled.
+-- Es seguro de correr varias veces: solo reemplaza el CHECK si todavía no acepta Annulled.
 DECLARE @sql nvarchar(max);
 DECLARE @constraintName sysname =
 (
@@ -24,7 +24,6 @@ BEGIN
 END
 GO
 
--- Comprobacion: no debe regresar ninguna fila con un CHECK de Status que no acepte Annulled.
 SELECT name, definition
 FROM sys.check_constraints
 WHERE parent_object_id = OBJECT_ID('dbo.GameHistoryPlayer');
