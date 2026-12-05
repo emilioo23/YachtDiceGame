@@ -27,7 +27,7 @@ namespace YachtDice.Server.Services
         /// </summary>
         public CallbackRegistry()
         {
-            _logger = new LogicLogging.AppLogger(GetType());
+            _logger = new LogicLogging.AppLogger(typeof(CallbackRegistry<>));
         }
 
         /// <summary>
