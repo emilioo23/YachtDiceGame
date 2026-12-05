@@ -167,7 +167,9 @@ namespace YachtDice.Gateway
             {
                 client.Abort();
                 _logger.Error(ex, LogMessages.PresenceUnavailableLogMessage);
-                throw new GatewayException(GatewayErrorCode.ServerUnavailable, LogMessages.ServerUnavailableMessage,
+                throw new GatewayException(
+                    GatewayErrorCode.ServerUnavailable,
+                    LogMessages.ServerUnavailableMessage,
                     ex);
             }
             catch (CommunicationException ex)
@@ -180,7 +182,9 @@ namespace YachtDice.Gateway
             {
                 client.Abort();
                 _logger.Error(ex, LogMessages.PresenceUnavailableLogMessage);
-                throw new GatewayException(GatewayErrorCode.ServerUnavailable, LogMessages.ServerUnavailableMessage,
+                throw new GatewayException(
+                    GatewayErrorCode.ServerUnavailable,
+                    LogMessages.ServerUnavailableMessage,
                     ex);
             }
         }

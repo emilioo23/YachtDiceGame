@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 using YachtDice.Resources;
@@ -44,9 +45,9 @@ namespace YachtDice.Views
         private static bool IsMessageOpen(Window owner, string message)
         {
             bool hasOwner = owner != null;
+            Func<CustomDialogWindow, bool> showsMessage = dialog => dialog.MessageText.Text == message;
 
-            return hasOwner && owner.OwnedWindows.OfType<CustomDialogWindow>().Any(
-                dialog => dialog.MessageText.Text == message);
+            return hasOwner && owner.OwnedWindows.OfType<CustomDialogWindow>().Any(showsMessage);
         }
 
         private static Window FindUsableOwner(Window owner)

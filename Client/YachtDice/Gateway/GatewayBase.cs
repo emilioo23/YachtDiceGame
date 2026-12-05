@@ -59,7 +59,9 @@ namespace YachtDice.Gateway
             catch (EndpointNotFoundException ex)
             {
                 _logger.Error(ex, LogMessages.ServerUnavailableLogMessage);
-                throw new GatewayException(GatewayErrorCode.ServerUnavailable, LogMessages.ServerUnavailableMessage,
+                throw new GatewayException(
+                    GatewayErrorCode.ServerUnavailable,
+                    LogMessages.ServerUnavailableMessage,
                     ex);
             }
             catch (CommunicationException ex)
@@ -70,7 +72,9 @@ namespace YachtDice.Gateway
             catch (TimeoutException ex)
             {
                 _logger.Error(ex, LogMessages.ServerUnavailableLogMessage);
-                throw new GatewayException(GatewayErrorCode.ServerUnavailable, LogMessages.ServerUnavailableMessage,
+                throw new GatewayException(
+                    GatewayErrorCode.ServerUnavailable,
+                    LogMessages.ServerUnavailableMessage,
                     ex);
             }
             finally
