@@ -26,6 +26,10 @@ namespace YachtDice.Server.Contracts.Presence
 
         /// <summary>The player removed the receiver of the notification from the friends.</summary>
         [EnumMember]
-        FriendRemoved
+        FriendRemoved,
+
+        /// <summary>The same account logged in on another computer, so the session of the receiver ended.</summary>
+        [EnumMember]
+        SessionReplaced
     }
 }

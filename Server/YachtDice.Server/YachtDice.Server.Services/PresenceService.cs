@@ -54,6 +54,7 @@ namespace YachtDice.Server.Services
             {
                 OnlinePlayer player = CreateCurrentPlayer();
 
+                WarnReplacedSession(displayName, player.SessionId);
                 _players[displayName] = player;
                 onlinePlayers = _players.Keys.ToArray();
 
@@ -137,6 +138,19 @@ namespace YachtDice.Server.Services
             return new OnlinePlayer(
                 OperationContext.Current.SessionId,
                 OperationContext.Current.GetCallbackChannel<Contracts.IPresenceCallback>());
+        }
+
+        private void WarnReplacedSession(string displayName, string sessionId)
+        {
+            bool isOnline = _players.TryGetValue(displayName, out OnlinePlayer previous);
+
+            if (isOnline && previous.SessionId != sessionId)
+            {
+                CallbackDelivery.TryDeliver(
+                    previous.Callback,
+                    callback => callback.PresenceChanged(displayName, Contracts.PresenceEventType.SessionReplaced),
+                    _logger);
+            }
         }
 
         private void WatchChannel(string displayName, string sessionId)
