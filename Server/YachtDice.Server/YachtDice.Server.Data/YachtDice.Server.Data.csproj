@@ -187,6 +187,7 @@
     <None Include="Scripts\AddFlagCodeToPlayerSettings.sql" />
     <None Include="Scripts\AddMoreAvatars.sql" />
     <None Include="Scripts\AddPasskeyCredentialData.sql" />
+    <None Include="Scripts\AddUniquePlayerEmailAndUsername.sql" />
     <None Include="Scripts\AllowAnnulledGameStatus.sql" />
     <None Include="Scripts\AllowBlockedFriendships.sql" />
     <None Include="Scripts\AllowComputerRoomType.sql" />
