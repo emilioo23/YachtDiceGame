@@ -1331,7 +1331,8 @@
         /// <summary>
         /// Log text: SQL Server cannot be reached; it is stopped or the network is down.
         /// </summary>
-        public const string SqlServerUnreachableText = "SQL Server cannot be reached; it is stopped or the network is down";
+        public const string SqlServerUnreachableText =
+            "SQL Server cannot be reached; it is stopped or the network is down";
 
         /// <summary>
         /// Log text: SQL Server took too long to answer.

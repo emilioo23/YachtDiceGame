@@ -65,9 +65,9 @@ namespace YachtDice.Server.Logic.Logging
         }
 
         /// <summary>
-        /// Logs a failure that prevented an operation from completing. It writes what happened and the type of the
-        /// exception and of its original cause, the error of SQL Server when there is one, and never the message of the exception, the stack trace or the
-        /// paths of the computer (see <see cref="AppLogger"/>).
+        /// Logs a failure that prevented an operation from completing. It writes what happened, the type of the
+        /// exception and of its original cause and the error of SQL Server when there is one, and never the message
+        /// of the exception, the stack trace or the paths of the computer (see <see cref="AppLogger"/>).
         /// </summary>
         /// <param name="exception">Caught exception.</param>
         /// <param name="message">Context of the operation that failed.</param>
