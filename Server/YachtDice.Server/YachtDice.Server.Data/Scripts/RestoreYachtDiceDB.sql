@@ -12,7 +12,7 @@ GO
 
 RESTORE DATABASE YachtDiceDB
 FROM DISK = '/var/opt/mssql/backup/YachtDiceDB.bak'
-WITH REPLACE, RECOVERY, CHECKSUM,
+WITH REPLACE, RECOVERY,
     MOVE 'YachtDiceDB' TO '/var/opt/mssql/data/YachtDiceDB.mdf',
     MOVE 'YachtDiceDB_log' TO '/var/opt/mssql/data/YachtDiceDB_log.ldf';
 GO
