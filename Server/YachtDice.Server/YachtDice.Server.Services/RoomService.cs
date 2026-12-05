@@ -536,14 +536,7 @@ namespace YachtDice.Server.Services
 
         private string DescribeMember(LogicRooms.RoomMember member)
         {
-            string description = LogMessages.UnknownText;
-
-            if (_roomManager.TryGetPlayer(member, out LogicRooms.RoomPlayer player))
-            {
-                description = DescribePlayer(player.DisplayName);
-            }
-
-            return description;
+            return DescribePlayer(ReadDisplayName(member));
         }
 
         private void UpdateGameAfterDisconnect(LogicRooms.RoomResult result, LogicRooms.RoomMember member)
