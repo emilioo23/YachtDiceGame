@@ -66,7 +66,8 @@ jobs:
 
           & $scannerPath begin /k:"emilioo23_YachtDiceGame" /o:"emilioo23" `
             "/d:sonar.token=$env:SONAR_TOKEN" `
-            "/d:sonar.cs.vscoveragexml.reportsPaths=coverage.xml"
+            "/d:sonar.cs.vscoveragexml.reportsPaths=coverage.xml" `
+            "/d:sonar.coverage.exclusions=**/Views/**,**/Connected Services/**,**/*.Designer.cs"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
           msbuild Client\YachtDice.Client.slnx /restore /p:RestorePackagesConfig=true /t:Rebuild /p:Configuration=Debug
