@@ -717,18 +717,6 @@
         public const string PasskeyUpdateFailedMessage = "Database error occurred while saving the passkeys.";
 
         /// <summary>
-        /// Exception message: Could not delete the recovery code due to a database failure.
-        /// </summary>
-        public const string PasswordResetDeleteFailedMessage =
-            "Could not delete the recovery code due to a database failure.";
-
-        /// <summary>
-        /// Exception message: Could not save the recovery code due to a database failure.
-        /// </summary>
-        public const string PasswordResetSaveFailedMessage =
-            "Could not save the recovery code due to a database failure.";
-
-        /// <summary>
         /// Exception message: Could not delete the player due to a database failure.
         /// </summary>
         public const string PlayerDeleteFailedMessage = "Could not delete the player due to a database failure.";
@@ -758,6 +746,18 @@
         /// Exception message: Database error occurred while reading the recent games.
         /// </summary>
         public const string RecentGamesFailedMessage = "Database error occurred while reading the recent games.";
+
+        /// <summary>
+        /// Exception message: Could not delete the recovery code due to a database failure.
+        /// </summary>
+        public const string RecoveryCodeDeleteFailedMessage =
+            "Could not delete the recovery code due to a database failure.";
+
+        /// <summary>
+        /// Exception message: Could not save the recovery code due to a database failure.
+        /// </summary>
+        public const string RecoveryCodeSaveFailedMessage =
+            "Could not save the recovery code due to a database failure.";
 
         /// <summary>
         /// Exception message: Database error occurred while removing the game in progress.

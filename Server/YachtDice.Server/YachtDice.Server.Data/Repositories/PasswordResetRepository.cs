@@ -45,7 +45,7 @@ namespace YachtDice.Server.Data.Repositories
 
             TextGuard.RejectBlank(token.Token, nameof(token.Token));
 
-            DatabaseOperation.Save(context => ReplaceToken(context, token), LogMessages.PasswordResetSaveFailedMessage);
+            DatabaseOperation.Save(context => ReplaceToken(context, token), LogMessages.RecoveryCodeSaveFailedMessage);
         }
 
         /// <summary>
@@ -56,7 +56,7 @@ namespace YachtDice.Server.Data.Repositories
         public void Delete(int playerId)
         {
             DatabaseOperation.Save(context => RemoveTokens(context, playerId),
-                LogMessages.PasswordResetDeleteFailedMessage);
+                LogMessages.RecoveryCodeDeleteFailedMessage);
         }
 
         /// <summary>
