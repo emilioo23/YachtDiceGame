@@ -2412,6 +2412,15 @@
   <data name="Game_Chat_Quick_GoodGame" xml:space="preserve">
     <value>打得好，谢谢</value>
   </data>
+  <data name="Lobby_Chat_Quick_Hello" xml:space="preserve">
+    <value>大家好！</value>
+  </data>
+  <data name="Lobby_Chat_Quick_Ready" xml:space="preserve">
+    <value>大家准备好了吗？</value>
+  </data>
+  <data name="Lobby_Chat_Quick_Wait" xml:space="preserve">
+    <value>请稍等我一下</value>
+  </data>
   <data name="MainMenu_Play_StatComputer" xml:space="preserve">
     <value>对战电脑：{0} 局，胜 {1} 局</value>
   </data>

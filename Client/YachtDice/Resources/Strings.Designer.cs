@@ -2077,6 +2077,33 @@ namespace YachtDice.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a ¡Hola a todos!.
+        /// </summary>
+        public static string Lobby_Chat_Quick_Hello {
+            get {
+                return ResourceManager.GetString("Lobby_Chat_Quick_Hello", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a ¿Ya están listos?.
+        /// </summary>
+        public static string Lobby_Chat_Quick_Ready {
+            get {
+                return ResourceManager.GetString("Lobby_Chat_Quick_Ready", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Espérenme un momento.
+        /// </summary>
+        public static string Lobby_Chat_Quick_Wait {
+            get {
+                return ResourceManager.GetString("Lobby_Chat_Quick_Wait", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a {0} es ahora el anfitrión de la sala..
         /// </summary>
         public static string Lobby_Chat_NewHost {

@@ -39,6 +39,14 @@ namespace YachtDice.Views
             "Game_Chat_Quick_GoodGame"
         };
 
+        private static readonly string[] WaitingRoomQuickMessageKeys =
+        {
+            "Lobby_Chat_Quick_Hello",
+            "Lobby_Chat_Quick_Ready",
+            "Lobby_Chat_Quick_Wait",
+            "Game_Chat_Quick_GoodLuck"
+        };
+
         private ChatGateway _gateway;
         private string _playerId;
         private bool _isSubscribed;
@@ -63,6 +71,12 @@ namespace YachtDice.Views
             get { return ExpandedCard.Height; }
             set { ExpandedCard.Height = value; }
         }
+
+        /// <summary>
+        /// Gets or sets whether the chat is in the waiting room, where the quick messages are about getting ready
+        /// and not about the match.
+        /// </summary>
+        public bool IsInWaitingRoom { get; set; }
 
         /// <summary>
         /// Adds a message at the end of the chat. If the chat is hidden and the message was written by another
@@ -344,7 +358,9 @@ namespace YachtDice.Views
         {
             var menu = new ContextMenu { PlacementTarget = QuickMessagesButton };
 
-            foreach (string key in QuickMessageKeys)
+            string[] keys = IsInWaitingRoom ? WaitingRoomQuickMessageKeys : QuickMessageKeys;
+
+            foreach (string key in keys)
             {
                 string text = Strings.ResourceManager.GetString(key, Strings.Culture);
                 var item = new MenuItem { Header = text };

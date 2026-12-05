@@ -2412,6 +2412,15 @@
   <data name="Game_Chat_Quick_GoodGame" xml:space="preserve">
     <value>Boa partida, obrigado</value>
   </data>
+  <data name="Lobby_Chat_Quick_Hello" xml:space="preserve">
+    <value>Olá a todos!</value>
+  </data>
+  <data name="Lobby_Chat_Quick_Ready" xml:space="preserve">
+    <value>Todos prontos?</value>
+  </data>
+  <data name="Lobby_Chat_Quick_Wait" xml:space="preserve">
+    <value>Me esperem um momento</value>
+  </data>
   <data name="MainMenu_Play_StatComputer" xml:space="preserve">
     <value>Contra o computador: {0} jogadas, {1} vencidas</value>
   </data>

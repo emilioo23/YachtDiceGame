@@ -68,7 +68,8 @@
 
                 <views:ChatPanel x:Name="ChatPanelControl"
                                  Grid.Row="1"
-                                 PanelHeight="330"/>
+                                 PanelHeight="330"
+                                 IsInWaitingRoom="True"/>
             </Grid>
 
             <Border Style="{StaticResource CardPanel}"
