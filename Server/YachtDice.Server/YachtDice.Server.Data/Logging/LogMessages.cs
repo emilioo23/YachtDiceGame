@@ -1173,6 +1173,13 @@
         public const string RegisteredLogMessage = "Player registered successfully.";
 
         /// <summary>
+        /// Log entry: The database rejected the new player because another player took the same email or
+        /// username at the same time.
+        /// </summary>
+        public const string RegistrationDuplicateOnSaveLogMessage =
+            "The player was not saved because another player took the same email or username at the same time.";
+
+        /// <summary>
         /// Log entry: {0} was rejected because the session is not valid.
         /// </summary>
         public const string RejectedSessionLogFormat = "{0} was rejected because the session is not valid.";

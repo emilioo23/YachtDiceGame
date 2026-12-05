@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Globalization;
 using YachtDice.Server.Data;
+using YachtDice.Server.Data.Exceptions;
 using YachtDice.Server.Data.Logging;
 using YachtDice.Server.Data.Repositories;
 using YachtDice.Server.Logic.Logging;
@@ -182,23 +183,51 @@ namespace YachtDice.Server.Logic.Authentication
 
         private RegistrationResult SavePlayer(Player player, string plainPassword)
         {
-            RegistrationResult result;
-            string email = player.Email.Trim();
-            string username = player.Username.Trim();
+            RegistrationResult result = FindDuplicate(player);
 
-            if (_playerRepository.EmailExists(email))
+            if (result == RegistrationResult.Success)
+            {
+                PreparePlayerEntity(player, plainPassword);
+                result = AddPlayer(player);
+            }
+
+            return result;
+        }
+
+        private RegistrationResult FindDuplicate(Player player)
+        {
+            RegistrationResult result = RegistrationResult.Success;
+
+            if (_playerRepository.EmailExists(player.Email.Trim()))
             {
                 result = RegistrationResult.EmailAlreadyRegistered;
             }
-            else if (_playerRepository.UsernameExists(username))
+            else if (_playerRepository.UsernameExists(player.Username.Trim()))
             {
                 result = RegistrationResult.UsernameAlreadyTaken;
             }
-            else
+
+            return result;
+        }
+
+        private RegistrationResult AddPlayer(Player player)
+        {
+            RegistrationResult result = RegistrationResult.Success;
+
+            try
             {
-                PreparePlayerEntity(player, plainPassword);
                 _playerRepository.Add(player);
-                result = RegistrationResult.Success;
+            }
+            catch (DataAccessException ex)
+            {
+                result = FindDuplicate(player);
+
+                if (result == RegistrationResult.Success)
+                {
+                    throw;
+                }
+
+                _logger.Warning(ex, LogMessages.RegistrationDuplicateOnSaveLogMessage);
             }
 
             return result;
