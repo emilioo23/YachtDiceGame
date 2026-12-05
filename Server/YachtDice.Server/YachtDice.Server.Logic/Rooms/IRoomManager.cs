@@ -53,6 +53,15 @@ namespace YachtDice.Server.Logic.Rooms
         string FindPendingRoomCode(string playerName);
 
         /// <summary>
+        /// Finds the seats that a person still has in rooms that did not start, such as the seat of a session that
+        /// lost the connection before the server noticed it.
+        /// </summary>
+        /// <param name="playerName">Name that the player shows.</param>
+        /// <returns>The room and the identifier of each seat.</returns>
+        /// <exception cref="System.ArgumentException">The name is empty.</exception>
+        List<RoomMember> FindWaitingSeats(string playerName);
+
+        /// <summary>
         /// Tells whether two players take part in the same game that is in progress, even if one of them lost the
         /// connection and can still return.
         /// </summary>

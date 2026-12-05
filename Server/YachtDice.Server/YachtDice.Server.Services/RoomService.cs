@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.ServiceModel;
 using YachtDice.Server.Data.Logging;
 
@@ -61,7 +62,7 @@ namespace YachtDice.Server.Services
         public Contracts.CreateRoomResult CreateRoom(string sessionToken, string displayName)
         {
             Contracts.CreateRoomResult result =
-                Execute(displayName, () => ProcessCreation(ResolvePlayerName(sessionToken, displayName)));
+                Execute(displayName, () => ProcessCreation(ClaimPlayerName(sessionToken, displayName)));
 
             return result;
         }
@@ -78,7 +79,7 @@ namespace YachtDice.Server.Services
         {
             Contracts.JoinRoomResult result = Execute(
                 displayName,
-                () => FinishJoin(_roomManager.Join(roomCode, ResolvePlayerName(sessionToken, displayName))));
+                () => FinishJoin(_roomManager.Join(roomCode, ClaimPlayerName(sessionToken, displayName))));
 
             return result;
         }
@@ -122,7 +123,7 @@ namespace YachtDice.Server.Services
         {
             Contracts.JoinRoomResult result = Execute(
                 roomAccess,
-                () => ProcessJoinListed(ResolvePlayerName(sessionToken, displayName), roomAccess));
+                () => ProcessJoinListed(ClaimPlayerName(sessionToken, displayName), roomAccess));
 
             return result;
         }
@@ -470,6 +471,24 @@ namespace YachtDice.Server.Services
 
             _callbacks.NotifyPlayer(removed, callback => callback.RoomChanged(roomState, eventType));
             _callbacks.Remove(removed);
+        }
+
+        private string ClaimPlayerName(
+            string sessionToken,
+            string displayName,
+            [CallerMemberName] string operationName = "")
+        {
+            string playerName = ResolvePlayerName(sessionToken, displayName, operationName);
+
+            if (!string.IsNullOrEmpty(sessionToken))
+            {
+                foreach (LogicRooms.RoomMember staleSeat in _roomManager.FindWaitingSeats(playerName))
+                {
+                    ProcessLeave(staleSeat);
+                }
+            }
+
+            return playerName;
         }
 
         private void ProcessLeave(LogicRooms.RoomMember member)
