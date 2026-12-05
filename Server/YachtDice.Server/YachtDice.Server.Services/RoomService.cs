@@ -285,9 +285,11 @@ namespace YachtDice.Server.Services
         {
             if (result.Status == LogicRooms.RoomStatus.Success)
             {
-                Subscribe(new LogicRooms.RoomMember(result.Room.Code, result.PlayerId));
+                var member = new LogicRooms.RoomMember(result.Room.Code, result.PlayerId);
+
+                Subscribe(member);
                 ResumeGameIfReturned(result);
-                LogInfo(Describe(LogMessages.JoinedLogFormat, result.Room.Code));
+                LogInfo(Describe(LogMessages.JoinedLogFormat, DescribeMember(member), result.Room.Code));
                 Broadcast(result.Room, GetJoinEventType(result));
             }
 
@@ -517,11 +519,12 @@ namespace YachtDice.Server.Services
 
         private void ApplyDisconnect(LogicRooms.RoomMember member)
         {
+            string playerDescription = DescribeMember(member);
             LogicRooms.RoomResult result = _roomManager.Disconnect(member);
 
             if (result.Status == LogicRooms.RoomStatus.Success)
             {
-                LogInfo(Describe(LogMessages.LeftLogFormat, member.RoomCode));
+                LogInfo(Describe(LogMessages.LostConnectionLogFormat, playerDescription, member.RoomCode));
                 UpdateGameAfterDisconnect(result, member);
             }
 
@@ -529,6 +532,18 @@ namespace YachtDice.Server.Services
             {
                 Broadcast(result.Room, GetLeaveEventType(result));
             }
+        }
+
+        private string DescribeMember(LogicRooms.RoomMember member)
+        {
+            string description = LogMessages.UnknownText;
+
+            if (_roomManager.TryGetPlayer(member, out LogicRooms.RoomPlayer player))
+            {
+                description = DescribePlayer(player.DisplayName);
+            }
+
+            return description;
         }
 
         private void UpdateGameAfterDisconnect(LogicRooms.RoomResult result, LogicRooms.RoomMember member)
@@ -545,11 +560,12 @@ namespace YachtDice.Server.Services
 
         private void ApplyLeave(LogicRooms.RoomMember member)
         {
+            string playerDescription = DescribeMember(member);
             LogicRooms.RoomResult result = _roomManager.Leave(member);
 
             if (result.Status == LogicRooms.RoomStatus.Success)
             {
-                LogInfo(Describe(LogMessages.LeftLogFormat, member.RoomCode));
+                LogInfo(Describe(LogMessages.LeftLogFormat, playerDescription, member.RoomCode));
                 UpdateGameAfterLeave(result, member);
             }
 

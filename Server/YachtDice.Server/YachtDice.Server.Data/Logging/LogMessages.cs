@@ -1075,9 +1075,9 @@
         public const string InvalidUsernameLogMessage = "Login attempt with a malformed username.";
 
         /// <summary>
-        /// Log entry: A player entered room {0}.
+        /// Log entry: {0} entered room {1}.
         /// </summary>
-        public const string JoinedLogFormat = "A player entered room {0}.";
+        public const string JoinedLogFormat = "{0} entered room {1}.";
 
         /// <summary>
         /// Log entry: A player was expelled from room {0} by the host.
@@ -1085,9 +1085,14 @@
         public const string KickLogFormat = "A player was expelled from room {0} by the host.";
 
         /// <summary>
-        /// Log entry: A player left room {0}.
+        /// Log entry: {0} left room {1}.
         /// </summary>
-        public const string LeftLogFormat = "A player left room {0}.";
+        public const string LeftLogFormat = "{0} left room {1}.";
+
+        /// <summary>
+        /// Log entry: {0} lost the connection in room {1}.
+        /// </summary>
+        public const string LostConnectionLogFormat = "{0} lost the connection in room {1}.";
 
         /// <summary>
         /// Log entry: Login attempt while the two-step verification is locked.
