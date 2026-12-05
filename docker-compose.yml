@@ -1,0 +1,17 @@
+services:
+  yachtdice-db:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    container_name: yachtdice-db
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${YACHTDICE_SA_PASSWORD:?Falta la variable YACHTDICE_SA_PASSWORD}
+    ports:
+      - "14330:1433"
+    volumes:
+      - yachtdice-data:/var/opt/mssql
+      - ./backups:/var/opt/mssql/backup
+    restart: unless-stopped
+
+volumes:
+  yachtdice-data:

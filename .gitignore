@@ -372,3 +372,6 @@ logs/
 
 # SonarQube local analysis
 .sonarqube/
+
+# Database backups of the Docker container
+backups/

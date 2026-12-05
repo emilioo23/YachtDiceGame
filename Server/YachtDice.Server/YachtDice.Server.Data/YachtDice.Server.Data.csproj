@@ -193,7 +193,10 @@
     <None Include="Scripts\AllowComputerScorecards.sql" />
     <None Include="Scripts\AllowInvitesToRoomsInMemory.sql" />
     <None Include="Scripts\AllowKicksFromRoomsInMemory.sql" />
+    <None Include="Scripts\BackupYachtDiceDB.sql" />
+    <None Include="Scripts\CreateDockerLogins.sql" />
     <None Include="Scripts\RemoveStoredLevelAndAddRolledDie.sql" />
+    <None Include="Scripts\RestoreYachtDiceDB.sql" />
     <None Include="Scripts\SaveGamesInProgress.sql" />
     <None Include="Scripts\SeedScoreCategories.sql" />
     <None Include="Scripts\WidenBackupCodeHash.sql" />

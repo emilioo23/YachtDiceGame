@@ -68,6 +68,24 @@ Las credenciales de la base de datos y del correo no se guardan en el código ni
 
 Después de crearlas hay que cerrar y volver a abrir Visual Studio. Los valores reales no se comparten por chat ni se suben a git.
 
+## Base de Datos en Docker
+
+La base de datos también puede correr en un contenedor de Docker con SQL Server 2025, la misma versión que la instalación local, para poder restaurar sus respaldos. Se necesita Docker Desktop.
+
+1. Crear la variable de entorno `YACHTDICE_SA_PASSWORD` con la contraseña del usuario `sa` del contenedor (al menos 8 caracteres con mayúsculas, minúsculas, números y símbolos) y abrir una terminal nueva.
+2. En la raíz del repositorio, levantar el contenedor con `docker compose up -d`. Escucha en el puerto `14330` para no chocar con la instalación local, y los datos quedan en el volumen `yachtdice-data` aunque el contenedor se borre.
+3. Respaldar la base local desde SSMS (Tasks → Back Up) y copiar el archivo a `backups/YachtDiceDB.bak`. La carpeta `backups` no se sube a git.
+4. Restaurar la base y crear los inicios de sesión, escribiendo las contraseñas al momento:
+
+```powershell
+sqlcmd -S localhost,14330 -U sa -P $env:YACHTDICE_SA_PASSWORD -C -i .\Server\YachtDice.Server\YachtDice.Server.Data\Scripts\RestoreYachtDiceDB.sql
+sqlcmd -S localhost,14330 -U sa -P $env:YACHTDICE_SA_PASSWORD -C -i .\Server\YachtDice.Server\YachtDice.Server.Data\Scripts\CreateDockerLogins.sql -v AppPassword="..." AdminPassword="..."
+```
+
+5. Cambiar `YACHTDICE_DB_SERVER` a `localhost,14330` para que el servidor use el contenedor.
+
+Antes de una prueba que cambie o borre la base de datos se corre `BackupYachtDiceDB.sql`, y al terminar `RestoreYachtDiceDB.sql` la regresa a como estaba. Para empezar desde cero se usa `docker compose down -v`, que borra el contenedor y sus datos, pero no los respaldos.
+
 ## Tecnologías Utilizadas
 
 - C# / .NET
