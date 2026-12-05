@@ -444,6 +444,11 @@
             "A dependency of the player statistics service cannot be null.";
 
         /// <summary>
+        /// Exception message: The code service cannot be null.
+        /// </summary>
+        public const string RegistrationNullCodeServiceMessage = "The code service cannot be null.";
+
+        /// <summary>
         /// Exception message: The new player cannot be null.
         /// </summary>
         public const string RegistrationNullPlayerMessage = "The new player cannot be null.";

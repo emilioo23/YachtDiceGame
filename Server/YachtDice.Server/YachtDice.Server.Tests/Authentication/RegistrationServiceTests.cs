@@ -1,11 +1,14 @@
 ﻿using System;
+using System.Globalization;
 using System.Linq;
+using System.Text.RegularExpressions;
 using Xunit;
 using YachtDice.Server.Data;
 using YachtDice.Server.Logic.Authentication;
 using YachtDice.Server.Logic.Moderation;
 using YachtDice.Server.Logic.Players;
 using YachtDice.Server.Logic.Security;
+using YachtDice.Server.Logic.TwoFactor;
 using YachtDice.Server.Tests.InMemory;
 
 namespace YachtDice.Server.Tests.Authentication
@@ -40,7 +43,10 @@ namespace YachtDice.Server.Tests.Authentication
         private const string FirstNameWithAccent = "Jos\u00E9 Mar\u00EDa";
         private const string LastNameWithAccent = "O'Brien-N\u00FA\u00F1ez";
         private const string FirstNameWithNumber = "Gabriel2";
+        private const string CultureName = "es-MX";
+        private const string CodePattern = @"\b\d{6}\b";
 
+        private static readonly CultureInfo Culture = new CultureInfo(CultureName);
         private static readonly string UsernameAtTheLimit = new string(FillCharacter, UsernameMaxLength);
         private static readonly string TooLongUsername = new string(FillCharacter, UsernameMaxLength + 1);
         private static readonly string TooLongName = new string(FillCharacter, NameMaxLength + 1);
@@ -48,14 +54,17 @@ namespace YachtDice.Server.Tests.Authentication
             new string(FillCharacter, EmailMaxLength - EmailDomain.Length + 1) + EmailDomain;
 
         private readonly InMemoryPlayerRepository _players = new InMemoryPlayerRepository();
+        private readonly InMemoryEmailService _emailService = new InMemoryEmailService();
+        private readonly TwoFactorCodeService _codeService;
         private readonly RegistrationService _service;
 
         /// <summary>
-        /// Prepares the service with an empty list of players.
+        /// Prepares the service with an empty list of players and without sending real emails.
         /// </summary>
         public RegistrationServiceTests()
         {
-            _service = new RegistrationService(_players, new OffensiveWordFilter(new[] { OffensiveWord }));
+            _codeService = new TwoFactorCodeService(new InMemoryBackupCodeRepository(), _emailService);
+            _service = CreateService(_codeService);
         }
 
         [Fact]
@@ -341,6 +350,84 @@ namespace YachtDice.Server.Tests.Authentication
                 _service.RegisterPlayer(CreatePlayer(Username, Email), WhitespaceOnly);
 
             Assert.Equal(RegistrationResult.MissingRequiredField, registrationResult);
+        }
+
+        [Fact]
+        public void SendVerificationCode_RegisteredPlayer_SendsTheCodeToTheEmailOfThePlayer()
+        {
+            Player newPlayer = RegisterPlayer();
+
+            _service.SendVerificationCode(newPlayer, Culture);
+
+            Assert.Equal(Email, _emailService.Recipients.Single());
+        }
+
+        [Fact]
+        public void SendVerificationCode_EmailDelivered_ReturnsTheCodeAsSent()
+        {
+            Player newPlayer = RegisterPlayer();
+
+            RegistrationVerification verification = _service.SendVerificationCode(newPlayer, Culture);
+
+            Assert.True(verification.IsCodeSent);
+        }
+
+        [Fact]
+        public void SendVerificationCode_EmailCannotBeDelivered_ReturnsTheCodeAsNotSent()
+        {
+            Player newPlayer = RegisterPlayer();
+            RegistrationService failingService = CreateFailingService();
+
+            RegistrationVerification verification = failingService.SendVerificationCode(newPlayer, Culture);
+
+            Assert.False(verification.IsCodeSent);
+        }
+
+        [Fact]
+        public void SendVerificationCode_EmailCannotBeDelivered_KeepsTheChallengeToAskForTheCodeAgain()
+        {
+            Player newPlayer = RegisterPlayer();
+            RegistrationService failingService = CreateFailingService();
+
+            RegistrationVerification verification = failingService.SendVerificationCode(newPlayer, Culture);
+
+            Assert.NotEmpty(verification.ChallengeId);
+        }
+
+        [Fact]
+        public void SendVerificationCode_CodeOfTheEmail_IsValidForTheChallengeOfTheResult()
+        {
+            Player newPlayer = RegisterPlayer();
+            RegistrationVerification verification = _service.SendVerificationCode(newPlayer, Culture);
+            string code = Regex.Match(_emailService.LastMessage.Body, CodePattern).Value;
+            var verificationCode = new VerificationCode { Code = code, ChallengeId = verification.ChallengeId };
+
+            TwoFactorValidationStatus validationStatus = _codeService.ValidateCode(Email, verificationCode);
+
+            Assert.Equal(TwoFactorValidationStatus.Valid, validationStatus);
+        }
+
+        private RegistrationService CreateService(TwoFactorCodeService codeService)
+        {
+            return new RegistrationService(_players, new OffensiveWordFilter(new[] { OffensiveWord }), codeService);
+        }
+
+        private RegistrationService CreateFailingService()
+        {
+            var failingCodeService = new TwoFactorCodeService(
+                new InMemoryBackupCodeRepository(),
+                new InMemoryFailingEmailService());
+
+            return CreateService(failingCodeService);
+        }
+
+        private Player RegisterPlayer()
+        {
+            Player newPlayer = CreatePlayer(Username, Email);
+
+            _service.RegisterPlayer(newPlayer, Password);
+
+            return newPlayer;
         }
 
         private static Player CreatePlayer(string username, string email)

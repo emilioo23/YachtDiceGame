@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Globalization;
 using YachtDice.Server.Data;
 using YachtDice.Server.Data.Logging;
 using YachtDice.Server.Data.Repositories;
@@ -6,6 +7,7 @@ using YachtDice.Server.Logic.Logging;
 using YachtDice.Server.Logic.Moderation;
 using YachtDice.Server.Logic.Players;
 using YachtDice.Server.Logic.Security;
+using YachtDice.Server.Logic.TwoFactor;
 
 namespace YachtDice.Server.Logic.Authentication
 {
@@ -21,19 +23,27 @@ namespace YachtDice.Server.Logic.Authentication
         private readonly AppLogger _logger;
         private readonly IPlayerRepository _playerRepository;
         private readonly OffensiveWordFilter _wordFilter;
+        private readonly TwoFactorCodeService _codeService;
 
         /// <summary>
-        /// Initializes the service with the data access and the filter of offensive words it needs.
+        /// Initializes the service with the data access, the filter of offensive words and the sender of codes
+        /// that it needs.
         /// </summary>
         /// <param name="playerRepository">Repository used to read and save players.</param>
         /// <param name="wordFilter">Filter that rejects the usernames with offensive words.</param>
-        public RegistrationService(IPlayerRepository playerRepository, OffensiveWordFilter wordFilter)
+        /// <param name="codeService">Service that creates and sends the verification codes.</param>
+        public RegistrationService(
+            IPlayerRepository playerRepository,
+            OffensiveWordFilter wordFilter,
+            TwoFactorCodeService codeService)
         {
             _playerRepository = playerRepository
                 ?? throw new ArgumentNullException(nameof(playerRepository),
                     LogMessages.RegistrationNullRepositoryMessage);
             _wordFilter = wordFilter ?? throw new ArgumentNullException(nameof(wordFilter),
                 LogMessages.NullWordFilterMessage);
+            _codeService = codeService ?? throw new ArgumentNullException(nameof(codeService),
+                LogMessages.RegistrationNullCodeServiceMessage);
             _logger = new AppLogger(GetType());
         }
 
@@ -63,6 +73,31 @@ namespace YachtDice.Server.Logic.Authentication
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Sends the verification code to the email of a player who has just registered.
+        /// </summary>
+        /// <param name="player">The player that was registered.</param>
+        /// <param name="culture">Language in which the email is written.</param>
+        /// <returns>The challenge that the code answers and whether the email was delivered.</returns>
+        /// <exception cref="ArgumentNullException">The player or the culture is null.</exception>
+        public RegistrationVerification SendVerificationCode(Player player, CultureInfo culture)
+        {
+            if (player == null)
+            {
+                throw new ArgumentNullException(nameof(player), LogMessages.RegistrationNullPlayerMessage);
+            }
+
+            string challengeId = _codeService.CreateNewChallengeId();
+            bool isSent = _codeService.SendCode(player, challengeId, culture);
+
+            if (isSent)
+            {
+                _logger.Info(string.Format(CultureInfo.InvariantCulture, LogMessages.CodeSentLogFormat, player.Id));
+            }
+
+            return new RegistrationVerification(challengeId, isSent);
         }
 
         /// <summary>

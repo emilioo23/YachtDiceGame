@@ -11,7 +11,8 @@ using YachtDice.Server.Tests.InMemory;
 namespace YachtDice.Server.Tests.TwoFactor
 {
     /// <summary>
-    /// A new account confirms its email with the code that the first login sends.
+    /// A new account confirms its email with the code sent when it registers; an account that did not confirm it
+    /// gets the code again at its next login.
     /// </summary>
     public class EmailVerificationTests
     {
