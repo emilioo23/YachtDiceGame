@@ -18,7 +18,7 @@ namespace YachtDice.Server.Tests.Rooms
         private const string OtherPlayerId = "player-2";
         private const int TwoDeliveries = 2;
 
-        private static readonly Action<FakeCallbackChannel> Deliver = channel => channel.Receive();
+        private static readonly Action<FakeCallbackChannel> _deliver = channel => channel.Receive();
 
         private readonly CallbackRegistry<FakeCallbackChannel> _registry = new CallbackRegistry<FakeCallbackChannel>();
         private readonly FakeCallbackChannel _channel = new FakeCallbackChannel();
@@ -31,7 +31,7 @@ namespace YachtDice.Server.Tests.Rooms
             _registry.Register(_member, _channel);
             _registry.Register(new RoomMember(RoomCode, OtherPlayerId), _channel);
 
-            _registry.Notify(RoomCode, Deliver);
+            _registry.Notify(RoomCode, _deliver);
 
             Assert.Equal(TwoDeliveries, _channel.ReceivedCount);
         }
@@ -41,7 +41,7 @@ namespace YachtDice.Server.Tests.Rooms
         {
             _registry.Register(new RoomMember(OtherRoomCode, OtherPlayerId), _otherChannel);
 
-            _registry.Notify(RoomCode, Deliver);
+            _registry.Notify(RoomCode, _deliver);
 
             Assert.Equal(0, _otherChannel.ReceivedCount);
         }
@@ -52,7 +52,7 @@ namespace YachtDice.Server.Tests.Rooms
             _registry.Register(_member, _channel);
             _registry.Remove(_member);
 
-            _registry.Notify(RoomCode, Deliver);
+            _registry.Notify(RoomCode, _deliver);
 
             Assert.Equal(0, _channel.ReceivedCount);
         }
@@ -73,10 +73,10 @@ namespace YachtDice.Server.Tests.Rooms
         {
             _channel.IsBroken = true;
             _registry.Register(_member, _channel);
-            _registry.Notify(RoomCode, Deliver);
+            _registry.Notify(RoomCode, _deliver);
             _channel.IsBroken = false;
 
-            _registry.Notify(RoomCode, Deliver);
+            _registry.Notify(RoomCode, _deliver);
 
             Assert.Equal(0, _channel.ReceivedCount);
         }
@@ -87,7 +87,7 @@ namespace YachtDice.Server.Tests.Rooms
             _registry.Register(_member, _channel);
             _registry.Register(new RoomMember(RoomCode, OtherPlayerId), _otherChannel);
 
-            _registry.NotifyPlayer(_member, Deliver);
+            _registry.NotifyPlayer(_member, _deliver);
 
             Assert.Equal(0, _otherChannel.ReceivedCount);
         }

@@ -17,14 +17,14 @@ namespace YachtDice.Server.Tests.Passkeys
         private const string OtherOrigin = "https://other.example";
         private const string ClientDataFormat = "{{\"type\":\"{0}\",\"challenge\":\"{1}\",\"origin\":\"{2}\"}}";
         private const string NotJson = "this is not json";
-        private static readonly byte[] BytesWithSpecialCharacters = { 0xFB, 0xFF };
+        private static readonly byte[] _bytesWithSpecialCharacters = { 0xFB, 0xFF };
         private static readonly byte[] DerWithLeadingZero =
             { 0x30, 0x0A, 0x02, 0x03, 0x00, 0x80, 0x01, 0x02, 0x03, 0x01, 0x02, 0x03 };
-        private static readonly byte[] ExpectedFixed = { 0x00, 0x00, 0x80, 0x01, 0x00, 0x01, 0x02, 0x03 };
-        private static readonly byte[] NotASequence = { 0x31, 0x00 };
-        private static readonly byte[] WithExtraBytes = { 0x30, 0x06, 0x02, 0x01, 0x01, 0x02, 0x01, 0x01, 0xFF };
-        private static readonly byte[] Challenge = { 1, 2, 3, 4 };
-        private static readonly byte[] OtherChallenge = { 4, 3, 2, 1 };
+        private static readonly byte[] _expectedFixed = { 0x00, 0x00, 0x80, 0x01, 0x00, 0x01, 0x02, 0x03 };
+        private static readonly byte[] _notASequence = { 0x31, 0x00 };
+        private static readonly byte[] _withExtraBytes = { 0x30, 0x06, 0x02, 0x01, 0x01, 0x02, 0x01, 0x01, 0xFF };
+        private static readonly byte[] _challenge = { 1, 2, 3, 4 };
+        private static readonly byte[] _otherChallenge = { 4, 3, 2, 1 };
 
         [Fact]
         public void GetName_InternalTransport_ReturnsWindowsHello()
@@ -101,7 +101,7 @@ namespace YachtDice.Server.Tests.Passkeys
         {
             string textExpected = UrlText;
 
-            string textResult = PasskeyRules.Encode(BytesWithSpecialCharacters);
+            string textResult = PasskeyRules.Encode(_bytesWithSpecialCharacters);
 
             Assert.Equal(textExpected, textResult);
         }
@@ -109,7 +109,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void TryDecode_EncodedBytes_ReturnsTheSameBytes()
         {
-            byte[] bytesExpected = BytesWithSpecialCharacters;
+            byte[] bytesExpected = _bytesWithSpecialCharacters;
 
             PasskeyRules.TryDecode(UrlText, out byte[] bytesResult);
 
@@ -141,7 +141,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void TryConvert_DerWithLeadingZero_ReturnsRAndSPaddedToTheSameSize()
         {
-            byte[] fixedSignatureExpected = ExpectedFixed;
+            byte[] fixedSignatureExpected = _expectedFixed;
 
             PasskeyRules.TryConvert(DerWithLeadingZero, PartSize, out byte[] fixedSignatureResult);
 
@@ -151,7 +151,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void TryConvert_NotASequence_ReturnsFalse()
         {
-            bool isConverted = PasskeyRules.TryConvert(NotASequence, PartSize, out byte[] fixedSignature);
+            bool isConverted = PasskeyRules.TryConvert(_notASequence, PartSize, out byte[] fixedSignature);
 
             Assert.False(isConverted);
         }
@@ -159,7 +159,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void TryConvert_BytesAfterTheSequence_ReturnsFalse()
         {
-            bool isConverted = PasskeyRules.TryConvert(WithExtraBytes, PartSize, out byte[] fixedSignature);
+            bool isConverted = PasskeyRules.TryConvert(_withExtraBytes, PartSize, out byte[] fixedSignature);
 
             Assert.False(isConverted);
         }
@@ -167,9 +167,9 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void IsValid_TypeChallengeAndOriginAsExpected_ReturnsTrue()
         {
-            byte[] clientData = CreateClientData(PasskeyRules.GetClientDataType, Challenge, PasskeyRules.Origin);
+            byte[] clientData = CreateClientData(PasskeyRules.GetClientDataType, _challenge, PasskeyRules.Origin);
 
-            bool isValid = PasskeyRules.IsValid(clientData, PasskeyRules.GetClientDataType, Challenge);
+            bool isValid = PasskeyRules.IsValid(clientData, PasskeyRules.GetClientDataType, _challenge);
 
             Assert.True(isValid);
         }
@@ -177,9 +177,9 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void IsValid_TypeOfAnotherCeremony_ReturnsFalse()
         {
-            byte[] clientData = CreateClientData(PasskeyRules.CreateClientDataType, Challenge, PasskeyRules.Origin);
+            byte[] clientData = CreateClientData(PasskeyRules.CreateClientDataType, _challenge, PasskeyRules.Origin);
 
-            bool isValid = PasskeyRules.IsValid(clientData, PasskeyRules.GetClientDataType, Challenge);
+            bool isValid = PasskeyRules.IsValid(clientData, PasskeyRules.GetClientDataType, _challenge);
 
             Assert.False(isValid);
         }
@@ -187,9 +187,9 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void IsValid_ChallengeThatWasNotIssued_ReturnsFalse()
         {
-            byte[] clientData = CreateClientData(PasskeyRules.GetClientDataType, OtherChallenge, PasskeyRules.Origin);
+            byte[] clientData = CreateClientData(PasskeyRules.GetClientDataType, _otherChallenge, PasskeyRules.Origin);
 
-            bool isValid = PasskeyRules.IsValid(clientData, PasskeyRules.GetClientDataType, Challenge);
+            bool isValid = PasskeyRules.IsValid(clientData, PasskeyRules.GetClientDataType, _challenge);
 
             Assert.False(isValid);
         }
@@ -197,9 +197,9 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void IsValid_OriginOfAnotherSite_ReturnsFalse()
         {
-            byte[] clientData = CreateClientData(PasskeyRules.GetClientDataType, Challenge, OtherOrigin);
+            byte[] clientData = CreateClientData(PasskeyRules.GetClientDataType, _challenge, OtherOrigin);
 
-            bool isValid = PasskeyRules.IsValid(clientData, PasskeyRules.GetClientDataType, Challenge);
+            bool isValid = PasskeyRules.IsValid(clientData, PasskeyRules.GetClientDataType, _challenge);
 
             Assert.False(isValid);
         }
@@ -209,7 +209,7 @@ namespace YachtDice.Server.Tests.Passkeys
         {
             byte[] clientData = Encoding.UTF8.GetBytes(NotJson);
 
-            bool isValid = PasskeyRules.IsValid(clientData, PasskeyRules.GetClientDataType, Challenge);
+            bool isValid = PasskeyRules.IsValid(clientData, PasskeyRules.GetClientDataType, _challenge);
 
             Assert.False(isValid);
         }

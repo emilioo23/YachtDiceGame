@@ -23,9 +23,9 @@ namespace YachtDice.Server.Tests.Moderation
 
         private const string BlankLine = " ";
 
-        private static readonly string[] OffensiveWords = { ShortWord, LongWord, EnglishWord, BlankLine };
+        private static readonly string[] _offensiveWords = { ShortWord, LongWord, EnglishWord, BlankLine };
 
-        private readonly OffensiveWordFilter _filter = new OffensiveWordFilter(OffensiveWords);
+        private readonly OffensiveWordFilter _filter = new OffensiveWordFilter(_offensiveWords);
 
         [Fact]
         public void ContainsOffensiveWord_CleanUsername_ReturnsFalse()

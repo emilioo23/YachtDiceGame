@@ -47,10 +47,10 @@ namespace YachtDice.Server.Tests.Authentication
         private const string CultureName = "es-MX";
         private const string CodePattern = @"\b\d{6}\b";
 
-        private static readonly CultureInfo Culture = new CultureInfo(CultureName);
-        private static readonly string UsernameAtTheLimit = new string(FillCharacter, UsernameMaxLength);
-        private static readonly string TooLongUsername = new string(FillCharacter, UsernameMaxLength + 1);
-        private static readonly string TooLongName = new string(FillCharacter, NameMaxLength + 1);
+        private static readonly CultureInfo _culture = new CultureInfo(CultureName);
+        private static readonly string _usernameAtTheLimit = new string(FillCharacter, UsernameMaxLength);
+        private static readonly string _tooLongUsername = new string(FillCharacter, UsernameMaxLength + 1);
+        private static readonly string _tooLongName = new string(FillCharacter, NameMaxLength + 1);
         private static readonly string TooLongEmail =
             new string(FillCharacter, EmailMaxLength - EmailDomain.Length + 1) + EmailDomain;
 
@@ -260,7 +260,7 @@ namespace YachtDice.Server.Tests.Authentication
         public void RegisterPlayer_UsernameAtTheLimit_ReturnsSuccess()
         {
             RegistrationResult registrationResult =
-                _service.RegisterPlayer(CreatePlayer(UsernameAtTheLimit, Email), Password);
+                _service.RegisterPlayer(CreatePlayer(_usernameAtTheLimit, Email), Password);
 
             Assert.Equal(RegistrationResult.Success, registrationResult);
         }
@@ -269,7 +269,7 @@ namespace YachtDice.Server.Tests.Authentication
         public void RegisterPlayer_UsernameLongerThanTheLimit_ReturnsFieldTooLong()
         {
             RegistrationResult registrationResult =
-                _service.RegisterPlayer(CreatePlayer(TooLongUsername, Email), Password);
+                _service.RegisterPlayer(CreatePlayer(_tooLongUsername, Email), Password);
 
             Assert.Equal(RegistrationResult.FieldTooLong, registrationResult);
         }
@@ -287,7 +287,7 @@ namespace YachtDice.Server.Tests.Authentication
         public void RegisterPlayer_FirstNameLongerThanTheLimit_ReturnsFieldTooLong()
         {
             Player newPlayer = CreatePlayer(Username, Email);
-            newPlayer.FirstName = TooLongName;
+            newPlayer.FirstName = _tooLongName;
 
             RegistrationResult registrationResult = _service.RegisterPlayer(newPlayer, Password);
 
@@ -345,7 +345,7 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void RegisterPlayer_FieldLongerThanTheLimit_SavesNothing()
         {
-            _service.RegisterPlayer(CreatePlayer(TooLongUsername, Email), Password);
+            _service.RegisterPlayer(CreatePlayer(_tooLongUsername, Email), Password);
 
             Assert.Empty(_players.Players);
         }
@@ -410,7 +410,7 @@ namespace YachtDice.Server.Tests.Authentication
         {
             Player newPlayer = RegisterPlayer();
 
-            _service.SendVerificationCode(newPlayer, Culture);
+            _service.SendVerificationCode(newPlayer, _culture);
 
             Assert.Equal(Email, _emailService.Recipients.Single());
         }
@@ -420,7 +420,7 @@ namespace YachtDice.Server.Tests.Authentication
         {
             Player newPlayer = RegisterPlayer();
 
-            RegistrationVerification verification = _service.SendVerificationCode(newPlayer, Culture);
+            RegistrationVerification verification = _service.SendVerificationCode(newPlayer, _culture);
 
             Assert.True(verification.IsCodeSent);
         }
@@ -431,7 +431,7 @@ namespace YachtDice.Server.Tests.Authentication
             Player newPlayer = RegisterPlayer();
             RegistrationService failingService = CreateFailingService();
 
-            RegistrationVerification verification = failingService.SendVerificationCode(newPlayer, Culture);
+            RegistrationVerification verification = failingService.SendVerificationCode(newPlayer, _culture);
 
             Assert.False(verification.IsCodeSent);
         }
@@ -442,7 +442,7 @@ namespace YachtDice.Server.Tests.Authentication
             Player newPlayer = RegisterPlayer();
             RegistrationService failingService = CreateFailingService();
 
-            RegistrationVerification verification = failingService.SendVerificationCode(newPlayer, Culture);
+            RegistrationVerification verification = failingService.SendVerificationCode(newPlayer, _culture);
 
             Assert.NotEmpty(verification.ChallengeId);
         }
@@ -451,7 +451,7 @@ namespace YachtDice.Server.Tests.Authentication
         public void SendVerificationCode_CodeOfTheEmail_IsValidForTheChallengeOfTheResult()
         {
             Player newPlayer = RegisterPlayer();
-            RegistrationVerification verification = _service.SendVerificationCode(newPlayer, Culture);
+            RegistrationVerification verification = _service.SendVerificationCode(newPlayer, _culture);
             string code = Regex.Match(_emailService.LastMessage.Body, CodePattern).Value;
             var verificationCode = new VerificationCode { Code = code, ChallengeId = verification.ChallengeId };
 

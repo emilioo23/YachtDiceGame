@@ -49,7 +49,7 @@ namespace YachtDice.Server.Tests.Players
         private const int TwoPlayers = 2;
         private const int NoExperience = 0;
 
-        private static readonly LevelTable SingleLevel = new LevelTable(new[] { NoExperience });
+        private static readonly LevelTable _singleLevel = new LevelTable(new[] { NoExperience });
 
         private readonly InMemoryPlayerRepository _players = new InMemoryPlayerRepository();
         private readonly InMemoryGameHistoryRepository _history = new InMemoryGameHistoryRepository();
@@ -519,7 +519,7 @@ namespace YachtDice.Server.Tests.Players
 
         private PlayerAchievements CreateAchievements()
         {
-            return new PlayerAchievements(new PlayerStatisticsService(_players, _history, SingleLevel), _catalog);
+            return new PlayerAchievements(new PlayerStatisticsService(_players, _history, _singleLevel), _catalog);
         }
     }
 }

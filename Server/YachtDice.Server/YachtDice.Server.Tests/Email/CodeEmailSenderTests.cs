@@ -23,8 +23,8 @@ namespace YachtDice.Server.Tests.Email
         private const string SpanishCultureName = "es-MX";
         private const string EnglishCultureName = "en-US";
 
-        private static readonly CultureInfo SpanishCulture = new CultureInfo(SpanishCultureName);
-        private static readonly CultureInfo EnglishCulture = new CultureInfo(EnglishCultureName);
+        private static readonly CultureInfo _spanishCulture = new CultureInfo(SpanishCultureName);
+        private static readonly CultureInfo _englishCulture = new CultureInfo(EnglishCultureName);
 
         private readonly InMemoryEmailService _emailService = new InMemoryEmailService();
         private readonly CodeEmailTemplate _template = new CodeEmailTemplate(SubjectKey, BodyKey, ExpirationMinutes);
@@ -47,7 +47,7 @@ namespace YachtDice.Server.Tests.Email
         {
             var sender = new CodeEmailSender(_emailService, _template);
 
-            Assert.Throws<ArgumentNullException>(() => sender.Send(null, Code, SpanishCulture));
+            Assert.Throws<ArgumentNullException>(() => sender.Send(null, Code, _spanishCulture));
         }
 
         [Fact]
@@ -63,7 +63,7 @@ namespace YachtDice.Server.Tests.Email
         {
             var sender = new CodeEmailSender(_emailService, _template);
 
-            bool isSent = sender.Send(_player, Code, SpanishCulture);
+            bool isSent = sender.Send(_player, Code, _spanishCulture);
 
             Assert.True(isSent);
         }
@@ -73,7 +73,7 @@ namespace YachtDice.Server.Tests.Email
         {
             var sender = new CodeEmailSender(_emailService, _template);
 
-            sender.Send(_player, Code, SpanishCulture);
+            sender.Send(_player, Code, _spanishCulture);
 
             Assert.Equal(Email, _emailService.LastMessage.ToAddress);
         }
@@ -83,7 +83,7 @@ namespace YachtDice.Server.Tests.Email
         {
             var sender = new CodeEmailSender(_emailService, _template);
 
-            sender.Send(_player, Code, SpanishCulture);
+            sender.Send(_player, Code, _spanishCulture);
 
             Assert.Contains(Code, _emailService.LastMessage.Body);
         }
@@ -93,7 +93,7 @@ namespace YachtDice.Server.Tests.Email
         {
             var sender = new CodeEmailSender(_emailService, _template);
 
-            sender.Send(_player, Code, SpanishCulture);
+            sender.Send(_player, Code, _spanishCulture);
 
             Assert.Contains(DisplayName, _emailService.LastMessage.Body);
         }
@@ -104,7 +104,7 @@ namespace YachtDice.Server.Tests.Email
             string minutesText = ExpirationMinutes.ToString(CultureInfo.InvariantCulture);
             var sender = new CodeEmailSender(_emailService, _template);
 
-            sender.Send(_player, Code, SpanishCulture);
+            sender.Send(_player, Code, _spanishCulture);
 
             Assert.Contains(minutesText, _emailService.LastMessage.Body);
         }
@@ -112,10 +112,10 @@ namespace YachtDice.Server.Tests.Email
         [Fact]
         public void Send_SpanishCulture_UsesTheSubjectInSpanish()
         {
-            string subjectExpected = EmailStrings.ResourceManager.GetString(SubjectKey, SpanishCulture);
+            string subjectExpected = EmailStrings.ResourceManager.GetString(SubjectKey, _spanishCulture);
             var sender = new CodeEmailSender(_emailService, _template);
 
-            sender.Send(_player, Code, SpanishCulture);
+            sender.Send(_player, Code, _spanishCulture);
 
             Assert.Equal(subjectExpected, _emailService.LastMessage.Subject);
         }
@@ -123,10 +123,10 @@ namespace YachtDice.Server.Tests.Email
         [Fact]
         public void Send_EnglishCulture_UsesTheSubjectInEnglish()
         {
-            string subjectExpected = EmailStrings.ResourceManager.GetString(SubjectKey, EnglishCulture);
+            string subjectExpected = EmailStrings.ResourceManager.GetString(SubjectKey, _englishCulture);
             var sender = new CodeEmailSender(_emailService, _template);
 
-            sender.Send(_player, Code, EnglishCulture);
+            sender.Send(_player, Code, _englishCulture);
 
             Assert.Equal(subjectExpected, _emailService.LastMessage.Subject);
         }
@@ -134,10 +134,10 @@ namespace YachtDice.Server.Tests.Email
         [Fact]
         public void Send_EnglishCulture_DoesNotUseTheSpanishSubject()
         {
-            string spanishSubject = EmailStrings.ResourceManager.GetString(SubjectKey, SpanishCulture);
+            string spanishSubject = EmailStrings.ResourceManager.GetString(SubjectKey, _spanishCulture);
             var sender = new CodeEmailSender(_emailService, _template);
 
-            sender.Send(_player, Code, EnglishCulture);
+            sender.Send(_player, Code, _englishCulture);
 
             Assert.NotEqual(spanishSubject, _emailService.LastMessage.Subject);
         }
@@ -147,7 +147,7 @@ namespace YachtDice.Server.Tests.Email
         {
             var sender = new CodeEmailSender(new InMemoryFailingEmailService(), _template);
 
-            bool isSent = sender.Send(_player, Code, SpanishCulture);
+            bool isSent = sender.Send(_player, Code, _spanishCulture);
 
             Assert.False(isSent);
         }

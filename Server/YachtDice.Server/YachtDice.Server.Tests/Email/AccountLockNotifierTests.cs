@@ -17,7 +17,7 @@ namespace YachtDice.Server.Tests.Email
         private const string DisplayName = "gabrielhernandez";
         private const string SpanishCultureName = "es-MX";
 
-        private static readonly CultureInfo SpanishCulture = new CultureInfo(SpanishCultureName);
+        private static readonly CultureInfo _spanishCulture = new CultureInfo(SpanishCultureName);
 
         private readonly InMemoryEmailService _emailService = new InMemoryEmailService();
         private readonly Player _player = new Player { Email = Email, DisplayName = DisplayName };
@@ -28,7 +28,7 @@ namespace YachtDice.Server.Tests.Email
             var notifier = new AccountLockNotifier(_emailService);
             var notificationExpected = new { IsSent = true, Recipients = new List<string> { Email } };
 
-            bool isSent = notifier.Send(_player, SpanishCulture);
+            bool isSent = notifier.Send(_player, _spanishCulture);
 
             Assert.Equivalent(notificationExpected, new { IsSent = isSent, _emailService.Recipients });
         }
@@ -38,7 +38,7 @@ namespace YachtDice.Server.Tests.Email
         {
             var notifier = new AccountLockNotifier(new InMemoryFailingEmailService());
 
-            bool isSent = notifier.Send(_player, SpanishCulture);
+            bool isSent = notifier.Send(_player, _spanishCulture);
 
             Assert.False(isSent);
         }
@@ -48,7 +48,7 @@ namespace YachtDice.Server.Tests.Email
         {
             var notifier = new AccountLockNotifier(_emailService);
 
-            Assert.Throws<ArgumentNullException>(() => notifier.Send(null, SpanishCulture));
+            Assert.Throws<ArgumentNullException>(() => notifier.Send(null, _spanishCulture));
         }
 
         [Fact]

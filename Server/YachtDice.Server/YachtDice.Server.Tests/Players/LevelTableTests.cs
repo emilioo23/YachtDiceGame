@@ -25,7 +25,7 @@ namespace YachtDice.Server.Tests.Players
         private const int NegativeTotal = -1;
         private const int WinnerExperience = 280;
         private const int LoserExperience = 210;
-        private static readonly int[] Thresholds = { NoExperience, SecondLevelExperience, ThirdLevelExperience };
+        private static readonly int[] _thresholds = { NoExperience, SecondLevelExperience, ThirdLevelExperience };
 
         [Theory]
         [InlineData(NoExperience, FirstLevel)]
@@ -34,7 +34,7 @@ namespace YachtDice.Server.Tests.Players
         [InlineData(ThirdLevelExperience, ThirdLevel)]
         public void GetLevel_Experience_ReturnsTheHighestLevelReached(int experience, int levelExpected)
         {
-            var levelTable = new LevelTable(Thresholds);
+            var levelTable = new LevelTable(_thresholds);
 
             int level = levelTable.GetLevel(experience);
 
@@ -44,7 +44,7 @@ namespace YachtDice.Server.Tests.Players
         [Fact]
         public void GetLevel_MoreExperienceThanTheLastLevel_ReturnsTheLastLevel()
         {
-            var levelTable = new LevelTable(Thresholds);
+            var levelTable = new LevelTable(_thresholds);
 
             int level = levelTable.GetLevel(FarAboveLastLevelExperience);
 
@@ -54,7 +54,7 @@ namespace YachtDice.Server.Tests.Players
         [Fact]
         public void GetLevel_NegativeExperience_ThrowsArgumentOutOfRangeException()
         {
-            var levelTable = new LevelTable(Thresholds);
+            var levelTable = new LevelTable(_thresholds);
 
             Assert.Throws<ArgumentOutOfRangeException>(() => levelTable.GetLevel(NegativeExperience));
         }
@@ -65,7 +65,7 @@ namespace YachtDice.Server.Tests.Players
         [InlineData(AboveLastLevel, ThirdLevelExperience)]
         public void GetLevelStart_Level_ReturnsTheExperienceThatTheLevelNeeds(int level, int experienceExpected)
         {
-            var levelTable = new LevelTable(Thresholds);
+            var levelTable = new LevelTable(_thresholds);
 
             int levelStart = levelTable.GetLevelStart(level);
 
@@ -78,7 +78,7 @@ namespace YachtDice.Server.Tests.Players
         [InlineData(ThirdLevel, ThirdLevelExperience)]
         public void GetNextLevelStart_Level_ReturnsTheExperienceOfTheNextLevel(int level, int experienceExpected)
         {
-            var levelTable = new LevelTable(Thresholds);
+            var levelTable = new LevelTable(_thresholds);
 
             int nextLevelStart = levelTable.GetNextLevelStart(level);
 
@@ -88,7 +88,7 @@ namespace YachtDice.Server.Tests.Players
         [Fact]
         public void GetLevelStart_NoLevel_ThrowsArgumentOutOfRangeException()
         {
-            var levelTable = new LevelTable(Thresholds);
+            var levelTable = new LevelTable(_thresholds);
 
             Assert.Throws<ArgumentOutOfRangeException>(() => levelTable.GetLevelStart(NoLevel));
         }

@@ -13,7 +13,7 @@ namespace YachtDice.Server.Tests.Passkeys
         private const string UnknownName = "nobody";
         private const string OtherRelyingParty = "other.example";
         private const string GarbageText = "AAAA";
-        private static readonly byte[] OtherChallenge = { 1, 2, 3 };
+        private static readonly byte[] _otherChallenge = { 1, 2, 3 };
 
         private readonly PasskeyTestContext _context = new PasskeyTestContext();
 
@@ -195,7 +195,7 @@ namespace YachtDice.Server.Tests.Passkeys
             using (FakeAuthenticator authenticator = new FakeAuthenticator())
             {
                 PasskeyRegistrationStatus registrationStatusExpected = PasskeyRegistrationStatus.InvalidResponse;
-                var options = new AuthenticatorOptions { Challenge = PasskeyRules.Encode(OtherChallenge) };
+                var options = new AuthenticatorOptions { Challenge = PasskeyRules.Encode(_otherChallenge) };
 
                 PasskeyRegistrationStatus registrationStatusResult = _context.Register(authenticator, options);
 

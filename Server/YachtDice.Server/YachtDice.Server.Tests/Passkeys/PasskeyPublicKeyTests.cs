@@ -13,8 +13,8 @@ namespace YachtDice.Server.Tests.Passkeys
         private const string SignedText = "text that the authenticator signs";
         private const string OtherText = "other text";
         private const int RsaKeySize = 2048;
-        private static readonly byte[] UnsupportedAlgorithmKey = { 0xA2, 0x01, 0x02, 0x03, 0x27 };
-        private static readonly byte[] NotCbor = { 0xFF, 0xFF };
+        private static readonly byte[] _unsupportedAlgorithmKey = { 0xA2, 0x01, 0x02, 0x03, 0x27 };
+        private static readonly byte[] _notCbor = { 0xFF, 0xFF };
 
         [Fact]
         public void Verify_SignatureOfTheMatchingPrivateKey_ReturnsTrue()
@@ -78,7 +78,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void TryParse_UnsupportedAlgorithm_ReturnsFalse()
         {
-            bool isParsed = PasskeyPublicKey.TryParse(UnsupportedAlgorithmKey, out PasskeyPublicKey key);
+            bool isParsed = PasskeyPublicKey.TryParse(_unsupportedAlgorithmKey, out PasskeyPublicKey key);
 
             Assert.False(isParsed);
         }
@@ -86,7 +86,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void TryParse_BytesThatAreNotCbor_ReturnsFalse()
         {
-            bool isParsed = PasskeyPublicKey.TryParse(NotCbor, out PasskeyPublicKey key);
+            bool isParsed = PasskeyPublicKey.TryParse(_notCbor, out PasskeyPublicKey key);
 
             Assert.False(isParsed);
         }

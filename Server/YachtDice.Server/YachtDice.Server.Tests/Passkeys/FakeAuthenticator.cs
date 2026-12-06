@@ -29,7 +29,7 @@ namespace YachtDice.Server.Tests.Passkeys
 
         private static readonly byte[] CoseKeyStart =
             { 0xA5, 0x01, 0x02, 0x03, 0x26, 0x20, 0x01, 0x21, 0x58, 0x20 };
-        private static readonly byte[] CoseKeySecondCoordinate = { 0x22, 0x58, 0x20 };
+        private static readonly byte[] _coseKeySecondCoordinate = { 0x22, 0x58, 0x20 };
         private static readonly byte[] AttestationObjectStart =
         {
             0xA3,
@@ -107,7 +107,7 @@ namespace YachtDice.Server.Tests.Passkeys
 
             key.Write(CoseKeyStart, 0, CoseKeyStart.Length);
             key.Write(parameters.Q.X, 0, parameters.Q.X.Length);
-            key.Write(CoseKeySecondCoordinate, 0, CoseKeySecondCoordinate.Length);
+            key.Write(_coseKeySecondCoordinate, 0, _coseKeySecondCoordinate.Length);
             key.Write(parameters.Q.Y, 0, parameters.Q.Y.Length);
 
             return key.ToArray();

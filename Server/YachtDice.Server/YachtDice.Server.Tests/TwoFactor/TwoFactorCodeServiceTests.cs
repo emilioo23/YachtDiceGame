@@ -30,7 +30,7 @@ namespace YachtDice.Server.Tests.TwoFactor
         private const int NoBackupCodes = 0;
         private const int AttemptsBeforeTheLock = SecureCodes.MaxFailedAttempts - 1;
 
-        private static readonly CultureInfo SpanishCulture = new CultureInfo(SpanishCultureName);
+        private static readonly CultureInfo _spanishCulture = new CultureInfo(SpanishCultureName);
 
         private readonly InMemoryBackupCodeRepository _backupCodes = new InMemoryBackupCodeRepository();
         private readonly InMemoryEmailService _emailService = new InMemoryEmailService();
@@ -351,7 +351,7 @@ namespace YachtDice.Server.Tests.TwoFactor
         [Fact]
         public void SendCode_NullPlayer_ThrowsArgumentNullException()
         {
-            Assert.Throws<ArgumentNullException>(() => _service.SendCode(null, ChallengeId, SpanishCulture));
+            Assert.Throws<ArgumentNullException>(() => _service.SendCode(null, ChallengeId, _spanishCulture));
         }
 
         [Fact]
@@ -359,7 +359,7 @@ namespace YachtDice.Server.Tests.TwoFactor
         {
             var player = new Player { Email = Email, DisplayName = DisplayName };
 
-            _service.SendCode(player, ChallengeId, SpanishCulture);
+            _service.SendCode(player, ChallengeId, _spanishCulture);
 
             Assert.Equal(Email, _emailService.LastMessage.ToAddress);
         }
@@ -370,7 +370,7 @@ namespace YachtDice.Server.Tests.TwoFactor
             var service = new TwoFactorCodeService(_backupCodes, new InMemoryFailingEmailService());
             var player = new Player { Email = Email, DisplayName = DisplayName };
 
-            bool isSent = service.SendCode(player, ChallengeId, SpanishCulture);
+            bool isSent = service.SendCode(player, ChallengeId, _spanishCulture);
 
             Assert.False(isSent);
         }

@@ -17,7 +17,7 @@ namespace YachtDice.Server.Tests.Authentication
         private const int TenMinutes = 10;
         private const int TwentyFiveHours = 25;
 
-        private static readonly DateTime Start = DateTime.UtcNow;
+        private static readonly DateTime _start = DateTime.UtcNow;
 
         private readonly InMemoryPlayerRepository _players = new InMemoryPlayerRepository();
         private readonly LoginAttemptTracker _tracker;
@@ -33,9 +33,9 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void RegisterFailure_TwoWrongPasswords_DoesNotLock()
         {
-            _tracker.RegisterFailure(PlayerId, Start);
+            _tracker.RegisterFailure(PlayerId, _start);
 
-            LoginLock newLock = _tracker.RegisterFailure(PlayerId, Start);
+            LoginLock newLock = _tracker.RegisterFailure(PlayerId, _start);
 
             Assert.Equal(LoginLock.None, newLock);
         }
@@ -43,9 +43,9 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void RegisterFailure_ThirdWrongPasswordInARow_LocksTemporarily()
         {
-            FailTimes(PlayerId, LoginAttemptTracker.FailuresForTemporaryLock - 1, Start);
+            FailTimes(PlayerId, LoginAttemptTracker.FailuresForTemporaryLock - 1, _start);
 
-            LoginLock newLock = _tracker.RegisterFailure(PlayerId, Start);
+            LoginLock newLock = _tracker.RegisterFailure(PlayerId, _start);
 
             Assert.Equal(LoginLock.Temporary, newLock);
         }
@@ -53,9 +53,9 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void GetLock_FourMinutesAfterATemporaryLock_IsStillLocked()
         {
-            FailTimes(PlayerId, LoginAttemptTracker.FailuresForTemporaryLock, Start);
+            FailTimes(PlayerId, LoginAttemptTracker.FailuresForTemporaryLock, _start);
 
-            LoginLock currentLock = _tracker.GetLock(PlayerId, Start.AddMinutes(FourMinutes));
+            LoginLock currentLock = _tracker.GetLock(PlayerId, _start.AddMinutes(FourMinutes));
 
             Assert.Equal(LoginLock.Temporary, currentLock);
         }
@@ -63,9 +63,9 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void GetLock_SixMinutesAfterATemporaryLock_IsUnlocked()
         {
-            FailTimes(PlayerId, LoginAttemptTracker.FailuresForTemporaryLock, Start);
+            FailTimes(PlayerId, LoginAttemptTracker.FailuresForTemporaryLock, _start);
 
-            LoginLock currentLock = _tracker.GetLock(PlayerId, Start.AddMinutes(SixMinutes));
+            LoginLock currentLock = _tracker.GetLock(PlayerId, _start.AddMinutes(SixMinutes));
 
             Assert.Equal(LoginLock.None, currentLock);
         }
@@ -73,10 +73,10 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void RegisterSuccess_AfterTwoWrongPasswords_StartsTheCountAgain()
         {
-            FailTimes(PlayerId, LoginAttemptTracker.FailuresForTemporaryLock - 1, Start);
+            FailTimes(PlayerId, LoginAttemptTracker.FailuresForTemporaryLock - 1, _start);
             _tracker.RegisterSuccess(PlayerId);
 
-            LoginLock newLock = _tracker.RegisterFailure(PlayerId, Start);
+            LoginLock newLock = _tracker.RegisterFailure(PlayerId, _start);
 
             Assert.Equal(LoginLock.None, newLock);
         }
@@ -84,7 +84,7 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void RegisterFailure_TenthWrongPasswordOfTheDay_LocksForTheDay()
         {
-            DateTime moment = Start;
+            DateTime moment = _start;
 
             for (int failureIndex = 1; failureIndex < LoginAttemptTracker.FailuresForDailyLock; failureIndex++)
             {
@@ -101,9 +101,9 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void GetLock_TwentyFiveHoursAfterADailyLock_IsUnlocked()
         {
-            FailTimes(PlayerId, LoginAttemptTracker.FailuresForDailyLock, Start);
+            FailTimes(PlayerId, LoginAttemptTracker.FailuresForDailyLock, _start);
 
-            LoginLock currentLock = _tracker.GetLock(PlayerId, Start.AddHours(TwentyFiveHours));
+            LoginLock currentLock = _tracker.GetLock(PlayerId, _start.AddHours(TwentyFiveHours));
 
             Assert.Equal(LoginLock.None, currentLock);
         }
@@ -111,9 +111,9 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void GetLock_AnotherAccount_IsNotLocked()
         {
-            FailTimes(PlayerId, LoginAttemptTracker.FailuresForTemporaryLock, Start);
+            FailTimes(PlayerId, LoginAttemptTracker.FailuresForTemporaryLock, _start);
 
-            LoginLock currentLock = _tracker.GetLock(OtherPlayerId, Start);
+            LoginLock currentLock = _tracker.GetLock(OtherPlayerId, _start);
 
             Assert.Equal(LoginLock.None, currentLock);
         }
@@ -121,10 +121,10 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void GetLock_LockSavedBeforeTheServerRestarted_KeepsTheAccountLocked()
         {
-            FailTimes(PlayerId, LoginAttemptTracker.FailuresForTemporaryLock, Start);
+            FailTimes(PlayerId, LoginAttemptTracker.FailuresForTemporaryLock, _start);
             var restartedTracker = new LoginAttemptTracker(_players);
 
-            LoginLock lockResult = restartedTracker.GetLock(PlayerId, Start.AddMinutes(FourMinutes));
+            LoginLock lockResult = restartedTracker.GetLock(PlayerId, _start.AddMinutes(FourMinutes));
 
             Assert.Equal(LoginLock.Temporary, lockResult);
         }
@@ -132,9 +132,9 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void GetLock_SavedLockAlreadyEnded_ReturnsNone()
         {
-            _players.SaveLock(PlayerId, LoginLock.Daily.ToString(), Start);
+            _players.SaveLock(PlayerId, LoginLock.Daily.ToString(), _start);
 
-            LoginLock lockResult = _tracker.GetLock(PlayerId, Start.AddMinutes(TenMinutes));
+            LoginLock lockResult = _tracker.GetLock(PlayerId, _start.AddMinutes(TenMinutes));
 
             Assert.Equal(LoginLock.None, lockResult);
         }
@@ -172,10 +172,10 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void RegisterFailure_WrongPasswordDuringATemporaryLock_KeepsTheAccountLocked()
         {
-            FailTimes(PlayerId, LoginAttemptTracker.FailuresForTemporaryLock, Start);
-            _tracker.RegisterFailure(PlayerId, Start.AddMinutes(FourMinutes));
+            FailTimes(PlayerId, LoginAttemptTracker.FailuresForTemporaryLock, _start);
+            _tracker.RegisterFailure(PlayerId, _start.AddMinutes(FourMinutes));
 
-            LoginLock currentLock = _tracker.GetLock(PlayerId, Start.AddMinutes(FourMinutes));
+            LoginLock currentLock = _tracker.GetLock(PlayerId, _start.AddMinutes(FourMinutes));
 
             Assert.Equal(LoginLock.Temporary, currentLock);
         }
@@ -185,7 +185,7 @@ namespace YachtDice.Server.Tests.Authentication
         {
             _tracker.RegisterSuccess(PlayerId);
 
-            LoginLock currentLock = _tracker.GetLock(PlayerId, Start);
+            LoginLock currentLock = _tracker.GetLock(PlayerId, _start);
 
             Assert.Equal(LoginLock.None, currentLock);
         }

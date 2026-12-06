@@ -50,7 +50,7 @@ namespace YachtDice.Server.Tests.Players
         private const int FourthLevelExperience = 300;
         private const string RankedPlayerNameFormat = "jugador_{0}";
 
-        private static readonly DateTime EndDate = DateTime.UtcNow;
+        private static readonly DateTime _endDate = DateTime.UtcNow;
 
         private readonly InMemoryPlayerRepository _players = new InMemoryPlayerRepository();
         private readonly InMemoryGameHistoryRepository _history = new InMemoryGameHistoryRepository();
@@ -159,7 +159,7 @@ namespace YachtDice.Server.Tests.Players
         [Fact]
         public void GetRecentGames_WonGame_ReturnsTheGameAsAWin()
         {
-            AddGame(FirstGameId, EndDate, true);
+            AddGame(FirstGameId, _endDate, true);
 
             List<PlayedGameSummary> games = _service.GetRecentGames(PlayerName);
 
@@ -169,7 +169,7 @@ namespace YachtDice.Server.Tests.Players
         [Fact]
         public void GetRecentGames_LostGame_ReturnsTheGameAsALoss()
         {
-            AddGame(FirstGameId, EndDate, false);
+            AddGame(FirstGameId, _endDate, false);
 
             List<PlayedGameSummary> games = _service.GetRecentGames(PlayerName);
 
@@ -179,7 +179,7 @@ namespace YachtDice.Server.Tests.Players
         [Fact]
         public void GetRecentGames_AnnulledGame_ReturnsTheGameAsAnnulled()
         {
-            AddAnnulledGame(FirstGameId, EndDate);
+            AddAnnulledGame(FirstGameId, _endDate);
 
             List<PlayedGameSummary> games = _service.GetRecentGames(PlayerName);
 
@@ -189,7 +189,7 @@ namespace YachtDice.Server.Tests.Players
         [Fact]
         public void GetRecentGames_FinishedGame_DoesNotReturnTheGameAsAnnulled()
         {
-            AddGame(FirstGameId, EndDate, true);
+            AddGame(FirstGameId, _endDate, true);
 
             List<PlayedGameSummary> games = _service.GetRecentGames(PlayerName);
 
@@ -199,7 +199,7 @@ namespace YachtDice.Server.Tests.Players
         [Fact]
         public void GetRecentGames_PlayedGame_ReturnsTheScoreOfThePlayer()
         {
-            AddGame(FirstGameId, EndDate, true);
+            AddGame(FirstGameId, _endDate, true);
 
             List<PlayedGameSummary> games = _service.GetRecentGames(PlayerName);
 
@@ -209,7 +209,7 @@ namespace YachtDice.Server.Tests.Players
         [Fact]
         public void GetRecentGames_TwoOpponents_ReturnsTheHighestOpponentScore()
         {
-            AddGame(FirstGameId, EndDate, false);
+            AddGame(FirstGameId, _endDate, false);
 
             List<PlayedGameSummary> games = _service.GetRecentGames(PlayerName);
 
@@ -219,7 +219,7 @@ namespace YachtDice.Server.Tests.Players
         [Fact]
         public void GetRecentGames_TwoOpponents_ReturnsTheirNamesSeparatedByCommas()
         {
-            AddGame(FirstGameId, EndDate, false);
+            AddGame(FirstGameId, _endDate, false);
 
             List<PlayedGameSummary> games = _service.GetRecentGames(PlayerName);
 
@@ -229,12 +229,12 @@ namespace YachtDice.Server.Tests.Players
         [Fact]
         public void GetRecentGames_TwoGames_ReturnsTheNewestFirst()
         {
-            AddGame(FirstGameId, EndDate.AddDays(ThreeDaysAgo), false);
-            AddGame(SecondGameId, EndDate.AddDays(OneDayAgo), true);
+            AddGame(FirstGameId, _endDate.AddDays(ThreeDaysAgo), false);
+            AddGame(SecondGameId, _endDate.AddDays(OneDayAgo), true);
 
             List<PlayedGameSummary> games = _service.GetRecentGames(PlayerName);
 
-            Assert.Equal(EndDate.AddDays(OneDayAgo), games[0].PlayedAt);
+            Assert.Equal(_endDate.AddDays(OneDayAgo), games[0].PlayedAt);
         }
 
         [Fact]

@@ -15,7 +15,7 @@ namespace YachtDice.Server.Tests.Passkeys
         private const long OlderCounter = 4;
         private const int OneDay = 1;
         private const string OtherOrigin = "https://other.example";
-        private static readonly byte[] OtherPlayerHandle = { 0, 0, 0, 2 };
+        private static readonly byte[] _otherPlayerHandle = { 0, 0, 0, 2 };
 
         private readonly PasskeyTestContext _context = new PasskeyTestContext();
         private readonly FakeAuthenticator _authenticator = new FakeAuthenticator();
@@ -89,7 +89,7 @@ namespace YachtDice.Server.Tests.Passkeys
             var options = new AuthenticatorOptions
             {
                 SignCount = NewerCounter,
-                UserHandle = PasskeyRules.Encode(OtherPlayerHandle)
+                UserHandle = PasskeyRules.Encode(_otherPlayerHandle)
             };
 
             LoginResult loginResult = Login(options);
