@@ -26,6 +26,7 @@ namespace YachtDice.Server.Logic.Logging
         private const int DatabaseNotOpenedNumber = 4060;
         private const int HostNotFoundNumber = 11001;
         private const int LoginFailedNumber = 18456;
+        private const int LoginDisabledNumber = 18470;
 
         private static readonly Dictionary<int, string> _causes = new Dictionary<int, string>
         {
@@ -41,7 +42,8 @@ namespace YachtDice.Server.Logic.Logging
             { ConnectionRefusedNumber, LogMessages.SqlServerUnreachableText },
             { DatabaseNotOpenedNumber, LogMessages.SqlDatabaseNotOpenedText },
             { HostNotFoundNumber, LogMessages.SqlServerUnreachableText },
-            { LoginFailedNumber, LogMessages.SqlLoginFailedText }
+            { LoginFailedNumber, LogMessages.SqlLoginFailedText },
+            { LoginDisabledNumber, LogMessages.SqlLoginDisabledText }
         };
 
         /// <summary>

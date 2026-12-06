@@ -1326,6 +1326,11 @@
         public const string SqlErrorFormat = " Database: {0}. SQL error {1}.";
 
         /// <summary>
+        /// Log text: the login of the game is disabled in SQL Server.
+        /// </summary>
+        public const string SqlLoginDisabledText = "the login of the game is disabled in SQL Server";
+
+        /// <summary>
         /// Log text: SQL Server rejected the user or the password of the login.
         /// </summary>
         public const string SqlLoginFailedText = "SQL Server rejected the user or the password of the login";

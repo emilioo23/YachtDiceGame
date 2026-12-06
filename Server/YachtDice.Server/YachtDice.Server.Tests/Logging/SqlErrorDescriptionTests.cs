@@ -6,7 +6,7 @@ namespace YachtDice.Server.Tests.Logging
 {
     /// <summary>
     /// The log tells apart a database that cannot be opened, a missing table or column, a rule that rejects the
-    /// data, a login without permissions and a SQL Server that cannot be reached.
+    /// data, a login without permissions or disabled and a SQL Server that cannot be reached.
     /// </summary>
     public class SqlErrorDescriptionTests
     {
@@ -19,6 +19,7 @@ namespace YachtDice.Server.Tests.Logging
         private const int ConnectionWaitTimeoutNumber = 258;
         private const int HostNotFoundNumber = 11001;
         private const int ConnectionRefusedNumber = 1225;
+        private const int LoginDisabledNumber = 18470;
         private const int UnclassifiedNumber = 1205;
         private const string DatabaseNotOpenedExpected =
             " Database: the login cannot open the database; it does not exist or the login has no user in it."
@@ -40,6 +41,8 @@ namespace YachtDice.Server.Tests.Logging
             " Database: SQL Server cannot be reached; it is stopped or the network is down. SQL error 11001.";
         private const string ConnectionRefusedExpected =
             " Database: SQL Server cannot be reached; it is stopped or the network is down. SQL error 1225.";
+        private const string LoginDisabledExpected =
+            " Database: the login of the game is disabled in SQL Server. SQL error 18470.";
         private const string UnclassifiedExpected =
             " Database: SQL Server returned an error that is not classified. SQL error 1205.";
 
@@ -53,6 +56,7 @@ namespace YachtDice.Server.Tests.Logging
         [InlineData(ConnectionWaitTimeoutNumber, ConnectionWaitTimeoutExpected)]
         [InlineData(HostNotFoundNumber, HostNotFoundExpected)]
         [InlineData(ConnectionRefusedNumber, ConnectionRefusedExpected)]
+        [InlineData(LoginDisabledNumber, LoginDisabledExpected)]
         [InlineData(UnclassifiedNumber, UnclassifiedExpected)]
         public void Describe_SqlErrorNumber_WritesTheCauseAndTheNumber(int number, string expected)
         {
