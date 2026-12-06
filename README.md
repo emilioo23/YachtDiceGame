@@ -4,21 +4,21 @@ Yacht Dice Multiplayer es un videojuego de dados basado en las reglas originales
 
 ## Características del Sistema
 
-- **Modos de Partida**: Partidas locales y en red de 2 a 4 jugadores, con dos variantes de tiempo por turno: Ritmo Normal (60 segundos) y Ritmo Rápido (30 segundos).
+- **Modos de Partida**: Partidas locales y en red de 2 a 4 jugadores, con dos variantes de tiempo por turno: Ritmo Normal (60 segundos) y Ritmo Rápido (30 segundos). También se puede jugar contra la computadora, con tres dificultades (fácil, normal y difícil). Si un jugador pierde la conexión tiene 60 segundos para volver; si no vuelve, la partida se anula: no tiene ganador, no da experiencia y no cuenta en el ranking.
 
-- **Autenticación y Seguridad**: Registro de usuarios, inicio de sesión, doble factor de autenticación (2FA) por correo electrónico, acceso como invitado y soporte para Passkeys mediante FIDO2/WebAuthn vinculadas al dispositivo.
+- **Autenticación y Seguridad**: Registro de usuarios con verificación del correo en el momento del registro (el código llega al correo y se confirma en una ventana), inicio de sesión, doble factor de autenticación (2FA) por correo electrónico, acceso como invitado y soporte para Passkeys mediante FIDO2/WebAuthn vinculadas al dispositivo.
 
 - **Motor de Juego**: Hasta 3 lanzamientos por turno para 5 dados y validación de las 12 categorías de puntuación oficiales, con cálculo del Bonus Superior (+35 puntos si la sección superior suma ≥63) y el Yacht Bonus (+100 puntos acumulables, con aplicación de la Regla Joker).
 
-- **Multijugador y Social**: Salas de espera (lobby) públicas o privadas con código de acceso, sistema de amistades y chat colaborativo con filtro automático de palabras ofensivas.
+- **Multijugador y Social**: Salas de espera (lobby) públicas o privadas con código de acceso, sistema de amistades con solicitudes y bloqueos, invitaciones a una sala y chat colaborativo con filtro automático de palabras ofensivas. Si la misma cuenta inicia sesión en otra computadora, la sesión anterior se cierra y se avisa.
 
 - **Moderación**: Reporte de jugadores y expulsión de la sala por parte del anfitrión, ya sea manual o mediante confirmación tras 3 infracciones de chat acumuladas (el sistema notifica al anfitrión, pero la expulsión siempre requiere su confirmación).
 
-- **Progresión**: Marcador Top Global según los puntos históricos acumulados y sistema de experiencia (XP) que otorga niveles progresivos a los jugadores registrados según su desempeño. Al terminar una partida, el ganador recibe 100 XP y los demás jugadores 30 XP, más 1 XP por cada punto obtenido; quien abandona no recibe XP y los invitados no tienen progresión. La XP que pide cada nivel (20 niveles) está en la clave `LevelExperience` del `App.config` del servidor.
+- **Progresión**: Marcador Top Global según los puntos históricos acumulados y sistema de experiencia (XP) que otorga niveles progresivos a los jugadores registrados según su desempeño. Al terminar una partida, el ganador recibe 100 XP y los demás jugadores 30 XP, más 1 XP por cada punto obtenido; quien abandona no recibe XP y los invitados no tienen progresión. La XP que pide cada nivel (20 niveles) está en la clave `LevelExperience` del `App.config` del servidor. Hay 26 logros que se desbloquean con las estadísticas del jugador, y el historial guarda las últimas 20 partidas.
 
-- **Internacionalización**: Interfaz con soporte en tiempo real para Español (es-MX) e Inglés (en-US), mediante enlace de datos estático hacia diccionarios de recursos `.resx`.
+- **Internacionalización**: Interfaz con soporte en tiempo real para Español (es-MX), Inglés (en-US), Portugués (pt-BR) y Chino (zh-CN), mediante enlace de datos estático hacia diccionarios de recursos `.resx`.
 
-- **Personalización**: Temas visuales claro y oscuro, y modificación del perfil del jugador (nombre para mostrar, avatar de un catálogo y color de fondo).
+- **Personalización**: Temas visuales claro y oscuro, y modificación del perfil del jugador (nombre de usuario, avatar de un catálogo, título, bandera de país y color de fondo) y eliminación de la cuenta.
 
 ## Estándares de Código
 
