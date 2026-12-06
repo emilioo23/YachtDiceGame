@@ -10,7 +10,7 @@ namespace YachtDice.Utils
     {
         private const string ImagesFolder = "Resources/Avatars";
 
-        private static readonly ImageCatalog Catalog = new ImageCatalog(ImagesFolder);
+        private static readonly ImageCatalog _catalog = new ImageCatalog(ImagesFolder);
 
         /// <summary>
         /// Gets the image of an avatar.
@@ -19,7 +19,7 @@ namespace YachtDice.Utils
         /// <returns>The image; the default avatar if there is no image for the identifier.</returns>
         public static ImageSource Get(int avatarId)
         {
-            return Catalog.Get(
+            return _catalog.Get(
                 AvatarResourceKey.Create(avatarId),
                 AvatarResourceKey.Create(AvatarResourceKey.DefaultAvatarId));
         }

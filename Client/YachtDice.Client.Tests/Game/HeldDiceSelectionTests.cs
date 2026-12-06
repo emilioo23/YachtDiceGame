@@ -14,8 +14,8 @@ namespace YachtDice.Client.Tests.Game
         private const int FourthDie = 3;
         private const int FifthDie = 4;
 
-        private static readonly bool[] NoHeldDice = { false, false, false, false, false };
-        private static readonly bool[] SecondAndFourthHeld = { false, true, false, true, false };
+        private static readonly bool[] _noHeldDice = { false, false, false, false, false };
+        private static readonly bool[] _secondAndFourthHeld = { false, true, false, true, false };
 
         [Fact]
         public void Toggle_FreeDieWhenHoldingIsAllowed_HoldsTheDie()
@@ -61,7 +61,7 @@ namespace YachtDice.Client.Tests.Game
 
             selection.Clear();
 
-            Assert.Equal(NoHeldDice, selection.ToArray());
+            Assert.Equal(_noHeldDice, selection.ToArray());
         }
 
         [Fact]
@@ -73,7 +73,7 @@ namespace YachtDice.Client.Tests.Game
 
             bool[] held = selection.ToArray();
 
-            Assert.Equal(SecondAndFourthHeld, held);
+            Assert.Equal(_secondAndFourthHeld, held);
         }
 
         [Fact]

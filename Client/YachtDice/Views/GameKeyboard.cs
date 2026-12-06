@@ -15,7 +15,7 @@ namespace YachtDice.Views
         private const int FourthDie = 3;
         private const int FifthDie = 4;
 
-        private static readonly Dictionary<Key, int> DieIndexes = new Dictionary<Key, int>
+        private static readonly Dictionary<Key, int> _dieIndexes = new Dictionary<Key, int>
         {
             { Key.D1, FirstDie },
             { Key.D2, SecondDie },
@@ -37,7 +37,7 @@ namespace YachtDice.Views
         /// <returns>True if the key holds or releases a die.</returns>
         public static bool TryGetDieIndex(Key key, out int dieIndex)
         {
-            return DieIndexes.TryGetValue(key, out dieIndex);
+            return _dieIndexes.TryGetValue(key, out dieIndex);
         }
     }
 }

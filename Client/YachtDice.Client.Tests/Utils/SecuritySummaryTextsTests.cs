@@ -15,7 +15,7 @@ namespace YachtDice.Client.Tests.Utils
         private const string ReportedLockReason = "Reported";
         private const string DailyLockReason = "Daily";
 
-        private static readonly DateTime SampleDate = new DateTime(2026, 11, 16, 18, 30, 0, DateTimeKind.Utc);
+        private static readonly DateTime _sampleDate = new DateTime(2026, 11, 16, 18, 30, 0, DateTimeKind.Utc);
 
         [Fact]
         public void DescribePasswordChange_NeverChanged_SaysItNeverChanged()
@@ -28,9 +28,9 @@ namespace YachtDice.Client.Tests.Utils
         [Fact]
         public void DescribePasswordChange_Changed_ShowsTheDate()
         {
-            var summary = new SecuritySummary { HasPasswordChange = true, LastPasswordChange = SampleDate };
+            var summary = new SecuritySummary { HasPasswordChange = true, LastPasswordChange = _sampleDate };
             string textExpected =
-                string.Format(Strings.Settings_Security_PasswordChangedFormat, FormatDate(SampleDate));
+                string.Format(Strings.Settings_Security_PasswordChangedFormat, FormatDate(_sampleDate));
 
             string text = SecuritySummaryTexts.DescribePasswordChange(summary);
 
@@ -51,11 +51,11 @@ namespace YachtDice.Client.Tests.Utils
             var summary = new SecuritySummary
             {
                 HasRecentLock = true,
-                LockedUntil = SampleDate,
+                LockedUntil = _sampleDate,
                 LockReason = ReportedLockReason
             };
             string textExpected =
-                string.Format(Strings.Settings_Security_LockByReportsFormat, FormatDate(SampleDate));
+                string.Format(Strings.Settings_Security_LockByReportsFormat, FormatDate(_sampleDate));
 
             string text = SecuritySummaryTexts.DescribeLock(summary);
 
@@ -68,11 +68,11 @@ namespace YachtDice.Client.Tests.Utils
             var summary = new SecuritySummary
             {
                 HasRecentLock = true,
-                LockedUntil = SampleDate,
+                LockedUntil = _sampleDate,
                 LockReason = DailyLockReason
             };
             string textExpected =
-                string.Format(Strings.Settings_Security_LockByAttemptsFormat, FormatDate(SampleDate));
+                string.Format(Strings.Settings_Security_LockByAttemptsFormat, FormatDate(_sampleDate));
 
             string text = SecuritySummaryTexts.DescribeLock(summary);
 

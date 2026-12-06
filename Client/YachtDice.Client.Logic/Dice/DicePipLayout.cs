@@ -20,7 +20,7 @@ namespace YachtDice.Client.Logic.Dice
         private const int Middle = 1;
         private const int High = 2;
 
-        private static readonly Dictionary<int, PipCell[]> Layouts = new Dictionary<int, PipCell[]>
+        private static readonly Dictionary<int, PipCell[]> _layouts = new Dictionary<int, PipCell[]>
         {
             { NoValue, new PipCell[] { } },
             { FaceOne, new[] { new PipCell(Middle, Middle) } },
@@ -65,7 +65,7 @@ namespace YachtDice.Client.Logic.Dice
         {
             PipCell[] cells;
 
-            if (!Layouts.TryGetValue(value, out cells))
+            if (!_layouts.TryGetValue(value, out cells))
             {
                 throw new ArgumentOutOfRangeException(nameof(value), LogMessages.InvalidValueMessage);
             }

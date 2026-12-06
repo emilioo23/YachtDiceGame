@@ -12,15 +12,15 @@ namespace YachtDice.Client.Tests.Passkeys
         private const string NotBase64 = "***";
         private const string SpecialText = "-_--";
         private const string PaddedText = "AQ";
-        private static readonly byte[] SpecialBytes = { 0xFB, 0xFF, 0xBE };
-        private static readonly byte[] OneByte = { 0x01 };
+        private static readonly byte[] _specialBytes = { 0xFB, 0xFF, 0xBE };
+        private static readonly byte[] _oneByte = { 0x01 };
 
         [Fact]
         public void Encode_BytesThatUseSpecialCharacters_UsesTheUrlAlphabet()
         {
             string textExpected = SpecialText;
 
-            string textResult = Base64Url.Encode(SpecialBytes);
+            string textResult = Base64Url.Encode(_specialBytes);
 
             Assert.Equal(textExpected, textResult);
         }
@@ -30,7 +30,7 @@ namespace YachtDice.Client.Tests.Passkeys
         {
             string textExpected = PaddedText;
 
-            string textResult = Base64Url.Encode(OneByte);
+            string textResult = Base64Url.Encode(_oneByte);
 
             Assert.Equal(textExpected, textResult);
         }
@@ -44,7 +44,7 @@ namespace YachtDice.Client.Tests.Passkeys
         [Fact]
         public void TryDecode_TextWithoutPadding_ReturnsTheBytes()
         {
-            byte[] dataExpected = OneByte;
+            byte[] dataExpected = _oneByte;
 
             Base64Url.TryDecode(PaddedText, out byte[] dataResult);
 

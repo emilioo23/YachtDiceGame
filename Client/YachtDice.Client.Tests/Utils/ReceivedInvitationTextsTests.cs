@@ -14,12 +14,12 @@ namespace YachtDice.Client.Tests.Utils
         private const string HourFormat = "t";
         private const string RoomCode = "ABC123";
 
-        private static readonly DateTime SampleDate = new DateTime(2026, 11, 16, 18, 30, 0, DateTimeKind.Utc);
+        private static readonly DateTime _sampleDate = new DateTime(2026, 11, 16, 18, 30, 0, DateTimeKind.Utc);
 
         [Fact]
         public void Describe_OpenRoom_ShowsTheRoomAndTheHour()
         {
-            var invitation = new ReceivedInvitation { RoomCode = RoomCode, SentAt = SampleDate, IsRoomOpen = true };
+            var invitation = new ReceivedInvitation { RoomCode = RoomCode, SentAt = _sampleDate, IsRoomOpen = true };
             string textExpected = string.Format(Strings.Friends_Invitation_OpenFormat, RoomCode, FormatHour());
 
             string text = ReceivedInvitationTexts.Describe(invitation);
@@ -30,7 +30,7 @@ namespace YachtDice.Client.Tests.Utils
         [Fact]
         public void Describe_ClosedRoom_SaysTheRoomIsClosed()
         {
-            var invitation = new ReceivedInvitation { RoomCode = RoomCode, SentAt = SampleDate };
+            var invitation = new ReceivedInvitation { RoomCode = RoomCode, SentAt = _sampleDate };
             string textExpected = string.Format(Strings.Friends_Invitation_ClosedFormat, RoomCode, FormatHour());
 
             string text = ReceivedInvitationTexts.Describe(invitation);
@@ -40,7 +40,7 @@ namespace YachtDice.Client.Tests.Utils
 
         private static string FormatHour()
         {
-            return SampleDate.ToLocalTime().ToString(HourFormat);
+            return _sampleDate.ToLocalTime().ToString(HourFormat);
         }
     }
 }

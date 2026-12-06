@@ -27,7 +27,7 @@ namespace YachtDice
         private const double PressedScale = 0.94;
         private const int PressMilliseconds = 80;
 
-        private static readonly TimeSpan PressDuration = TimeSpan.FromMilliseconds(PressMilliseconds);
+        private static readonly TimeSpan _pressDuration = TimeSpan.FromMilliseconds(PressMilliseconds);
 
         private readonly ElementAnimator _animator = new ElementAnimator();
         private readonly PreferencesStore _preferencesStore = new PreferencesStore();
@@ -165,7 +165,7 @@ namespace YachtDice
         private void HandleButtonClick(object sender, RoutedEventArgs e)
         {
             _clickSounds.Play(SoundEffect.Click);
-            _animator.Pulse((UIElement)sender, PressedScale, PressDuration);
+            _animator.Pulse((UIElement)sender, PressedScale, _pressDuration);
         }
     }
 }

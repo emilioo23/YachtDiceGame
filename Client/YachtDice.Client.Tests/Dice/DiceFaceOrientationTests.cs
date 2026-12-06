@@ -14,7 +14,7 @@ namespace YachtDice.Client.Tests.Dice
         private const int FaceSeven = 7;
         private const int OppositeFacesSum = 7;
 
-        private static readonly DiceVector UpDirection = new DiceVector(0, 1, 0);
+        private static readonly DiceVector _upDirection = new DiceVector(0, 1, 0);
 
         [Theory]
         [InlineData(1)]
@@ -29,7 +29,7 @@ namespace YachtDice.Client.Tests.Dice
 
             DiceVector upResult = rotation.Rotate(DiceFaceOrientation.GetNormal(face)).Round(RoundingDecimals);
 
-            Assert.Equivalent(UpDirection, upResult);
+            Assert.Equivalent(_upDirection, upResult);
         }
 
         [Theory]

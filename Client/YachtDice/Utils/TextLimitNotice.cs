@@ -17,8 +17,8 @@ namespace YachtDice.Utils
         private const int NoLimit = 0;
         private const int NoticeSeconds = 3;
 
-        private static readonly ToolTip Notice = new ToolTip { Placement = PlacementMode.Bottom };
-        private static readonly DispatcherTimer HideTimer = CreateHideTimer();
+        private static readonly ToolTip _notice = new ToolTip { Placement = PlacementMode.Bottom };
+        private static readonly DispatcherTimer _hideTimer = CreateHideTimer();
 
         /// <summary>
         /// Starts watching every text box and password box of the application.
@@ -46,8 +46,8 @@ namespace YachtDice.Utils
 
         private static void HandleHideTimerTick(object sender, EventArgs e)
         {
-            HideTimer.Stop();
-            Notice.IsOpen = false;
+            _hideTimer.Stop();
+            _notice.IsOpen = false;
         }
 
         private static void HandleTextBoxInput(object sender, TextCompositionEventArgs e)
@@ -73,11 +73,11 @@ namespace YachtDice.Utils
 
         private static void Show(UIElement box, int maxLength)
         {
-            Notice.Content = string.Format(Strings.Global_TextLimitFormat, maxLength);
-            Notice.PlacementTarget = box;
-            Notice.IsOpen = true;
-            HideTimer.Stop();
-            HideTimer.Start();
+            _notice.Content = string.Format(Strings.Global_TextLimitFormat, maxLength);
+            _notice.PlacementTarget = box;
+            _notice.IsOpen = true;
+            _hideTimer.Stop();
+            _hideTimer.Start();
         }
     }
 }

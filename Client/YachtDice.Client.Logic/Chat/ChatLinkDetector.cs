@@ -15,7 +15,7 @@ namespace YachtDice.Client.Logic.Chat
 
         private const int RegexTimeoutMilliseconds = 100;
 
-        private static readonly Regex Links = new Regex(
+        private static readonly Regex _links = new Regex(
             LinkPattern,
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled,
             TimeSpan.FromMilliseconds(RegexTimeoutMilliseconds));
@@ -31,7 +31,7 @@ namespace YachtDice.Client.Logic.Chat
 
             if (!string.IsNullOrEmpty(message))
             {
-                hasLink = Links.IsMatch(message);
+                hasLink = _links.IsMatch(message);
             }
 
             return hasLink;

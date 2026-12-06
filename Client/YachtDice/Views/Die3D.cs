@@ -20,15 +20,15 @@ namespace YachtDice.Views
         private const int FirstFace = DiceFaceOrientation.FirstFace;
         private const int FaceCount = DiceFaceOrientation.LastFace - DiceFaceOrientation.FirstFace + 1;
 
-        private static readonly Vector3D UpAxis = new Vector3D(0, 1, 0);
-        private static readonly Vector3D RightAxis = new Vector3D(1, 0, 0);
-        private static readonly Vector3D DepthAxis = new Vector3D(0, 0, 1);
+        private static readonly Vector3D _upAxis = new Vector3D(0, 1, 0);
+        private static readonly Vector3D _rightAxis = new Vector3D(1, 0, 0);
+        private static readonly Vector3D _depthAxis = new Vector3D(0, 0, 1);
 
         private readonly DiceMaterials _materials;
         private readonly GeometryModel3D[] _faces = new GeometryModel3D[FaceCount];
-        private readonly AxisAngleRotation3D _faceUp = new AxisAngleRotation3D(UpAxis, NoTurn);
-        private readonly AxisAngleRotation3D _tumble = new AxisAngleRotation3D(UpAxis, NoTurn);
-        private readonly AxisAngleRotation3D _yaw = new AxisAngleRotation3D(UpAxis, NoTurn);
+        private readonly AxisAngleRotation3D _faceUp = new AxisAngleRotation3D(_upAxis, NoTurn);
+        private readonly AxisAngleRotation3D _tumble = new AxisAngleRotation3D(_upAxis, NoTurn);
+        private readonly AxisAngleRotation3D _yaw = new AxisAngleRotation3D(_upAxis, NoTurn);
         private readonly TranslateTransform3D _bodyPosition = new TranslateTransform3D();
         private readonly TranslateTransform3D _shadowPosition = new TranslateTransform3D();
 
@@ -179,7 +179,7 @@ namespace YachtDice.Views
 
         private static Vector3D FindRight(Vector3D normal)
         {
-            return Math.Abs(normal.X) > Half ? DepthAxis : RightAxis;
+            return Math.Abs(normal.X) > Half ? _depthAxis : _rightAxis;
         }
 
         private static double Blend(double from, double to, double share)

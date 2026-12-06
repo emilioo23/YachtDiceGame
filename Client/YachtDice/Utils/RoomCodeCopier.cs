@@ -13,7 +13,7 @@ namespace YachtDice.Utils
     /// </summary>
     public static class RoomCodeCopier
     {
-        private static readonly AppLogger Logger = new AppLogger(typeof(RoomCodeCopier));
+        private static readonly AppLogger _logger = new AppLogger(typeof(RoomCodeCopier));
 
         /// <summary>
         /// Puts the code in the clipboard and shows a message with the result.
@@ -31,7 +31,7 @@ namespace YachtDice.Utils
             }
             catch (ExternalException ex)
             {
-                Logger.Error(ex, LogMessages.CopyFailedLogMessage);
+                _logger.Error(ex, LogMessages.CopyFailedLogMessage);
                 message = Strings.Dialogs_UnexpectedError;
             }
 

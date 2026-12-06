@@ -16,7 +16,7 @@ namespace YachtDice.Views
         private const double DimmedOpacity = 0.3;
         private const string DiceImagesFolder = "Resources/Dice";
 
-        private static readonly ImageCatalog DiceCatalog = new ImageCatalog(DiceImagesFolder);
+        private static readonly ImageCatalog _diceCatalog = new ImageCatalog(DiceImagesFolder);
 
         /// <summary>
         /// Property that holds the text that describes the dice of the row.
@@ -54,7 +54,7 @@ namespace YachtDice.Views
         {
             var image = new Image
             {
-                Source = DiceCatalog.Get(
+                Source = _diceCatalog.Get(
                     DieResourceKey.Create(die.Value),
                     DieResourceKey.Create(DieResourceKey.DefaultValue)),
                 Width = DieSize,

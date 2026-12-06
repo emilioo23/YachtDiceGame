@@ -11,9 +11,9 @@ namespace YachtDice.Utils
     /// </summary>
     public static class ButtonIcon
     {
-        private const string IconsSource = "pack://application:,,,/Styles/Icons.xaml";
+        private const string IconsSource = "pack://application:,,,/Styles/_icons.xaml";
 
-        private static readonly Lazy<ResourceDictionary> Icons = new Lazy<ResourceDictionary>(
+        private static readonly Lazy<ResourceDictionary> _icons = new Lazy<ResourceDictionary>(
             () => new ResourceDictionary { Source = new Uri(IconsSource, UriKind.Absolute) });
 
         /// <summary>
@@ -79,9 +79,9 @@ namespace YachtDice.Utils
             string key = (string)e.NewValue;
             Geometry geometry;
 
-            if (key != null && Icons.Value.Contains(key))
+            if (key != null && _icons.Value.Contains(key))
             {
-                geometry = (Geometry)Icons.Value[key];
+                geometry = (Geometry)_icons.Value[key];
             }
             else
             {

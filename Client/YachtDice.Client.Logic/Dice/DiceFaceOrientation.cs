@@ -30,29 +30,29 @@ namespace YachtDice.Client.Logic.Dice
         private const double QuarterTurnDegrees = 90;
         private const double HalfTurnDegrees = 180;
 
-        private static readonly DiceVector XAxis = new DiceVector(1, 0, 0);
-        private static readonly DiceVector YAxis = new DiceVector(0, 1, 0);
-        private static readonly DiceVector ZAxis = new DiceVector(0, 0, 1);
+        private static readonly DiceVector _xAxis = new DiceVector(1, 0, 0);
+        private static readonly DiceVector _yAxis = new DiceVector(0, 1, 0);
+        private static readonly DiceVector _zAxis = new DiceVector(0, 0, 1);
 
-        private static readonly Dictionary<int, DiceVector> Normals = new Dictionary<int, DiceVector>
+        private static readonly Dictionary<int, DiceVector> _normals = new Dictionary<int, DiceVector>
         {
-            { FaceOne, YAxis },
-            { FaceTwo, ZAxis },
-            { FaceThree, XAxis },
-            { FaceFour, XAxis.Negate() },
-            { FaceFive, ZAxis.Negate() },
-            { FaceSix, YAxis.Negate() }
+            { FaceOne, _yAxis },
+            { FaceTwo, _zAxis },
+            { FaceThree, _xAxis },
+            { FaceFour, _xAxis.Negate() },
+            { FaceFive, _zAxis.Negate() },
+            { FaceSix, _yAxis.Negate() }
         };
 
         private static readonly Dictionary<int, FaceUpRotation> FaceUpRotations =
             new Dictionary<int, FaceUpRotation>
             {
-                { FaceOne, new FaceUpRotation(YAxis, NoTurnDegrees) },
-                { FaceTwo, new FaceUpRotation(XAxis, -QuarterTurnDegrees) },
-                { FaceThree, new FaceUpRotation(ZAxis, QuarterTurnDegrees) },
-                { FaceFour, new FaceUpRotation(ZAxis, -QuarterTurnDegrees) },
-                { FaceFive, new FaceUpRotation(XAxis, QuarterTurnDegrees) },
-                { FaceSix, new FaceUpRotation(XAxis, HalfTurnDegrees) }
+                { FaceOne, new FaceUpRotation(_yAxis, NoTurnDegrees) },
+                { FaceTwo, new FaceUpRotation(_xAxis, -QuarterTurnDegrees) },
+                { FaceThree, new FaceUpRotation(_zAxis, QuarterTurnDegrees) },
+                { FaceFour, new FaceUpRotation(_zAxis, -QuarterTurnDegrees) },
+                { FaceFive, new FaceUpRotation(_xAxis, QuarterTurnDegrees) },
+                { FaceSix, new FaceUpRotation(_xAxis, HalfTurnDegrees) }
             };
 
         /// <summary>
@@ -66,7 +66,7 @@ namespace YachtDice.Client.Logic.Dice
         {
             DiceVector normal;
 
-            if (!Normals.TryGetValue(face, out normal))
+            if (!_normals.TryGetValue(face, out normal))
             {
                 throw new ArgumentOutOfRangeException(nameof(face), LogMessages.InvalidFaceMessage);
             }
