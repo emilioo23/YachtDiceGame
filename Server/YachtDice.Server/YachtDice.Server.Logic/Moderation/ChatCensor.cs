@@ -23,7 +23,7 @@ namespace YachtDice.Server.Logic.Moderation
             @"(https?://|www\.)\S+"
             + @"|\b[a-z0-9-]+(\.[a-z0-9-]+)*\.(com|net|org|edu|gov|mx|io|gg|xyz|me|ly|tv|co|info|es|us|app|dev|link)\b"
             + @"(/\S*)?";
-        private static readonly Regex Links = new Regex(
+        private static readonly Regex _links = new Regex(
             LinkPattern,
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Compiled,
             TimeSpan.FromMilliseconds(ChatCensor.RegexTimeoutMilliseconds));
@@ -41,7 +41,7 @@ namespace YachtDice.Server.Logic.Moderation
                 throw new ArgumentNullException(nameof(message), LogMessages.ChatCensorNullMessageMessage);
             }
 
-            return Links.Replace(message, match => new string(ChatCensor.CensorCharacter, match.Length));
+            return _links.Replace(message, match => new string(ChatCensor.CensorCharacter, match.Length));
         }
     }
 }

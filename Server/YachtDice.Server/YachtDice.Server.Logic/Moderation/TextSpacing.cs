@@ -13,7 +13,7 @@ namespace YachtDice.Server.Logic.Moderation
         private const string SingleSpace = " ";
         private const int SpacesRegexTimeoutMilliseconds = 100;
 
-        private static readonly Regex Spaces = new Regex(
+        private static readonly Regex _spaces = new Regex(
             SpacesPattern,
             RegexOptions.CultureInvariant | RegexOptions.Compiled,
             TimeSpan.FromMilliseconds(SpacesRegexTimeoutMilliseconds));
@@ -32,7 +32,7 @@ namespace YachtDice.Server.Logic.Moderation
                 throw new ArgumentNullException(nameof(text), LogMessages.TextSpacingNullTextMessage);
             }
 
-            return Spaces.Replace(text.Trim(), SingleSpace);
+            return _spaces.Replace(text.Trim(), SingleSpace);
         }
     }
 }

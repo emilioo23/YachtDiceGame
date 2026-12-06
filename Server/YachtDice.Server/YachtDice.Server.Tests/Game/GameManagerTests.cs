@@ -36,24 +36,24 @@ namespace YachtDice.Server.Tests.Game
         private const int ShorterTurnSeconds = 30;
         private const int NoExperience = 0;
 
-        private static readonly int[] LittleStraightDice = { 1, 2, 3, 4, 5 };
-        private static readonly int[] LittleStraightThenTwoSixes = { 1, 2, 3, 4, 5, 6, 6 };
-        private static readonly int[] FirstThreeKeptWithTwoSixes = { 1, 2, 3, 6, 6 };
-        private static readonly int[] NoDice = { };
-        private static readonly bool[] NoHeldDice = { false, false, false, false, false };
-        private static readonly bool[] FirstThreeHeld = { true, true, true, false, false };
+        private static readonly int[] _littleStraightDice = { 1, 2, 3, 4, 5 };
+        private static readonly int[] _littleStraightThenTwoSixes = { 1, 2, 3, 4, 5, 6, 6 };
+        private static readonly int[] _firstThreeKeptWithTwoSixes = { 1, 2, 3, 6, 6 };
+        private static readonly int[] _noDice = { };
+        private static readonly bool[] _noHeldDice = { false, false, false, false, false };
+        private static readonly bool[] _firstThreeHeld = { true, true, true, false, false };
 
         [Fact]
         public void Start_TwoPlayers_GivesTheFirstTurnToTheFirstPlayer()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             var snapshotExpected = new
             {
                 CurrentPlayerId = FirstId,
                 Round = FirstRound,
                 RollsLeft = RollsPerTurn,
                 IsFinished = false,
-                Dice = NoDice
+                Dice = _noDice
             };
 
             GameSnapshot snapshot = StartTwoPlayerGame(manager);
@@ -66,7 +66,7 @@ namespace YachtDice.Server.Tests.Game
         [InlineData(GameSpeed.Fast, ShorterTurnSeconds)]
         public void Start_Speed_SetsTheSecondsOfTheTurn(GameSpeed speed, int secondsExpected)
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
 
             GameSnapshot snapshot = manager.Start(RoomCode, CreateParticipants(), speed);
 
@@ -76,15 +76,15 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Roll_FirstRollOfTheTurn_RollsTheFiveDiceAndLeavesTwoRolls()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
             var rollResultExpected = new
             {
                 Status = GameActionStatus.Success,
-                Snapshot = new { Dice = LittleStraightDice, RollsLeft = TwoRollsLeft }
+                Snapshot = new { Dice = _littleStraightDice, RollsLeft = TwoRollsLeft }
             };
 
-            GameActionResult rollResult = manager.Roll(new RoomMember(RoomCode, FirstId), NoHeldDice);
+            GameActionResult rollResult = manager.Roll(new RoomMember(RoomCode, FirstId), _noHeldDice);
 
             Assert.Equivalent(rollResultExpected, rollResult);
         }
@@ -92,28 +92,28 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Roll_FirstRollIgnoresTheHeldDice_RollsAllDice()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
 
-            GameActionResult rollResult = manager.Roll(new RoomMember(RoomCode, FirstId), FirstThreeHeld);
+            GameActionResult rollResult = manager.Roll(new RoomMember(RoomCode, FirstId), _firstThreeHeld);
 
-            Assert.Equal(LittleStraightDice, rollResult.Snapshot.Dice.ToArray());
+            Assert.Equal(_littleStraightDice, rollResult.Snapshot.Dice.ToArray());
         }
 
         [Fact]
         public void Roll_SecondRollWithHeldDice_KeepsTheHeldDiceAndRollsTheRest()
         {
-            GameManager manager = CreateManager(LittleStraightThenTwoSixes);
+            GameManager manager = CreateManager(_littleStraightThenTwoSixes);
             StartTwoPlayerGame(manager);
-            manager.Roll(new RoomMember(RoomCode, FirstId), NoHeldDice);
+            manager.Roll(new RoomMember(RoomCode, FirstId), _noHeldDice);
             var snapshotExpected = new
             {
-                Dice = FirstThreeKeptWithTwoSixes,
-                HeldDice = FirstThreeHeld,
+                Dice = _firstThreeKeptWithTwoSixes,
+                HeldDice = _firstThreeHeld,
                 RollsLeft = OneRollLeft
             };
 
-            GameActionResult rollResult = manager.Roll(new RoomMember(RoomCode, FirstId), FirstThreeHeld);
+            GameActionResult rollResult = manager.Roll(new RoomMember(RoomCode, FirstId), _firstThreeHeld);
 
             Assert.Equivalent(snapshotExpected, rollResult.Snapshot);
         }
@@ -121,13 +121,13 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Roll_FourthRollOfTheTurn_ReturnsNoRollsLeft()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
-            manager.Roll(new RoomMember(RoomCode, FirstId), NoHeldDice);
-            manager.Roll(new RoomMember(RoomCode, FirstId), NoHeldDice);
-            manager.Roll(new RoomMember(RoomCode, FirstId), NoHeldDice);
+            manager.Roll(new RoomMember(RoomCode, FirstId), _noHeldDice);
+            manager.Roll(new RoomMember(RoomCode, FirstId), _noHeldDice);
+            manager.Roll(new RoomMember(RoomCode, FirstId), _noHeldDice);
 
-            GameActionResult rollResult = manager.Roll(new RoomMember(RoomCode, FirstId), NoHeldDice);
+            GameActionResult rollResult = manager.Roll(new RoomMember(RoomCode, FirstId), _noHeldDice);
 
             Assert.Equal(GameActionStatus.NoRollsLeft, rollResult.Status);
         }
@@ -135,9 +135,9 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Roll_HeldDiceWithWrongLength_ReturnsInvalidHeldDice()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
-            manager.Roll(new RoomMember(RoomCode, FirstId), NoHeldDice);
+            manager.Roll(new RoomMember(RoomCode, FirstId), _noHeldDice);
 
             GameActionResult rollResult = manager.Roll(new RoomMember(RoomCode, FirstId), new[] { true, false });
 
@@ -147,10 +147,10 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Roll_PlayerWhoseTurnIsNotNow_ReturnsNotYourTurn()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
 
-            GameActionResult rollResult = manager.Roll(new RoomMember(RoomCode, SecondId), NoHeldDice);
+            GameActionResult rollResult = manager.Roll(new RoomMember(RoomCode, SecondId), _noHeldDice);
 
             Assert.Equal(GameActionStatus.NotYourTurn, rollResult.Status);
         }
@@ -158,10 +158,10 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Roll_PlayerOutsideTheGame_ReturnsPlayerNotInGame()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
 
-            GameActionResult rollResult = manager.Roll(new RoomMember(RoomCode, UnknownId), NoHeldDice);
+            GameActionResult rollResult = manager.Roll(new RoomMember(RoomCode, UnknownId), _noHeldDice);
 
             Assert.Equal(GameActionStatus.PlayerNotInGame, rollResult.Status);
         }
@@ -169,9 +169,9 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Roll_RoomWithoutGame_ReturnsGameNotFound()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
 
-            GameActionResult rollResult = manager.Roll(new RoomMember(UnknownRoomCode, FirstId), NoHeldDice);
+            GameActionResult rollResult = manager.Roll(new RoomMember(UnknownRoomCode, FirstId), _noHeldDice);
 
             Assert.Equal(GameActionStatus.GameNotFound, rollResult.Status);
         }
@@ -179,11 +179,11 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Roll_AfterRolling_ShowsTheBoxesThatTheCurrentPlayerCanChoose()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
             var optionsExpected = new { OptionCount = CategoryCount, LittleStraightPoints };
 
-            GameActionResult rollResult = manager.Roll(new RoomMember(RoomCode, FirstId), NoHeldDice);
+            GameActionResult rollResult = manager.Roll(new RoomMember(RoomCode, FirstId), _noHeldDice);
 
             var optionsResult = new
             {
@@ -196,7 +196,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Score_BeforeRolling_ReturnsMustRollFirst()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
 
             GameActionResult scoreResult = manager.Score(new RoomMember(RoomCode, FirstId), ScoreCategory.Choice);
@@ -207,15 +207,15 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Score_AfterRolling_WritesThePointsAndPassesTheTurn()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
-            manager.Roll(new RoomMember(RoomCode, FirstId), NoHeldDice);
+            manager.Roll(new RoomMember(RoomCode, FirstId), _noHeldDice);
             var scoreExpected = new
             {
                 Status = GameActionStatus.Success,
                 CurrentPlayerId = SecondId,
                 RollsLeft = RollsPerTurn,
-                Dice = NoDice,
+                Dice = _noDice,
                 FirstPlayerTotal = LittleStraightPoints
             };
 
@@ -236,9 +236,9 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Score_PlayerWhoseTurnIsNotNow_ReturnsNotYourTurn()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
-            manager.Roll(new RoomMember(RoomCode, FirstId), NoHeldDice);
+            manager.Roll(new RoomMember(RoomCode, FirstId), _noHeldDice);
 
             GameActionResult scoreResult = manager.Score(new RoomMember(RoomCode, SecondId), ScoreCategory.Choice);
 
@@ -248,11 +248,11 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Score_CategoryAlreadyUsed_ReturnsCategoryFilled()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
             PlayTurn(manager, FirstId, ScoreCategory.Choice);
             PlayTurn(manager, SecondId, ScoreCategory.Choice);
-            manager.Roll(new RoomMember(RoomCode, FirstId), NoHeldDice);
+            manager.Roll(new RoomMember(RoomCode, FirstId), _noHeldDice);
 
             GameActionResult scoreResult = manager.Score(new RoomMember(RoomCode, FirstId), ScoreCategory.Choice);
 
@@ -262,11 +262,11 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Score_CategoryAlreadyUsed_KeepsTheTurn()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
             PlayTurn(manager, FirstId, ScoreCategory.Choice);
             PlayTurn(manager, SecondId, ScoreCategory.Choice);
-            manager.Roll(new RoomMember(RoomCode, FirstId), NoHeldDice);
+            manager.Roll(new RoomMember(RoomCode, FirstId), _noHeldDice);
             manager.Score(new RoomMember(RoomCode, FirstId), ScoreCategory.Choice);
 
             GameActionResult state = manager.GetState(new RoomMember(RoomCode, FirstId));
@@ -277,7 +277,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Score_EveryPlayerPlayedOnce_StartsTheSecondRound()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
             PlayTurn(manager, FirstId, ScoreCategory.Choice);
             var snapshotExpected = new { CurrentPlayerId = FirstId, Round = SecondRound };
@@ -290,7 +290,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Score_LastBoxOfTheOnlyPlayer_FinishesTheGameWithAWinner()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartSinglePlayerGame(manager);
             var gameEndExpected = new { IsFinished = true, CurrentPlayerId = string.Empty, IsWinner = true };
 
@@ -309,7 +309,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Score_LastBoxOfTheOnlyPlayer_GivesTheWinnerExperience()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartSinglePlayerGame(manager);
             PlayEveryCategory(manager);
 
@@ -322,7 +322,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Score_GameInProgress_GivesNoExperience()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
 
             GameActionResult scoreResult = PlayTurn(manager, FirstId, ScoreCategory.Choice);
@@ -334,11 +334,11 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Score_FinishedGame_RejectsNewActions()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartSinglePlayerGame(manager);
             PlayEveryCategory(manager);
 
-            GameActionResult scoreResult = manager.Roll(new RoomMember(RoomCode, FirstId), NoHeldDice);
+            GameActionResult scoreResult = manager.Roll(new RoomMember(RoomCode, FirstId), _noHeldDice);
 
             Assert.Equal(GameActionStatus.GameFinished, scoreResult.Status);
         }
@@ -346,7 +346,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Score_TwoPlayersWithTheSameTotal_MarksBothAsWinners()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
             var gameEndExpected = new { IsFinished = true, AreAllWinners = true };
 
@@ -364,10 +364,10 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void MarkAbsent_PlayerWithTheTurn_PassesTheTurnToTheNextPlayer()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
-            manager.Roll(new RoomMember(RoomCode, FirstId), NoHeldDice);
-            var turnChangeExpected = new { CurrentPlayerId = SecondId, Dice = NoDice, IsPresent = false };
+            manager.Roll(new RoomMember(RoomCode, FirstId), _noHeldDice);
+            var turnChangeExpected = new { CurrentPlayerId = SecondId, Dice = _noDice, IsPresent = false };
 
             GameActionResult absenceResult = manager.MarkAbsent(new RoomMember(RoomCode, FirstId));
 
@@ -383,10 +383,10 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Score_NextPlayerIsAbsent_SkipsTheAbsentPlayer()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
             manager.MarkAbsent(new RoomMember(RoomCode, SecondId));
-            manager.Roll(new RoomMember(RoomCode, FirstId), NoHeldDice);
+            manager.Roll(new RoomMember(RoomCode, FirstId), _noHeldDice);
 
             GameActionResult scoreResult = manager.Score(new RoomMember(RoomCode, FirstId), ScoreCategory.Choice);
 
@@ -396,11 +396,11 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void MarkPresent_PlayerWhoCameBack_GetsTurnsAgain()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
             manager.MarkAbsent(new RoomMember(RoomCode, SecondId));
             manager.MarkPresent(new RoomMember(RoomCode, SecondId));
-            manager.Roll(new RoomMember(RoomCode, FirstId), NoHeldDice);
+            manager.Roll(new RoomMember(RoomCode, FirstId), _noHeldDice);
 
             GameActionResult returnResult = manager.Score(new RoomMember(RoomCode, FirstId), ScoreCategory.Choice);
 
@@ -410,7 +410,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void MarkAbsent_EveryPlayer_PausesTheGame()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
             manager.MarkAbsent(new RoomMember(RoomCode, FirstId));
             var snapshotExpected = new { CurrentPlayerId = string.Empty, IsFinished = false };
@@ -423,7 +423,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void MarkPresent_PlayerReturnsToAPausedGame_GetsTheTurn()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
             manager.MarkAbsent(new RoomMember(RoomCode, FirstId));
             manager.MarkAbsent(new RoomMember(RoomCode, SecondId));
@@ -436,7 +436,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void MarkAbsent_UnknownPlayer_ReturnsPlayerNotInGame()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
 
             GameActionResult absenceResult = manager.MarkAbsent(new RoomMember(RoomCode, UnknownId));
@@ -447,7 +447,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Forfeit_AbsentPlayerOfATwoPlayerGame_FinishesTheGameWithTheOtherPlayerAsWinner()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
             manager.MarkAbsent(new RoomMember(RoomCode, SecondId));
             var gameEndExpected = new { IsFinished = true, FirstWins = true, SecondWins = false };
@@ -466,7 +466,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Forfeit_AbsentPlayerOfATwoPlayerGame_GivesExperienceOnlyToTheOtherPlayer()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
             manager.MarkAbsent(new RoomMember(RoomCode, SecondId));
             var experienceExpected = new { FirstGainsExperience = true, SecondExperience = NoExperience };
@@ -484,7 +484,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Forfeit_AbsentPlayerOfAThreePlayerGame_KeepsTheGameInProgress()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartThreePlayerGame(manager);
             manager.MarkAbsent(new RoomMember(RoomCode, ThirdId));
 
@@ -496,7 +496,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Forfeit_TwoAbsentPlayersOfAThreePlayerGame_FinishesTheGameWithTheLastPlayerAsWinner()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartThreePlayerGame(manager);
             manager.MarkAbsent(new RoomMember(RoomCode, SecondId));
             manager.MarkAbsent(new RoomMember(RoomCode, ThirdId));
@@ -510,7 +510,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Forfeit_PlayerWhoIsPresent_KeepsThePlayerInTheGame()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
 
             GameActionResult forfeitResult = manager.Forfeit(new RoomMember(RoomCode, SecondId));
@@ -521,7 +521,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Forfeit_UnknownPlayer_ReturnsPlayerNotInGame()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
 
             GameActionResult forfeitResult = manager.Forfeit(new RoomMember(RoomCode, UnknownId));
@@ -532,7 +532,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Annul_TwoPlayerGame_FinishesTheGameWithoutAWinner()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
             var gameEndExpected = new { IsFinished = true, IsAnnulled = true, FirstWins = false, SecondWins = false };
 
@@ -551,9 +551,9 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Annul_PlayerWithPoints_GivesNoExperienceToAnyPlayer()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
-            manager.Roll(new RoomMember(RoomCode, FirstId), NoHeldDice);
+            manager.Roll(new RoomMember(RoomCode, FirstId), _noHeldDice);
             manager.Score(new RoomMember(RoomCode, FirstId), ScoreCategory.LittleStraight);
             var experienceExpected = new { FirstExperience = NoExperience, SecondExperience = NoExperience };
 
@@ -570,7 +570,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Annul_GameThatAlreadyFinished_DoesNotMarkItAsAnnulled()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
             manager.MarkAbsent(new RoomMember(RoomCode, SecondId));
             manager.Forfeit(new RoomMember(RoomCode, SecondId));
@@ -583,7 +583,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Annul_UnknownRoom_ReturnsGameNotFound()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
 
             GameActionResult annulResult = manager.Annul(UnknownRoomCode);
 
@@ -593,7 +593,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void MarkPresent_PlayerWhoForfeited_StaysOutOfTheGame()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartThreePlayerGame(manager);
             manager.MarkAbsent(new RoomMember(RoomCode, ThirdId));
             manager.Forfeit(new RoomMember(RoomCode, ThirdId));
@@ -606,12 +606,12 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Roll_PlayerWhoForfeited_ReturnsPlayerNotInGame()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartThreePlayerGame(manager);
             manager.MarkAbsent(new RoomMember(RoomCode, ThirdId));
             manager.Forfeit(new RoomMember(RoomCode, ThirdId));
 
-            GameActionResult rollResult = manager.Roll(new RoomMember(RoomCode, ThirdId), NoHeldDice);
+            GameActionResult rollResult = manager.Roll(new RoomMember(RoomCode, ThirdId), _noHeldDice);
 
             Assert.Equal(GameActionStatus.PlayerNotInGame, rollResult.Status);
         }
@@ -619,7 +619,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Remove_PlayerWithTheTurn_PassesTheTurnAndDropsThePlayer()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartThreePlayerGame(manager);
             var turnChangeExpected = new { CurrentPlayerId = SecondId, PlayerCount = TwoPlayersLeft };
 
@@ -636,7 +636,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Remove_PlayerWithoutTheTurn_KeepsTheTurnOfTheCurrentPlayer()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartThreePlayerGame(manager);
             var turnChangeExpected = new { CurrentPlayerId = FirstId, PlayerCount = TwoPlayersLeft };
 
@@ -653,7 +653,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Remove_PlayerOfATwoPlayerGame_FinishesTheGameWithTheOtherPlayerAsWinner()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
             var gameEndExpected = new { IsFinished = true, PlayerCount = OnePlayerLeft, FirstWins = true };
 
@@ -671,7 +671,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void AutoPlay_PlayerDidNotRoll_RollsAndChoosesTheBestBox()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             int turnNumber = StartTwoPlayerGame(manager).TurnNumber;
             var autoPlayExpected = new
             {
@@ -694,7 +694,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void AutoPlay_NullTurn_ThrowsArgumentNullException()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
 
             Assert.Throws<ArgumentNullException>(() => manager.AutoPlay(null));
         }
@@ -702,7 +702,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void AutoPlay_TurnAlreadyChanged_ReturnsNotYourTurn()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             int turnNumber = StartTwoPlayerGame(manager).TurnNumber;
             PlayTurn(manager, FirstId, ScoreCategory.Choice);
 
@@ -714,7 +714,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void AutoPlay_TurnAlreadyChanged_KeepsTheTurnOfTheNextPlayer()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             int turnNumber = StartTwoPlayerGame(manager).TurnNumber;
             PlayTurn(manager, FirstId, ScoreCategory.Choice);
             manager.AutoPlay(new GameTurn(RoomCode, turnNumber));
@@ -727,11 +727,11 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Roll_AfterEachChange_GivesAHigherVersionToTheSnapshot()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             GameSnapshot started = StartTwoPlayerGame(manager);
             var versionsExpected = new { IsRollNewer = true, IsScoreNewer = true };
 
-            GameSnapshot rolled = manager.Roll(new RoomMember(RoomCode, FirstId), NoHeldDice).Snapshot;
+            GameSnapshot rolled = manager.Roll(new RoomMember(RoomCode, FirstId), _noHeldDice).Snapshot;
             GameSnapshot scored = manager.Score(new RoomMember(RoomCode, FirstId), ScoreCategory.Choice).Snapshot;
 
             var versionsResult = new
@@ -745,7 +745,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void GetState_PlayerOutsideTheGame_ReturnsPlayerNotInGame()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
 
             GameActionResult stateResult = manager.GetState(new RoomMember(RoomCode, UnknownId));
@@ -756,7 +756,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void End_RoomWithGame_RemovesTheGame()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             StartTwoPlayerGame(manager);
             manager.End(RoomCode);
 
@@ -768,7 +768,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Restore_SavedGame_StartsWithEveryPlayerAbsent()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             var playersExpected = new[]
             {
                 new { PlayerId = FirstId, IsPresent = false },
@@ -783,7 +783,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Restore_SavedScores_KeepsTheTotalOfThePlayer()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
 
             GameSnapshot snapshot = manager.Restore(CreateSavedGame());
 
@@ -793,13 +793,13 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Restore_PlayerWithTheTurnComesBack_KeepsTheDiceAndTheRollsLeft()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             manager.Restore(CreateSavedGame());
             var snapshotExpected = new
             {
                 CurrentPlayerId = FirstId,
                 RollsLeft = TwoRollsLeft,
-                Dice = LittleStraightDice
+                Dice = _littleStraightDice
             };
 
             GameActionResult markPresentResult = manager.MarkPresent(new RoomMember(RoomCode, FirstId));
@@ -810,7 +810,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Restore_OtherPlayerComesBackFirst_GivesTheTurnToThatPlayer()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             manager.Restore(CreateSavedGame());
 
             GameActionResult markPresentResult = manager.MarkPresent(new RoomMember(RoomCode, SecondId));
@@ -821,7 +821,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Restore_NullSavedGame_ThrowsArgumentNullException()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
 
             Assert.Throws<ArgumentNullException>(() => manager.Restore(null));
         }
@@ -841,12 +841,12 @@ namespace YachtDice.Server.Tests.Game
             saved.Players.Add(firstPlayer);
             saved.Players.Add(new PlayerSnapshot(SecondId, SecondName, false));
 
-            foreach (int die in LittleStraightDice)
+            foreach (int die in _littleStraightDice)
             {
                 saved.Dice.Add(die);
             }
 
-            foreach (bool isHeld in NoHeldDice)
+            foreach (bool isHeld in _noHeldDice)
             {
                 saved.HeldDice.Add(isHeld);
             }
@@ -908,7 +908,7 @@ namespace YachtDice.Server.Tests.Game
 
         private static GameActionResult PlayTurn(GameManager manager, string playerId, ScoreCategory category)
         {
-            manager.Roll(new RoomMember(RoomCode, playerId), NoHeldDice);
+            manager.Roll(new RoomMember(RoomCode, playerId), _noHeldDice);
 
             return manager.Score(new RoomMember(RoomCode, playerId), category);
         }

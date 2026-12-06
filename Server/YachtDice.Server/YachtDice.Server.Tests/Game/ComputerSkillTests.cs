@@ -20,9 +20,9 @@ namespace YachtDice.Server.Tests.Game
         private const int YachtOfSixesUpperPoints = 30;
         private const int YachtPoints = 50;
         private const int StraightPoints = 30;
-        private static readonly int[] FourInARowWithAPair = { 2, 3, 3, 4, 5 };
-        private static readonly int[] ThreeFives = { 2, 5, 5, 1, 5 };
-        private static readonly int[] PairOfThreesAndPairOfSixes = { 3, 3, 6, 6, 1 };
+        private static readonly int[] _fourInARowWithAPair = { 2, 3, 3, 4, 5 };
+        private static readonly int[] _threeFives = { 2, 5, 5, 1, 5 };
+        private static readonly int[] _pairOfThreesAndPairOfSixes = { 3, 3, 6, 6, 1 };
 
         [Fact]
         public void For_Easy_RollsOnlyOnce()
@@ -47,7 +47,7 @@ namespace YachtDice.Server.Tests.Game
         {
             bool[] heldDiceExpected = { true, true, false, true, true };
 
-            bool[] heldDiceResult = ComputerSkill.For(ComputerDifficulty.Hard).ChooseHeldDice(FourInARowWithAPair);
+            bool[] heldDiceResult = ComputerSkill.For(ComputerDifficulty.Hard).ChooseHeldDice(_fourInARowWithAPair);
 
             Assert.Equal(heldDiceExpected, heldDiceResult);
         }
@@ -57,7 +57,7 @@ namespace YachtDice.Server.Tests.Game
         {
             bool[] heldDiceExpected = { false, true, true, false, false };
 
-            bool[] heldDiceResult = ComputerSkill.For(ComputerDifficulty.Normal).ChooseHeldDice(FourInARowWithAPair);
+            bool[] heldDiceResult = ComputerSkill.For(ComputerDifficulty.Normal).ChooseHeldDice(_fourInARowWithAPair);
 
             Assert.Equal(heldDiceExpected, heldDiceResult);
         }
@@ -137,7 +137,7 @@ namespace YachtDice.Server.Tests.Game
         {
             bool[] heldDiceExpected = { false, true, true, false, true };
 
-            bool[] heldDiceResult = ComputerSkill.ChooseMostRepeatedDice(ThreeFives);
+            bool[] heldDiceResult = ComputerSkill.ChooseMostRepeatedDice(_threeFives);
 
             Assert.Equal(heldDiceExpected, heldDiceResult);
         }
@@ -147,7 +147,7 @@ namespace YachtDice.Server.Tests.Game
         {
             bool[] heldDiceExpected = { false, false, true, true, false };
 
-            bool[] heldDiceResult = ComputerSkill.ChooseMostRepeatedDice(PairOfThreesAndPairOfSixes);
+            bool[] heldDiceResult = ComputerSkill.ChooseMostRepeatedDice(_pairOfThreesAndPairOfSixes);
 
             Assert.Equal(heldDiceExpected, heldDiceResult);
         }

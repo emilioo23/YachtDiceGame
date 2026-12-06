@@ -25,16 +25,16 @@ namespace YachtDice.Server.Tests.Game
         private const int LittleStraightPoints = 30;
         private const int MovesOfAFullTurn = 4;
 
-        private static readonly int[] LittleStraightDice = { 1, 2, 3, 4, 5 };
-        private static readonly int[] PairOfSixesThenThreeSixes = { 6, 6, 2, 3, 1, 6, 6, 6 };
-        private static readonly int[] YachtOfSixes = { 6, 6, 6, 6, 6 };
-        private static readonly int[] TwosAndThrees = { 2, 3 };
-        private static readonly bool[] SixesHeld = { true, true, false, false, false };
+        private static readonly int[] _littleStraightDice = { 1, 2, 3, 4, 5 };
+        private static readonly int[] _pairOfSixesThenThreeSixes = { 6, 6, 2, 3, 1, 6, 6, 6 };
+        private static readonly int[] _yachtOfSixes = { 6, 6, 6, 6, 6 };
+        private static readonly int[] _twosAndThrees = { 2, 3 };
+        private static readonly bool[] _sixesHeld = { true, true, false, false, false };
 
         [Fact]
         public void Start_ComputerPlaysFirst_MarksTheTurnAsComputerTurn()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
 
             GameSnapshot startResult = StartWithComputerFirst(manager);
 
@@ -44,12 +44,12 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void PlayComputerMove_FirstMoveOfTheTurn_RollsTheFiveDice()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             int turnNumber = StartWithComputerFirst(manager).TurnNumber;
             var moveExpected = new
             {
                 Status = GameActionStatus.Success,
-                Snapshot = new { Dice = LittleStraightDice, RollsLeft = TwoRollsLeft }
+                Snapshot = new { Dice = _littleStraightDice, RollsLeft = TwoRollsLeft }
             };
 
             GameActionResult moveResult = manager.PlayComputerMove(new GameTurn(RoomCode, turnNumber));
@@ -60,11 +60,11 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void PlayComputerMove_PairOfSixes_RollsAgainKeepingTheSixes()
         {
-            GameManager manager = CreateManager(PairOfSixesThenThreeSixes);
+            GameManager manager = CreateManager(_pairOfSixesThenThreeSixes);
             int turnNumber = StartWithComputerFirst(manager).TurnNumber;
             var turn = new GameTurn(RoomCode, turnNumber);
             manager.PlayComputerMove(turn);
-            var snapshotExpected = new { Dice = YachtOfSixes, HeldDice = SixesHeld, RollsLeft = OneRollLeft };
+            var snapshotExpected = new { Dice = _yachtOfSixes, HeldDice = _sixesHeld, RollsLeft = OneRollLeft };
 
             GameSnapshot snapshotResult = manager.PlayComputerMove(turn).Snapshot;
 
@@ -74,7 +74,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void PlayComputerMove_LittleStraight_WritesItWithoutRollingAgain()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             int turnNumber = StartWithComputerFirst(manager).TurnNumber;
             var turn = new GameTurn(RoomCode, turnNumber);
             manager.PlayComputerMove(turn);
@@ -89,7 +89,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void PlayComputerMove_NoRollsLeft_PassesTheTurnToThePerson()
         {
-            GameManager manager = CreateManager(TwosAndThrees);
+            GameManager manager = CreateManager(_twosAndThrees);
             int turnNumber = StartWithComputerFirst(manager).TurnNumber;
             var turn = new GameTurn(RoomCode, turnNumber);
             GameActionResult moveResult = GameActionResult.CreateFailed(GameActionStatus.GameNotFound);
@@ -105,7 +105,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void PlayComputerMove_EasyComputerAfterTheFirstRoll_PassesTheTurnToThePerson()
         {
-            GameManager manager = CreateManager(PairOfSixesThenThreeSixes);
+            GameManager manager = CreateManager(_pairOfSixesThenThreeSixes);
             var easyComputer = new GameParticipant(ComputerId, ComputerName)
             {
                 IsComputer = true,
@@ -123,7 +123,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void PlayComputerMove_TurnOfAPerson_ReturnsNotYourTurn()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
             var participants = new[] { CreatePerson(), CreateComputer() };
             int turnNumber = manager.Start(RoomCode, participants, GameSpeed.Normal).TurnNumber;
 
@@ -135,7 +135,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void PlayComputerMove_NullTurn_ThrowsArgumentNullException()
         {
-            GameManager manager = CreateManager(LittleStraightDice);
+            GameManager manager = CreateManager(_littleStraightDice);
 
             Assert.Throws<ArgumentNullException>(() => manager.PlayComputerMove(null));
         }

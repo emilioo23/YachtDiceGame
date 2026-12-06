@@ -21,12 +21,12 @@ namespace YachtDice.Server.Tests.Game
         private const int FourOfAKindCount = 4;
         private const int NoFace = 0;
 
-        private static readonly int[] FullHouseDice = { Two, Two, Three, Three, Three };
+        private static readonly int[] _fullHouseDice = { Two, Two, Three, Three, Three };
 
         [Fact]
         public void CountFace_FullHouse_ReturnsHowManyDiceShowTheFace()
         {
-            var hand = new DiceHand(FullHouseDice);
+            var hand = new DiceHand(_fullHouseDice);
 
             int threes = hand.CountFace(Three);
 
@@ -36,7 +36,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Sum_FullHouse_AddsAllTheDice()
         {
-            var hand = new DiceHand(FullHouseDice);
+            var hand = new DiceHand(_fullHouseDice);
 
             int sum = hand.Sum;
 
@@ -56,7 +56,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void GetFaceRepeatedAtLeast_NoFaceRepeatedEnough_ReturnsZero()
         {
-            var hand = new DiceHand(FullHouseDice);
+            var hand = new DiceHand(_fullHouseDice);
 
             int face = hand.GetFaceRepeatedAtLeast(FourOfAKindCount);
 

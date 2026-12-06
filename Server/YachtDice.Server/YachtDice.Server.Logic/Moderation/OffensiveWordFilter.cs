@@ -20,7 +20,7 @@ namespace YachtDice.Server.Logic.Moderation
         private const string WholeWordPatternFormat = @"\b({0})\b";
         private const string NeverMatchingPattern = "(?!)";
 
-        private static readonly Dictionary<char, char> LookAlikeLetters = new Dictionary<char, char>
+        private static readonly Dictionary<char, char> _lookAlikeLetters = new Dictionary<char, char>
         {
             { '0', 'o' },
             { '1', 'i' },
@@ -150,7 +150,7 @@ namespace YachtDice.Server.Logic.Moderation
 
             foreach (char character in username.ToLowerInvariant())
             {
-                char letter = LookAlikeLetters.TryGetValue(character, out char lookAlike) ? lookAlike : character;
+                char letter = _lookAlikeLetters.TryGetValue(character, out char lookAlike) ? lookAlike : character;
 
                 if (char.IsLetter(letter))
                 {

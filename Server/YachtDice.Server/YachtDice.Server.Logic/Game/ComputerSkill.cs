@@ -23,14 +23,14 @@ namespace YachtDice.Server.Logic.Game
                 { ComputerDifficulty.Normal, new ComputerSkill(AllRolls, false) },
                 { ComputerDifficulty.Hard, new ComputerSkill(AllRolls, true) }
             };
-        private static readonly List<ScoreCategory> FixedPointCategories = new List<ScoreCategory>
+        private static readonly List<ScoreCategory> _fixedPointCategories = new List<ScoreCategory>
         {
             ScoreCategory.FullHouse,
             ScoreCategory.LittleStraight,
             ScoreCategory.BigStraight,
             ScoreCategory.Yacht
         };
-        private static readonly List<ScoreCategory> SacrificeOrder = new List<ScoreCategory>
+        private static readonly List<ScoreCategory> _sacrificeOrder = new List<ScoreCategory>
         {
             ScoreCategory.Ones,
             ScoreCategory.Twos,
@@ -105,7 +105,7 @@ namespace YachtDice.Server.Logic.Game
         {
             return options
                 .OrderByDescending(option => option.Points)
-                .ThenBy(option => SacrificeOrder.IndexOf(option.Category))
+                .ThenBy(option => _sacrificeOrder.IndexOf(option.Category))
                 .First()
                 .Category;
         }
@@ -141,7 +141,7 @@ namespace YachtDice.Server.Logic.Game
             ScoreCategory best = Choose(options);
             Func<ScoreEntry, bool> isBest = option => option.Category == best;
 
-            return FixedPointCategories.Contains(best) && options.First(isBest).Points > NoPoints;
+            return _fixedPointCategories.Contains(best) && options.First(isBest).Points > NoPoints;
         }
 
         private static List<int> FindLongestRun(IReadOnlyList<int> dice)

@@ -9,7 +9,7 @@ using YachtDice.Server.Logic.Players;
 namespace YachtDice.Server.Logic.Avatars
 {
     /// <summary>
-    /// Avatars of the players: the catalog of unlockable avatars, the level of a player and the change of avatar.
+    /// _avatars of the players: the catalog of unlockable avatars, the level of a player and the change of avatar.
     /// </summary>
     public class AvatarService : IAvatarLookup
     {
@@ -64,7 +64,7 @@ namespace YachtDice.Server.Logic.Avatars
             HeroLevel,
             MythicLevel
         };
-        private static readonly List<UnlockableAvatar> Avatars = RequiredLevels
+        private static readonly List<UnlockableAvatar> _avatars = RequiredLevels
             .Select((level, index) => new UnlockableAvatar(FirstAvatarId + index, level))
             .ToList();
 
@@ -174,7 +174,7 @@ namespace YachtDice.Server.Logic.Avatars
         /// <returns>A copy of the list of avatars.</returns>
         public static List<UnlockableAvatar> GetAll()
         {
-            return new List<UnlockableAvatar>(Avatars);
+            return new List<UnlockableAvatar>(_avatars);
         }
 
         /// <summary>
@@ -186,7 +186,7 @@ namespace YachtDice.Server.Logic.Avatars
         public static bool TryFind(int avatarId, out UnlockableAvatar avatar)
         {
             Func<UnlockableAvatar, bool> isSameId = candidate => candidate.Id == avatarId;
-            avatar = Avatars.FirstOrDefault(isSameId);
+            avatar = _avatars.FirstOrDefault(isSameId);
 
             return avatar != null;
         }

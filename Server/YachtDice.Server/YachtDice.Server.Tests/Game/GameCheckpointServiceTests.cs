@@ -27,8 +27,8 @@ namespace YachtDice.Server.Tests.Game
         private const int OneSave = 1;
         private const int FirstDiePosition = 1;
 
-        private static readonly int[] LittleStraightDice = { 1, 2, 3, 4, 5 };
-        private static readonly bool[] NoHeldDice = { false, false, false, false, false };
+        private static readonly int[] _littleStraightDice = { 1, 2, 3, 4, 5 };
+        private static readonly bool[] _noHeldDice = { false, false, false, false, false };
 
         private readonly InMemoryPlayerRepository _players = new InMemoryPlayerRepository();
         private readonly InMemoryGameCheckpointRepository _checkpoints = new InMemoryGameCheckpointRepository();
@@ -51,7 +51,8 @@ namespace YachtDice.Server.Tests.Game
 
             _players.Add(new Player { Id = HostAccountId, DisplayName = HostName });
             _players.Add(new Player { Id = FriendAccountId, DisplayName = FriendName });
-            _gameManager = new GameManager(new InMemoryDieRoller(LittleStraightDice), new TurnDuration(secondsBySpeed));
+            _gameManager = new GameManager(new InMemoryDieRoller(_littleStraightDice),
+                new TurnDuration(secondsBySpeed));
             _service = new GameCheckpointService(_players, _checkpoints);
         }
 
@@ -94,7 +95,7 @@ namespace YachtDice.Server.Tests.Game
             {
                 CurrentPlayerName = HostName,
                 RollsMade = OneRollMade,
-                Dice = LittleStraightDice
+                Dice = _littleStraightDice
                     .Select((value, index) => new { Position = index + FirstDiePosition, Value = value })
                     .ToArray()
             };
@@ -153,8 +154,8 @@ namespace YachtDice.Server.Tests.Game
                 {
                     RoomCode = room.Code,
                     RollsLeft = TwoRollsLeft,
-                    Dice = LittleStraightDice,
-                    HeldDice = NoHeldDice,
+                    Dice = _littleStraightDice,
+                    HeldDice = _noHeldDice,
                     Players = new[] { new { Name = HostName }, new { Name = FriendName } }
                 }
             };
@@ -213,7 +214,7 @@ namespace YachtDice.Server.Tests.Game
         private GameSnapshot Roll(RoomDetails room)
         {
             var member = new RoomMember(room.Code, room.Players.First().Id);
-            GameActionResult rollResult = _gameManager.Roll(member, NoHeldDice);
+            GameActionResult rollResult = _gameManager.Roll(member, _noHeldDice);
 
             return rollResult.Snapshot;
         }

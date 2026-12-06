@@ -12,12 +12,12 @@ namespace YachtDice.Server.Tests.Game
         private const int NoCombinationChoicePoints = 16;
         private const int UnknownCategoryValue = 99;
 
-        private static readonly int[] ThreeFoursAndTwoOthers = { 4, 4, 4, 1, 2 };
-        private static readonly int[] NoCombination = { 1, 2, 3, 4, 6 };
-        private static readonly int[] YachtOfThrees = { 3, 3, 3, 3, 3 };
-        private static readonly int[] OnlyFourDice = { 1, 2, 3, 4 };
-        private static readonly int[] DieWithSeven = { 1, 2, 3, 4, 7 };
-        private static readonly int[] LittleStraight = { 1, 2, 3, 4, 5 };
+        private static readonly int[] _threeFoursAndTwoOthers = { 4, 4, 4, 1, 2 };
+        private static readonly int[] _noCombination = { 1, 2, 3, 4, 6 };
+        private static readonly int[] _yachtOfThrees = { 3, 3, 3, 3, 3 };
+        private static readonly int[] _onlyFourDice = { 1, 2, 3, 4 };
+        private static readonly int[] _dieWithSeven = { 1, 2, 3, 4, 7 };
+        private static readonly int[] _littleStraight = { 1, 2, 3, 4, 5 };
 
         [Theory]
         [InlineData(ScoreCategory.Ones, new[] { 1, 1, 1, 4, 5 }, 3)]
@@ -81,7 +81,7 @@ namespace YachtDice.Server.Tests.Game
         {
             var calculator = new ScoreCalculator();
 
-            int points = calculator.Calculate(ScoreCategory.FourOfAKind, ThreeFoursAndTwoOthers);
+            int points = calculator.Calculate(ScoreCategory.FourOfAKind, _threeFoursAndTwoOthers);
 
             Assert.Equal(0, points);
         }
@@ -119,7 +119,7 @@ namespace YachtDice.Server.Tests.Game
         {
             var calculator = new ScoreCalculator();
 
-            int points = calculator.Calculate(ScoreCategory.Choice, NoCombination);
+            int points = calculator.Calculate(ScoreCategory.Choice, _noCombination);
 
             Assert.Equal(NoCombinationChoicePoints, points);
         }
@@ -148,7 +148,7 @@ namespace YachtDice.Server.Tests.Game
         public void CalculateJoker_YachtOfThrees_UsesTheJokerValueOfEachBox(ScoreCategory category, int pointsExpected)
         {
             var calculator = new ScoreCalculator();
-            int[] yachtOfThrees = YachtOfThrees;
+            int[] yachtOfThrees = _yachtOfThrees;
 
             int points = calculator.CalculateJoker(category, yachtOfThrees);
 
@@ -172,7 +172,7 @@ namespace YachtDice.Server.Tests.Game
         {
             var calculator = new ScoreCalculator();
 
-            Assert.Throws<ArgumentException>(() => calculator.Calculate(ScoreCategory.Choice, OnlyFourDice));
+            Assert.Throws<ArgumentException>(() => calculator.Calculate(ScoreCategory.Choice, _onlyFourDice));
         }
 
         [Fact]
@@ -180,7 +180,7 @@ namespace YachtDice.Server.Tests.Game
         {
             var calculator = new ScoreCalculator();
 
-            Assert.Throws<ArgumentOutOfRangeException>(() => calculator.Calculate(ScoreCategory.Choice, DieWithSeven));
+            Assert.Throws<ArgumentOutOfRangeException>(() => calculator.Calculate(ScoreCategory.Choice, _dieWithSeven));
         }
 
         [Fact]
@@ -190,7 +190,7 @@ namespace YachtDice.Server.Tests.Game
             var unknownCategory = (ScoreCategory)UnknownCategoryValue;
 
             Assert.Throws<ArgumentOutOfRangeException>(
-                () => calculator.Calculate(unknownCategory, LittleStraight));
+                () => calculator.Calculate(unknownCategory, _littleStraight));
         }
     }
 }

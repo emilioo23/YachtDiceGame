@@ -66,11 +66,11 @@ namespace YachtDice.Server.Logic.Security
         private const string HexByteFormat = "x2";
         private const string SaltedCodeFormat = "{0}:{1}";
         private const string SaltedHashFormat = "{0}{1}{2}{1}{3}{1}{4}";
-        private static readonly Regex UsernameCharacters = new Regex(
+        private static readonly Regex _usernameCharacters = new Regex(
             UsernameCharactersPattern,
             RegexOptions.Compiled,
             TimeSpan.FromMilliseconds(UsernameRegexTimeoutMilliseconds));
-        private static readonly Regex PersonNameCharacters = new Regex(
+        private static readonly Regex _personNameCharacters = new Regex(
             PersonNamePattern,
             RegexOptions.Compiled,
             TimeSpan.FromMilliseconds(UsernameRegexTimeoutMilliseconds));
@@ -86,7 +86,7 @@ namespace YachtDice.Server.Logic.Security
         {
             bool hasValidLength = name != null && name.Length >= NameMinLength && name.Length <= NameMaxLength;
 
-            return hasValidLength && PersonNameCharacters.IsMatch(name);
+            return hasValidLength && _personNameCharacters.IsMatch(name);
         }
 
         /// <summary>
@@ -101,7 +101,7 @@ namespace YachtDice.Server.Logic.Security
                 && username.Length >= UsernameMinLength
                 && username.Length <= UsernameMaxLength;
 
-            return hasValidLength && UsernameCharacters.IsMatch(username);
+            return hasValidLength && _usernameCharacters.IsMatch(username);
         }
 
         /// <summary>
