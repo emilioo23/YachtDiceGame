@@ -185,7 +185,7 @@ namespace YachtDice.Server.Logic.Security
         {
             var bytes = new byte[TokenBytes];
 
-            using (var generator = RandomNumberGenerator.Create())
+            using (RandomNumberGenerator generator = RandomNumberGenerator.Create())
             {
                 generator.GetBytes(bytes);
             }

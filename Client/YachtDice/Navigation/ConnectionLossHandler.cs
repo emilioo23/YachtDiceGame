@@ -14,7 +14,8 @@ namespace YachtDice.Navigation
 {
     /// <summary>
     /// Tells the player that the connection with the server was lost, or that the account logged in on another
-    /// computer, and takes them back to the login window without waiting for the server. Several connections can break together, but the player is told once.
+    /// computer, and takes them back to the login window without waiting for the server. Several connections can
+    /// break together, but the player is told once.
     /// While a match is open, the window can register a recovery: the player goes back to the login window
     /// only if the recovery does not get the connection back. The application has one instance, shared by the
     /// windows through <see cref="ClientServices"/>.

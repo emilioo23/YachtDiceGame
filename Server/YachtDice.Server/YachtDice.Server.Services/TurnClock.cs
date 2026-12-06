@@ -4,6 +4,7 @@ using YachtDice.Server.Data.Logging;
 
 namespace YachtDice.Server.Services
 {
+    using DataExceptions = YachtDice.Server.Data.Exceptions;
     using LogicLogging = YachtDice.Server.Logic.Logging;
 
     /// <summary>
@@ -61,6 +62,10 @@ namespace YachtDice.Server.Services
             try
             {
                 _onExpired();
+            }
+            catch (DataExceptions.DataAccessException ex)
+            {
+                _logger.Error(ex, LogMessages.ExpiredActionDatabaseFailedLogMessage);
             }
             catch (Exception ex)
             {

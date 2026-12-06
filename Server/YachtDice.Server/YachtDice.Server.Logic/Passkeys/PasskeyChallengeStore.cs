@@ -108,7 +108,7 @@ namespace YachtDice.Server.Logic.Passkeys
         {
             var bytes = new byte[PasskeyRules.ChallengeSize];
 
-            using (var generator = RandomNumberGenerator.Create())
+            using (RandomNumberGenerator generator = RandomNumberGenerator.Create())
             {
                 generator.GetBytes(bytes);
             }

@@ -1038,6 +1038,12 @@
         public const string ExpiredActionFailedLogMessage = "The action of an expired countdown failed.";
 
         /// <summary>
+        /// Log entry: The action of an expired countdown failed because the database is not available.
+        /// </summary>
+        public const string ExpiredActionDatabaseFailedLogMessage =
+            "The action of an expired countdown failed because the database is not available.";
+
+        /// <summary>
         /// Log entry: The game of room {0} finished.
         /// </summary>
         public const string FinishedLogFormat = "The game of room {0} finished.";

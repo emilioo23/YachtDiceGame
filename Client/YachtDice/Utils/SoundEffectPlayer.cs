@@ -42,11 +42,17 @@ namespace YachtDice.Utils
                 {
                     GetPlayer(effect).Play();
                 }
-                catch (Exception ex) when (ex is InvalidOperationException || ex is IOException)
+                catch (Exception ex) when (IsPlaybackFailure(ex))
                 {
                     _logger.Error(ex, LogMessages.PlayFailedLogMessage);
                 }
             }
+        }
+
+        private static bool IsPlaybackFailure(Exception exception)
+        {
+            return exception is InvalidOperationException
+                || exception is IOException;
         }
 
         private SoundPlayer GetPlayer(SoundEffect effect)
