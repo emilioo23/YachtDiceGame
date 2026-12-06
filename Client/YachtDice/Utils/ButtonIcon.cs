@@ -11,7 +11,7 @@ namespace YachtDice.Utils
     /// </summary>
     public static class ButtonIcon
     {
-        private const string IconsSource = "pack://application:,,,/Styles/_icons.xaml";
+        private const string IconsSource = "pack://application:,,,/Styles/Icons.xaml";
 
         private static readonly Lazy<ResourceDictionary> _icons = new Lazy<ResourceDictionary>(
             () => new ResourceDictionary { Source = new Uri(IconsSource, UriKind.Absolute) });
