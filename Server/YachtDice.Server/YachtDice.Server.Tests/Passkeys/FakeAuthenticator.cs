@@ -27,10 +27,10 @@ namespace YachtDice.Server.Tests.Passkeys
         private const string ClientDataFormat =
             "{{\"type\":\"{0}\",\"challenge\":\"{1}\",\"origin\":\"{2}\",\"crossOrigin\":false}}";
 
-        private static readonly byte[] CoseKeyStart =
+        private static readonly byte[] _coseKeyStart =
             { 0xA5, 0x01, 0x02, 0x03, 0x26, 0x20, 0x01, 0x21, 0x58, 0x20 };
         private static readonly byte[] _coseKeySecondCoordinate = { 0x22, 0x58, 0x20 };
-        private static readonly byte[] AttestationObjectStart =
+        private static readonly byte[] _attestationObjectStart =
         {
             0xA3,
             0x63, 0x66, 0x6D, 0x74, 0x64, 0x6E, 0x6F, 0x6E, 0x65,
@@ -46,7 +46,11 @@ namespace YachtDice.Server.Tests.Passkeys
         public FakeAuthenticator()
         {
             CredentialId = new byte[CredentialIdSize];
-            RandomNumberGenerator.Create().GetBytes(CredentialId);
+
+            using (RandomNumberGenerator generator = RandomNumberGenerator.Create())
+            {
+                generator.GetBytes(CredentialId);
+            }
         }
 
         /// <summary>
@@ -103,14 +107,18 @@ namespace YachtDice.Server.Tests.Passkeys
         public byte[] GetCoseKey()
         {
             ECParameters parameters = _key.ExportParameters(false);
-            var key = new MemoryStream();
+            byte[] coseKey;
 
-            key.Write(CoseKeyStart, 0, CoseKeyStart.Length);
-            key.Write(parameters.Q.X, 0, parameters.Q.X.Length);
-            key.Write(_coseKeySecondCoordinate, 0, _coseKeySecondCoordinate.Length);
-            key.Write(parameters.Q.Y, 0, parameters.Q.Y.Length);
+            using (var key = new MemoryStream())
+            {
+                key.Write(_coseKeyStart, 0, _coseKeyStart.Length);
+                key.Write(parameters.Q.X, 0, parameters.Q.X.Length);
+                key.Write(_coseKeySecondCoordinate, 0, _coseKeySecondCoordinate.Length);
+                key.Write(parameters.Q.Y, 0, parameters.Q.Y.Length);
+                coseKey = key.ToArray();
+            }
 
-            return key.ToArray();
+            return coseKey;
         }
 
         /// <summary>
@@ -141,14 +149,18 @@ namespace YachtDice.Server.Tests.Passkeys
             int half = fixedSignature.Length / PartsInSignature;
             byte[] firstPart = ToDerInteger(fixedSignature.Take(half).ToArray());
             byte[] secondPart = ToDerInteger(fixedSignature.Skip(half).ToArray());
-            var der = new MemoryStream();
+            byte[] signature;
 
-            der.WriteByte(DerSequence);
-            der.WriteByte((byte)(firstPart.Length + secondPart.Length));
-            der.Write(firstPart, 0, firstPart.Length);
-            der.Write(secondPart, 0, secondPart.Length);
+            using (var der = new MemoryStream())
+            {
+                der.WriteByte(DerSequence);
+                der.WriteByte((byte)(firstPart.Length + secondPart.Length));
+                der.Write(firstPart, 0, firstPart.Length);
+                der.Write(secondPart, 0, secondPart.Length);
+                signature = der.ToArray();
+            }
 
-            return der.ToArray();
+            return signature;
         }
 
         private static byte[] ToDerInteger(byte[] value)
@@ -186,44 +198,67 @@ namespace YachtDice.Server.Tests.Passkeys
 
         private byte[] CreateAuthenticatorData(AuthenticatorOptions options, bool includeCredential)
         {
-            var data = new MemoryStream();
-            byte[] hash = SHA256.Create().ComputeHash(Encoding.UTF8.GetBytes(options.RelyingPartyId));
+            byte[] authenticatorData;
 
-            data.Write(hash, 0, hash.Length);
-            data.WriteByte((byte)(includeCredential ? options.Flags | AttestedCredentialFlag : options.Flags));
-
-            for (int index = CounterSize - 1; index >= 0; index--)
+            using (var data = new MemoryStream())
             {
-                data.WriteByte((byte)((options.SignCount >> (index * BitsPerByte)) & ByteMask));
+                byte[] hash = ComputeHash(Encoding.UTF8.GetBytes(options.RelyingPartyId));
+
+                data.Write(hash, 0, hash.Length);
+                data.WriteByte((byte)(includeCredential ? options.Flags | AttestedCredentialFlag : options.Flags));
+
+                for (int index = CounterSize - 1; index >= 0; index--)
+                {
+                    data.WriteByte((byte)((options.SignCount >> (index * BitsPerByte)) & ByteMask));
+                }
+
+                if (includeCredential)
+                {
+                    data.Write(new byte[AaguidSize], 0, AaguidSize);
+                    data.WriteByte((byte)(CredentialId.Length >> BitsPerByte));
+                    data.WriteByte((byte)(CredentialId.Length & ByteMask));
+                    data.Write(CredentialId, 0, CredentialId.Length);
+                    byte[] coseKey = GetCoseKey();
+
+                    data.Write(coseKey, 0, coseKey.Length);
+                }
+
+                authenticatorData = data.ToArray();
             }
 
-            if (includeCredential)
-            {
-                data.Write(new byte[AaguidSize], 0, AaguidSize);
-                data.WriteByte((byte)(CredentialId.Length >> BitsPerByte));
-                data.WriteByte((byte)(CredentialId.Length & ByteMask));
-                data.Write(CredentialId, 0, CredentialId.Length);
-                byte[] coseKey = GetCoseKey();
-
-                data.Write(coseKey, 0, coseKey.Length);
-            }
-
-            return data.ToArray();
+            return authenticatorData;
         }
 
         private static byte[] CreateAttestationObject(byte[] authenticatorData)
         {
-            var attestation = new MemoryStream();
-            attestation.Write(AttestationObjectStart, 0, AttestationObjectStart.Length);
-            attestation.WriteByte((byte)authenticatorData.Length);
-            attestation.Write(authenticatorData, 0, authenticatorData.Length);
+            byte[] attestationObject;
 
-            return attestation.ToArray();
+            using (var attestation = new MemoryStream())
+            {
+                attestation.Write(_attestationObjectStart, 0, _attestationObjectStart.Length);
+                attestation.WriteByte((byte)authenticatorData.Length);
+                attestation.Write(authenticatorData, 0, authenticatorData.Length);
+                attestationObject = attestation.ToArray();
+            }
+
+            return attestationObject;
+        }
+
+        private static byte[] ComputeHash(byte[] data)
+        {
+            byte[] hash;
+
+            using (SHA256 algorithm = SHA256.Create())
+            {
+                hash = algorithm.ComputeHash(data);
+            }
+
+            return hash;
         }
 
         private byte[] Sign(byte[] authenticatorData, byte[] clientData)
         {
-            byte[] clientDataHash = SHA256.Create().ComputeHash(clientData);
+            byte[] clientDataHash = ComputeHash(clientData);
 
             return SignDer(authenticatorData.Concat(clientDataHash).ToArray());
         }

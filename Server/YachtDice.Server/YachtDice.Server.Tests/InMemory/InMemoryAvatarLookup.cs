@@ -31,6 +31,7 @@ namespace YachtDice.Server.Tests.InMemory
             _levels[displayName] = level;
         }
 
+        /// <inheritdoc />
         public int GetLevel(string displayName)
         {
             _levels.TryGetValue(displayName, out int level);
@@ -38,6 +39,7 @@ namespace YachtDice.Server.Tests.InMemory
             return level;
         }
 
+        /// <inheritdoc />
         public int GetAvatarId(string displayName)
         {
             int avatarId;

@@ -101,12 +101,6 @@ namespace YachtDice.Utils
             return new CategoryRule { Title = title, Description = description, Dice = dice };
         }
 
-        /// <summary>
-        /// Creates a numbered step of the turn.
-        /// </summary>
-        /// <param name="text">Text of the step.</param>
-        /// <param name="stepIndex">Position of the step in the list, starting at zero.</param>
-        /// <returns>The step with its number, starting at one.</returns>
         private static CategoryRule CreateImageRule(string title, string description, string imageSource)
         {
             return new CategoryRule
@@ -118,6 +112,12 @@ namespace YachtDice.Utils
             };
         }
 
+        /// <summary>
+        /// Creates a numbered step of the turn.
+        /// </summary>
+        /// <param name="text">Text of the step.</param>
+        /// <param name="stepIndex">Position of the step in the list, starting at zero.</param>
+        /// <returns>The step with its number, starting at one.</returns>
         private static RuleStep CreateStep(string text, int stepIndex)
         {
             return new RuleStep { Number = stepIndex + 1, Text = text };

@@ -54,6 +54,13 @@ namespace YachtDice.Server.Tests.InMemory
             return _computerGames.Where(belongsToPlayer).ToList();
         }
 
+        /// <summary>
+        /// Adds a game against the computer that a player already played, so it counts in the statistics of the
+        /// player.
+        /// </summary>
+        /// <param name="playerId">Identifier of the player.</param>
+        /// <param name="finalScore">Score of the player in the game.</param>
+        /// <param name="isWinner">True if the player won the game.</param>
         public void AddComputerGame(int playerId, int finalScore, bool isWinner)
         {
             var historyPlayer = new GameHistoryPlayer
@@ -67,6 +74,7 @@ namespace YachtDice.Server.Tests.InMemory
             _computerGames.Add(historyPlayer);
         }
 
+        /// <inheritdoc />
         public List<PlayedGameRecord> FindRecentGames(int playerId, int maxGames)
         {
             Func<PlayedGameRecord, bool> belongsToPlayer = record => record.PlayerId == playerId;

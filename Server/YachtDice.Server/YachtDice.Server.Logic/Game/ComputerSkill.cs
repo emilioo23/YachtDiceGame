@@ -16,7 +16,8 @@ namespace YachtDice.Server.Logic.Game
         private const int MinStraightDraw = 4;
         private const int NextValue = 1;
         private const int NoPoints = 0;
-        private static readonly Dictionary<ComputerDifficulty, ComputerSkill> SkillsByDifficulty =
+
+        private static readonly Dictionary<ComputerDifficulty, ComputerSkill> _skillsByDifficulty =
             new Dictionary<ComputerDifficulty, ComputerSkill>
             {
                 { ComputerDifficulty.Easy, new ComputerSkill(OneRoll, false) },
@@ -70,9 +71,9 @@ namespace YachtDice.Server.Logic.Game
         /// <returns>The rules of the difficulty.</returns>
         public static ComputerSkill For(ComputerDifficulty difficulty)
         {
-            if (!SkillsByDifficulty.TryGetValue(difficulty, out ComputerSkill skill))
+            if (!_skillsByDifficulty.TryGetValue(difficulty, out ComputerSkill skill))
             {
-                skill = SkillsByDifficulty[ComputerDifficulty.Normal];
+                skill = _skillsByDifficulty[ComputerDifficulty.Normal];
             }
 
             return skill;

@@ -14,6 +14,7 @@ namespace YachtDice.Server.Tests.Passkeys
         private static readonly byte[] _start = { 0xA4, 0x01, 0x03, 0x03, 0x39, 0x01, 0x00 };
         private static readonly byte[] _modulusLabel = { 0x20, 0x59 };
         private static readonly byte[] _exponentLabel = { 0x21, 0x43 };
+
         /// <summary>
         /// Writes the key.
         /// </summary>
@@ -21,17 +22,22 @@ namespace YachtDice.Server.Tests.Passkeys
         /// <returns>The bytes of the key in COSE format.</returns>
         public static byte[] Create(RSAParameters parameters)
         {
-            var key = new MemoryStream();
+            byte[] coseKey;
 
-            key.Write(_start, 0, _start.Length);
-            key.Write(_modulusLabel, 0, _modulusLabel.Length);
-            key.WriteByte((byte)(parameters.Modulus.Length >> BitsPerByte));
-            key.WriteByte((byte)(parameters.Modulus.Length & ByteMask));
-            key.Write(parameters.Modulus, 0, parameters.Modulus.Length);
-            key.Write(_exponentLabel, 0, _exponentLabel.Length);
-            key.Write(parameters.Exponent, 0, parameters.Exponent.Length);
+            using (var key = new MemoryStream())
+            {
+                key.Write(_start, 0, _start.Length);
+                key.Write(_modulusLabel, 0, _modulusLabel.Length);
+                key.WriteByte((byte)(parameters.Modulus.Length >> BitsPerByte));
+                key.WriteByte((byte)(parameters.Modulus.Length & ByteMask));
+                key.Write(parameters.Modulus, 0, parameters.Modulus.Length);
+                key.Write(_exponentLabel, 0, _exponentLabel.Length);
+                key.Write(parameters.Exponent, 0, parameters.Exponent.Length);
 
-            return key.ToArray();
+                coseKey = key.ToArray();
+            }
+
+            return coseKey;
         }
     }
 }

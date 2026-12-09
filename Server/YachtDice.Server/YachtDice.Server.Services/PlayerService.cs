@@ -24,7 +24,8 @@ namespace YachtDice.Server.Services
         /// Initializes the service with the logic it uses.
         /// </summary>
         /// <param name="statisticsService">Logic that calculates the statistics of the players.</param>
-        /// <param name="leaderboardService">Logic that builds the ranking of the players.</param>
+        /// <param name="avatarService">Logic that tells which avatars a player has unlocked.</param>
+        /// <param name="profileService">Logic that builds and changes the profile of the players.</param>
         public PlayerService(
             LogicPlayers.PlayerStatisticsService statisticsService,
             LogicAvatars.AvatarService avatarService,
@@ -97,6 +98,7 @@ namespace YachtDice.Server.Services
             return result;
         }
 
+        /// <inheritdoc />
         public Contracts.UsernameChangeResultCode ChangeUsername(string sessionToken, string newUsername)
         {
             Contracts.UsernameChangeResultCode result =
@@ -105,6 +107,7 @@ namespace YachtDice.Server.Services
             return result;
         }
 
+        /// <inheritdoc />
         public List<Contracts.Achievement> GetAchievements(string sessionToken, string playerName)
         {
             List<Contracts.Achievement> achievements =
@@ -113,6 +116,7 @@ namespace YachtDice.Server.Services
             return achievements;
         }
 
+        /// <inheritdoc />
         public Contracts.TitleChangeResultCode ChangeTitle(string sessionToken, int titleId)
         {
             Contracts.TitleChangeResultCode result =
@@ -121,6 +125,7 @@ namespace YachtDice.Server.Services
             return result;
         }
 
+        /// <inheritdoc />
         public List<Contracts.GameHistoryEntry> GetGameHistory(string sessionToken, string playerName)
         {
             List<Contracts.GameHistoryEntry> history =
@@ -129,6 +134,7 @@ namespace YachtDice.Server.Services
             return history;
         }
 
+        /// <inheritdoc />
         public List<Contracts.SavedScorecard> GetGameScorecards(string sessionToken, int gameId)
         {
             List<Contracts.SavedScorecard> scorecards = ExecuteForPlayer(
@@ -138,6 +144,7 @@ namespace YachtDice.Server.Services
             return scorecards;
         }
 
+        /// <inheritdoc />
         public Contracts.FlagChangeResultCode ChangeFlag(string sessionToken, string flagCode)
         {
             Contracts.FlagChangeResultCode result =

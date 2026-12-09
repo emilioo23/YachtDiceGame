@@ -117,7 +117,9 @@ namespace YachtDice.Server.Tests.Email
 
             sender.Send(_player, Code, _spanishCulture);
 
-            Assert.Equal(subjectExpected, _emailService.LastMessage.Subject);
+            string subjectResult = _emailService.LastMessage.Subject;
+
+            Assert.Equal(subjectExpected, subjectResult);
         }
 
         [Fact]
@@ -128,7 +130,9 @@ namespace YachtDice.Server.Tests.Email
 
             sender.Send(_player, Code, _englishCulture);
 
-            Assert.Equal(subjectExpected, _emailService.LastMessage.Subject);
+            string subjectResult = _emailService.LastMessage.Subject;
+
+            Assert.Equal(subjectExpected, subjectResult);
         }
 
         [Fact]

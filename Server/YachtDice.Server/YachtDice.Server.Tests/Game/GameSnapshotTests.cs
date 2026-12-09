@@ -16,19 +16,19 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void MarkResultNotSaved_PlayerWithExperience_TakesAwayTheExperienceAndMarksTheFailure()
         {
-            var snapshot = new GameSnapshot();
+            var snapshotResult = new GameSnapshot();
             var player = new PlayerSnapshot(PlayerId, PlayerName, true) { ExperienceGained = ExperienceGained };
 
-            snapshot.Players.Add(player);
+            snapshotResult.Players.Add(player);
             var snapshotExpected = new
             {
                 HasResultSaveFailed = true,
                 Players = new[] { new { ExperienceGained = NoExperience } }
             };
 
-            snapshot.MarkResultNotSaved();
+            snapshotResult.MarkResultNotSaved();
 
-            Assert.Equivalent(snapshotExpected, snapshot);
+            Assert.Equivalent(snapshotExpected, snapshotResult);
         }
     }
 }

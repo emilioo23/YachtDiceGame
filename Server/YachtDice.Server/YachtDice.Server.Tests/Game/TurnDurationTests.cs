@@ -22,9 +22,9 @@ namespace YachtDice.Server.Tests.Game
         {
             var turnDuration = new TurnDuration(CreateSecondsBySpeed());
 
-            int seconds = turnDuration.GetSeconds(speed);
+            int secondsResult = turnDuration.GetSeconds(speed);
 
-            Assert.Equal(secondsExpected, seconds);
+            Assert.Equal(secondsExpected, secondsResult);
         }
 
         [Fact]

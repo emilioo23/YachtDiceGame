@@ -52,7 +52,9 @@ namespace YachtDice.Server.Tests.Rooms
 
             _service.Record(RoomCode, HostName, TargetName);
 
-            Assert.Equivalent(kickExpected, _kicks.Kicks.Single());
+            KickLog kickResult = _kicks.Kicks.Single();
+
+            Assert.Equivalent(kickExpected, kickResult);
         }
 
         [Fact]
@@ -69,9 +71,9 @@ namespace YachtDice.Server.Tests.Rooms
             _service.Record(RoomCode, HostName, TargetName);
             var historyExpected = new[] { new { HostName, TargetName, RoomCode } };
 
-            List<KickHistoryEntry> history = _service.GetHistory(TargetName);
+            List<KickHistoryEntry> historyResult = _service.GetHistory(TargetName);
 
-            Assert.Equivalent(historyExpected, history);
+            Assert.Equivalent(historyExpected, historyResult);
         }
 
         [Fact]

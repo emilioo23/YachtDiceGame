@@ -31,9 +31,9 @@ namespace YachtDice.Client.Tests.Utils
                 CreateGamePlayer(_opponent, false, false)
             };
 
-            List<GamePlayer> players = GamePlayerFactory.Create(roomPlayers, LocalId);
+            List<GamePlayer> playersResult = GamePlayerFactory.Create(roomPlayers, LocalId);
 
-            Assert.Equivalent(playersExpected, players, strict: true);
+            Assert.Equivalent(playersExpected, playersResult, strict: true);
         }
 
         [Fact]
@@ -50,9 +50,9 @@ namespace YachtDice.Client.Tests.Utils
                 CreateGamePlayer(_opponent, false, true)
             };
 
-            List<GamePlayer> players = GamePlayerFactory.CreateForRoom(room, LocalId);
+            List<GamePlayer> playersResult = GamePlayerFactory.CreateForRoom(room, LocalId);
 
-            Assert.Equivalent(playersExpected, players, strict: true);
+            Assert.Equivalent(playersExpected, playersResult, strict: true);
         }
 
         [Fact]
@@ -66,9 +66,9 @@ namespace YachtDice.Client.Tests.Utils
                 CreateGamePlayer(_opponent, false, false)
             };
 
-            List<GamePlayer> updated = GamePlayerFactory.UpdatePresence(players, roomPlayers);
+            List<GamePlayer> updatedResult = GamePlayerFactory.UpdatePresence(players, roomPlayers);
 
-            Assert.Equivalent(playersExpected, updated, strict: true);
+            Assert.Equivalent(playersExpected, updatedResult, strict: true);
         }
 
         [Fact]
@@ -82,9 +82,9 @@ namespace YachtDice.Client.Tests.Utils
                 CreateGamePlayer(computer, false, false)
             };
 
-            List<GamePlayer> players = GamePlayerFactory.Create(roomPlayers, LocalId);
+            List<GamePlayer> playersResult = GamePlayerFactory.Create(roomPlayers, LocalId);
 
-            Assert.Equivalent(playersExpected, players, strict: true);
+            Assert.Equivalent(playersExpected, playersResult, strict: true);
         }
 
         [Fact]
@@ -98,9 +98,9 @@ namespace YachtDice.Client.Tests.Utils
                 CreateGamePlayer(registered, false, false)
             };
 
-            List<GamePlayer> players = GamePlayerFactory.Create(roomPlayers, LocalId);
+            List<GamePlayer> playersResult = GamePlayerFactory.Create(roomPlayers, LocalId);
 
-            Assert.Equivalent(playersExpected, players, strict: true);
+            Assert.Equivalent(playersExpected, playersResult, strict: true);
         }
 
         [Fact]
@@ -115,9 +115,9 @@ namespace YachtDice.Client.Tests.Utils
                 CreateGamePlayer(registered, false, false)
             };
 
-            List<GamePlayer> updated = GamePlayerFactory.UpdatePresence(players, roomPlayers);
+            List<GamePlayer> updatedResult = GamePlayerFactory.UpdatePresence(players, roomPlayers);
 
-            Assert.Equivalent(playersExpected, updated, strict: true);
+            Assert.Equivalent(playersExpected, updatedResult, strict: true);
         }
 
         [Fact]
@@ -132,9 +132,9 @@ namespace YachtDice.Client.Tests.Utils
                 CreateGamePlayer(computer, false, false)
             };
 
-            List<GamePlayer> updated = GamePlayerFactory.UpdatePresence(players, roomPlayers);
+            List<GamePlayer> updatedResult = GamePlayerFactory.UpdatePresence(players, roomPlayers);
 
-            Assert.Equivalent(playersExpected, updated, strict: true);
+            Assert.Equivalent(playersExpected, updatedResult, strict: true);
         }
 
         private static GamePlayer CreateGamePlayer(RoomPlayer roomPlayer, bool isLocalPlayer, bool hasLeft)

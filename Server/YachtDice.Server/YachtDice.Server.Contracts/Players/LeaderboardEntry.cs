@@ -38,9 +38,15 @@ namespace YachtDice.Server.Contracts.Players
         [DataMember]
         public int Wins { get; set; }
 
+        /// <summary>
+        /// Number of games that the player finished.
+        /// </summary>
         [DataMember]
         public int GamesPlayed { get; set; }
 
+        /// <summary>
+        /// Level of the player.
+        /// </summary>
         [DataMember]
         public int Level { get; set; }
     }

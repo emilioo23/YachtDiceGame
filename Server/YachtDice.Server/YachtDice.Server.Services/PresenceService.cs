@@ -62,7 +62,7 @@ namespace YachtDice.Server.Services
                 _logger.Info(string.Format(
                     CultureInfo.InvariantCulture,
                     LogMessages.ConnectedLogFormat,
-                    PlayerLogName.Describe(_playerIds, displayName)));
+                    PlayerLogName.Describe(_logger, _playerIds, displayName)));
                 Broadcast(displayName, Contracts.PresenceEventType.PlayerConnected);
             }
             else
@@ -180,7 +180,7 @@ namespace YachtDice.Server.Services
                 _logger.Info(string.Format(
                     CultureInfo.InvariantCulture,
                     LogMessages.DisconnectedLogFormat,
-                    PlayerLogName.Describe(_playerIds, displayName)));
+                    PlayerLogName.Describe(_logger, _playerIds, displayName)));
                 Broadcast(displayName, Contracts.PresenceEventType.PlayerDisconnected);
             }
         }

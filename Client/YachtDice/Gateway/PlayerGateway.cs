@@ -82,6 +82,12 @@ namespace YachtDice.Gateway
             return result;
         }
 
+        /// <summary>
+        /// Gets every achievement and whether the player has unlocked it.
+        /// </summary>
+        /// <param name="sessionToken">Token of the session of the player, or an empty text for a guest.</param>
+        /// <param name="playerName">Name of the player.</param>
+        /// <returns>The achievements, in the order in which they are shown.</returns>
         public async Task<List<Achievement>> GetAchievementsAsync(string sessionToken, string playerName)
         {
             Achievement[] achievements =
@@ -90,6 +96,12 @@ namespace YachtDice.Gateway
             return achievements.ToList();
         }
 
+        /// <summary>
+        /// Asks the server to change the title that the player shows in the profile.
+        /// </summary>
+        /// <param name="sessionToken">Token of the session of the player.</param>
+        /// <param name="titleId">Identifier of the title.</param>
+        /// <returns>The outcome of the change.</returns>
         public async Task<TitleChangeResultCode> ChangeTitleAsync(string sessionToken, int titleId)
         {
             TitleChangeResultCode result = await ExecuteAsync(client => client.ChangeTitle(sessionToken, titleId));
@@ -97,6 +109,12 @@ namespace YachtDice.Gateway
             return result;
         }
 
+        /// <summary>
+        /// Gets the most recent games of a player, from the newest to the oldest.
+        /// </summary>
+        /// <param name="sessionToken">Token of the session of the player, or an empty text for a guest.</param>
+        /// <param name="playerName">Name of the player.</param>
+        /// <returns>The games of the player.</returns>
         public async Task<List<GameHistoryEntry>> GetGameHistoryAsync(string sessionToken, string playerName)
         {
             GameHistoryEntry[] games = await ExecuteAsync(client => client.GetGameHistory(sessionToken, playerName));
@@ -104,6 +122,12 @@ namespace YachtDice.Gateway
             return games.ToList();
         }
 
+        /// <summary>
+        /// Gets the scorecards of a past game.
+        /// </summary>
+        /// <param name="sessionToken">Token of the session of the player who asks.</param>
+        /// <param name="gameId">Identifier of the game.</param>
+        /// <returns>The scorecards of the registered players, or an empty list.</returns>
         public async Task<List<SavedScorecard>> GetGameScorecardsAsync(string sessionToken, int gameId)
         {
             SavedScorecard[] scorecards =
@@ -112,6 +136,12 @@ namespace YachtDice.Gateway
             return scorecards.ToList();
         }
 
+        /// <summary>
+        /// Asks the server to change the country flag that the player shows next to the avatar.
+        /// </summary>
+        /// <param name="sessionToken">Token of the session of the player.</param>
+        /// <param name="flagCode">Code of the country with two letters, or an empty text to remove the flag.</param>
+        /// <returns>The outcome of the change.</returns>
         public async Task<FlagChangeResultCode> ChangeFlagAsync(string sessionToken, string flagCode)
         {
             FlagChangeResultCode result = await ExecuteAsync(client => client.ChangeFlag(sessionToken, flagCode));
@@ -119,6 +149,12 @@ namespace YachtDice.Gateway
             return result;
         }
 
+        /// <summary>
+        /// Asks the server to delete the account of the player with all its data.
+        /// </summary>
+        /// <param name="sessionToken">Token of the session of the player.</param>
+        /// <param name="password">Password that the player typed to confirm the deletion.</param>
+        /// <returns>The outcome of the deletion.</returns>
         public async Task<AccountDeletionResultCode> DeleteAccountAsync(string sessionToken, string password)
         {
             AccountDeletionResultCode result =
@@ -127,6 +163,7 @@ namespace YachtDice.Gateway
             return result;
         }
 
+        /// <inheritdoc />
         protected override GatewayErrorCode GetErrorCode(FaultException fault)
         {
             var typedFault = fault as FaultException<ServiceFault>;

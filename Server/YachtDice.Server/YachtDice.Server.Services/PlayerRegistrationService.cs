@@ -55,8 +55,10 @@ namespace YachtDice.Server.Services
             {
                 int removedCount = _registrationLogic.RemoveUnverifiedAccounts(DateTime.UtcNow);
 
-                LogInfo(string.Format(CultureInfo.InvariantCulture, LogMessages.RemovedAccountsLogFormat,
-                    removedCount));
+                if (removedCount > 0)
+                {
+                    LogInfo(LogMessages.RemovedAccountsLogMessage);
+                }
             }
             finally
             {

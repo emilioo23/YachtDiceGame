@@ -43,9 +43,9 @@ namespace YachtDice.Client.Tests.Rooms
                 CreateRoom(ThirdRoomId, ThirdHost, false)
             };
 
-            List<RoomListItem> filteredRooms = ApplyFilter(RoomPrivacyFilter.All, NoSearch);
+            List<RoomListItem> filteredRoomsResult = ApplyFilter(RoomPrivacyFilter.All, NoSearch);
 
-            Assert.Equivalent(filteredRoomsExpected, filteredRooms, strict: true);
+            Assert.Equivalent(filteredRoomsExpected, filteredRoomsResult, strict: true);
         }
 
         [Fact]
@@ -57,9 +57,9 @@ namespace YachtDice.Client.Tests.Rooms
                 CreateRoom(ThirdRoomId, ThirdHost, false)
             };
 
-            List<RoomListItem> filteredRooms = ApplyFilter(RoomPrivacyFilter.Public, NoSearch);
+            List<RoomListItem> filteredRoomsResult = ApplyFilter(RoomPrivacyFilter.Public, NoSearch);
 
-            Assert.Equivalent(filteredRoomsExpected, filteredRooms, strict: true);
+            Assert.Equivalent(filteredRoomsExpected, filteredRoomsResult, strict: true);
         }
 
         [Fact]
@@ -70,9 +70,9 @@ namespace YachtDice.Client.Tests.Rooms
                 CreateRoom(SecondRoomId, SecondHost, true)
             };
 
-            List<RoomListItem> filteredRooms = ApplyFilter(RoomPrivacyFilter.Private, NoSearch);
+            List<RoomListItem> filteredRoomsResult = ApplyFilter(RoomPrivacyFilter.Private, NoSearch);
 
-            Assert.Equivalent(filteredRoomsExpected, filteredRooms, strict: true);
+            Assert.Equivalent(filteredRoomsExpected, filteredRoomsResult, strict: true);
         }
 
         [Fact]
@@ -83,9 +83,9 @@ namespace YachtDice.Client.Tests.Rooms
                 CreateRoom(SecondRoomId, SecondHost, true)
             };
 
-            List<RoomListItem> filteredRooms = ApplyFilter(RoomPrivacyFilter.All, PartialHostSearch);
+            List<RoomListItem> filteredRoomsResult = ApplyFilter(RoomPrivacyFilter.All, PartialHostSearch);
 
-            Assert.Equivalent(filteredRoomsExpected, filteredRooms, strict: true);
+            Assert.Equivalent(filteredRoomsExpected, filteredRoomsResult, strict: true);
         }
 
         [Fact]
@@ -109,9 +109,9 @@ namespace YachtDice.Client.Tests.Rooms
                 CreateRoom(ThirdRoomId, ThirdHost, false)
             };
 
-            List<RoomListItem> filteredRooms = ApplyFilter(RoomPrivacyFilter.All, UppercaseHostSearch);
+            List<RoomListItem> filteredRoomsResult = ApplyFilter(RoomPrivacyFilter.All, UppercaseHostSearch);
 
-            Assert.Equivalent(filteredRoomsExpected, filteredRooms, strict: true);
+            Assert.Equivalent(filteredRoomsExpected, filteredRoomsResult, strict: true);
         }
 
         [Fact]
@@ -122,9 +122,9 @@ namespace YachtDice.Client.Tests.Rooms
                 CreateRoom(FirstRoomId, FirstHost, false)
             };
 
-            List<RoomListItem> filteredRooms = ApplyFilter(RoomPrivacyFilter.All, SpacedHostSearch);
+            List<RoomListItem> filteredRoomsResult = ApplyFilter(RoomPrivacyFilter.All, SpacedHostSearch);
 
-            Assert.Equivalent(filteredRoomsExpected, filteredRooms, strict: true);
+            Assert.Equivalent(filteredRoomsExpected, filteredRoomsResult, strict: true);
         }
 
         [Fact]

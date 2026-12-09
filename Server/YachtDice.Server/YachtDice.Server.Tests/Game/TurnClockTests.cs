@@ -9,7 +9,7 @@ namespace YachtDice.Server.Tests.Game
     /// The countdown of a turn: when it ends, and that an error of the expired action does not escape the
     /// timer thread.
     /// </summary>
-    public class TurnClockTests
+    public class TurnClockTests : IDisposable
     {
         private const int TurnNumber = 3;
         private const int OneSecond = 1;
@@ -19,6 +19,14 @@ namespace YachtDice.Server.Tests.Game
         private const string FailureMessage = "The expired action failed.";
 
         private readonly ManualResetEventSlim _expired = new ManualResetEventSlim();
+
+        /// <summary>
+        /// Releases the event that the tests wait on.
+        /// </summary>
+        public void Dispose()
+        {
+            _expired.Dispose();
+        }
 
         [Fact]
         public void Constructor_TenSeconds_SetsTheDeadlineAfterNow()

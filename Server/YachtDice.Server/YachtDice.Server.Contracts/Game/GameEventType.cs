@@ -36,6 +36,7 @@ namespace YachtDice.Server.Contracts.Game
         [EnumMember]
         GameFinished,
 
+        /// <summary>A player gave up the game.</summary>
         [EnumMember]
         PlayerForfeited,
 

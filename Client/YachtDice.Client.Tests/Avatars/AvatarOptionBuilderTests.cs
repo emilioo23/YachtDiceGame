@@ -27,9 +27,9 @@ namespace YachtDice.Client.Tests.Avatars
                 CreateOption(CreateRequirement(ThirdAvatarId, FifthLevel), false, false)
             };
 
-            List<AvatarOption> options = AvatarOptionBuilder.Build(CreateCatalog(), FreeLevel, FirstAvatarId);
+            List<AvatarOption> optionsResult = AvatarOptionBuilder.Build(CreateCatalog(), FreeLevel, FirstAvatarId);
 
-            Assert.Equivalent(optionsExpected, options, strict: true);
+            Assert.Equivalent(optionsExpected, optionsResult, strict: true);
         }
 
         [Fact]
@@ -42,9 +42,9 @@ namespace YachtDice.Client.Tests.Avatars
                 CreateOption(CreateRequirement(ThirdAvatarId, FifthLevel), false, false)
             };
 
-            List<AvatarOption> options = AvatarOptionBuilder.Build(CreateCatalog(), ThirdLevel, FirstAvatarId);
+            List<AvatarOption> optionsResult = AvatarOptionBuilder.Build(CreateCatalog(), ThirdLevel, FirstAvatarId);
 
-            Assert.Equivalent(optionsExpected, options, strict: true);
+            Assert.Equivalent(optionsExpected, optionsResult, strict: true);
         }
 
         [Fact]
@@ -57,9 +57,9 @@ namespace YachtDice.Client.Tests.Avatars
                 CreateOption(CreateRequirement(ThirdAvatarId, FifthLevel), true, false)
             };
 
-            List<AvatarOption> options = AvatarOptionBuilder.Build(CreateCatalog(), FifthLevel + 1, FirstAvatarId);
+            List<AvatarOption> optionsResult = AvatarOptionBuilder.Build(CreateCatalog(), FifthLevel + 1, FirstAvatarId);
 
-            Assert.Equivalent(optionsExpected, options, strict: true);
+            Assert.Equivalent(optionsExpected, optionsResult, strict: true);
         }
 
         [Fact]
@@ -72,9 +72,9 @@ namespace YachtDice.Client.Tests.Avatars
                 CreateOption(CreateRequirement(ThirdAvatarId, FifthLevel), true, false)
             };
 
-            List<AvatarOption> options = AvatarOptionBuilder.Build(CreateCatalog(), FifthLevel, SecondAvatarId);
+            List<AvatarOption> optionsResult = AvatarOptionBuilder.Build(CreateCatalog(), FifthLevel, SecondAvatarId);
 
-            Assert.Equivalent(optionsExpected, options, strict: true);
+            Assert.Equivalent(optionsExpected, optionsResult, strict: true);
         }
 
         [Fact]
@@ -87,9 +87,9 @@ namespace YachtDice.Client.Tests.Avatars
                 CreateOption(CreateRequirement(ThirdAvatarId, FifthLevel), true, false)
             };
 
-            List<AvatarOption> options = AvatarOptionBuilder.Build(CreateCatalog(), FifthLevel, UnknownAvatarId);
+            List<AvatarOption> optionsResult = AvatarOptionBuilder.Build(CreateCatalog(), FifthLevel, UnknownAvatarId);
 
-            Assert.Equivalent(optionsExpected, options, strict: true);
+            Assert.Equivalent(optionsExpected, optionsResult, strict: true);
         }
 
         [Fact]
@@ -108,9 +108,9 @@ namespace YachtDice.Client.Tests.Avatars
                 CreateOption(CreateRequirement(FirstAvatarId, FifthLevel), true, true)
             };
 
-            List<AvatarOption> options = AvatarOptionBuilder.Build(catalog, FifthLevel, FirstAvatarId);
+            List<AvatarOption> optionsResult = AvatarOptionBuilder.Build(catalog, FifthLevel, FirstAvatarId);
 
-            Assert.Equivalent(optionsExpected, options, strict: true);
+            Assert.Equivalent(optionsExpected, optionsResult, strict: true);
         }
 
         [Fact]
@@ -127,9 +127,9 @@ namespace YachtDice.Client.Tests.Avatars
                 CreateOption(CreateRequirement(ThirdAvatarId, ThirdLevel), true, false)
             };
 
-            List<AvatarOption> options = AvatarOptionBuilder.Build(catalog, ThirdLevel, FirstAvatarId);
+            List<AvatarOption> optionsResult = AvatarOptionBuilder.Build(catalog, ThirdLevel, FirstAvatarId);
 
-            Assert.Equivalent(optionsExpected, options, strict: true);
+            Assert.Equivalent(optionsExpected, optionsResult, strict: true);
         }
 
         [Fact]

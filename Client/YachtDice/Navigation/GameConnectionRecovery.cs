@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Diagnostics;
-using System.Globalization;
 using System.Threading.Tasks;
 using YachtDice.Client.Logic.Connection;
 using YachtDice.Client.Logic.Logging;
@@ -96,8 +95,7 @@ namespace YachtDice.Navigation
             }
             catch (GatewayException ex)
             {
-                _logger.Warning(string.Format(CultureInfo.InvariantCulture, LogMessages.AttemptFailedLogFormat,
-                    ex.ErrorCode));
+                _logger.Warning(ex, LogMessages.AttemptFailedLogMessage);
             }
 
             return isRestored;
@@ -134,8 +132,7 @@ namespace YachtDice.Navigation
             }
             else
             {
-                _logger.Warning(string.Format(CultureInfo.InvariantCulture, LogMessages.RoomRefusedLogFormat,
-                    roomResult));
+                _logger.Warning(LogMessages.RoomRefusedLogMessage);
             }
 
             return isRestored;
@@ -152,8 +149,7 @@ namespace YachtDice.Navigation
             }
             else
             {
-                _logger.Warning(string.Format(CultureInfo.InvariantCulture, LogMessages.GameRefusedLogFormat,
-                    result.Code));
+                _logger.Warning(LogMessages.GameRefusedLogMessage);
             }
 
             return isJoined;

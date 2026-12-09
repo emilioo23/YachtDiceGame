@@ -23,6 +23,7 @@ namespace YachtDice.Server.Logic.Players
         private const int StartingExperience = 0;
         private const int FirstLevel = 1;
         private const int NoPoints = 0;
+
         private readonly List<int> _thresholds;
 
         /// <summary>
@@ -138,7 +139,7 @@ namespace YachtDice.Server.Logic.Players
 
         private static bool IsAscending(List<int> thresholds)
         {
-            bool isAscending = true;
+            var isAscending = true;
 
             for (int levelIndex = 1; levelIndex < thresholds.Count; levelIndex++)
             {

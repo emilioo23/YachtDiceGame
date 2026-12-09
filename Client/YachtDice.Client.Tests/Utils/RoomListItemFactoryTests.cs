@@ -26,9 +26,9 @@ namespace YachtDice.Client.Tests.Utils
             RoomSummary summary = CreateSummary(TwoPlayers, FourPlayers, false);
             RoomListItem itemExpected = CreateExpectedItem(summary, true);
 
-            RoomListItem item = CreateItem(summary);
+            RoomListItem itemResult = CreateItem(summary);
 
-            Assert.Equivalent(itemExpected, item);
+            Assert.Equivalent(itemExpected, itemResult);
         }
 
         [Fact]
@@ -37,9 +37,9 @@ namespace YachtDice.Client.Tests.Utils
             RoomSummary summary = CreateSummary(FourPlayers, FourPlayers, false);
             RoomListItem itemExpected = CreateExpectedItem(summary, false);
 
-            RoomListItem item = CreateItem(summary);
+            RoomListItem itemResult = CreateItem(summary);
 
-            Assert.Equivalent(itemExpected, item);
+            Assert.Equivalent(itemExpected, itemResult);
         }
 
         [Fact]
@@ -48,9 +48,9 @@ namespace YachtDice.Client.Tests.Utils
             RoomSummary summary = CreateSummary(TwoPlayers, FourPlayers, true);
             RoomListItem itemExpected = CreateExpectedItem(summary, true);
 
-            RoomListItem item = CreateItem(summary);
+            RoomListItem itemResult = CreateItem(summary);
 
-            Assert.Equivalent(itemExpected, item);
+            Assert.Equivalent(itemExpected, itemResult);
         }
 
         private static RoomListItem CreateExpectedItem(RoomSummary summary, bool hasSpace)

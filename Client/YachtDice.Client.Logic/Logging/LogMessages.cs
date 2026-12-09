@@ -62,6 +62,11 @@
         public const string NullDependencyMessage = "A shared component of the client cannot be null.";
 
         /// <summary>
+        /// Exception message: The texts of the dialog cannot be null.
+        /// </summary>
+        public const string NullDialogContentMessage = "The texts of the dialog cannot be null.";
+
+        /// <summary>
         /// Exception message: The email of the account cannot be null.
         /// </summary>
         public const string NullEmailMessage = "The email of the account cannot be null.";
@@ -278,9 +283,9 @@
             "The server presented a certificate whose thumbprint is not the one of the game.";
 
         /// <summary>
-        /// Log entry: An attempt to reconnect to the match failed: {0}.
+        /// Log entry: An attempt to reconnect to the match failed.
         /// </summary>
-        public const string AttemptFailedLogFormat = "An attempt to reconnect to the match failed: {0}.";
+        public const string AttemptFailedLogMessage = "An attempt to reconnect to the match failed.";
 
         /// <summary>
         /// Log entry: The list of rooms could not be updated.
@@ -309,9 +314,9 @@
             "The connection could not be closed normally, so it was aborted.";
 
         /// <summary>
-        /// Log entry: The server did not give back the place in the game: {0}.
+        /// Log entry: The server did not give back the place in the game.
         /// </summary>
-        public const string GameRefusedLogFormat = "The server did not give back the place in the game: {0}.";
+        public const string GameRefusedLogMessage = "The server did not give back the place in the game.";
 
         /// <summary>
         /// Log entry: The player could not join the chat of the room.
@@ -355,9 +360,9 @@
         public const string RestoredLogMessage = "The connection with the match was restored.";
 
         /// <summary>
-        /// Log entry: The server did not give back the place in the room: {0}.
+        /// Log entry: The server did not give back the place in the room.
         /// </summary>
-        public const string RoomRefusedLogFormat = "The server did not give back the place in the room: {0}.";
+        public const string RoomRefusedLogMessage = "The server did not give back the place in the room.";
 
         /// <summary>
         /// Log entry: The preferences of the player could not be saved.

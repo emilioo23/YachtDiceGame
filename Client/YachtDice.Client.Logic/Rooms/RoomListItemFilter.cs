@@ -12,6 +12,7 @@ namespace YachtDice.Client.Logic.Rooms
     {
         private const int EmptyLength = 0;
         private const int NotFoundIndex = -1;
+
         /// <summary>
         /// Keeps the rows that match the kind of room and contain the text in the name of the host. The
         /// comparison ignores the case and the spaces around the text. The order of the rows does not change.

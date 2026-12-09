@@ -123,11 +123,11 @@ namespace YachtDice.Server.Tests.Mapping
         {
             var namesExpected = new List<string> { nameof(Logic.Friends.InvitationStatus.Allowed) };
 
-            List<string> missingNames = FindMissingNames<
+            List<string> missingNamesResult = FindMissingNames<
                 Logic.Friends.InvitationStatus,
                 Contracts.Friends.InvitationResultCode>();
 
-            Assert.Equal(namesExpected, missingNames);
+            Assert.Equal(namesExpected, missingNamesResult);
         }
 
         [Fact]

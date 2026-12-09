@@ -120,7 +120,7 @@ namespace YachtDice.Views
         {
             string title = CategoryNames.GetName(category);
             Grid row = CreateRow(title, context.Columns.Count, FindBrush(ResourceBrushCream2));
-            var canPick = context.IsLocalTurn && context.FindOption(category) != null;
+            bool canPick = context.IsLocalTurn && context.FindOption(category) != null;
             var isFilledByLocal = false;
 
             for (var index = 0; index < context.Columns.Count; index++)

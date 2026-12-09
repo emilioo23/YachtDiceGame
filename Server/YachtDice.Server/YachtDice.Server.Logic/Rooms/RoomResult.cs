@@ -88,12 +88,6 @@ namespace YachtDice.Server.Logic.Rooms
         }
 
         /// <summary>
-        /// Creates the result of a player who came back to a game in progress.
-        /// </summary>
-        /// <param name="room">State of the room after the player came back.</param>
-        /// <param name="playerId">Identifier that the player had before leaving.</param>
-        /// <returns>A successful result that carries the identifier of the player.</returns>
-        /// <summary>
         /// Creates the result of a game that started, with the players who were left out.
         /// </summary>
         /// <param name="room">State of the room with the game started.</param>
@@ -104,6 +98,12 @@ namespace YachtDice.Server.Logic.Rooms
             return new RoomResult(RoomStatus.Success, room, string.Empty) { LeftOutPlayerIds = leftOutPlayerIds };
         }
 
+        /// <summary>
+        /// Creates the result of a player who came back to a game in progress.
+        /// </summary>
+        /// <param name="room">State of the room after the player came back.</param>
+        /// <param name="playerId">Identifier that the player had before leaving.</param>
+        /// <returns>A successful result that carries the identifier of the player.</returns>
         public static RoomResult CreateReturned(RoomDetails room, string playerId)
         {
             return new RoomResult(RoomStatus.Success, room, playerId) { HasReturned = true };

@@ -32,9 +32,9 @@ namespace YachtDice.Client.Tests.Utils
             string textExpected =
                 string.Format(Strings.Settings_Security_PasswordChangedFormat, FormatDate(_sampleDate));
 
-            string text = SecuritySummaryTexts.DescribePasswordChange(summary);
+            string textResult = SecuritySummaryTexts.DescribePasswordChange(summary);
 
-            Assert.Equal(textExpected, text);
+            Assert.Equal(textExpected, textResult);
         }
 
         [Fact]
@@ -57,9 +57,9 @@ namespace YachtDice.Client.Tests.Utils
             string textExpected =
                 string.Format(Strings.Settings_Security_LockByReportsFormat, FormatDate(_sampleDate));
 
-            string text = SecuritySummaryTexts.DescribeLock(summary);
+            string textResult = SecuritySummaryTexts.DescribeLock(summary);
 
-            Assert.Equal(textExpected, text);
+            Assert.Equal(textExpected, textResult);
         }
 
         [Fact]
@@ -74,9 +74,9 @@ namespace YachtDice.Client.Tests.Utils
             string textExpected =
                 string.Format(Strings.Settings_Security_LockByAttemptsFormat, FormatDate(_sampleDate));
 
-            string text = SecuritySummaryTexts.DescribeLock(summary);
+            string textResult = SecuritySummaryTexts.DescribeLock(summary);
 
-            Assert.Equal(textExpected, text);
+            Assert.Equal(textExpected, textResult);
         }
 
         private static string FormatDate(DateTime universalDate)

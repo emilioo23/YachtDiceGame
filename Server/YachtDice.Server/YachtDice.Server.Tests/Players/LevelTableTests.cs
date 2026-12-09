@@ -25,6 +25,7 @@ namespace YachtDice.Server.Tests.Players
         private const int NegativeTotal = -1;
         private const int WinnerExperience = 280;
         private const int LoserExperience = 210;
+
         private static readonly int[] _thresholds = { NoExperience, SecondLevelExperience, ThirdLevelExperience };
 
         [Theory]
@@ -36,9 +37,9 @@ namespace YachtDice.Server.Tests.Players
         {
             var levelTable = new LevelTable(_thresholds);
 
-            int level = levelTable.GetLevel(experience);
+            int levelResult = levelTable.GetLevel(experience);
 
-            Assert.Equal(levelExpected, level);
+            Assert.Equal(levelExpected, levelResult);
         }
 
         [Fact]
@@ -67,9 +68,9 @@ namespace YachtDice.Server.Tests.Players
         {
             var levelTable = new LevelTable(_thresholds);
 
-            int levelStart = levelTable.GetLevelStart(level);
+            int levelStartResult = levelTable.GetLevelStart(level);
 
-            Assert.Equal(experienceExpected, levelStart);
+            Assert.Equal(experienceExpected, levelStartResult);
         }
 
         [Theory]
@@ -80,9 +81,9 @@ namespace YachtDice.Server.Tests.Players
         {
             var levelTable = new LevelTable(_thresholds);
 
-            int nextLevelStart = levelTable.GetNextLevelStart(level);
+            int nextLevelStartResult = levelTable.GetNextLevelStart(level);
 
-            Assert.Equal(experienceExpected, nextLevelStart);
+            Assert.Equal(experienceExpected, nextLevelStartResult);
         }
 
         [Fact]

@@ -147,7 +147,7 @@ namespace YachtDice.Server.Logic.Configuration
         private static bool ReadHasTitle(XElement achievement)
         {
             string text = (string)achievement.Attribute(HasTitleAttribute);
-            bool hasTitle = true;
+            var hasTitle = true;
             bool isValid = text == null || bool.TryParse(text, out hasTitle);
 
             if (!isValid)

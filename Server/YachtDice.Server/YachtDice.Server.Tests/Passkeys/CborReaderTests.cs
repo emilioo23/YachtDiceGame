@@ -11,10 +11,10 @@ namespace YachtDice.Server.Tests.Passkeys
     public class CborReaderTests
     {
         private const long TwoHundredFiftySix = 256;
-        private const long MinusOne = -1;
         private const long MinusSeven = -7;
         private const long AlgorithmLabel = 3;
         private const string FormatText = "fmt";
+
         private static readonly byte[] _unsignedBytes = { 0x19, 0x01, 0x00 };
         private static readonly byte[] _negativeBytes = { 0x26 };
         private static readonly byte[] _textBytes = { 0x63, 0x66, 0x6D, 0x74 };

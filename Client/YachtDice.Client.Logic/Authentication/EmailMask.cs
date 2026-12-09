@@ -24,7 +24,7 @@
             if (atIndex > VisibleLocalPartChars)
             {
                 string visiblePart = email.Substring(FirstCharacterIndex, VisibleLocalPartChars);
-                string hiddenPart = new string(MaskCharacter, atIndex - VisibleLocalPartChars);
+                var hiddenPart = new string(MaskCharacter, atIndex - VisibleLocalPartChars);
 
                 maskedEmail = visiblePart + hiddenPart + email.Substring(atIndex);
             }

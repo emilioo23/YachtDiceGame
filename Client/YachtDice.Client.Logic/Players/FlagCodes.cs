@@ -8,7 +8,7 @@ namespace YachtDice.Client.Logic.Players
     /// </summary>
     public static class FlagCodes
     {
-        private static readonly string[] CountryCodes =
+        private static readonly string[] _countryCodes =
         {
             "ad", "ae", "af", "ag", "ai", "al", "am", "ao", "aq", "ar",
             "as", "at", "au", "aw", "ax", "az", "ba", "bb", "bd", "be",
@@ -43,7 +43,7 @@ namespace YachtDice.Client.Logic.Players
         /// <returns>The codes of the countries, written with two lowercase letters.</returns>
         public static IReadOnlyList<string> GetAll()
         {
-            return CountryCodes;
+            return _countryCodes;
         }
 
         /// <summary>
@@ -53,7 +53,7 @@ namespace YachtDice.Client.Logic.Players
         /// <returns>True if the code is in the list of countries.</returns>
         public static bool IsKnown(string code)
         {
-            return code != null && CountryCodes.Contains(code);
+            return code != null && _countryCodes.Contains(code);
         }
     }
 }

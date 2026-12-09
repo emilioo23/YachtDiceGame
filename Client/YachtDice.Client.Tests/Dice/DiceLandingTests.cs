@@ -24,7 +24,7 @@ namespace YachtDice.Client.Tests.Dice
         [Fact]
         public void Choose_NoDiceOnTheTable_StaysInsideTheLandingRadius()
         {
-            bool isInsideExpected = true;
+            var isInsideExpected = true;
             var occupied = new List<DiceSlot>();
 
             DiceSlot slot = DiceLanding.Choose(occupied, new InMemoryUnitSequence(FarUnit, SideUnit).Next);
@@ -37,7 +37,7 @@ namespace YachtDice.Client.Tests.Dice
         [Fact]
         public void Choose_DieOnTheFirstCandidate_ChoosesAPlaceFarEnoughFromIt()
         {
-            bool isApartExpected = true;
+            var isApartExpected = true;
             var occupied = new List<DiceSlot> { new DiceSlot(CandidateX, CandidateZ) };
 
             DiceSlot slot = DiceLanding.Choose(

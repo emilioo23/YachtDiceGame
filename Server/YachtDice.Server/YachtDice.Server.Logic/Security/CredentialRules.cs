@@ -66,6 +66,7 @@ namespace YachtDice.Server.Logic.Security
         private const string HexByteFormat = "x2";
         private const string SaltedCodeFormat = "{0}:{1}";
         private const string SaltedHashFormat = "{0}{1}{2}{1}{3}{1}{4}";
+
         private static readonly Regex _usernameCharacters = new Regex(
             UsernameCharactersPattern,
             RegexOptions.Compiled,
@@ -234,7 +235,7 @@ namespace YachtDice.Server.Logic.Security
         private static bool VerifySalted(string plainPassword, string storedHash)
         {
             string[] parts = storedHash.Split(Separator);
-            bool isValid = false;
+            var isValid = false;
 
             if (parts.Length == PartsCount && TryReadIterations(parts[IterationsPart], out int iterations))
             {

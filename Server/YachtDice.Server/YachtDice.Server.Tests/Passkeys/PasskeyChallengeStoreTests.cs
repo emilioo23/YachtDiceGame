@@ -12,6 +12,7 @@ namespace YachtDice.Server.Tests.Passkeys
         private const string UnknownId = "unknown";
         private const int PlayerId = 1;
         private const int MinutesAfterExpiration = 1;
+
         private static readonly DateTime _start = new DateTime(2026, 11, 18, 12, 0, 0, DateTimeKind.Utc);
 
         private DateTime _now = _start;

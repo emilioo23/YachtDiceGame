@@ -24,10 +24,6 @@ namespace YachtDice.Server.Logic.Passkeys
         PasskeyRegistrationStatus CompleteRegistration(string displayName, PasskeyAttestation attestation);
 
         /// <summary>
-        /// Issues the challenge to log in with a passkey. The player is not known yet.
-        /// </summary>
-        /// <returns>The challenge.</returns>
-        /// <summary>
         /// Lists the passkeys of a player.
         /// </summary>
         /// <param name="displayName">Name of the player of the session.</param>
@@ -43,6 +39,10 @@ namespace YachtDice.Server.Logic.Passkeys
         /// <returns>Outcome of the removal.</returns>
         PasskeyRemovalStatus RemovePasskey(string displayName, int passkeyId, string password);
 
+        /// <summary>
+        /// Issues the challenge to log in with a passkey. The player is not known yet.
+        /// </summary>
+        /// <returns>The challenge.</returns>
         PasskeyChallenge BeginLogin();
 
         /// <summary>

@@ -33,6 +33,7 @@ namespace YachtDice.Server.Services
         /// Initializes a new instance of the ChatService class.
         /// </summary>
         /// <param name="roomManager">The rules and the state of the rooms. It is shared with the room service.</param>
+        /// <param name="wordFilter">Filter that finds the offensive words of the messages.</param>
         public ChatService(LogicRooms.IRoomManager roomManager, LogicModeration.OffensiveWordFilter wordFilter)
         {
             _roomManager = roomManager

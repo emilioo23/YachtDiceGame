@@ -68,6 +68,7 @@ namespace YachtDice.Server.Tests.InMemory
             Delete(playerId);
         }
 
+        /// <inheritdoc />
         public List<DateTime> FindPasswordChangeDates(int playerId)
         {
             return _changeDates.ToList();

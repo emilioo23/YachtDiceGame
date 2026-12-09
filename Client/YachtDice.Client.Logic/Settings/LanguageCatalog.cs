@@ -16,15 +16,29 @@ namespace YachtDice.Client.Logic.Settings
         private const char CultureSeparator = '-';
         private const int NotFoundIndex = -1;
         private const int DefaultIndex = 0;
+        private const string SpanishCulture = DefaultCultureCode;
+        private const string EnglishCulture = "en-US";
+        private const string PortugueseCulture = "pt-BR";
+        private const string ChineseCulture = "zh-CN";
+        private const string SpanishFlag = "es";
+        private const string EnglishFlag = "us";
+        private const string PortugueseFlag = "br";
+        private const string ChineseFlag = "cn";
 
-        private static readonly string[] _cultureCodes = { "es-MX", "en-US", "pt-BR", "zh-CN" };
+        private static readonly string[] _cultureCodes =
+        {
+            SpanishCulture,
+            EnglishCulture,
+            PortugueseCulture,
+            ChineseCulture
+        };
 
         private static readonly Dictionary<string, string> _flagCodes = new Dictionary<string, string>
         {
-            { "es-MX", "es" },
-            { "en-US", "us" },
-            { "pt-BR", "br" },
-            { "zh-CN", "cn" }
+            { SpanishCulture, SpanishFlag },
+            { EnglishCulture, EnglishFlag },
+            { PortugueseCulture, PortugueseFlag },
+            { ChineseCulture, ChineseFlag }
         };
 
         /// <summary>

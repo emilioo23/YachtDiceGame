@@ -19,7 +19,8 @@ namespace YachtDice.Server.Logic.Authentication
         private const string EmailSubjectResourceKey = "PasswordReset_EmailSubject";
         private const string EmailBodyResourceKey = "PasswordReset_EmailBody";
         private const int RecentLockDays = 7;
-        private static readonly CodeEmailTemplate EmailTemplate =
+
+        private static readonly CodeEmailTemplate _emailTemplate =
             new CodeEmailTemplate(
                 EmailSubjectResourceKey,
                 EmailBodyResourceKey,
@@ -46,7 +47,7 @@ namespace YachtDice.Server.Logic.Authentication
                 ?? throw new ArgumentNullException(nameof(playerRepository), LogMessages.PasswordNullDependencyMessage);
             _resetRepository = resetRepository
                 ?? throw new ArgumentNullException(nameof(resetRepository), LogMessages.PasswordNullDependencyMessage);
-            _emailSender = new CodeEmailSender(emailService, EmailTemplate);
+            _emailSender = new CodeEmailSender(emailService, _emailTemplate);
             _attemptTracker = new LoginAttemptTracker(playerRepository);
             _logger = new AppLogger(GetType());
         }
@@ -347,7 +348,7 @@ namespace YachtDice.Server.Logic.Authentication
 
         private Player FindPlayer(string displayName)
         {
-            List<Player> matches = new List<Player>();
+            var matches = new List<Player>();
 
             if (!string.IsNullOrWhiteSpace(displayName))
             {

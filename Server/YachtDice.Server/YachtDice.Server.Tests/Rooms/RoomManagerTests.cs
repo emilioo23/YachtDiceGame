@@ -226,9 +226,9 @@ namespace YachtDice.Server.Tests.Rooms
         {
             RoomResult playerExpected = RoomResult.CreateFailed(RoomStatus.RoomNotFound);
 
-            RoomResult player = _manager.Join(UnknownRoomCode, PlayerName);
+            RoomResult playerResult = _manager.Join(UnknownRoomCode, PlayerName);
 
-            Assert.Equivalent(playerExpected, player);
+            Assert.Equivalent(playerExpected, playerResult);
         }
 
         [Fact]
@@ -269,7 +269,9 @@ namespace YachtDice.Server.Tests.Rooms
 
             RoomResult afterLeaving = _manager.Leave(new RoomMember(host.Room.Code, player.PlayerId));
 
-            Assert.Equivalent(roomExpected, afterLeaving.Room);
+            RoomDetails roomResult = afterLeaving.Room;
+
+            Assert.Equivalent(roomExpected, roomResult);
         }
 
         [Fact]
@@ -308,9 +310,9 @@ namespace YachtDice.Server.Tests.Rooms
 
             var returnedPlayerExpected = new { Status = RoomStatus.Success, HasReturned = true, player.PlayerId };
 
-            RoomResult returned = _manager.Join(host.Room.Code, PlayerName);
+            RoomResult returnedResult = _manager.Join(host.Room.Code, PlayerName);
 
-            Assert.Equivalent(returnedPlayerExpected, returned);
+            Assert.Equivalent(returnedPlayerExpected, returnedResult);
         }
 
         [Fact]
@@ -329,7 +331,9 @@ namespace YachtDice.Server.Tests.Rooms
 
             RoomResult returned = _manager.Join(host.Room.Code, PlayerName.ToUpperInvariant());
 
-            Assert.Equivalent(roomExpected, returned.Room);
+            RoomDetails roomResult = returned.Room;
+
+            Assert.Equivalent(roomExpected, roomResult);
         }
 
         [Fact]
@@ -339,9 +343,9 @@ namespace YachtDice.Server.Tests.Rooms
 
             RoomResult strangerExpected = RoomResult.CreateFailed(RoomStatus.GameAlreadyStarted);
 
-            RoomResult stranger = _manager.Join(host.Room.Code, GuestName);
+            RoomResult strangerResult = _manager.Join(host.Room.Code, GuestName);
 
-            Assert.Equivalent(strangerExpected, stranger);
+            Assert.Equivalent(strangerExpected, strangerResult);
         }
 
         [Fact]
@@ -982,9 +986,9 @@ namespace YachtDice.Server.Tests.Rooms
 
             RoomResult playerExpected = RoomResult.CreateFailed(RoomStatus.InvalidAccessCode);
 
-            RoomResult player = _manager.JoinListed(PlayerName, CreateListedRoom(roomId, accessCode));
+            RoomResult playerResult = _manager.JoinListed(PlayerName, CreateListedRoom(roomId, accessCode));
 
-            Assert.Equivalent(playerExpected, player);
+            Assert.Equivalent(playerExpected, playerResult);
         }
 
         [Theory]

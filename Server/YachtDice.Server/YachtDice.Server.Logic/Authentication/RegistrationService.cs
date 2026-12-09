@@ -168,10 +168,10 @@ namespace YachtDice.Server.Logic.Authentication
 
         private static bool HasValidLengths(Player player)
         {
-            int usernameLength = player.Username?.Trim().Length ?? 0;
-            int emailLength = player.Email?.Trim().Length ?? 0;
-            int firstNameLength = player.FirstName?.Trim().Length ?? 0;
-            int lastNameLength = player.LastName?.Trim().Length ?? 0;
+            int usernameLength = GetTrimmedLength(player.Username);
+            int emailLength = GetTrimmedLength(player.Email);
+            int firstNameLength = GetTrimmedLength(player.FirstName);
+            int lastNameLength = GetTrimmedLength(player.LastName);
 
             bool hasValidNameLengths = firstNameLength <= CredentialRules.NameMaxLength
                 && lastNameLength <= CredentialRules.NameMaxLength;
@@ -179,6 +179,11 @@ namespace YachtDice.Server.Logic.Authentication
             return hasValidNameLengths
                 && usernameLength <= CredentialRules.UsernameMaxLength
                 && emailLength <= CredentialRules.EmailMaxLength;
+        }
+
+        private static int GetTrimmedLength(string text)
+        {
+            return text?.Trim().Length ?? 0;
         }
 
         private RegistrationResult SavePlayer(Player player, string plainPassword)

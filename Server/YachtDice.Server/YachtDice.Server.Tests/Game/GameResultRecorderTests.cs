@@ -94,7 +94,9 @@ namespace YachtDice.Server.Tests.Game
 
             _recorder.Record(_settings, CreateSnapshot(beto));
 
-            Assert.Equivalent(scorecardExpected, _history.SavedResults.Single().Players.Single());
+            PlayerResultRecord scorecardResult = _history.SavedResults.Single().Players.Single();
+
+            Assert.Equivalent(scorecardExpected, scorecardResult);
         }
 
         [Fact]

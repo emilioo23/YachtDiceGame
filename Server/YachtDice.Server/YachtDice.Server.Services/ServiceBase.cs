@@ -137,7 +137,7 @@ namespace YachtDice.Server.Services
         /// <returns>The text to write in the log.</returns>
         protected string DescribePlayer(string displayName)
         {
-            return PlayerLogName.Describe(PlayerIds, displayName);
+            return PlayerLogName.Describe(_logger, PlayerIds, displayName);
         }
 
         /// <summary>

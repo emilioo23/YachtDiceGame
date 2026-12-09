@@ -42,7 +42,7 @@ namespace YachtDice.Views
         private const string ViewerRowBrushKey = "BrushGoldButton";
         private const string ViewerTextBrushKey = "BrushFeltDark";
 
-        private static readonly GridLength[] ColumnWidths =
+        private static readonly GridLength[] _columnWidths =
         {
             new GridLength(RankColumnWidth),
             new GridLength(NameColumnWeight, GridUnitType.Star),
@@ -236,7 +236,7 @@ namespace YachtDice.Views
 
             for (int column = 0; column < cells.Count; column++)
             {
-                row.ColumnDefinitions.Add(new ColumnDefinition { Width = ColumnWidths[column] });
+                row.ColumnDefinitions.Add(new ColumnDefinition { Width = _columnWidths[column] });
                 Grid.SetColumn(cells[column], column);
                 row.Children.Add(cells[column]);
             }

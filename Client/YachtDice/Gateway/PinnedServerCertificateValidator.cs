@@ -68,7 +68,7 @@ namespace YachtDice.Gateway
 
         private static string Normalize(string thumbprint)
         {
-            string hexDigits = new string((thumbprint ?? string.Empty).Where(Uri.IsHexDigit).ToArray());
+            var hexDigits = new string((thumbprint ?? string.Empty).Where(Uri.IsHexDigit).ToArray());
 
             return hexDigits.ToUpperInvariant();
         }

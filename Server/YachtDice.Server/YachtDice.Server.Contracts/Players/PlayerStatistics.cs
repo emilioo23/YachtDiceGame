@@ -50,6 +50,9 @@ namespace YachtDice.Server.Contracts.Players
         [DataMember]
         public int WinsAgainstComputer { get; set; }
 
+        /// <summary>
+        /// Experience points of the player.
+        /// </summary>
         [DataMember]
         public int Experience { get; set; }
     }

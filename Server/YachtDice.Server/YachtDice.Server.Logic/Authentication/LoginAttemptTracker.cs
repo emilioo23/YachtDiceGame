@@ -33,6 +33,7 @@ namespace YachtDice.Server.Logic.Authentication
         public const int DailyLockHours = 24;
 
         private const int NoFailures = 0;
+
         private readonly object _syncRoot = new object();
         private readonly Dictionary<int, LoginAttempts> _attemptsByPlayer = new Dictionary<int, LoginAttempts>();
         private readonly IPlayerRepository _playerRepository;

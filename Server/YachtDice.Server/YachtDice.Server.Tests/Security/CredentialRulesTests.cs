@@ -1,6 +1,5 @@
 ﻿using System;
 using Xunit;
-using YachtDice.Server.Logic.Authentication;
 using YachtDice.Server.Logic.Security;
 
 namespace YachtDice.Server.Tests.Security
@@ -80,7 +79,7 @@ namespace YachtDice.Server.Tests.Security
         [Fact]
         public void IsValidPersonName_NameOfExactlyTheMaximum_ReturnsTrue()
         {
-            string name = new string(FillLetter, CredentialRules.NameMaxLength);
+            var name = new string(FillLetter, CredentialRules.NameMaxLength);
 
             bool isValid = CredentialRules.IsValidPersonName(name);
 
@@ -90,7 +89,7 @@ namespace YachtDice.Server.Tests.Security
         [Fact]
         public void IsValidPersonName_NameLongerThanTheMaximum_ReturnsFalse()
         {
-            string name = new string(FillLetter, CredentialRules.NameMaxLength + 1);
+            var name = new string(FillLetter, CredentialRules.NameMaxLength + 1);
 
             bool isValid = CredentialRules.IsValidPersonName(name);
 
@@ -115,7 +114,7 @@ namespace YachtDice.Server.Tests.Security
         [Fact]
         public void IsValidUsername_LongerThanTheLimit_ReturnsFalse()
         {
-            string username = new string(FillLetter, CredentialRules.UsernameMaxLength + 1);
+            var username = new string(FillLetter, CredentialRules.UsernameMaxLength + 1);
 
             bool isValid = CredentialRules.IsValidUsername(username);
 
@@ -149,7 +148,7 @@ namespace YachtDice.Server.Tests.Security
         [Fact]
         public void IsStrongPassword_LongerThanTheLimit_ReturnsFalse()
         {
-            string password = new string(FillLetter, CredentialRules.PasswordMaxLength) + Digit;
+            var password = new string(FillLetter, CredentialRules.PasswordMaxLength) + Digit;
 
             bool isStrong = CredentialRules.IsStrongPassword(password);
 
@@ -180,7 +179,7 @@ namespace YachtDice.Server.Tests.Security
         [Fact]
         public void IsValid_EmailLongerThanTheMaximum_ReturnsFalse()
         {
-            string longEmail = new string('a', CredentialRules.EmailMaxLength) + UniversityDomain;
+            var longEmail = new string('a', CredentialRules.EmailMaxLength) + UniversityDomain;
 
             Assert.False(CredentialRules.IsValid(longEmail));
         }

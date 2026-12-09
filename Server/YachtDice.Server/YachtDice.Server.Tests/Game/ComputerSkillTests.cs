@@ -20,6 +20,7 @@ namespace YachtDice.Server.Tests.Game
         private const int YachtOfSixesUpperPoints = 30;
         private const int YachtPoints = 50;
         private const int StraightPoints = 30;
+
         private static readonly int[] _fourInARowWithAPair = { 2, 3, 3, 4, 5 };
         private static readonly int[] _threeFives = { 2, 5, 5, 1, 5 };
         private static readonly int[] _pairOfThreesAndPairOfSixes = { 3, 3, 6, 6, 1 };

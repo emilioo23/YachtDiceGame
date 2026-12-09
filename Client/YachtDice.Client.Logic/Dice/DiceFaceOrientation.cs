@@ -44,7 +44,7 @@ namespace YachtDice.Client.Logic.Dice
             { FaceSix, _yAxis.Negate() }
         };
 
-        private static readonly Dictionary<int, FaceUpRotation> FaceUpRotations =
+        private static readonly Dictionary<int, FaceUpRotation> _faceUpRotations =
             new Dictionary<int, FaceUpRotation>
             {
                 { FaceOne, new FaceUpRotation(_yAxis, NoTurnDegrees) },
@@ -84,7 +84,7 @@ namespace YachtDice.Client.Logic.Dice
         {
             FaceUpRotation rotation;
 
-            if (!FaceUpRotations.TryGetValue(face, out rotation))
+            if (!_faceUpRotations.TryGetValue(face, out rotation))
             {
                 throw new ArgumentOutOfRangeException(nameof(face), LogMessages.InvalidFaceMessage);
             }

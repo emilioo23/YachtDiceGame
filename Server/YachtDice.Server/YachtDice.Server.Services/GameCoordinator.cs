@@ -110,8 +110,7 @@ namespace YachtDice.Server.Services
             _savedGames.TryRemove(room.Code, out _);
             TrackGame(room, snapshot);
             SyncTimer(room.Code, snapshot);
-            _logger.Info(string.Format(CultureInfo.InvariantCulture, LogMessages.StartedLogFormat, room.Code,
-                participants.Count));
+            _logger.Info(string.Format(CultureInfo.InvariantCulture, LogMessages.StartedLogFormat, room.Code));
         }
 
         /// <summary>

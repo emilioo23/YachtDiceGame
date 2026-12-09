@@ -44,6 +44,9 @@ namespace YachtDice.Utils
             [return: MarshalAs(UnmanagedType.Bool)]
             public static extern bool FlashWindowEx(ref FlashSettings flashSettings);
 
+            /// <summary>
+            /// Settings that Windows reads to flash the window of the application in the taskbar.
+            /// </summary>
             [StructLayout(LayoutKind.Sequential)]
             public struct FlashSettings
             {

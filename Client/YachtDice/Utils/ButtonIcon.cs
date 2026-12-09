@@ -12,6 +12,8 @@ namespace YachtDice.Utils
     public static class ButtonIcon
     {
         private const string IconsSource = "pack://application:,,,/Styles/Icons.xaml";
+        private const string KeyPropertyName = "Key";
+        private const string GeometryPropertyName = "Geometry";
 
         private static readonly Lazy<ResourceDictionary> _icons = new Lazy<ResourceDictionary>(
             () => new ResourceDictionary { Source = new Uri(IconsSource, UriKind.Absolute) });
@@ -20,7 +22,7 @@ namespace YachtDice.Utils
         /// Identifies the name of the drawing of a button.
         /// </summary>
         public static readonly DependencyProperty KeyProperty = DependencyProperty.RegisterAttached(
-            "Key",
+            KeyPropertyName,
             typeof(string),
             typeof(ButtonIcon),
             new PropertyMetadata(null, HandleKeyChanged));
@@ -29,7 +31,7 @@ namespace YachtDice.Utils
         /// Identifies the drawing that the button styles show before the text.
         /// </summary>
         public static readonly DependencyProperty GeometryProperty = DependencyProperty.RegisterAttached(
-            "Geometry",
+            GeometryPropertyName,
             typeof(Geometry),
             typeof(ButtonIcon),
             new PropertyMetadata(null));

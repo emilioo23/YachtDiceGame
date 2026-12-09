@@ -10,7 +10,7 @@ namespace YachtDice.Server.Tests.Game
     /// The 60 seconds that a player who left a game has to come back, counted for each player of each room.
     /// The tests use one second so they finish fast.
     /// </summary>
-    public class ReconnectTimerTests
+    public class ReconnectTimerTests : IDisposable
     {
         private const string RoomCode = "ABC123";
         private const string OtherRoomCode = "XYZ789";
@@ -23,6 +23,14 @@ namespace YachtDice.Server.Tests.Game
         private readonly ReconnectTimer _timer = new ReconnectTimer();
         private readonly ManualResetEventSlim _expired = new ManualResetEventSlim();
         private readonly RoomMember _member = new RoomMember(RoomCode, PlayerId);
+
+        /// <summary>
+        /// Releases the event that the tests wait on.
+        /// </summary>
+        public void Dispose()
+        {
+            _expired.Dispose();
+        }
 
         [Fact]
         public void Start_TimeRunsOut_RunsTheAction()
@@ -71,13 +79,14 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Start_SamePlayerTwice_ForgetsTheFirstAction()
         {
-            var secondExpired = new ManualResetEventSlim();
+            using (var secondExpired = new ManualResetEventSlim())
+            {
+                _timer.Start(_member, OneSecond, _expired.Set);
+                _timer.Start(_member, OneSecond, secondExpired.Set);
+                secondExpired.Wait(LongWaitMilliseconds);
 
-            _timer.Start(_member, OneSecond, _expired.Set);
-            _timer.Start(_member, OneSecond, secondExpired.Set);
-            secondExpired.Wait(LongWaitMilliseconds);
-
-            Assert.False(_expired.IsSet);
+                Assert.False(_expired.IsSet);
+            }
         }
 
         [Fact]

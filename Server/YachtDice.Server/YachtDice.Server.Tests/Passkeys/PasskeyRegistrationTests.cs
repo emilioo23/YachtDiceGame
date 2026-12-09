@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using Xunit;
+using YachtDice.Server.Data.Repositories;
 using YachtDice.Server.Logic.Passkeys;
 
 namespace YachtDice.Server.Tests.Passkeys
@@ -13,6 +14,7 @@ namespace YachtDice.Server.Tests.Passkeys
         private const string UnknownName = "nobody";
         private const string OtherRelyingParty = "other.example";
         private const string GarbageText = "AAAA";
+
         private static readonly byte[] _otherChallenge = { 1, 2, 3 };
 
         private readonly PasskeyTestContext _context = new PasskeyTestContext();
@@ -22,9 +24,9 @@ namespace YachtDice.Server.Tests.Passkeys
         {
             var challengeExpected = new { Status = PasskeyStartStatus.Created };
 
-            PasskeyChallenge challenge = _context.Service.BeginRegistration(PasskeyTestContext.DisplayName);
+            PasskeyChallenge challengeResult = _context.Service.BeginRegistration(PasskeyTestContext.DisplayName);
 
-            Assert.Equivalent(challengeExpected, challenge);
+            Assert.Equivalent(challengeExpected, challengeResult);
         }
 
         [Fact]
@@ -32,9 +34,9 @@ namespace YachtDice.Server.Tests.Passkeys
         {
             var challengeExpected = new { Status = PasskeyStartStatus.PlayerNotFound };
 
-            PasskeyChallenge challenge = _context.Service.BeginRegistration(UnknownName);
+            PasskeyChallenge challengeResult = _context.Service.BeginRegistration(UnknownName);
 
-            Assert.Equivalent(challengeExpected, challenge);
+            Assert.Equivalent(challengeExpected, challengeResult);
         }
 
         [Fact]
@@ -43,9 +45,9 @@ namespace YachtDice.Server.Tests.Passkeys
             var challengeExpected = new { Status = PasskeyStartStatus.TooManyPasskeys };
             RegisterPasskeys(PasskeyRules.MaxPasskeysPerPlayer);
 
-            PasskeyChallenge challenge = _context.Service.BeginRegistration(PasskeyTestContext.DisplayName);
+            PasskeyChallenge challengeResult = _context.Service.BeginRegistration(PasskeyTestContext.DisplayName);
 
-            Assert.Equivalent(challengeExpected, challenge);
+            Assert.Equivalent(challengeExpected, challengeResult);
         }
 
         [Fact]
@@ -59,9 +61,9 @@ namespace YachtDice.Server.Tests.Passkeys
                 };
                 _context.Register(authenticator, new AuthenticatorOptions());
 
-                PasskeyChallenge challenge = _context.Service.BeginRegistration(PasskeyTestContext.DisplayName);
+                PasskeyChallenge challengeResult = _context.Service.BeginRegistration(PasskeyTestContext.DisplayName);
 
-                Assert.Equivalent(challengeExpected, challenge);
+                Assert.Equivalent(challengeExpected, challengeResult);
             }
         }
 
@@ -92,7 +94,9 @@ namespace YachtDice.Server.Tests.Passkeys
 
                 _context.Register(authenticator, new AuthenticatorOptions());
 
-                Assert.Equivalent(passkeyExpected, _context.Passkeys.Records.Single());
+                PasskeyRecord passkeyResult = _context.Passkeys.Records.Single();
+
+                Assert.Equivalent(passkeyExpected, passkeyResult);
             }
         }
 

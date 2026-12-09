@@ -54,9 +54,9 @@ namespace YachtDice.Server.Tests.Friends
                 new { SenderName = HostName, RoomCode = host.Room.Code, IsRoomOpen = true }
             };
 
-            List<ReceivedInvitation> invitations = _service.GetReceivedInvitations(FriendName);
+            List<ReceivedInvitation> invitationsResult = _service.GetReceivedInvitations(FriendName);
 
-            Assert.Equivalent(invitationsExpected, invitations);
+            Assert.Equivalent(invitationsExpected, invitationsResult);
         }
 
         [Fact]
@@ -108,7 +108,7 @@ namespace YachtDice.Server.Tests.Friends
         {
             RoomResult host = _roomManager.CreateRoom(HostName);
 
-            InvitationResult invitationResultExpected = new InvitationResult(InvitationStatus.Allowed, HostName);
+            var invitationResultExpected = new InvitationResult(InvitationStatus.Allowed, HostName);
 
             InvitationResult invitationResult =
                 _service.CheckInvitation(new RoomMember(host.Room.Code, host.PlayerId), FriendName);
@@ -134,7 +134,7 @@ namespace YachtDice.Server.Tests.Friends
             RoomResult guest = _roomManager.Join(host.Room.Code, StrangerName);
             _friendships.AddFriends(StrangerName, FriendName);
 
-            InvitationResult invitationResultExpected = new InvitationResult(InvitationStatus.Allowed, StrangerName);
+            var invitationResultExpected = new InvitationResult(InvitationStatus.Allowed, StrangerName);
 
             InvitationResult invitationResult =
                 _service.CheckInvitation(new RoomMember(host.Room.Code, guest.PlayerId), FriendName);
@@ -158,7 +158,7 @@ namespace YachtDice.Server.Tests.Friends
         {
             RoomResult host = _roomManager.CreateRoom(HostName);
 
-            InvitationResult invitationResultExpected = new InvitationResult(InvitationStatus.NotInRoom, string.Empty);
+            var invitationResultExpected = new InvitationResult(InvitationStatus.NotInRoom, string.Empty);
 
             InvitationResult invitationResult =
                 _service.CheckInvitation(new RoomMember(host.Room.Code, UnknownPlayerId), FriendName);

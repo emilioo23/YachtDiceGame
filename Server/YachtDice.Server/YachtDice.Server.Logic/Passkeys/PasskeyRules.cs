@@ -197,7 +197,7 @@ namespace YachtDice.Server.Logic.Passkeys
         /// <returns>True if the text is valid base64url.</returns>
         public static bool TryDecode(string text, out byte[] data)
         {
-            bool isValid = false;
+            var isValid = false;
 
             data = null;
 
@@ -237,7 +237,7 @@ namespace YachtDice.Server.Logic.Passkeys
         /// <returns>True if the type, the challenge and the origin are the expected ones.</returns>
         public static bool IsValid(byte[] clientDataJson, string expectedType, byte[] expectedChallenge)
         {
-            bool isValid = false;
+            var isValid = false;
 
             if (clientDataJson != null && expectedChallenge != null && clientDataJson.Length <= MaxClientDataSize)
             {

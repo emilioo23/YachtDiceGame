@@ -69,9 +69,9 @@ namespace YachtDice.Server.Tests.Players
             var statistics = new PlayerStatistics { GamesPlayed = OneGame, Wins = OneWin };
             var idsExpected = new List<int> { FirstGameAchievementId, FirstWinAchievementId };
 
-            List<int> unlockedIds = _catalog.GetUnlockedIds(statistics);
+            List<int> unlockedIdsResult = _catalog.GetUnlockedIds(statistics);
 
-            Assert.Equal(idsExpected, unlockedIds);
+            Assert.Equal(idsExpected, unlockedIdsResult);
         }
 
         [Fact]
@@ -87,9 +87,9 @@ namespace YachtDice.Server.Tests.Players
                 YachtMasterAchievementId
             };
 
-            List<int> unlockedIds = _catalog.GetUnlockedIds(statistics);
+            List<int> unlockedIdsResult = _catalog.GetUnlockedIds(statistics);
 
-            Assert.Equal(idsExpected, unlockedIds);
+            Assert.Equal(idsExpected, unlockedIdsResult);
         }
 
         [Fact]
@@ -109,9 +109,9 @@ namespace YachtDice.Server.Tests.Players
                 FifthWinAchievementId
             };
 
-            List<int> unlockedIds = _catalog.GetUnlockedIds(statistics);
+            List<int> unlockedIdsResult = _catalog.GetUnlockedIds(statistics);
 
-            Assert.Equal(idsExpected, unlockedIds);
+            Assert.Equal(idsExpected, unlockedIdsResult);
         }
 
         [Fact]
@@ -133,9 +133,9 @@ namespace YachtDice.Server.Tests.Players
                 DominantAchievementId
             };
 
-            List<int> unlockedIds = _catalog.GetUnlockedIds(statistics);
+            List<int> unlockedIdsResult = _catalog.GetUnlockedIds(statistics);
 
-            Assert.Equal(idsExpected, unlockedIds);
+            Assert.Equal(idsExpected, unlockedIdsResult);
         }
 
         [Fact]
@@ -150,9 +150,9 @@ namespace YachtDice.Server.Tests.Players
                 GrandMasterAchievementId
             };
 
-            List<int> unlockedIds = _catalog.GetUnlockedIds(statistics);
+            List<int> unlockedIdsResult = _catalog.GetUnlockedIds(statistics);
 
-            Assert.Equal(idsExpected, unlockedIds);
+            Assert.Equal(idsExpected, unlockedIdsResult);
         }
 
         [Fact]
@@ -161,9 +161,9 @@ namespace YachtDice.Server.Tests.Players
             var statistics = new PlayerStatistics { Experience = MountainExperience };
             var idsExpected = new List<int> { CollectorAchievementId, MountainAchievementId };
 
-            List<int> unlockedIds = _catalog.GetUnlockedIds(statistics);
+            List<int> unlockedIdsResult = _catalog.GetUnlockedIds(statistics);
 
-            Assert.Equal(idsExpected, unlockedIds);
+            Assert.Equal(idsExpected, unlockedIdsResult);
         }
 
         [Fact]

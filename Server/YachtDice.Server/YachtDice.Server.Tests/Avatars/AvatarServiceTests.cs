@@ -36,6 +36,7 @@ namespace YachtDice.Server.Tests.Avatars
         private const int MinimumFreeAvatars = 4;
         private const int FirstAvatarPosition = 0;
         private const int LastLevelOfTheGame = 20;
+
         private readonly InMemoryPlayerRepository _players = new InMemoryPlayerRepository();
         private readonly AvatarService _service;
 
@@ -113,9 +114,9 @@ namespace YachtDice.Server.Tests.Avatars
                 FlagCode = NoFlagCode
             };
 
-            PlayerProfile profile = _service.GetProfile(PlayerName);
+            PlayerProfile profileResult = _service.GetProfile(PlayerName);
 
-            Assert.Equivalent(profileExpected, profile);
+            Assert.Equivalent(profileExpected, profileResult);
         }
 
         [Fact]
@@ -131,9 +132,9 @@ namespace YachtDice.Server.Tests.Avatars
                 FlagCode = NoFlagCode
             };
 
-            PlayerProfile profile = _service.GetProfile(UnknownName);
+            PlayerProfile profileResult = _service.GetProfile(UnknownName);
 
-            Assert.Equivalent(profileExpected, profile);
+            Assert.Equivalent(profileExpected, profileResult);
         }
 
         [Fact]
@@ -151,7 +152,9 @@ namespace YachtDice.Server.Tests.Avatars
 
             _service.ChangeAvatar(PlayerName, UnlockedAvatarId);
 
-            Assert.Equivalent(savedPlayerExpected, _players.Players.Single());
+            Player savedPlayerResult = _players.Players.Single();
+
+            Assert.Equivalent(savedPlayerExpected, savedPlayerResult);
         }
 
         [Fact]
@@ -171,7 +174,9 @@ namespace YachtDice.Server.Tests.Avatars
 
             _service.ChangeAvatar(PlayerName, avatarId);
 
-            Assert.Equivalent(savedPlayerExpected, _players.Players.Single());
+            Player savedPlayerResult = _players.Players.Single();
+
+            Assert.Equivalent(savedPlayerExpected, savedPlayerResult);
         }
 
         [Fact]
@@ -273,9 +278,9 @@ namespace YachtDice.Server.Tests.Avatars
                 .Range(AvatarService.DefaultAvatarId, AvatarService.GetAll().Count)
                 .ToList();
 
-            List<int> identifiers = AvatarService.GetAll().Select(readId).ToList();
+            List<int> identifiersResult = AvatarService.GetAll().Select(readId).ToList();
 
-            Assert.Equal(identifiersExpected, identifiers);
+            Assert.Equal(identifiersExpected, identifiersResult);
         }
 
         [Fact]

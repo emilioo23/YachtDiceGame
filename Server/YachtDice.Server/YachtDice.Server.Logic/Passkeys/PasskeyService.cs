@@ -393,7 +393,7 @@ namespace YachtDice.Server.Logic.Passkeys
 
         private static bool TryReadAuthenticatorData(byte[] attestationObject, out AuthenticatorData data)
         {
-            bool isValid = false;
+            var isValid = false;
 
             data = null;
 
@@ -522,7 +522,7 @@ namespace YachtDice.Server.Logic.Passkeys
 
         private static bool IsHandleValid(string userHandle, int playerId)
         {
-            bool isValid = true;
+            var isValid = true;
 
             if (!string.IsNullOrEmpty(userHandle))
             {

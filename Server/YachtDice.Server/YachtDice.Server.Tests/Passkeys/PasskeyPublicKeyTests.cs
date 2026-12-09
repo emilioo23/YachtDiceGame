@@ -13,6 +13,7 @@ namespace YachtDice.Server.Tests.Passkeys
         private const string SignedText = "text that the authenticator signs";
         private const string OtherText = "other text";
         private const int RsaKeySize = 2048;
+
         private static readonly byte[] _unsupportedAlgorithmKey = { 0xA2, 0x01, 0x02, 0x03, 0x27 };
         private static readonly byte[] _notCbor = { 0xFF, 0xFF };
 
@@ -48,14 +49,16 @@ namespace YachtDice.Server.Tests.Passkeys
         public void Verify_SignatureOfAnotherKey_ReturnsFalse()
         {
             using (var authenticator = new FakeAuthenticator())
-            using (var otherAuthenticator = new FakeAuthenticator())
             {
-                PasskeyPublicKey.TryParse(authenticator.GetCoseKey(), out PasskeyPublicKey key);
-                byte[] signedData = Encoding.UTF8.GetBytes(SignedText);
+                using (var otherAuthenticator = new FakeAuthenticator())
+                {
+                    PasskeyPublicKey.TryParse(authenticator.GetCoseKey(), out PasskeyPublicKey key);
+                    byte[] signedData = Encoding.UTF8.GetBytes(SignedText);
 
-                bool isValid = key.Verify(signedData, otherAuthenticator.SignDer(signedData));
+                    bool isValid = key.Verify(signedData, otherAuthenticator.SignDer(signedData));
 
-                Assert.False(isValid);
+                    Assert.False(isValid);
+                }
             }
         }
 

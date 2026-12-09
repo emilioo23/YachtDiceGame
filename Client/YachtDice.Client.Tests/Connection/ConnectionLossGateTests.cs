@@ -1,5 +1,4 @@
 ﻿using System.Linq;
-using System.Threading.Tasks;
 using Xunit;
 using YachtDice.Client.Logic.Connection;
 

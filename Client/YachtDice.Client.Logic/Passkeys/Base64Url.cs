@@ -41,7 +41,7 @@ namespace YachtDice.Client.Logic.Passkeys
         /// <returns>True if the text is valid base64url.</returns>
         public static bool TryDecode(string text, out byte[] data)
         {
-            bool isValid = false;
+            var isValid = false;
 
             data = null;
 

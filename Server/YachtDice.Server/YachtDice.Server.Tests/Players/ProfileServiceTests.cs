@@ -115,9 +115,9 @@ namespace YachtDice.Server.Tests.Players
             _history.AddPlayedGame(CurrentPlayerId, WinningScore, true);
             var idsExpected = new List<int> { FirstGameAchievementId, FirstWinAchievementId };
 
-            List<int> unlockedIds = FindUnlockedIds();
+            List<int> unlockedIdsResult = FindUnlockedIds();
 
-            Assert.Equal(idsExpected, unlockedIds);
+            Assert.Equal(idsExpected, unlockedIdsResult);
         }
 
         [Fact]

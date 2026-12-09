@@ -302,7 +302,7 @@ namespace YachtDice.Server.Logic.Game
                 Total = player.Card.Total
             };
 
-            foreach (var category in ScoreCalculator.All)
+            foreach (ScoreCategory category in ScoreCalculator.All)
             {
                 snapshot.Scores.Add(
                     new ScoreEntry(category, player.Card.IsFilled(category), player.Card.GetScore(category)));
@@ -319,7 +319,7 @@ namespace YachtDice.Server.Logic.Game
             {
                 int bestTotal = contenders.Max(player => player.Total);
 
-                foreach (var player in contenders)
+                foreach (PlayerSnapshot player in contenders)
                 {
                     player.IsWinner = player.Total == bestTotal;
                 }
@@ -328,7 +328,7 @@ namespace YachtDice.Server.Logic.Game
 
         private static void AwardExperience(GameSnapshot snapshot)
         {
-            foreach (var player in snapshot.Players)
+            foreach (PlayerSnapshot player in snapshot.Players)
             {
                 if (player.IsPresent)
                 {
@@ -542,7 +542,7 @@ namespace YachtDice.Server.Logic.Game
 
         private void RefreshTurnAfterPresenceChange()
         {
-            var isCurrentPlayerBlocked = _turnIndex != NoPlayerIndex && !_players[_turnIndex].CanPlay;
+            bool isCurrentPlayerBlocked = _turnIndex != NoPlayerIndex && !_players[_turnIndex].CanPlay;
 
             if (isCurrentPlayerBlocked || _turnIndex == NoPlayerIndex)
             {
@@ -552,7 +552,7 @@ namespace YachtDice.Server.Logic.Game
 
         private void RemoveAt(int index)
         {
-            var isCurrentPlayer = index == _turnIndex;
+            bool isCurrentPlayer = index == _turnIndex;
 
             _players.RemoveAt(index);
 
@@ -583,7 +583,7 @@ namespace YachtDice.Server.Logic.Game
 
         private string GetCurrentPlayerId()
         {
-            var playerId = string.Empty;
+            string playerId = string.Empty;
 
             if (_turnIndex != NoPlayerIndex)
             {
@@ -610,17 +610,17 @@ namespace YachtDice.Server.Logic.Game
         {
             if (_rollsMade > NoRolls)
             {
-                foreach (var die in _dice)
+                foreach (int die in _dice)
                 {
                     snapshot.Dice.Add(die);
                 }
 
-                foreach (var held in _heldDice)
+                foreach (bool held in _heldDice)
                 {
                     snapshot.HeldDice.Add(held);
                 }
 
-                foreach (var option in _players[_turnIndex].Card.GetOptions(_dice))
+                foreach (ScoreEntry option in _players[_turnIndex].Card.GetOptions(_dice))
                 {
                     snapshot.Options.Add(option);
                 }
@@ -629,7 +629,7 @@ namespace YachtDice.Server.Logic.Game
 
         private void FillPlayers(GameSnapshot snapshot)
         {
-            foreach (var player in _players)
+            foreach (GamePlayer player in _players)
             {
                 snapshot.Players.Add(CreatePlayerSnapshot(player));
             }

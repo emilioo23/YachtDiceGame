@@ -33,7 +33,9 @@ namespace YachtDice.Client.Tests.Dice
 
             var vector = new DiceVector(FirstValue, SecondValue, ThirdValue);
 
-            Assert.Equivalent(valuesExpected, new { vector.X, vector.Y, vector.Z });
+            var valuesResult = new { vector.X, vector.Y, vector.Z };
+
+            Assert.Equivalent(valuesExpected, valuesResult);
         }
 
         [Fact]
@@ -50,11 +52,11 @@ namespace YachtDice.Client.Tests.Dice
         public void Negate_Vector_DoesNotChangeTheOriginal()
         {
             var vectorExpected = new DiceVector(FirstValue, SecondValue, ThirdValue);
-            var vector = new DiceVector(FirstValue, SecondValue, ThirdValue);
+            var vectorResult = new DiceVector(FirstValue, SecondValue, ThirdValue);
 
-            vector.Negate();
+            vectorResult.Negate();
 
-            Assert.Equivalent(vectorExpected, vector);
+            Assert.Equivalent(vectorExpected, vectorResult);
         }
 
         [Fact]

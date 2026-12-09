@@ -23,9 +23,9 @@ namespace YachtDice.Client.Tests.Utils
             var scorecard = new SavedScorecard { PlayerName = PlayerName, Total = Total };
             string titleExpected = string.Format(Strings.Scorecard_TitleFormat, PlayerName, Total);
 
-            string title = SavedScorecardTexts.CreateTitle(scorecard);
+            string titleResult = SavedScorecardTexts.CreateTitle(scorecard);
 
-            Assert.Equal(titleExpected, title);
+            Assert.Equal(titleExpected, titleResult);
         }
 
         [Fact]
@@ -47,9 +47,9 @@ namespace YachtDice.Client.Tests.Utils
                 string.Format(Strings.Scorecard_YachtBonusFormat, NoYachtBonus)
             };
 
-            List<string> lines = SavedScorecardTexts.CreateLines(scorecard);
+            List<string> linesResult = SavedScorecardTexts.CreateLines(scorecard);
 
-            Assert.Equal(linesExpected, lines);
+            Assert.Equal(linesExpected, linesResult);
         }
     }
 }

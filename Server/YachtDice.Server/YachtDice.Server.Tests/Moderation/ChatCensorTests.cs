@@ -20,9 +20,9 @@ namespace YachtDice.Server.Tests.Moderation
         [InlineData(MessageWithShortLink, CensoredShortLink)]
         public void Censor_MessageWithLink_ReplacesTheLinkWithAsterisks(string message, string messageExpected)
         {
-            string censoredMessage = ChatCensor.Censor(message);
+            string censoredMessageResult = ChatCensor.Censor(message);
 
-            Assert.Equal(messageExpected, censoredMessage);
+            Assert.Equal(messageExpected, censoredMessageResult);
         }
 
         [Fact]

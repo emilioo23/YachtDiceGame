@@ -300,8 +300,8 @@ namespace YachtDice.Server.Tests.Friends
 
             _service.SendRequest(RequesterName, TargetUsername);
 
-            Friendship savedRequest = _friends.Friendships.Single();
-            Assert.Equivalent(savedRequestExpected, savedRequest);
+            Friendship savedRequestResult = _friends.Friendships.Single();
+            Assert.Equivalent(savedRequestExpected, savedRequestResult);
         }
 
         [Fact]

@@ -5,7 +5,6 @@ using YachtDice.Callbacks;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Models;
 using YachtDice.RoomServiceReference;
-using YachtDice.Utils;
 using RoomFault = YachtDice.RoomServiceReference.ServiceFault;
 
 namespace YachtDice.Gateway

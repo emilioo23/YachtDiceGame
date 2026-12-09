@@ -56,9 +56,9 @@ namespace YachtDice.Server.Tests.Game
                 Dice = _noDice
             };
 
-            GameSnapshot snapshot = StartTwoPlayerGame(manager);
+            GameSnapshot snapshotResult = StartTwoPlayerGame(manager);
 
-            Assert.Equivalent(snapshotExpected, snapshot);
+            Assert.Equivalent(snapshotExpected, snapshotResult);
         }
 
         [Theory]
@@ -70,7 +70,9 @@ namespace YachtDice.Server.Tests.Game
 
             GameSnapshot snapshot = manager.Start(RoomCode, CreateParticipants(), speed);
 
-            Assert.Equal(secondsExpected, snapshot.TurnSeconds);
+            int secondsResult = snapshot.TurnSeconds;
+
+            Assert.Equal(secondsExpected, secondsResult);
         }
 
         [Fact]
@@ -93,11 +95,13 @@ namespace YachtDice.Server.Tests.Game
         public void Roll_FirstRollIgnoresTheHeldDice_RollsAllDice()
         {
             GameManager manager = CreateManager(_littleStraightDice);
+            int[] diceExpected = _littleStraightDice;
             StartTwoPlayerGame(manager);
 
             GameActionResult rollResult = manager.Roll(new RoomMember(RoomCode, FirstId), _firstThreeHeld);
+            int[] diceResult = rollResult.Snapshot.Dice.ToArray();
 
-            Assert.Equal(_littleStraightDice, rollResult.Snapshot.Dice.ToArray());
+            Assert.Equal(diceExpected, diceResult);
         }
 
         [Fact]
@@ -115,7 +119,9 @@ namespace YachtDice.Server.Tests.Game
 
             GameActionResult rollResult = manager.Roll(new RoomMember(RoomCode, FirstId), _firstThreeHeld);
 
-            Assert.Equivalent(snapshotExpected, rollResult.Snapshot);
+            GameSnapshot snapshotResult = rollResult.Snapshot;
+
+            Assert.Equivalent(snapshotExpected, snapshotResult);
         }
 
         [Fact]
@@ -284,7 +290,9 @@ namespace YachtDice.Server.Tests.Game
 
             GameActionResult scoreResult = PlayTurn(manager, SecondId, ScoreCategory.Choice);
 
-            Assert.Equivalent(snapshotExpected, scoreResult.Snapshot);
+            GameSnapshot snapshotResult = scoreResult.Snapshot;
+
+            Assert.Equivalent(snapshotExpected, snapshotResult);
         }
 
         [Fact]
@@ -316,7 +324,9 @@ namespace YachtDice.Server.Tests.Game
             PlayerSnapshot winner = FindPlayer(manager.GetState(new RoomMember(RoomCode, FirstId)).Snapshot, FirstId);
 
             int experienceGainedExpected = LevelTable.WinnerBaseExperience + winner.Total;
-            Assert.Equal(experienceGainedExpected, winner.ExperienceGained);
+            int experienceGainedResult = winner.ExperienceGained;
+
+            Assert.Equal(experienceGainedExpected, experienceGainedResult);
         }
 
         [Fact]
@@ -417,7 +427,9 @@ namespace YachtDice.Server.Tests.Game
 
             GameActionResult paused = manager.MarkAbsent(new RoomMember(RoomCode, SecondId));
 
-            Assert.Equivalent(snapshotExpected, paused.Snapshot);
+            GameSnapshot snapshotResult = paused.Snapshot;
+
+            Assert.Equivalent(snapshotExpected, snapshotResult);
         }
 
         [Fact]
@@ -777,7 +789,9 @@ namespace YachtDice.Server.Tests.Game
 
             GameSnapshot snapshot = manager.Restore(CreateSavedGame());
 
-            Assert.Equivalent(playersExpected, snapshot.Players);
+            IList<PlayerSnapshot> playersResult = snapshot.Players;
+
+            Assert.Equivalent(playersExpected, playersResult);
         }
 
         [Fact]
@@ -804,7 +818,9 @@ namespace YachtDice.Server.Tests.Game
 
             GameActionResult markPresentResult = manager.MarkPresent(new RoomMember(RoomCode, FirstId));
 
-            Assert.Equivalent(snapshotExpected, markPresentResult.Snapshot);
+            GameSnapshot snapshotResult = markPresentResult.Snapshot;
+
+            Assert.Equivalent(snapshotExpected, snapshotResult);
         }
 
         [Fact]

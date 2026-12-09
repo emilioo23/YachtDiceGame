@@ -125,9 +125,9 @@ namespace YachtDice.Server.Tests.Players
                 new { PlayerName = FirstOpponentName, Total = PlayerScore }
             };
 
-            List<SavedScorecard> scorecards = _service.GetScorecards(PlayerName, FirstGameId);
+            List<SavedScorecard> scorecardsResult = _service.GetScorecards(PlayerName, FirstGameId);
 
-            Assert.Equivalent(scorecardsExpected, scorecards);
+            Assert.Equivalent(scorecardsExpected, scorecardsResult);
         }
 
         [Fact]
@@ -246,7 +246,9 @@ namespace YachtDice.Server.Tests.Players
 
             List<LeaderboardEntry> entries = _service.GetTopPlayers(PlayerName);
 
-            Assert.Equal(namesExpected, entries.Select(leaderboardEntry => leaderboardEntry.DisplayName).ToList());
+            List<string> namesResult = entries.Select(leaderboardEntry => leaderboardEntry.DisplayName).ToList();
+
+            Assert.Equal(namesExpected, namesResult);
         }
 
         [Fact]
@@ -259,7 +261,9 @@ namespace YachtDice.Server.Tests.Players
 
             List<LeaderboardEntry> entries = _service.GetTopPlayers(PlayerName);
 
-            Assert.Equal(positionsExpected, entries.Select(leaderboardEntry => leaderboardEntry.Position).ToList());
+            List<int> positionsResult = entries.Select(leaderboardEntry => leaderboardEntry.Position).ToList();
+
+            Assert.Equal(positionsExpected, positionsResult);
         }
 
         [Fact]
@@ -271,7 +275,9 @@ namespace YachtDice.Server.Tests.Players
 
             List<LeaderboardEntry> entries = _service.GetTopPlayers(PlayerName);
 
-            Assert.Equivalent(lastEntryExpected, entries.Last());
+            LeaderboardEntry lastEntryResult = entries.Last();
+
+            Assert.Equivalent(lastEntryExpected, lastEntryResult);
         }
 
         [Fact]
@@ -308,9 +314,9 @@ namespace YachtDice.Server.Tests.Players
             });
             var leaderboardEntryExpected = new { GamesPlayed = RankingGames, Level = RankingLevel };
 
-            LeaderboardEntry leaderboardEntry = _service.GetTopPlayers(PlayerName).Single();
+            LeaderboardEntry leaderboardEntryResult = _service.GetTopPlayers(PlayerName).Single();
 
-            Assert.Equivalent(leaderboardEntryExpected, leaderboardEntry);
+            Assert.Equivalent(leaderboardEntryExpected, leaderboardEntryResult);
         }
 
         private void AddGame(int gameId, DateTime endDate, bool isWinner)

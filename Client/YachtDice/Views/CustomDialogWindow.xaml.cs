@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Windows;
 using System.Windows.Input;
+using YachtDice.Client.Logic.Logging;
 using YachtDice.Resources;
 using YachtDice.Utils;
 
@@ -18,11 +19,14 @@ namespace YachtDice.Views
         /// <param name="dialogContent">Texts that the dialog shows.</param>
         public CustomDialogWindow(DialogContent dialogContent)
         {
+            DialogContent content = dialogContent
+                ?? throw new ArgumentNullException(nameof(dialogContent), LogMessages.NullDialogContentMessage);
+
             InitializeComponent();
 
-            TitleText.Text = string.IsNullOrEmpty(dialogContent.Title) ? Strings.Auth_Logo : dialogContent.Title;
-            MessageText.Text = dialogContent.Message;
-            ShowButtonTexts(dialogContent);
+            TitleText.Text = string.IsNullOrEmpty(content.Title) ? Strings.Auth_Logo : content.Title;
+            MessageText.Text = content.Message;
+            ShowButtonTexts(content);
         }
 
         /// <summary>
@@ -40,6 +44,26 @@ namespace YachtDice.Views
             {
                 CreateDialog(new DialogContent { Message = message }, usableOwner).ShowDialog();
             }
+        }
+
+        /// <summary>
+        /// Asks the player to confirm an action and waits for the answer. The dialog has an accept button and
+        /// a cancel button.
+        /// </summary>
+        /// <param name="owner">Window over which the dialog is shown; if it is already closed, the dialog is
+        /// shown in the center of the screen.</param>
+        /// <param name="message">Question that the player must answer.</param>
+        /// <returns>True if the player accepted; false if the player cancelled.</returns>
+        public static bool Confirm(Window owner, string message)
+        {
+            var content = new DialogContent
+            {
+                Message = message,
+                PrimaryButtonText = Strings.Dialogs_ButtonOK,
+                SecondaryButtonText = Strings.Dialogs_ButtonCancel
+            };
+
+            return CreateDialog(content, FindUsableOwner(owner)).ShowDialog() == true;
         }
 
         private static bool IsMessageOpen(Window owner, string message)
@@ -71,25 +95,6 @@ namespace YachtDice.Views
             }
 
             return dialog;
-        }
-
-        /// <summary>
-        /// Asks the player to confirm an action and waits for the answer. The dialog has an accept button and
-        /// a cancel button.
-        /// </summary>
-        /// <param name="owner">Window over which the dialog is shown; if it is already closed, the dialog is
-        /// shown in the center of the screen.</param>
-        /// <param name="message">Question that the player must answer.</param>
-        /// <returns>True if the player accepted; false if the player cancelled.</returns>
-        public static bool Confirm(Window owner, string message)
-        {
-            var content = new DialogContent
-            {
-                Message = message,
-                PrimaryButtonText = Strings.Dialogs_ButtonOK,
-                SecondaryButtonText = Strings.Dialogs_ButtonCancel
-            };
-            return CreateDialog(content, FindUsableOwner(owner)).ShowDialog() == true;
         }
 
         private void ShowButtonTexts(DialogContent dialogContent)

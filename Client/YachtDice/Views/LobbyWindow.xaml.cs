@@ -33,6 +33,7 @@ namespace YachtDice.Views
         private readonly RoomGateway _roomGateway;
         private readonly ChatGateway _chat;
         private readonly InvitationListener _invitationListener;
+        private readonly AppLogger _logger = new AppLogger(typeof(LobbyWindow));
 
         private bool _isShowingRoom = true;
         private bool _isLocalPlayerReady;
@@ -486,7 +487,7 @@ namespace YachtDice.Views
 
         private void CopyCodeButton_Click(object sender, RoutedEventArgs e)
         {
-            RoomCodeCopier.Copy(this, _roomGateway.CurrentRoom.Code);
+            RoomCodeCopier.Copy(this, _logger, _roomGateway.CurrentRoom.Code);
         }
 
         private async void RoomNameTextBox_LostFocus(object sender, RoutedEventArgs e)

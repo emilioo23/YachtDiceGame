@@ -28,9 +28,15 @@ namespace YachtDice.Server.Contracts.Chat
         [DataMember]
         public int AvatarId { get; set; }
 
+        /// <summary>
+        /// Level of the player who sent the message.
+        /// </summary>
         [DataMember]
         public int AuthorLevel { get; set; }
 
+        /// <summary>
+        /// Whether the message is a notice of the server about an infraction, and not a message of a player.
+        /// </summary>
         [DataMember]
         public bool IsInfractionNotice { get; set; }
 

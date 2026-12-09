@@ -29,22 +29,30 @@ namespace YachtDice.Views
         private const int NoLevel = 0;
         private const int AvatarSize = 20;
         private const int AvatarGap = 6;
+        private const string GoodLuckMessageKey = "Game_Chat_Quick_GoodLuck";
+        private const string NicePlayMessageKey = "Game_Chat_Quick_NicePlay";
+        private const string SoCloseMessageKey = "Game_Chat_Quick_SoClose";
+        private const string YourTurnMessageKey = "Game_Chat_Quick_YourTurn";
+        private const string GoodGameMessageKey = "Game_Chat_Quick_GoodGame";
+        private const string HelloMessageKey = "Lobby_Chat_Quick_Hello";
+        private const string ReadyMessageKey = "Lobby_Chat_Quick_Ready";
+        private const string WaitMessageKey = "Lobby_Chat_Quick_Wait";
 
-        private static readonly string[] QuickMessageKeys =
+        private static readonly string[] _quickMessageKeys =
         {
-            "Game_Chat_Quick_GoodLuck",
-            "Game_Chat_Quick_NicePlay",
-            "Game_Chat_Quick_SoClose",
-            "Game_Chat_Quick_YourTurn",
-            "Game_Chat_Quick_GoodGame"
+            GoodLuckMessageKey,
+            NicePlayMessageKey,
+            SoCloseMessageKey,
+            YourTurnMessageKey,
+            GoodGameMessageKey
         };
 
-        private static readonly string[] WaitingRoomQuickMessageKeys =
+        private static readonly string[] _waitingRoomQuickMessageKeys =
         {
-            "Lobby_Chat_Quick_Hello",
-            "Lobby_Chat_Quick_Ready",
-            "Lobby_Chat_Quick_Wait",
-            "Game_Chat_Quick_GoodLuck"
+            HelloMessageKey,
+            ReadyMessageKey,
+            WaitMessageKey,
+            GoodLuckMessageKey
         };
 
         private ChatGateway _gateway;
@@ -68,8 +76,15 @@ namespace YachtDice.Views
         /// </summary>
         public double PanelHeight
         {
-            get { return ExpandedCard.Height; }
-            set { ExpandedCard.Height = value; }
+            get
+            {
+                return ExpandedCard.Height;
+            }
+
+            set
+            {
+                ExpandedCard.Height = value;
+            }
         }
 
         /// <summary>
@@ -358,7 +373,7 @@ namespace YachtDice.Views
         {
             var menu = new ContextMenu { PlacementTarget = QuickMessagesButton };
 
-            string[] keys = IsInWaitingRoom ? WaitingRoomQuickMessageKeys : QuickMessageKeys;
+            string[] keys = IsInWaitingRoom ? _waitingRoomQuickMessageKeys : _quickMessageKeys;
 
             foreach (string key in keys)
             {

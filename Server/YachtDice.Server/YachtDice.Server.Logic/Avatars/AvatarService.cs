@@ -39,9 +39,10 @@ namespace YachtDice.Server.Logic.Avatars
         private const int HeroLevel = 17;
         private const int MythicLevel = 19;
         private const int LegendLevel = 20;
+
         private readonly IPlayerRepository _playerRepository;
         private readonly LevelTable _levelTable;
-        private static readonly int[] RequiredLevels =
+        private static readonly int[] _requiredLevels =
         {
             FreeLevel,
             FreeLevel,
@@ -64,7 +65,7 @@ namespace YachtDice.Server.Logic.Avatars
             HeroLevel,
             MythicLevel
         };
-        private static readonly List<UnlockableAvatar> _avatars = RequiredLevels
+        private static readonly List<UnlockableAvatar> _avatars = _requiredLevels
             .Select((level, index) => new UnlockableAvatar(FirstAvatarId + index, level))
             .ToList();
 

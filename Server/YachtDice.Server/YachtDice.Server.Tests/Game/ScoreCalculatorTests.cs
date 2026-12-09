@@ -33,9 +33,9 @@ namespace YachtDice.Server.Tests.Game
         {
             var calculator = new ScoreCalculator();
 
-            int points = calculator.Calculate(category, dice);
+            int pointsResult = calculator.Calculate(category, dice);
 
-            Assert.Equal(pointsExpected, points);
+            Assert.Equal(pointsExpected, pointsResult);
         }
 
         [Theory]
@@ -45,9 +45,9 @@ namespace YachtDice.Server.Tests.Game
         {
             var calculator = new ScoreCalculator();
 
-            int points = calculator.Calculate(ScoreCategory.FullHouse, dice);
+            int pointsResult = calculator.Calculate(ScoreCategory.FullHouse, dice);
 
-            Assert.Equal(pointsExpected, points);
+            Assert.Equal(pointsExpected, pointsResult);
         }
 
         [Theory]
@@ -71,9 +71,9 @@ namespace YachtDice.Server.Tests.Game
         {
             var calculator = new ScoreCalculator();
 
-            int points = calculator.Calculate(ScoreCategory.FourOfAKind, dice);
+            int pointsResult = calculator.Calculate(ScoreCategory.FourOfAKind, dice);
 
-            Assert.Equal(pointsExpected, points);
+            Assert.Equal(pointsExpected, pointsResult);
         }
 
         [Fact]
@@ -95,9 +95,9 @@ namespace YachtDice.Server.Tests.Game
         {
             var calculator = new ScoreCalculator();
 
-            int points = calculator.Calculate(ScoreCategory.LittleStraight, dice);
+            int pointsResult = calculator.Calculate(ScoreCategory.LittleStraight, dice);
 
-            Assert.Equal(pointsExpected, points);
+            Assert.Equal(pointsExpected, pointsResult);
         }
 
         [Theory]
@@ -109,9 +109,9 @@ namespace YachtDice.Server.Tests.Game
         {
             var calculator = new ScoreCalculator();
 
-            int points = calculator.Calculate(ScoreCategory.BigStraight, dice);
+            int pointsResult = calculator.Calculate(ScoreCategory.BigStraight, dice);
 
-            Assert.Equal(pointsExpected, points);
+            Assert.Equal(pointsExpected, pointsResult);
         }
 
         [Fact]
@@ -132,9 +132,9 @@ namespace YachtDice.Server.Tests.Game
         {
             var calculator = new ScoreCalculator();
 
-            int points = calculator.Calculate(ScoreCategory.Yacht, dice);
+            int pointsResult = calculator.Calculate(ScoreCategory.Yacht, dice);
 
-            Assert.Equal(pointsExpected, points);
+            Assert.Equal(pointsExpected, pointsResult);
         }
 
         [Theory]
@@ -150,9 +150,9 @@ namespace YachtDice.Server.Tests.Game
             var calculator = new ScoreCalculator();
             int[] yachtOfThrees = _yachtOfThrees;
 
-            int points = calculator.CalculateJoker(category, yachtOfThrees);
+            int pointsResult = calculator.CalculateJoker(category, yachtOfThrees);
 
-            Assert.Equal(pointsExpected, points);
+            Assert.Equal(pointsExpected, pointsResult);
         }
 
         [Theory]

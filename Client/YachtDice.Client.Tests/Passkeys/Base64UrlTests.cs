@@ -12,6 +12,7 @@ namespace YachtDice.Client.Tests.Passkeys
         private const string NotBase64 = "***";
         private const string SpecialText = "-_--";
         private const string PaddedText = "AQ";
+
         private static readonly byte[] _specialBytes = { 0xFB, 0xFF, 0xBE };
         private static readonly byte[] _oneByte = { 0x01 };
 

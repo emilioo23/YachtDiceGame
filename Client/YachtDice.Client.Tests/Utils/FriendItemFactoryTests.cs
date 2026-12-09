@@ -51,9 +51,9 @@ namespace YachtDice.Client.Tests.Utils
                 CreateItem(CesarName, CesarInitial, _anyPresence)
             };
 
-            List<FriendItem> items = FriendItemFactory.Create(_friendNames, _anyPresence);
+            List<FriendItem> itemsResult = FriendItemFactory.Create(_friendNames, _anyPresence);
 
-            Assert.Equivalent(itemsExpected, items, strict: true);
+            Assert.Equivalent(itemsExpected, itemsResult, strict: true);
         }
 
         [Fact]
@@ -62,9 +62,9 @@ namespace YachtDice.Client.Tests.Utils
             string[] names = { AnaName };
             FriendItem[] itemsExpected = { CreateItem(AnaName, AnaInitial, _anyPresence) };
 
-            List<FriendItem> items = FriendItemFactory.Create(names, _anyPresence);
+            List<FriendItem> itemsResult = FriendItemFactory.Create(names, _anyPresence);
 
-            Assert.Equivalent(itemsExpected, items, strict: true);
+            Assert.Equivalent(itemsExpected, itemsResult, strict: true);
         }
 
         [Fact]
@@ -74,9 +74,9 @@ namespace YachtDice.Client.Tests.Utils
             beto.AvatarId = BetoAvatarId;
             FriendItem[] itemsExpected = { beto };
 
-            List<FriendItem> items = FriendItemFactory.CreateOnline(_friends, _onlineNames);
+            List<FriendItem> itemsResult = FriendItemFactory.CreateOnline(_friends, _onlineNames);
 
-            Assert.Equivalent(itemsExpected, items, strict: true);
+            Assert.Equivalent(itemsExpected, itemsResult, strict: true);
         }
 
         [Fact]
@@ -88,9 +88,9 @@ namespace YachtDice.Client.Tests.Utils
             cesar.AvatarId = CesarAvatarId;
             FriendItem[] itemsExpected = { ana, cesar };
 
-            List<FriendItem> items = FriendItemFactory.CreateOffline(_friends, _onlineNames);
+            List<FriendItem> itemsResult = FriendItemFactory.CreateOffline(_friends, _onlineNames);
 
-            Assert.Equivalent(itemsExpected, items, strict: true);
+            Assert.Equivalent(itemsExpected, itemsResult, strict: true);
         }
 
         [Fact]

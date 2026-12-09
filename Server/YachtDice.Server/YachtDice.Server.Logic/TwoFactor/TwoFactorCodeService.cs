@@ -31,10 +31,11 @@ namespace YachtDice.Server.Logic.TwoFactor
         private const string GuidFormat = "N";
         private const string SubjectResourceKey = "TwoFactor_EmailSubject";
         private const string BodyResourceKey = "TwoFactor_EmailBody";
+
         private readonly ConcurrentDictionary<string, TwoFactorCode> _entries =
             new ConcurrentDictionary<string, TwoFactorCode>(StringComparer.OrdinalIgnoreCase);
         private readonly IBackupCodeRepository _backupCodeRepository;
-        private static readonly CodeEmailTemplate EmailTemplate =
+        private static readonly CodeEmailTemplate _emailTemplate =
             new CodeEmailTemplate(SubjectResourceKey, BodyResourceKey, SecureCodes.ExpirationMinutes);
         private readonly CodeEmailSender _emailSender;
 
@@ -48,7 +49,7 @@ namespace YachtDice.Server.Logic.TwoFactor
             _backupCodeRepository = backupCodeRepository
                 ?? throw new ArgumentNullException(nameof(backupCodeRepository),
                     LogMessages.NullBackupRepositoryMessage);
-            _emailSender = new CodeEmailSender(emailService, EmailTemplate);
+            _emailSender = new CodeEmailSender(emailService, _emailTemplate);
         }
 
         /// <summary>
@@ -105,7 +106,7 @@ namespace YachtDice.Server.Logic.TwoFactor
 
             Func<TwoFactorCode, bool> isEmailCode = issuedCode => issuedCode.Code == verificationCode.Code;
 
-            return ValidateChallenge(email, verificationCode.ChallengeId, isEmailCode);
+            return ResolveChallengeStatus(email, verificationCode.ChallengeId, isEmailCode);
         }
 
         /// <summary>
@@ -129,7 +130,7 @@ namespace YachtDice.Server.Logic.TwoFactor
 
             Func<TwoFactorCode, bool> isBackupCode = issuedCode => TryUseBackupCode(playerId, verificationCode.Code);
 
-            return ValidateChallenge(email, verificationCode.ChallengeId, isBackupCode);
+            return ResolveChallengeStatus(email, verificationCode.ChallengeId, isBackupCode);
         }
 
         /// <summary>
@@ -242,7 +243,7 @@ namespace YachtDice.Server.Logic.TwoFactor
             return _emailSender.Send(player, code, culture);
         }
 
-        private TwoFactorValidationStatus ValidateChallenge(
+        private TwoFactorValidationStatus ResolveChallengeStatus(
             string email,
             string challengeId,
             Func<TwoFactorCode, bool> isCorrectAnswer)

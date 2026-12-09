@@ -21,7 +21,7 @@ namespace YachtDice.Server.Tests.Data
         private const int AvatarId = 1;
         private const string Email = "emilioalvarez@gmail.com";
 
-        private static readonly string[] DatabaseVariables =
+        private static readonly string[] _databaseVariables =
         {
             ServerVariable,
             UserVariable,
@@ -31,21 +31,28 @@ namespace YachtDice.Server.Tests.Data
         private readonly PlayerRepository _repository = new PlayerRepository();
         private readonly string[] _savedValues;
 
+        /// <summary>
+        /// Removes the variables of the connection to the database, so the repository finds none, and keeps their values
+        /// to put them back when the test ends.
+        /// </summary>
         public PlayerRepositoryTests()
         {
-            _savedValues = DatabaseVariables.Select(Environment.GetEnvironmentVariable).ToArray();
+            _savedValues = _databaseVariables.Select(Environment.GetEnvironmentVariable).ToArray();
 
-            foreach (string variable in DatabaseVariables)
+            foreach (string variable in _databaseVariables)
             {
                 Environment.SetEnvironmentVariable(variable, null);
             }
         }
 
+        /// <summary>
+        /// Puts back the variables of the connection to the database.
+        /// </summary>
         public void Dispose()
         {
-            for (int index = 0; index < DatabaseVariables.Length; index++)
+            for (int index = 0; index < _databaseVariables.Length; index++)
             {
-                Environment.SetEnvironmentVariable(DatabaseVariables[index], _savedValues[index]);
+                Environment.SetEnvironmentVariable(_databaseVariables[index], _savedValues[index]);
             }
         }
 

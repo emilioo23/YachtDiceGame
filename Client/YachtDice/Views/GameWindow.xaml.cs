@@ -56,6 +56,7 @@ namespace YachtDice.Views
         private readonly DispatcherTimer _clock = new DispatcherTimer();
         private readonly GameConnectionRecovery _connectionRecovery;
         private readonly Func<Task<bool>> _recoverConnection;
+        private readonly AppLogger _logger = new AppLogger(typeof(GameWindow));
 
         private bool _isLeavingOnClose = true;
         private bool _isClosed;
@@ -219,7 +220,7 @@ namespace YachtDice.Views
 
         private async Task<string> JoinGameAsync()
         {
-            var errorMessage = string.Empty;
+            string errorMessage = string.Empty;
 
             try
             {
@@ -270,7 +271,7 @@ namespace YachtDice.Views
 
         private void ShowState(GameState state)
         {
-            var isNewTurn = _state == null || _state.TurnNumber != state.TurnNumber;
+            bool isNewTurn = _state == null || _state.TurnNumber != state.TurnNumber;
             bool isNewRoll = !isNewTurn && state.RollsLeft < _state.RollsLeft;
 
             _state = state;
@@ -361,7 +362,7 @@ namespace YachtDice.Views
             Func<PlayerScorecard, bool> isSamePlayerId = player => player.PlayerId == playerId;
             PlayerScorecard card = _state.Players.FirstOrDefault(isSamePlayerId);
 
-            var name = string.Empty;
+            string name = string.Empty;
 
             if (card != null)
             {
@@ -373,7 +374,7 @@ namespace YachtDice.Views
 
         private void RenderTimer()
         {
-            var isRunning = CurrentPhase == TurnPhase.LocalTurn || CurrentPhase == TurnPhase.OpponentTurn;
+            bool isRunning = CurrentPhase == TurnPhase.LocalTurn || CurrentPhase == TurnPhase.OpponentTurn;
 
             if (isRunning)
             {
@@ -470,7 +471,7 @@ namespace YachtDice.Views
 
         private bool IsDieHeld(int index)
         {
-            var isHeld = index < _state.HeldDice.Length && _state.HeldDice[index];
+            bool isHeld = index < _state.HeldDice.Length && _state.HeldDice[index];
 
             if (IsLocalTurn)
             {
@@ -562,7 +563,7 @@ namespace YachtDice.Views
 
         private async Task<string> TryExecuteAsync(Func<Task<GameResultCode>> action)
         {
-            var errorMessage = string.Empty;
+            string errorMessage = string.Empty;
 
             try
             {
@@ -888,7 +889,7 @@ namespace YachtDice.Views
 
         private void CopyCodeButton_Click(object sender, RoutedEventArgs e)
         {
-            RoomCodeCopier.Copy(this, _roomGateway.CurrentRoom.Code);
+            RoomCodeCopier.Copy(this, _logger, _roomGateway.CurrentRoom.Code);
         }
 
         private void MuteMusicButton_Click(object sender, RoutedEventArgs e)
@@ -1006,7 +1007,7 @@ namespace YachtDice.Views
 
         private async Task KickAsync(string targetPlayerId)
         {
-            var errorMessage = string.Empty;
+            string errorMessage = string.Empty;
 
             try
             {

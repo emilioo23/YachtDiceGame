@@ -17,7 +17,7 @@
         /// <returns>True if the state must be shown; false if it is old or repeated.</returns>
         public bool TryAccept(int version)
         {
-            var isNewer = version > _lastVersion;
+            bool isNewer = version > _lastVersion;
 
             if (isNewer)
             {

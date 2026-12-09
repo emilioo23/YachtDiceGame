@@ -20,9 +20,9 @@ namespace YachtDice.Client.Tests.Utils
             var entry = new KickHistoryEntry { HostName = OwnName, TargetName = OtherName, RoomCode = RoomCode };
             string textExpected = string.Format(Strings.History_KickedByYouFormat, OtherName, RoomCode);
 
-            string text = KickHistoryTexts.Describe(entry, OwnName);
+            string textResult = KickHistoryTexts.Describe(entry, OwnName);
 
-            Assert.Equal(textExpected, text);
+            Assert.Equal(textExpected, textResult);
         }
 
         [Fact]
@@ -31,9 +31,9 @@ namespace YachtDice.Client.Tests.Utils
             var entry = new KickHistoryEntry { HostName = OtherName, TargetName = OwnName, RoomCode = RoomCode };
             string textExpected = string.Format(Strings.History_KickedYouFormat, OtherName, RoomCode);
 
-            string text = KickHistoryTexts.Describe(entry, OwnName);
+            string textResult = KickHistoryTexts.Describe(entry, OwnName);
 
-            Assert.Equal(textExpected, text);
+            Assert.Equal(textExpected, textResult);
         }
     }
 }

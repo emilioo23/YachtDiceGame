@@ -19,6 +19,7 @@ namespace YachtDice.Server.Logic.Logging
         private const string StackFormat = " Stack: {0}.";
         private const string LevelFormat = "{0}.{1}";
         private const string LevelSeparator = ", ";
+
         private readonly ILog _log;
 
         /// <summary>
@@ -74,17 +75,6 @@ namespace YachtDice.Server.Logic.Logging
         public void Error(Exception exception, string message)
         {
             _log.Error(AppLogger.Format(exception, message));
-        }
-
-        /// <summary>
-        /// Logs a failure that leaves the server unable to serve its players, with the same text as
-        /// <see cref="Error"/>.
-        /// </summary>
-        /// <param name="exception">Caught exception.</param>
-        /// <param name="message">What the server cannot do because of the failure.</param>
-        public void Fatal(Exception exception, string message)
-        {
-            _log.Fatal(AppLogger.Format(exception, message));
         }
 
         /// <summary>

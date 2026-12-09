@@ -15,6 +15,7 @@ namespace YachtDice.Server.Tests.Passkeys
         private const long OlderCounter = 4;
         private const int OneDay = 1;
         private const string OtherOrigin = "https://other.example";
+
         private static readonly byte[] _otherPlayerHandle = { 0, 0, 0, 2 };
 
         private readonly PasskeyTestContext _context = new PasskeyTestContext();
@@ -41,15 +42,15 @@ namespace YachtDice.Server.Tests.Passkeys
         {
             var challengeExpected = new { Status = PasskeyStartStatus.Created };
 
-            PasskeyChallenge challenge = _context.Service.BeginLogin();
+            PasskeyChallenge challengeResult = _context.Service.BeginLogin();
 
-            Assert.Equivalent(challengeExpected, challenge);
+            Assert.Equivalent(challengeExpected, challengeResult);
         }
 
         [Fact]
         public void CompleteLogin_ValidAnswer_ReturnsLoggedInWithTheNamesOfThePlayer()
         {
-            LoginResult loginResultExpected = new LoginResult(
+            var loginResultExpected = new LoginResult(
                 LoginStatus.LoggedIn,
                 PasskeyTestContext.DisplayName,
                 PasskeyTestContext.FirstName);
@@ -85,7 +86,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void CompleteLogin_UserHandleOfAnotherPlayer_ReturnsInvalidPasskey()
         {
-            LoginResult loginResultExpected = new LoginResult(LoginStatus.InvalidPasskey, string.Empty);
+            var loginResultExpected = new LoginResult(LoginStatus.InvalidPasskey, string.Empty);
             var options = new AuthenticatorOptions
             {
                 SignCount = NewerCounter,
@@ -100,7 +101,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void CompleteLogin_ChallengeUsedTwice_ReturnsInvalidPasskey()
         {
-            LoginResult loginResultExpected = new LoginResult(LoginStatus.InvalidPasskey, string.Empty);
+            var loginResultExpected = new LoginResult(LoginStatus.InvalidPasskey, string.Empty);
             PasskeyChallenge challenge = _context.Service.BeginLogin();
             PasskeyAssertion assertion = _authenticator.CreateAssertion(
                 challenge,
@@ -115,7 +116,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void CompleteLogin_ChallengeOfARegistration_ReturnsInvalidPasskey()
         {
-            LoginResult loginResultExpected = new LoginResult(LoginStatus.InvalidPasskey, string.Empty);
+            var loginResultExpected = new LoginResult(LoginStatus.InvalidPasskey, string.Empty);
             PasskeyChallenge challenge = _context.Service.BeginRegistration(PasskeyTestContext.DisplayName);
             PasskeyAssertion assertion = _authenticator.CreateAssertion(
                 challenge,
@@ -131,7 +132,7 @@ namespace YachtDice.Server.Tests.Passkeys
         {
             using (FakeAuthenticator stranger = new FakeAuthenticator())
             {
-                LoginResult loginResultExpected = new LoginResult(LoginStatus.InvalidPasskey, string.Empty);
+                var loginResultExpected = new LoginResult(LoginStatus.InvalidPasskey, string.Empty);
                 PasskeyChallenge challenge = _context.Service.BeginLogin();
 
                 LoginResult loginResult = _context.Service.CompleteLogin(
@@ -146,7 +147,7 @@ namespace YachtDice.Server.Tests.Passkeys
         {
             using (FakeAuthenticator impostor = new FakeAuthenticator())
             {
-                LoginResult loginResultExpected = new LoginResult(LoginStatus.InvalidPasskey, string.Empty);
+                var loginResultExpected = new LoginResult(LoginStatus.InvalidPasskey, string.Empty);
                 PasskeyChallenge challenge = _context.Service.BeginLogin();
                 PasskeyAssertion assertion = impostor.CreateAssertion(
                     challenge,
@@ -162,7 +163,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void CompleteLogin_UserNotVerified_ReturnsInvalidPasskey()
         {
-            LoginResult loginResultExpected = new LoginResult(LoginStatus.InvalidPasskey, string.Empty);
+            var loginResultExpected = new LoginResult(LoginStatus.InvalidPasskey, string.Empty);
             var options = new AuthenticatorOptions
             {
                 SignCount = NewerCounter,
@@ -177,7 +178,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void CompleteLogin_CounterThatWentBack_ReturnsInvalidPasskey()
         {
-            LoginResult loginResultExpected = new LoginResult(LoginStatus.InvalidPasskey, string.Empty);
+            var loginResultExpected = new LoginResult(LoginStatus.InvalidPasskey, string.Empty);
 
             LoginResult loginResult = Login(new AuthenticatorOptions { SignCount = OlderCounter });
 
@@ -187,7 +188,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void CompleteLogin_ClientDataWithAnotherOrigin_ReturnsInvalidPasskey()
         {
-            LoginResult loginResultExpected = new LoginResult(LoginStatus.InvalidPasskey, string.Empty);
+            var loginResultExpected = new LoginResult(LoginStatus.InvalidPasskey, string.Empty);
             var options = new AuthenticatorOptions { SignCount = NewerCounter, Origin = OtherOrigin };
 
             LoginResult loginResult = Login(options);
@@ -198,7 +199,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void CompleteLogin_AccountSuspendedByReports_ReturnsSuspendedByReports()
         {
-            LoginResult loginResultExpected = new LoginResult(LoginStatus.SuspendedByReports, string.Empty);
+            var loginResultExpected = new LoginResult(LoginStatus.SuspendedByReports, string.Empty);
             _context.Players.SaveLock(
                 PasskeyTestContext.PlayerId,
                 LoginLock.Reported.ToString(),

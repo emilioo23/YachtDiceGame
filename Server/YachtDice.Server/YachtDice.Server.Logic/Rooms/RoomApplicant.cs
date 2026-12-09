@@ -14,6 +14,7 @@ namespace YachtDice.Server.Logic.Rooms
         /// </summary>
         /// <param name="name">Name that the player asked for.</param>
         /// <param name="avatarId">Identifier of the avatar of the player.</param>
+        /// <param name="level">Level of the player.</param>
         public RoomApplicant(string name, int avatarId, int level)
         {
             Name = name ?? throw new ArgumentNullException(nameof(name), LogMessages.NullPlayerNameMessage);
@@ -31,6 +32,9 @@ namespace YachtDice.Server.Logic.Rooms
         /// </summary>
         public int AvatarId { get; }
 
+        /// <summary>
+        /// Gets the level of the player.
+        /// </summary>
         public int Level { get; }
     }
 }

@@ -70,13 +70,15 @@ namespace YachtDice.Utils
             var paths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
             using (Stream stream = assembly.GetManifestResourceStream(resourcesName))
-            using (var reader = new ResourceReader(stream))
             {
-                IDictionaryEnumerator entries = reader.GetEnumerator();
-
-                while (entries.MoveNext())
+                using (var reader = new ResourceReader(stream))
                 {
-                    paths.Add((string)entries.Key);
+                    IDictionaryEnumerator entries = reader.GetEnumerator();
+
+                    while (entries.MoveNext())
+                    {
+                        paths.Add((string)entries.Key);
+                    }
                 }
             }
 

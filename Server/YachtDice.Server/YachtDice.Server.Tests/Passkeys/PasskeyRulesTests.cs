@@ -17,8 +17,9 @@ namespace YachtDice.Server.Tests.Passkeys
         private const string OtherOrigin = "https://other.example";
         private const string ClientDataFormat = "{{\"type\":\"{0}\",\"challenge\":\"{1}\",\"origin\":\"{2}\"}}";
         private const string NotJson = "this is not json";
+
         private static readonly byte[] _bytesWithSpecialCharacters = { 0xFB, 0xFF };
-        private static readonly byte[] DerWithLeadingZero =
+        private static readonly byte[] _derWithLeadingZero =
             { 0x30, 0x0A, 0x02, 0x03, 0x00, 0x80, 0x01, 0x02, 0x03, 0x01, 0x02, 0x03 };
         private static readonly byte[] _expectedFixed = { 0x00, 0x00, 0x80, 0x01, 0x00, 0x01, 0x02, 0x03 };
         private static readonly byte[] _notASequence = { 0x31, 0x00 };
@@ -143,7 +144,7 @@ namespace YachtDice.Server.Tests.Passkeys
         {
             byte[] fixedSignatureExpected = _expectedFixed;
 
-            PasskeyRules.TryConvert(DerWithLeadingZero, PartSize, out byte[] fixedSignatureResult);
+            PasskeyRules.TryConvert(_derWithLeadingZero, PartSize, out byte[] fixedSignatureResult);
 
             Assert.Equal(fixedSignatureExpected, fixedSignatureResult);
         }

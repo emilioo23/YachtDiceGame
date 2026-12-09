@@ -39,9 +39,9 @@ namespace YachtDice.Client.Tests.Game
                 new FinalPlace(AnaId, AnaName, LowTotal) { Rank = ThirdPlace }
             };
 
-            IReadOnlyList<FinalPlace> standings = StandingsBuilder.Build(entries);
+            IReadOnlyList<FinalPlace> standingsResult = StandingsBuilder.Build(entries);
 
-            Assert.Equivalent(standingsExpected, standings, strict: true);
+            Assert.Equivalent(standingsExpected, standingsResult, strict: true);
         }
 
         [Fact]
@@ -60,9 +60,9 @@ namespace YachtDice.Client.Tests.Game
                 new FinalPlace(CesarId, CesarName, MiddleTotal) { Rank = ThirdPlace }
             };
 
-            IReadOnlyList<FinalPlace> standings = StandingsBuilder.Build(entries);
+            IReadOnlyList<FinalPlace> standingsResult = StandingsBuilder.Build(entries);
 
-            Assert.Equivalent(standingsExpected, standings, strict: true);
+            Assert.Equivalent(standingsExpected, standingsResult, strict: true);
         }
 
         [Fact]
@@ -79,9 +79,9 @@ namespace YachtDice.Client.Tests.Game
                 new FinalPlace(BetoId, BetoName, TiedTotal) { Rank = FirstPlace }
             };
 
-            IReadOnlyList<FinalPlace> standings = StandingsBuilder.Build(entries);
+            IReadOnlyList<FinalPlace> standingsResult = StandingsBuilder.Build(entries);
 
-            Assert.Equivalent(standingsExpected, standings, strict: true);
+            Assert.Equivalent(standingsExpected, standingsResult, strict: true);
         }
 
         [Fact]

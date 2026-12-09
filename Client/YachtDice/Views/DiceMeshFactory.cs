@@ -15,7 +15,7 @@ namespace YachtDice.Views
         private const double NoMovement = 0;
         private const double Unit = 1;
 
-        private static readonly int[] QuadIndices =
+        private static readonly int[] _quadIndices =
         {
             BottomLeft, BottomRight, TopRight, BottomLeft, TopRight, TopLeft
         };
@@ -69,7 +69,7 @@ namespace YachtDice.Views
                 mesh.Normals.Add(normal);
             }
 
-            foreach (int index in QuadIndices)
+            foreach (int index in _quadIndices)
             {
                 mesh.TriangleIndices.Add(index);
             }

@@ -19,6 +19,9 @@ namespace YachtDice.Server.Tests.Mapping
         private readonly InMemoryAvatarLookup _avatars = new InMemoryAvatarLookup();
         private readonly RoomManager _manager;
 
+        /// <summary>
+        /// Creates the manager of rooms that the tests use, with a filter that has no words.
+        /// </summary>
         public RoomMapperTests()
         {
             _manager = new RoomManager(_avatars, new OffensiveWordFilter(new string[0]));

@@ -5,7 +5,14 @@
     /// </summary>
     public enum MusicTrack
     {
+        /// <summary>
+        /// Music of the menus and the waiting room.
+        /// </summary>
         MenuTheme,
+
+        /// <summary>
+        /// Music of the games.
+        /// </summary>
         GameTheme
     }
 }

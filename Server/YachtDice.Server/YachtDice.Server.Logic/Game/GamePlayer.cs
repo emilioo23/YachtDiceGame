@@ -38,8 +38,14 @@ namespace YachtDice.Server.Logic.Game
         /// </summary>
         public string Name { get; }
 
+        /// <summary>
+        /// Gets whether the computer plays for this player.
+        /// </summary>
         public bool IsComputer { get; }
 
+        /// <summary>
+        /// Gets how well the computer plays for this player. It only matters when <see cref="IsComputer"/> is true.
+        /// </summary>
         public ComputerSkill Skill { get; }
 
         /// <summary>
@@ -52,6 +58,9 @@ namespace YachtDice.Server.Logic.Game
         /// </summary>
         public bool IsPresent { get; set; }
 
+        /// <summary>
+        /// Gets or sets whether the player gave up the game and cannot play it again.
+        /// </summary>
         public bool HasForfeited { get; set; }
 
         /// <summary>

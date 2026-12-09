@@ -56,24 +56,27 @@ namespace YachtDice.Client.Tests.Game
         public void Clear_HeldDice_FreesAllOfThem()
         {
             var selection = new HeldDiceSelection();
+            bool[] heldDiceExpected = _noHeldDice;
             selection.Toggle(FirstDie, true);
             selection.Toggle(FifthDie, true);
 
             selection.Clear();
+            bool[] heldDiceResult = selection.ToArray();
 
-            Assert.Equal(_noHeldDice, selection.ToArray());
+            Assert.Equal(heldDiceExpected, heldDiceResult);
         }
 
         [Fact]
         public void ToArray_TwoHeldDice_ReturnsOneValueForEachDie()
         {
             var selection = new HeldDiceSelection();
+            bool[] heldDiceExpected = _secondAndFourthHeld;
             selection.Toggle(SecondDie, true);
             selection.Toggle(FourthDie, true);
 
-            bool[] held = selection.ToArray();
+            bool[] heldDiceResult = selection.ToArray();
 
-            Assert.Equal(_secondAndFourthHeld, held);
+            Assert.Equal(heldDiceExpected, heldDiceResult);
         }
 
         [Fact]

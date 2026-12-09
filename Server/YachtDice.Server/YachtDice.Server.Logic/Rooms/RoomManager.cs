@@ -170,7 +170,7 @@ namespace YachtDice.Server.Logic.Rooms
         /// <inheritdoc />
         public bool ArePlayingTogether(string firstName, string secondName)
         {
-            bool arePlayingTogether = false;
+            var arePlayingTogether = false;
 
             if (!string.IsNullOrWhiteSpace(firstName) && !string.IsNullOrWhiteSpace(secondName))
             {

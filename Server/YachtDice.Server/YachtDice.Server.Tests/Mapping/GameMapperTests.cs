@@ -31,7 +31,9 @@ namespace YachtDice.Server.Tests.Mapping
 
             GameContracts.GameState state = GameMapper.ToContract(snapshot, SecondsLeft);
 
-            Assert.Equivalent(playerStateExpected, state.Players[0]);
+            GameContracts.PlayerScorecard playerStateResult = state.Players[0];
+
+            Assert.Equivalent(playerStateExpected, playerStateResult);
         }
 
         [Fact]

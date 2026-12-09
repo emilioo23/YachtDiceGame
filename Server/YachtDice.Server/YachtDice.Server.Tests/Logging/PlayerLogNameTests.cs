@@ -1,4 +1,5 @@
 ﻿using Xunit;
+using YachtDice.Server.Logic.Logging;
 using YachtDice.Server.Services;
 using YachtDice.Server.Tests.InMemory;
 
@@ -15,13 +16,15 @@ namespace YachtDice.Server.Tests.Logging
         private const string PlayerWithAccountExpected = "Player 12";
         private const string UnknownPlayerExpected = "A player";
 
+        private readonly AppLogger _logger = new AppLogger(typeof(PlayerLogNameTests));
+
         [Fact]
         public void Describe_PlayerWithAccount_WritesTheIdentifier()
         {
             var finder = new InMemoryFriendshipService();
             finder.AddAccount(PlayerName, PlayerId);
 
-            string textResult = PlayerLogName.Describe(finder, PlayerName);
+            string textResult = PlayerLogName.Describe(_logger, finder, PlayerName);
 
             Assert.Equal(PlayerWithAccountExpected, textResult);
         }
@@ -31,7 +34,7 @@ namespace YachtDice.Server.Tests.Logging
         {
             var finder = new InMemoryFriendshipService();
 
-            string textResult = PlayerLogName.Describe(finder, GuestName);
+            string textResult = PlayerLogName.Describe(_logger, finder, GuestName);
 
             Assert.Equal(UnknownPlayerExpected, textResult);
         }
@@ -41,7 +44,7 @@ namespace YachtDice.Server.Tests.Logging
         {
             var finder = new InMemoryFailingPlayerIdFinder();
 
-            string textResult = PlayerLogName.Describe(finder, PlayerName);
+            string textResult = PlayerLogName.Describe(_logger, finder, PlayerName);
 
             Assert.Equal(UnknownPlayerExpected, textResult);
         }

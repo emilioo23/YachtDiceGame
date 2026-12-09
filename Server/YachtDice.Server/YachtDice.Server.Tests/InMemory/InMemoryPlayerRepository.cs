@@ -130,6 +130,7 @@ namespace YachtDice.Server.Tests.InMemory
             player.AvatarId = avatarId;
         }
 
+        /// <inheritdoc />
         public void SaveUsername(int playerId, string username)
         {
             Func<Player, bool> isSameId = candidate => candidate.Id == playerId;
@@ -140,6 +141,7 @@ namespace YachtDice.Server.Tests.InMemory
             player.LastUserChange = DateTime.UtcNow;
         }
 
+        /// <inheritdoc />
         public List<AccountLock> FindLocks(int playerId)
         {
             var locks = new List<AccountLock>();
@@ -152,26 +154,31 @@ namespace YachtDice.Server.Tests.InMemory
             return locks;
         }
 
+        /// <inheritdoc />
         public void SaveLock(int playerId, string lockType, DateTime lockedUntil)
         {
             _locks[playerId] = new AccountLock { PlayerId = playerId, LockType = lockType, LockedUntil = lockedUntil };
         }
 
+        /// <inheritdoc />
         public string FindTitle(int playerId)
         {
             return _titles.TryGetValue(playerId, out string title) ? title : string.Empty;
         }
 
+        /// <inheritdoc />
         public void SaveTitle(int playerId, string title)
         {
             _titles[playerId] = title;
         }
 
+        /// <inheritdoc />
         public string FindFlagCode(int playerId)
         {
             return _flagCodes.TryGetValue(playerId, out string flagCode) ? flagCode : string.Empty;
         }
 
+        /// <inheritdoc />
         public void SaveFlagCode(int playerId, string flagCode)
         {
             _flagCodes[playerId] = flagCode;
@@ -185,6 +192,7 @@ namespace YachtDice.Server.Tests.InMemory
             _players.First(isSameId).State = state;
         }
 
+        /// <inheritdoc />
         public int RemoveUnverifiedAccounts(string unverifiedState, DateTime registeredBefore)
         {
             Func<Player, bool> isExpiredUnverified =
@@ -199,6 +207,7 @@ namespace YachtDice.Server.Tests.InMemory
             return expired.Count;
         }
 
+        /// <inheritdoc />
         public void Delete(int playerId)
         {
             Predicate<Player> isDeleted = player => player.Id == playerId;

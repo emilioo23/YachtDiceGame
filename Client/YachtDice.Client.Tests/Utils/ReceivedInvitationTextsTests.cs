@@ -22,9 +22,9 @@ namespace YachtDice.Client.Tests.Utils
             var invitation = new ReceivedInvitation { RoomCode = RoomCode, SentAt = _sampleDate, IsRoomOpen = true };
             string textExpected = string.Format(Strings.Friends_Invitation_OpenFormat, RoomCode, FormatHour());
 
-            string text = ReceivedInvitationTexts.Describe(invitation);
+            string textResult = ReceivedInvitationTexts.Describe(invitation);
 
-            Assert.Equal(textExpected, text);
+            Assert.Equal(textExpected, textResult);
         }
 
         [Fact]
@@ -33,9 +33,9 @@ namespace YachtDice.Client.Tests.Utils
             var invitation = new ReceivedInvitation { RoomCode = RoomCode, SentAt = _sampleDate };
             string textExpected = string.Format(Strings.Friends_Invitation_ClosedFormat, RoomCode, FormatHour());
 
-            string text = ReceivedInvitationTexts.Describe(invitation);
+            string textResult = ReceivedInvitationTexts.Describe(invitation);
 
-            Assert.Equal(textExpected, text);
+            Assert.Equal(textExpected, textResult);
         }
 
         private static string FormatHour()

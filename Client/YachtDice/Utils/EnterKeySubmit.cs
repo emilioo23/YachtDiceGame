@@ -11,11 +11,13 @@ namespace YachtDice.Utils
     /// </summary>
     public static class EnterKeySubmit
     {
+        private const string ButtonPropertyName = "Button";
+
         /// <summary>
         /// Identifies the button that Enter presses.
         /// </summary>
         public static readonly DependencyProperty ButtonProperty = DependencyProperty.RegisterAttached(
-            "Button",
+            ButtonPropertyName,
             typeof(ButtonBase),
             typeof(EnterKeySubmit),
             new PropertyMetadata(null, HandleButtonChanged));

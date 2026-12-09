@@ -1,4 +1,5 @@
-﻿using Xunit;
+﻿using System.Collections.Generic;
+using Xunit;
 using YachtDice.Client.Logic.Settings;
 
 namespace YachtDice.Client.Tests.Settings
@@ -42,7 +43,9 @@ namespace YachtDice.Client.Tests.Settings
         {
             var culturesExpected = new[] { SpanishCulture, EnglishCulture, PortugueseCulture, ChineseCulture };
 
-            Assert.Equal(culturesExpected, LanguageCatalog.CultureCodes);
+            IReadOnlyList<string> culturesResult = LanguageCatalog.CultureCodes;
+
+            Assert.Equal(culturesExpected, culturesResult);
         }
 
         [Fact]

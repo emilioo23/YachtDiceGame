@@ -72,7 +72,7 @@ namespace YachtDice.Server.Logic.Passkeys
         /// <returns>True if the challenge can be used.</returns>
         public bool TryTake(string challengeId, PasskeyPurpose purpose, out PendingChallenge pending)
         {
-            bool isUsable = false;
+            var isUsable = false;
 
             pending = null;
 

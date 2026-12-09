@@ -57,7 +57,7 @@ namespace YachtDice.Server.Tests.Authentication
         public void LoginPlayer_ValidCredentials_ReturnsLoggedInWithTheNamesOfThePlayer()
         {
             LoginCredentials credentials = CreateCredentials(Email, Password);
-            LoginResult loginResultExpected = new LoginResult(LoginStatus.LoggedIn, CreateKnownPlayer(), string.Empty);
+            var loginResultExpected = new LoginResult(LoginStatus.LoggedIn, CreateKnownPlayer(), string.Empty);
 
             LoginResult loginResult = _service.LoginPlayer(credentials);
 
@@ -68,7 +68,7 @@ namespace YachtDice.Server.Tests.Authentication
         public void LoginPlayer_WrongPassword_ReturnsInvalidCredentialsWithoutTheNamesOfThePlayer()
         {
             LoginCredentials credentials = CreateCredentials(Email, WrongPassword);
-            LoginResult loginResultExpected = new LoginResult(LoginStatus.InvalidCredentials, string.Empty);
+            var loginResultExpected = new LoginResult(LoginStatus.InvalidCredentials, string.Empty);
 
             LoginResult loginResult = _service.LoginPlayer(credentials);
 
@@ -133,7 +133,7 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void LoginPlayer_PasswordLongerThanTheMaximum_ReturnsInvalidCredentials()
         {
-            string longPassword = new string(FillCharacter, CredentialRules.PasswordMaxLength + 1);
+            var longPassword = new string(FillCharacter, CredentialRules.PasswordMaxLength + 1);
 
             LoginResult loginResult = _service.LoginPlayer(CreateCredentials(Email, longPassword));
 
@@ -143,7 +143,7 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void LoginPlayer_EmailLongerThanTheMaximum_ReturnsInvalidEmail()
         {
-            string longEmail = new string(FillCharacter, CredentialRules.EmailMaxLength) + GmailDomain;
+            var longEmail = new string(FillCharacter, CredentialRules.EmailMaxLength) + GmailDomain;
 
             LoginResult loginResult = _service.LoginPlayer(CreateCredentials(longEmail, Password));
 
@@ -219,7 +219,7 @@ namespace YachtDice.Server.Tests.Authentication
         public void LoginPlayer_ValidUsername_ReturnsLoggedInWithTheNamesOfThePlayer()
         {
             LoginCredentials credentials = CreateCredentials(Username, Password);
-            LoginResult loginResultExpected = new LoginResult(LoginStatus.LoggedIn, CreateKnownPlayer(), string.Empty);
+            var loginResultExpected = new LoginResult(LoginStatus.LoggedIn, CreateKnownPlayer(), string.Empty);
 
             LoginResult loginResult = _service.LoginPlayer(credentials);
 
@@ -283,7 +283,7 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void LoginPlayer_UsernameLongerThanTheMaximum_ReturnsInvalidCredentials()
         {
-            string longUsername = new string(FillCharacter, CredentialRules.UsernameMaxLength + 1);
+            var longUsername = new string(FillCharacter, CredentialRules.UsernameMaxLength + 1);
 
             LoginResult loginResult = _service.LoginPlayer(CreateCredentials(longUsername, Password));
 

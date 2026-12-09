@@ -227,8 +227,8 @@ namespace YachtDice.Server.Logic.Passkeys
 
             var map = new Dictionary<object, object>();
 
-            int index = 0;
-            bool hasInvalidKey = false;
+            var index = 0;
+            var hasInvalidKey = false;
 
             while (index < count && !hasInvalidKey)
             {

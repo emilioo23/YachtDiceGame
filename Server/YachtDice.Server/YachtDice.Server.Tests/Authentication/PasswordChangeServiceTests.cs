@@ -90,7 +90,7 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void ChangePassword_CurrentPasswordLongerThanTheMaximum_ReturnsWrongCurrentPassword()
         {
-            string tooLong = new string(FillCharacter, CredentialRules.PasswordMaxLength + 1);
+            var tooLong = new string(FillCharacter, CredentialRules.PasswordMaxLength + 1);
 
             PasswordChangeStatus status = _service.ChangePassword(DisplayName, tooLong, NewPassword);
 
@@ -113,7 +113,7 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void ChangePassword_NewPasswordLongerThanTheMaximum_ReturnsInvalidNewPassword()
         {
-            string tooLong = new string(FillCharacter, CredentialRules.PasswordMaxLength) + Digit;
+            var tooLong = new string(FillCharacter, CredentialRules.PasswordMaxLength) + Digit;
 
             PasswordChangeStatus status = _service.ChangePassword(DisplayName, OldPassword, tooLong);
 
@@ -195,9 +195,9 @@ namespace YachtDice.Server.Tests.Authentication
         {
             var summaryExpected = new { HasPasswordChange = false, HasRecentLock = false };
 
-            SecuritySummary summary = _service.GetSecuritySummary(DisplayName);
+            SecuritySummary summaryResult = _service.GetSecuritySummary(DisplayName);
 
-            Assert.Equivalent(summaryExpected, summary);
+            Assert.Equivalent(summaryExpected, summaryResult);
         }
 
         [Fact]
@@ -212,9 +212,9 @@ namespace YachtDice.Server.Tests.Authentication
                 LockReason = LoginLock.Daily.ToString()
             };
 
-            SecuritySummary summary = _service.GetSecuritySummary(DisplayName);
+            SecuritySummary summaryResult = _service.GetSecuritySummary(DisplayName);
 
-            Assert.Equivalent(summaryExpected, summary);
+            Assert.Equivalent(summaryExpected, summaryResult);
         }
 
         [Fact]

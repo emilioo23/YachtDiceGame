@@ -20,9 +20,9 @@ namespace YachtDice.Client.Tests.Settings
         {
             var defaultPreferencesExpected = new UserPreferences();
 
-            UserPreferences normalized = new UserPreferences().Normalize();
+            var normalizedResult = new UserPreferences().Normalize();
 
-            Assert.Equivalent(defaultPreferencesExpected, normalized);
+            Assert.Equivalent(defaultPreferencesExpected, normalizedResult);
         }
 
         [Fact]

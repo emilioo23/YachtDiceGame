@@ -41,8 +41,15 @@ namespace YachtDice.Views
         /// </summary>
         public string Dice
         {
-            get { return (string)GetValue(DiceProperty); }
-            set { SetValue(DiceProperty, value); }
+            get
+            {
+                return (string)GetValue(DiceProperty);
+            }
+
+            set
+            {
+                SetValue(DiceProperty, value);
+            }
         }
 
         private static void OnDiceChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)

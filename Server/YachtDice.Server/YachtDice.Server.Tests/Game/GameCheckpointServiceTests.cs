@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Xunit;
+using YachtDice.Server.Data.Repositories;
 using YachtDice.Server.Logic.Game;
 using YachtDice.Server.Logic.Moderation;
 using YachtDice.Server.Logic.Rooms;
@@ -102,7 +103,9 @@ namespace YachtDice.Server.Tests.Game
 
             _service.Save(room.Code, snapshot);
 
-            Assert.Equivalent(checkpointExpected, _checkpoints.Find(room.Code));
+            GameCheckpointRecord checkpointResult = _checkpoints.Find(room.Code);
+
+            Assert.Equivalent(checkpointExpected, checkpointResult);
         }
 
         [Fact]
@@ -160,9 +163,9 @@ namespace YachtDice.Server.Tests.Game
                 }
             };
 
-            List<GameSnapshot> games = new GameCheckpointService(_players, _checkpoints).LoadAll();
+            List<GameSnapshot> gamesResult = new GameCheckpointService(_players, _checkpoints).LoadAll();
 
-            Assert.Equivalent(gamesExpected, games);
+            Assert.Equivalent(gamesExpected, gamesResult);
         }
 
         [Fact]

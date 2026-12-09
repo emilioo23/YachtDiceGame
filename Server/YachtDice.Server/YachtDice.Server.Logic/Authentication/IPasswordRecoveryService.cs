@@ -18,7 +18,9 @@ namespace YachtDice.Server.Logic.Authentication
         /// <summary>
         /// Checks the recovery code and, if it is correct, saves the new password.
         /// </summary>
-        /// <param name="confirmation">Email, code and new password written by the player.</param>
+        /// <param name="email">Email of the account to recover.</param>
+        /// <param name="code">Recovery code that the player received.</param>
+        /// <param name="newPassword">New password that the player wants.</param>
         /// <returns>Outcome of the confirmation.</returns>
         PasswordResetStatus ConfirmReset(string email, string code, string newPassword);
     }

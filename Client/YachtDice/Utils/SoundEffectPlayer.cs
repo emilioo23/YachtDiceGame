@@ -72,6 +72,7 @@ namespace YachtDice.Utils
             StreamResourceInfo resource = Application.GetResourceStream(uri);
             var content = new MemoryStream();
 
+            // The stream stays open because the player reads it again every time the sound plays.
             resource.Stream.CopyTo(content);
             content.Position = 0;
 

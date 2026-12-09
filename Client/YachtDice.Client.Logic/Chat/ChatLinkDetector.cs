@@ -27,7 +27,7 @@ namespace YachtDice.Client.Logic.Chat
         /// <returns>True if the message has a link; false if it is empty or has none.</returns>
         public static bool ContainsLink(string message)
         {
-            bool hasLink = false;
+            var hasLink = false;
 
             if (!string.IsNullOrEmpty(message))
             {

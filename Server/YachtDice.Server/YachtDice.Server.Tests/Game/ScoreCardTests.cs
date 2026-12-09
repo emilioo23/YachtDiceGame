@@ -104,7 +104,7 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void UpperBonus_UpperSectionReachesSixtyThree_AddsThirtyFivePoints()
         {
-            ScoreCard card = CreateCard();
+            ScoreCard cardResult = CreateCard();
             var cardExpected = new
             {
                 UpperSubtotal = UpperBonusThreshold,
@@ -112,20 +112,20 @@ namespace YachtDice.Server.Tests.Game
                 Total = TotalWithUpperBonus
             };
 
-            ScoreThreeOfEachUpperValue(card);
+            ScoreThreeOfEachUpperValue(cardResult);
 
-            Assert.Equivalent(cardExpected, card);
+            Assert.Equivalent(cardExpected, cardResult);
         }
 
         [Fact]
         public void UpperBonus_UpperSectionBelowSixtyThree_IsZero()
         {
-            ScoreCard fewerSixes = CreateCard();
+            ScoreCard fewerSixesResult = CreateCard();
             var cardExpected = new { UpperSubtotal = UpperSubtotalWithTwoSixes, UpperBonus = NoPoints };
 
-            ScoreUpperWithTwoSixes(fewerSixes);
+            ScoreUpperWithTwoSixes(fewerSixesResult);
 
-            Assert.Equivalent(cardExpected, fewerSixes);
+            Assert.Equivalent(cardExpected, fewerSixesResult);
         }
 
         [Fact]
@@ -192,9 +192,9 @@ namespace YachtDice.Server.Tests.Game
             card.Score(ScoreCategory.Yacht, _yachtOfSixes);
             ScoreEntry[] optionsExpected = { new ScoreEntry(ScoreCategory.Fours, YachtOfFoursPoints) };
 
-            IReadOnlyList<ScoreEntry> options = card.GetOptions(_yachtOfFours);
+            IReadOnlyList<ScoreEntry> optionsResult = card.GetOptions(_yachtOfFours);
 
-            Assert.Equivalent(optionsExpected, options);
+            Assert.Equivalent(optionsExpected, optionsResult);
         }
 
         [Fact]

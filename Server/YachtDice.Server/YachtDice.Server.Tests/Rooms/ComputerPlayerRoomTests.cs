@@ -29,7 +29,9 @@ namespace YachtDice.Server.Tests.Rooms
 
             RoomResult addResult = _manager.AddComputer(GetMember(createdRoom), ComputerDifficulty.Normal);
 
-            Assert.Equivalent(computerExpected, FindComputer(addResult.Room));
+            RoomPlayer computerResult = FindComputer(addResult.Room);
+
+            Assert.Equivalent(computerExpected, computerResult);
         }
 
         [Fact]

@@ -1196,9 +1196,9 @@
         public const string RejectedSessionLogMessage = "A connection was rejected because the session is not valid.";
 
         /// <summary>
-        /// Log entry: {0} accounts without a confirmed email were deleted.
+        /// Log entry: Accounts without a confirmed email were deleted.
         /// </summary>
-        public const string RemovedAccountsLogFormat = "{0} accounts without a confirmed email were deleted.";
+        public const string RemovedAccountsLogMessage = "Accounts without a confirmed email were deleted.";
 
         /// <summary>
         /// Log entry: Player {0} removed a passkey.
@@ -1236,9 +1236,9 @@
         public const string SentLogMessage = "The email about the locked account was sent.";
 
         /// <summary>
-        /// Log entry: The game of room {0} started with {1} players.
+        /// Log entry: The game of room {0} started.
         /// </summary>
-        public const string StartedLogFormat = "The game of room {0} started with {1} players.";
+        public const string StartedLogFormat = "The game of room {0} started.";
 
         /// <summary>
         /// Log entry: Server started. Press Enter or Ctrl+C to stop it.

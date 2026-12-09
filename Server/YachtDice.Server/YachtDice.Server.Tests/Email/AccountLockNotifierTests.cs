@@ -30,7 +30,9 @@ namespace YachtDice.Server.Tests.Email
 
             bool isSent = notifier.Send(_player, _spanishCulture);
 
-            Assert.Equivalent(notificationExpected, new { IsSent = isSent, _emailService.Recipients });
+            var notificationResult = new { IsSent = isSent, _emailService.Recipients };
+
+            Assert.Equivalent(notificationExpected, notificationResult);
         }
 
         [Fact]

@@ -33,9 +33,9 @@ namespace YachtDice.Client.Tests.Dice
                 new DieDisplay { Value = FaceSix, IsDimmed = false }
             };
 
-            List<DieDisplay> dice = DiceRowParser.Parse(ThreeFoursRow);
+            List<DieDisplay> diceResult = DiceRowParser.Parse(ThreeFoursRow);
 
-            Assert.Equivalent(diceExpected, dice, strict: true);
+            Assert.Equivalent(diceExpected, diceResult, strict: true);
         }
 
         [Fact]
@@ -50,9 +50,9 @@ namespace YachtDice.Client.Tests.Dice
                 new DieDisplay { Value = FaceSix, IsDimmed = true }
             };
 
-            List<DieDisplay> dice = DiceRowParser.Parse(LastTwoDimmedRow);
+            List<DieDisplay> diceResult = DiceRowParser.Parse(LastTwoDimmedRow);
 
-            Assert.Equivalent(diceExpected, dice, strict: true);
+            Assert.Equivalent(diceExpected, diceResult, strict: true);
         }
 
         [Fact]
@@ -64,9 +64,9 @@ namespace YachtDice.Client.Tests.Dice
                 new DieDisplay { Value = FaceSix, IsDimmed = false }
             };
 
-            List<DieDisplay> dice = DiceRowParser.Parse(LowestAndHighestRow);
+            List<DieDisplay> diceResult = DiceRowParser.Parse(LowestAndHighestRow);
 
-            Assert.Equivalent(diceExpected, dice, strict: true);
+            Assert.Equivalent(diceExpected, diceResult, strict: true);
         }
 
         [Theory]
@@ -92,9 +92,9 @@ namespace YachtDice.Client.Tests.Dice
                 new DieDisplay { Value = FaceFive, IsDimmed = false }
             };
 
-            List<DieDisplay> dice = DiceRowParser.Parse(InvalidWordBetweenRow);
+            List<DieDisplay> diceResult = DiceRowParser.Parse(InvalidWordBetweenRow);
 
-            Assert.Equivalent(diceExpected, dice, strict: true);
+            Assert.Equivalent(diceExpected, diceResult, strict: true);
         }
 
         [Fact]
@@ -106,9 +106,9 @@ namespace YachtDice.Client.Tests.Dice
                 new DieDisplay { Value = FaceTwo, IsDimmed = false }
             };
 
-            List<DieDisplay> dice = DiceRowParser.Parse(ExtraSpacesRow);
+            List<DieDisplay> diceResult = DiceRowParser.Parse(ExtraSpacesRow);
 
-            Assert.Equivalent(diceExpected, dice, strict: true);
+            Assert.Equivalent(diceExpected, diceResult, strict: true);
         }
 
         [Theory]

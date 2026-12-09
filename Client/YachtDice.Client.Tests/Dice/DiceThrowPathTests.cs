@@ -78,7 +78,7 @@ namespace YachtDice.Client.Tests.Dice
         [Fact]
         public void Scatter_HalfOfTheFlight_IsAheadOfTheHalfOfTheWay()
         {
-            bool isAheadExpected = true;
+            var isAheadExpected = true;
 
             bool isAheadResult = DiceThrowPath.Scatter(ThreeQuartersProgress) > HalfTravel;
 
@@ -120,7 +120,7 @@ namespace YachtDice.Client.Tests.Dice
         [Fact]
         public void Height_BetweenTwoBounces_IsAboveTheTable()
         {
-            bool isAboveExpected = true;
+            var isAboveExpected = true;
 
             bool isAboveResult = DiceThrowPath.Height(BetweenBouncesProgress, RestHeight) > RestHeight;
 
@@ -198,7 +198,7 @@ namespace YachtDice.Client.Tests.Dice
         [Fact]
         public void GlideHeight_MiddleOfTheGlide_IsAboveTheTable()
         {
-            bool isAboveExpected = true;
+            var isAboveExpected = true;
 
             bool isAboveResult = DiceThrowPath.GlideHeight(HalfProgress, RestHeight) > RestHeight;
 

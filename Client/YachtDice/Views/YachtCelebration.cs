@@ -53,15 +53,17 @@ namespace YachtDice.Views
         private const int FullCircleDegrees = 360;
         private const string GoldBrushKey = "BrushGold";
         private const string CreamBrushKey = "BrushCream";
+        private const string DangerBrushKey = "BrushDanger";
+        private const string WhiteBrushKey = "BrushWhite";
         private const string DisplayFontKey = "FontDisplay";
 
-        private static readonly string[] ConfettiBrushKeys =
+        private static readonly string[] _confettiBrushKeys =
         {
-            "BrushGold",
-            "BrushCream",
-            "BrushDanger",
-            "BrushFeltLight",
-            "BrushWhite"
+            GoldBrushKey,
+            CreamBrushKey,
+            DangerBrushKey,
+            ThemeResourceKeys.FeltLightBrushKey,
+            WhiteBrushKey
         };
 
         private readonly Canvas _canvas;
@@ -231,7 +233,7 @@ namespace YachtDice.Views
             {
                 Width = ConfettiWidth,
                 Height = ConfettiHeight,
-                Fill = FindBrush(ConfettiBrushKeys[_random.Next(ConfettiBrushKeys.Length)]),
+                Fill = FindBrush(_confettiBrushKeys[_random.Next(_confettiBrushKeys.Length)]),
                 RenderTransform = rotation,
                 RenderTransformOrigin = new Point(CenterOrigin, CenterOrigin)
             };

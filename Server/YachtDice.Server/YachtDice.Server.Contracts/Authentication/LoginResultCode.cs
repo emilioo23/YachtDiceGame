@@ -20,6 +20,7 @@ namespace YachtDice.Server.Contracts.Authentication
         [EnumMember]
         InvalidCredentials,
 
+        /// <summary>The email is longer than the maximum that an account can have.</summary>
         [EnumMember]
         InvalidEmail,
 

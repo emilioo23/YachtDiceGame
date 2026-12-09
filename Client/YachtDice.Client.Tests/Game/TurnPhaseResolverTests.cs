@@ -51,9 +51,9 @@ namespace YachtDice.Client.Tests.Game
         [InlineData(0, TurnHint.PickBox)]
         public void ResolveHint_LocalTurn_ReturnsHintOfTheMoment(int rollsLeft, TurnHint hintExpected)
         {
-            TurnHint hint = TurnPhaseResolver.ResolveHint(TurnPhase.LocalTurn, rollsLeft, MaxRolls);
+            TurnHint hintResult = TurnPhaseResolver.ResolveHint(TurnPhase.LocalTurn, rollsLeft, MaxRolls);
 
-            Assert.Equal(hintExpected, hint);
+            Assert.Equal(hintExpected, hintResult);
         }
 
         [Fact]

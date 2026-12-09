@@ -81,7 +81,7 @@ namespace YachtDice.Server.Logic.Passkeys
         /// <returns>True if the signature is valid for the data.</returns>
         public bool Verify(byte[] signedData, byte[] signature)
         {
-            bool isValid = false;
+            var isValid = false;
 
             if (signedData != null && signature != null)
             {
@@ -182,7 +182,7 @@ namespace YachtDice.Server.Logic.Passkeys
 
         private bool VerifyEcdsa(byte[] signedData, byte[] signature)
         {
-            bool isValid = false;
+            var isValid = false;
 
             if (PasskeyRules.TryConvert(signature, P256PartSize, out byte[] fixedSignature))
             {

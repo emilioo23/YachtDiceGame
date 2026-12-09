@@ -84,7 +84,9 @@ namespace YachtDice.Server.Tests.Friends
 
             _service.ReportPlayer(ReporterName, CreateDetails(ReportedName));
 
-            Assert.Equivalent(reportExpected, _reports.Reports.Single());
+            PlayerReport reportResult = _reports.Reports.Single();
+
+            Assert.Equivalent(reportExpected, reportResult);
         }
 
         [Fact]

@@ -46,12 +46,17 @@ namespace YachtDice.Server.Tests.Authentication
         private const string FirstNameWithNumber = "Gabriel2";
         private const string CultureName = "es-MX";
         private const string CodePattern = @"\b\d{6}\b";
+        private const int CodeRegexTimeoutMilliseconds = 100;
 
         private static readonly CultureInfo _culture = new CultureInfo(CultureName);
+        private static readonly Regex _codeRegex = new Regex(
+            CodePattern,
+            RegexOptions.None,
+            TimeSpan.FromMilliseconds(CodeRegexTimeoutMilliseconds));
         private static readonly string _usernameAtTheLimit = new string(FillCharacter, UsernameMaxLength);
         private static readonly string _tooLongUsername = new string(FillCharacter, UsernameMaxLength + 1);
         private static readonly string _tooLongName = new string(FillCharacter, NameMaxLength + 1);
-        private static readonly string TooLongEmail =
+        private static readonly string _tooLongEmail =
             new string(FillCharacter, EmailMaxLength - EmailDomain.Length + 1) + EmailDomain;
 
         private readonly InMemoryPlayerRepository _players = new InMemoryPlayerRepository();
@@ -278,7 +283,7 @@ namespace YachtDice.Server.Tests.Authentication
         public void RegisterPlayer_EmailLongerThanTheLimit_ReturnsFieldTooLong()
         {
             RegistrationResult registrationResult =
-                _service.RegisterPlayer(CreatePlayer(Username, TooLongEmail), Password);
+                _service.RegisterPlayer(CreatePlayer(Username, _tooLongEmail), Password);
 
             Assert.Equal(RegistrationResult.FieldTooLong, registrationResult);
         }
@@ -452,7 +457,7 @@ namespace YachtDice.Server.Tests.Authentication
         {
             Player newPlayer = RegisterPlayer();
             RegistrationVerification verification = _service.SendVerificationCode(newPlayer, _culture);
-            string code = Regex.Match(_emailService.LastMessage.Body, CodePattern).Value;
+            string code = _codeRegex.Match(_emailService.LastMessage.Body).Value;
             var verificationCode = new VerificationCode { Code = code, ChallengeId = verification.ChallengeId };
 
             TwoFactorValidationStatus validationStatus = _codeService.ValidateCode(Email, verificationCode);
