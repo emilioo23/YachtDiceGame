@@ -10,5 +10,4 @@ BEGIN
 END
 GO
 
--- Comprobacion: debe regresar 2 (la columna existe y mide dos caracteres).
 SELECT COL_LENGTH('dbo.PlayerSettings', 'FlagCode') / 2 AS FlagCodeMaxLength;

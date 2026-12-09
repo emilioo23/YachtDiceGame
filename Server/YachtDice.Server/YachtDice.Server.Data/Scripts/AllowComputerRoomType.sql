@@ -33,5 +33,4 @@ BEGIN
 END
 GO
 
--- Comprobacion: debe regresar una fila con el CHECK CK_Room_RoomType que acepta Computer.
 SELECT name, definition FROM sys.check_constraints WHERE name = 'CK_Room_RoomType';

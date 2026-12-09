@@ -27,5 +27,4 @@ ALTER TABLE dbo.Scorecard
     ADD CONSTRAINT FK_Scorecard_Player FOREIGN KEY (PlayerId) REFERENCES dbo.Player (Id);
 GO
 
--- Comprobacion: la columna PlayerId debe aceptar NULL.
 SELECT name, is_nullable FROM sys.columns WHERE object_id = OBJECT_ID('dbo.Scorecard') AND name = 'PlayerId';

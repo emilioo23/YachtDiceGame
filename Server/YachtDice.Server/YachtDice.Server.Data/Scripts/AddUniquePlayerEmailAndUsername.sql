@@ -48,6 +48,5 @@ BEGIN
 END
 GO
 
--- Comprobacion: deben aparecer los dos indices unicos (IsUnique = 1).
 SELECT name AS IndexName, is_unique AS IsUnique FROM sys.indexes
 WHERE object_id = OBJECT_ID('dbo.Player') AND name IN ('UQ_Player_Email', 'UQ_Player_Username');

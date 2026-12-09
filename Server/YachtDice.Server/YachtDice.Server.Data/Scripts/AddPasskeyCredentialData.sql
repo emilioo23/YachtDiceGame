@@ -5,6 +5,7 @@ GO
 -- CredentialId guarda el identificador de la credencial (en base64url) con el que el servidor encuentra la llave publica
 -- cuando el jugador inicia sesion con su passkey. SignCount guarda el contador de firmas que reporta el dispositivo,
 -- y sirve para detectar una passkey clonada.
+-- Borra las passkeys guardadas antes de que existiera CredentialId, porque nunca pudieron usarse para iniciar sesion.
 -- Es seguro de correr varias veces: solo agrega lo que todavia no existe.
 IF COL_LENGTH('dbo.Passkey', 'CredentialId') IS NULL
 BEGIN
@@ -18,8 +19,6 @@ BEGIN
 END
 GO
 
--- Las filas que ya existian se guardaron antes de que la tabla tuviera CredentialId, asi que nunca pudieron usarse
--- para iniciar sesion (el codigo del servidor todavia no leia esta tabla). Se borran para poder exigir CredentialId.
 DELETE FROM dbo.Passkey WHERE CredentialId IS NULL;
 GO
 
@@ -31,7 +30,6 @@ BEGIN
 END
 GO
 
--- Dos jugadores no pueden tener la misma credencial.
 IF NOT EXISTS (
     SELECT 1 FROM sys.indexes
     WHERE object_id = OBJECT_ID('dbo.Passkey') AND name = 'UQ_Passkey_CredentialId')
@@ -40,7 +38,6 @@ BEGIN
 END
 GO
 
--- Comprobacion: deben aparecer las dos columnas (CredentialId de 400 caracteres y SignCount) y el indice unico.
 SELECT name AS ColumnName, TYPE_NAME(user_type_id) AS DataType, max_length / 2 AS MaxLength
 FROM sys.columns
 WHERE object_id = OBJECT_ID('dbo.Passkey') AND name IN ('CredentialId', 'SignCount');

@@ -22,5 +22,4 @@ BEGIN
 END
 GO
 
--- Comprobacion: debe regresar una fila con el CHECK CK_Friendship_Status que acepta Blocked.
 SELECT name, definition FROM sys.check_constraints WHERE name = 'CK_Friendship_Status';

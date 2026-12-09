@@ -25,5 +25,4 @@ WHERE NOT EXISTS (SELECT 1 FROM dbo.Avatar AS existing WHERE existing.Id = newAv
 SET IDENTITY_INSERT dbo.Avatar OFF;
 GO
 
--- Comprobacion: debe regresar 20 o mas.
 SELECT COUNT(*) AS TotalAvatars FROM dbo.Avatar;
