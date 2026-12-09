@@ -311,7 +311,7 @@ namespace YachtDice.Server.Logic.Passkeys
 
             private bool TryReadSequence()
             {
-                int length = 0;
+                var length = 0;
                 bool isValid = TryReadTag(SequenceTag) && TryReadLength(out length);
 
                 if (isValid)
@@ -324,7 +324,7 @@ namespace YachtDice.Server.Logic.Passkeys
 
             private bool TryReadInteger(int partSize, out byte[] value)
             {
-                int length = 0;
+                var length = 0;
                 bool hasHeader = TryReadTag(IntegerTag) && TryReadLength(out length);
                 bool fitsInData = length > 0 && length <= _data.Length - _position;
                 bool isValid = hasHeader && fitsInData;

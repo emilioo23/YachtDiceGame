@@ -162,7 +162,7 @@ namespace YachtDice.Server.Host.Composition
         private static ILoginService CreateLoginService(IServiceProvider provider)
         {
             LoginService loginService = ActivatorUtilities.CreateInstance<LoginService>(provider);
-            var lockNotifier = provider.GetRequiredService<AccountLockNotifier>();
+            AccountLockNotifier lockNotifier = provider.GetRequiredService<AccountLockNotifier>();
 
             loginService.AccountLockedForTheDay += (player, culture) => lockNotifier.Send(player, culture);
 

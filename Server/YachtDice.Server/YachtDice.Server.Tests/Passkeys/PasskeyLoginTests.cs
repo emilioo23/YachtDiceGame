@@ -130,7 +130,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void CompleteLogin_CredentialThatIsNotRegistered_ReturnsInvalidPasskey()
         {
-            using (FakeAuthenticator stranger = new FakeAuthenticator())
+            using (var stranger = new FakeAuthenticator())
             {
                 var loginResultExpected = new LoginResult(LoginStatus.InvalidPasskey, string.Empty);
                 PasskeyChallenge challenge = _context.Service.BeginLogin();
@@ -145,7 +145,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void CompleteLogin_SignatureOfAnotherKeyWithTheSameCredential_ReturnsInvalidPasskey()
         {
-            using (FakeAuthenticator impostor = new FakeAuthenticator())
+            using (var impostor = new FakeAuthenticator())
             {
                 var loginResultExpected = new LoginResult(LoginStatus.InvalidPasskey, string.Empty);
                 PasskeyChallenge challenge = _context.Service.BeginLogin();

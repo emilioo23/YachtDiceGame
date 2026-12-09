@@ -53,7 +53,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void BeginRegistration_PlayerWithAPasskey_ExcludesItsCredential()
         {
-            using (FakeAuthenticator authenticator = new FakeAuthenticator())
+            using (var authenticator = new FakeAuthenticator())
             {
                 var challengeExpected = new
                 {
@@ -70,7 +70,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void CompleteRegistration_ValidAnswer_ReturnsRegistered()
         {
-            using (FakeAuthenticator authenticator = new FakeAuthenticator())
+            using (var authenticator = new FakeAuthenticator())
             {
                 PasskeyRegistrationStatus registrationStatusExpected = PasskeyRegistrationStatus.Registered;
 
@@ -84,7 +84,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void CompleteRegistration_ValidAnswer_SavesThePasskeyOfThePlayer()
         {
-            using (FakeAuthenticator authenticator = new FakeAuthenticator())
+            using (var authenticator = new FakeAuthenticator())
             {
                 var passkeyExpected = new
                 {
@@ -103,7 +103,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void CompleteRegistration_ComputerTransport_NamesThePasskeyAsWindowsHello()
         {
-            using (FakeAuthenticator authenticator = new FakeAuthenticator())
+            using (var authenticator = new FakeAuthenticator())
             {
                 string nameExpected = PasskeyRules.WindowsHelloName;
 
@@ -118,7 +118,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void CompleteRegistration_PhoneTransport_NamesThePasskeyAsPhone()
         {
-            using (FakeAuthenticator authenticator = new FakeAuthenticator())
+            using (var authenticator = new FakeAuthenticator())
             {
                 string nameExpected = PasskeyRules.PhoneName;
 
@@ -133,7 +133,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void CompleteRegistration_UsbTransport_NamesThePasskeyAsSecurityKey()
         {
-            using (FakeAuthenticator authenticator = new FakeAuthenticator())
+            using (var authenticator = new FakeAuthenticator())
             {
                 string nameExpected = PasskeyRules.SecurityKeyName;
 
@@ -148,7 +148,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void CompleteRegistration_WithoutTransport_NamesThePasskeyAsUnknown()
         {
-            using (FakeAuthenticator authenticator = new FakeAuthenticator())
+            using (var authenticator = new FakeAuthenticator())
             {
                 string nameExpected = PasskeyRules.UnknownName;
 
@@ -163,7 +163,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void CompleteRegistration_ChallengeUsedTwice_ReturnsChallengeExpired()
         {
-            using (FakeAuthenticator authenticator = new FakeAuthenticator())
+            using (var authenticator = new FakeAuthenticator())
             {
                 PasskeyRegistrationStatus registrationStatusExpected = PasskeyRegistrationStatus.ChallengeExpired;
                 PasskeyChallenge challenge = _context.Service.BeginRegistration(PasskeyTestContext.DisplayName);
@@ -180,7 +180,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void CompleteRegistration_ChallengeOfAnotherPlayer_ReturnsChallengeExpired()
         {
-            using (FakeAuthenticator authenticator = new FakeAuthenticator())
+            using (var authenticator = new FakeAuthenticator())
             {
                 PasskeyRegistrationStatus registrationStatusExpected = PasskeyRegistrationStatus.ChallengeExpired;
                 PasskeyChallenge challenge = _context.Service.BeginRegistration(PasskeyTestContext.OtherDisplayName);
@@ -196,7 +196,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void CompleteRegistration_ClientDataWithAnotherChallenge_ReturnsInvalidResponse()
         {
-            using (FakeAuthenticator authenticator = new FakeAuthenticator())
+            using (var authenticator = new FakeAuthenticator())
             {
                 PasskeyRegistrationStatus registrationStatusExpected = PasskeyRegistrationStatus.InvalidResponse;
                 var options = new AuthenticatorOptions { Challenge = PasskeyRules.Encode(_otherChallenge) };
@@ -210,7 +210,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void CompleteRegistration_UserNotVerified_ReturnsInvalidResponse()
         {
-            using (FakeAuthenticator authenticator = new FakeAuthenticator())
+            using (var authenticator = new FakeAuthenticator())
             {
                 PasskeyRegistrationStatus registrationStatusExpected = PasskeyRegistrationStatus.InvalidResponse;
                 var options = new AuthenticatorOptions { Flags = AuthenticatorOptions.PresentOnly };
@@ -224,7 +224,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void CompleteRegistration_OtherRelyingParty_ReturnsInvalidResponse()
         {
-            using (FakeAuthenticator authenticator = new FakeAuthenticator())
+            using (var authenticator = new FakeAuthenticator())
             {
                 PasskeyRegistrationStatus registrationStatusExpected = PasskeyRegistrationStatus.InvalidResponse;
                 var options = new AuthenticatorOptions { RelyingPartyId = OtherRelyingParty };
@@ -256,7 +256,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void CompleteRegistration_CredentialAlreadySaved_ReturnsAlreadyRegistered()
         {
-            using (FakeAuthenticator authenticator = new FakeAuthenticator())
+            using (var authenticator = new FakeAuthenticator())
             {
                 PasskeyRegistrationStatus registrationStatusExpected = PasskeyRegistrationStatus.AlreadyRegistered;
                 _context.Register(authenticator, new AuthenticatorOptions());
@@ -286,7 +286,7 @@ namespace YachtDice.Server.Tests.Passkeys
         {
             for (int index = 0; index < count; index++)
             {
-                using (FakeAuthenticator authenticator = new FakeAuthenticator())
+                using (var authenticator = new FakeAuthenticator())
                 {
                     _context.Register(authenticator, new AuthenticatorOptions());
                 }

@@ -102,7 +102,7 @@ namespace YachtDice.Server.Host
 
         private static GameCoordinator OpenServiceHosts(IServiceProvider provider, List<ServiceHost> serviceHosts)
         {
-            var gameCoordinator = provider.GetRequiredService<GameCoordinator>();
+            GameCoordinator gameCoordinator = provider.GetRequiredService<GameCoordinator>();
 
             foreach (Type serviceType in ServiceRegistration.HostedServiceTypes)
             {

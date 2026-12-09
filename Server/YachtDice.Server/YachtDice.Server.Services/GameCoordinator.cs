@@ -257,7 +257,7 @@ namespace YachtDice.Server.Services
                 throw new ArgumentNullException(nameof(roomManager), LogMessages.GameCoordinatorNullDependencyMessage);
             }
 
-            int restoredCount = 0;
+            var restoredCount = 0;
 
             try
             {
