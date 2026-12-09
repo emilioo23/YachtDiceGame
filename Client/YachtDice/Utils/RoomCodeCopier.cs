@@ -17,7 +17,7 @@ namespace YachtDice.Utils
         /// Puts the code in the clipboard and shows a message with the result.
         /// </summary>
         /// <param name="owner">Window that shows the message.</param>
-        /// <param name="logger">Logger of the window that asks, which writes the error when the clipboard fails.</param>
+        /// <param name="logger">Logger of the window that asks; it writes the error when the clipboard fails.</param>
         /// <param name="roomCode">Code of the room to copy.</param>
         public static void Copy(Window owner, AppLogger logger, string roomCode)
         {

@@ -57,7 +57,8 @@ namespace YachtDice.Client.Tests.Avatars
                 CreateOption(CreateRequirement(ThirdAvatarId, FifthLevel), true, false)
             };
 
-            List<AvatarOption> optionsResult = AvatarOptionBuilder.Build(CreateCatalog(), FifthLevel + 1, FirstAvatarId);
+            List<AvatarOption> optionsResult =
+                AvatarOptionBuilder.Build(CreateCatalog(), FifthLevel + 1, FirstAvatarId);
 
             Assert.Equivalent(optionsExpected, optionsResult, strict: true);
         }

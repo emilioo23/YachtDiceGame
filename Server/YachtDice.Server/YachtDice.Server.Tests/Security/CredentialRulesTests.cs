@@ -179,7 +179,7 @@ namespace YachtDice.Server.Tests.Security
         [Fact]
         public void IsValid_EmailLongerThanTheMaximum_ReturnsFalse()
         {
-            var longEmail = new string('a', CredentialRules.EmailMaxLength) + UniversityDomain;
+            var longEmail = new string(FillLetter, CredentialRules.EmailMaxLength) + UniversityDomain;
 
             Assert.False(CredentialRules.IsValid(longEmail));
         }

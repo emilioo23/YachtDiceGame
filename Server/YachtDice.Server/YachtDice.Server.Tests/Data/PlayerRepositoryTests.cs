@@ -32,8 +32,8 @@ namespace YachtDice.Server.Tests.Data
         private readonly string[] _savedValues;
 
         /// <summary>
-        /// Removes the variables of the connection to the database, so the repository finds none, and keeps their values
-        /// to put them back when the test ends.
+        /// Removes the variables of the connection to the database, so the repository finds none, and keeps their
+        /// values to put them back when the test ends.
         /// </summary>
         public PlayerRepositoryTests()
         {
