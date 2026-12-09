@@ -1327,9 +1327,9 @@
             "the login cannot open the database; it does not exist or the login has no user in it";
 
         /// <summary>
-        /// Log text: Database: {0}. SQL error {1}.
+        /// Log text: Database: {0}.
         /// </summary>
-        public const string SqlErrorFormat = " Database: {0}. SQL error {1}.";
+        public const string SqlErrorFormat = " Database: {0}.";
 
         /// <summary>
         /// Log text: the login of the game is disabled in SQL Server.

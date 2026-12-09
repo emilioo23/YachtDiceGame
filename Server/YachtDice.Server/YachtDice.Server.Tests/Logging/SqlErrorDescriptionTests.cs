@@ -22,29 +22,26 @@ namespace YachtDice.Server.Tests.Logging
         private const int LoginDisabledNumber = 18470;
         private const int UnclassifiedNumber = 1205;
         private const string DatabaseNotOpenedExpected =
-            " Database: the login cannot open the database; it does not exist or the login has no user in it."
-            + " SQL error 4060.";
+            " Database: the login cannot open the database; it does not exist or the login has no user in it.";
         private const string MissingColumnExpected =
-            " Database: a column of the database does not exist; a script of the database was not applied."
-            + " SQL error 207.";
-        private const string MissingTableExpected = " Database: a table of the database does not exist. SQL error 208.";
+            " Database: a column of the database does not exist; a script of the database was not applied.";
+        private const string MissingTableExpected = " Database: a table of the database does not exist.";
         private const string PermissionDeniedExpected =
-            " Database: the login has no permission for the operation. SQL error 229.";
+            " Database: the login has no permission for the operation.";
         private const string RuleRejectedExpected =
-            " Database: a rule of the database rejected the data; a script of the database was not applied."
-            + " SQL error 547.";
+            " Database: a rule of the database rejected the data; a script of the database was not applied.";
         private const string ServerNotFoundExpected =
-            " Database: SQL Server cannot be reached; it is stopped or the network is down. SQL error 2.";
+            " Database: SQL Server cannot be reached; it is stopped or the network is down.";
         private const string ConnectionWaitTimeoutExpected =
-            " Database: SQL Server cannot be reached; it is stopped or the network is down. SQL error 258.";
+            " Database: SQL Server cannot be reached; it is stopped or the network is down.";
         private const string HostNotFoundExpected =
-            " Database: SQL Server cannot be reached; it is stopped or the network is down. SQL error 11001.";
+            " Database: SQL Server cannot be reached; it is stopped or the network is down.";
         private const string ConnectionRefusedExpected =
-            " Database: SQL Server cannot be reached; it is stopped or the network is down. SQL error 1225.";
+            " Database: SQL Server cannot be reached; it is stopped or the network is down.";
         private const string LoginDisabledExpected =
-            " Database: the login of the game is disabled in SQL Server. SQL error 18470.";
+            " Database: the login of the game is disabled in SQL Server.";
         private const string UnclassifiedExpected =
-            " Database: SQL Server returned an error that is not classified. SQL error 1205.";
+            " Database: SQL Server returned an error that is not classified.";
 
         [Theory]
         [InlineData(DatabaseNotOpenedNumber, DatabaseNotOpenedExpected)]

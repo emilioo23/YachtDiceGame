@@ -50,7 +50,7 @@ namespace YachtDice.Server.Logic.Logging
         /// Builds the text that explains the error of SQL Server.
         /// </summary>
         /// <param name="number">Number of the SQL Server error.</param>
-        /// <returns>The cause of the error and its number.</returns>
+        /// <returns>The cause of the error.</returns>
         public static string Describe(int number)
         {
             string cause;
@@ -60,7 +60,7 @@ namespace YachtDice.Server.Logic.Logging
                 cause = LogMessages.SqlOtherErrorText;
             }
 
-            return string.Format(CultureInfo.InvariantCulture, LogMessages.SqlErrorFormat, cause, number);
+            return string.Format(CultureInfo.InvariantCulture, LogMessages.SqlErrorFormat, cause);
         }
 
         /// <summary>
