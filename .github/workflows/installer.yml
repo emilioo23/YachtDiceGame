@@ -1,0 +1,39 @@
+name: Installer
+on:
+  push:
+    branches:
+      - installer-build
+  workflow_dispatch:
+jobs:
+  installer:
+    name: Build the client installer
+    runs-on: windows-latest
+    steps:
+      - name: Enable long paths
+        shell: powershell
+        run: git config --global core.longpaths true
+      - uses: actions/checkout@v4
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+      - name: Build the client in Release
+        shell: powershell
+        run: |
+          msbuild Client\YachtDice\YachtDice.csproj /restore /p:RestorePackagesConfig=true /t:Rebuild /p:Configuration=Release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path "Client\YachtDice\bin\Release\YachtDice.exe")) { throw "YachtDice.exe was not built." }
+      - name: Install Inno Setup
+        shell: powershell
+        run: |
+          choco install innosetup --no-progress -y
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build the installer
+        shell: powershell
+        run: |
+          $iscc = Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"
+          & $iscc installer\YachtDice.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YachtDiceSetup
+          path: installer\Output\YachtDiceSetup.exe
+          if-no-files-found: error
