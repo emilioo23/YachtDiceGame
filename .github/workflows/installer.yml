@@ -18,7 +18,7 @@ jobs:
       - name: Build the client in Release
         shell: powershell
         run: |
-          msbuild Client\YachtDice\YachtDice.csproj /restore /p:RestorePackagesConfig=true /t:Rebuild /p:Configuration=Release
+          msbuild Client\YachtDice.Client.slnx /restore /p:RestorePackagesConfig=true /t:Rebuild /p:Configuration=Release
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if (-not (Test-Path "Client\YachtDice\bin\Release\YachtDice.exe")) { throw "YachtDice.exe was not built." }
       - name: Install Inno Setup
