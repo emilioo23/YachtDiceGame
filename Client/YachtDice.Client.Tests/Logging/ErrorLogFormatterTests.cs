@@ -12,7 +12,7 @@ namespace YachtDice.Client.Tests.Logging
     public class ErrorLogFormatterTests
     {
         private const string Message = "The result of a game could not be saved.";
-        private const string SecretPath = "C:\\Projects\\Game\\Server\\Repository.cs";
+        private const string SecretPath = "Server/Repository.cs";
         private const string ErrorWithoutCauseExpected =
             "The result of a game could not be saved. Exception: InvalidOperationException.";
         private const string ErrorWithCauseExpected =
