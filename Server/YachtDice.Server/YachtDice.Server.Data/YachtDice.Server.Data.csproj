@@ -144,7 +144,12 @@
     <Compile Include="Repositories\ScorecardRecord.cs" />
     <Compile Include="Repositories\ScoreRecord.cs" />
     <Compile Include="Repositories\TextGuard.cs" />
-    <Compile Include="Repositories\PlayerRepository.cs" />
+    <Compile Include="Repositories\PlayerLookup.cs" />
+    <Compile Include="Repositories\PlayerRegistrationRepository.cs" />
+    <Compile Include="Repositories\PlayerProfileRepository.cs" />
+    <Compile Include="Repositories\PlayerAvatarRepository.cs" />
+    <Compile Include="Repositories\PlayerStateRepository.cs" />
+    <Compile Include="Repositories\PlayerLockRepository.cs" />
     <Compile Include="Room.cs">
       <DependentUpon>YachtDiceContext.tt</DependentUpon>
     </Compile>

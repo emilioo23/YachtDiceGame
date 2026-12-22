@@ -28,7 +28,11 @@ namespace YachtDice.Server.Tests.Data
             PasswordVariable
         };
 
-        private readonly PlayerRepository _repository = new PlayerRepository();
+        private readonly PlayerLookup _lookup = new PlayerLookup();
+        private readonly PlayerRegistrationRepository _registrations = new PlayerRegistrationRepository();
+        private readonly PlayerProfileRepository _profiles = new PlayerProfileRepository();
+        private readonly PlayerAvatarRepository _avatars = new PlayerAvatarRepository();
+        private readonly PlayerStateRepository _states = new PlayerStateRepository();
         private readonly string[] _savedValues;
 
         /// <summary>
@@ -59,19 +63,19 @@ namespace YachtDice.Server.Tests.Data
         [Fact]
         public void FindByUsername_WithoutConnectionString_ThrowsDataAccessException()
         {
-            Assert.Throws<DataAccessException>(() => _repository.FindByUsername(Username));
+            Assert.Throws<DataAccessException>(() => _lookup.FindByUsername(Username));
         }
 
         [Fact]
         public void SaveAvatar_WithoutConnectionString_ThrowsDataAccessException()
         {
-            Assert.Throws<DataAccessException>(() => _repository.SaveAvatar(PlayerId, AvatarId));
+            Assert.Throws<DataAccessException>(() => _avatars.SaveAvatar(PlayerId, AvatarId));
         }
 
         [Fact]
         public void Delete_WithoutConnectionString_ThrowsDataAccessException()
         {
-            Assert.Throws<DataAccessException>(() => _repository.Delete(PlayerId));
+            Assert.Throws<DataAccessException>(() => _profiles.Delete(PlayerId));
         }
 
         [Theory]
@@ -80,7 +84,7 @@ namespace YachtDice.Server.Tests.Data
         [InlineData("   ")]
         public void FindByEmail_BlankEmail_ThrowsArgumentException(string email)
         {
-            Assert.Throws<ArgumentException>(() => _repository.FindByEmail(email));
+            Assert.Throws<ArgumentException>(() => _lookup.FindByEmail(email));
         }
 
         [Theory]
@@ -89,7 +93,7 @@ namespace YachtDice.Server.Tests.Data
         [InlineData("   ")]
         public void FindByName_BlankName_ThrowsArgumentException(string name)
         {
-            Assert.Throws<ArgumentException>(() => _repository.FindByName(name));
+            Assert.Throws<ArgumentException>(() => _lookup.FindByName(name));
         }
 
         [Theory]
@@ -98,7 +102,7 @@ namespace YachtDice.Server.Tests.Data
         [InlineData("   ")]
         public void FindByUsername_BlankUsername_ThrowsArgumentException(string username)
         {
-            Assert.Throws<ArgumentException>(() => _repository.FindByUsername(username));
+            Assert.Throws<ArgumentException>(() => _lookup.FindByUsername(username));
         }
 
         [Theory]
@@ -107,7 +111,7 @@ namespace YachtDice.Server.Tests.Data
         [InlineData("   ")]
         public void EmailExists_BlankEmail_ThrowsArgumentException(string email)
         {
-            Assert.Throws<ArgumentException>(() => _repository.EmailExists(email));
+            Assert.Throws<ArgumentException>(() => _registrations.EmailExists(email));
         }
 
         [Theory]
@@ -116,37 +120,37 @@ namespace YachtDice.Server.Tests.Data
         [InlineData("   ")]
         public void UsernameExists_BlankUsername_ThrowsArgumentException(string username)
         {
-            Assert.Throws<ArgumentException>(() => _repository.UsernameExists(username));
+            Assert.Throws<ArgumentException>(() => _registrations.UsernameExists(username));
         }
 
         [Fact]
         public void Add_NullPlayer_ThrowsArgumentNullException()
         {
-            Assert.Throws<ArgumentNullException>(() => _repository.Add(null));
+            Assert.Throws<ArgumentNullException>(() => _registrations.Add(null));
         }
 
         [Fact]
         public void FindByEmail_WithoutConnectionString_ThrowsDataAccessException()
         {
-            Assert.Throws<DataAccessException>(() => _repository.FindByEmail(Email));
+            Assert.Throws<DataAccessException>(() => _lookup.FindByEmail(Email));
         }
 
         [Fact]
         public void EmailExists_WithoutConnectionString_ThrowsDataAccessException()
         {
-            Assert.Throws<DataAccessException>(() => _repository.EmailExists(Email));
+            Assert.Throws<DataAccessException>(() => _registrations.EmailExists(Email));
         }
 
         [Fact]
         public void HasTwoFactorEnabled_WithoutConnectionString_ThrowsDataAccessException()
         {
-            Assert.Throws<DataAccessException>(() => _repository.HasTwoFactorEnabled(PlayerId));
+            Assert.Throws<DataAccessException>(() => _states.HasTwoFactorEnabled(PlayerId));
         }
 
         [Fact]
         public void SaveTwoFactorEnabled_WithoutConnectionString_ThrowsDataAccessException()
         {
-            Assert.Throws<DataAccessException>(() => _repository.SaveTwoFactorEnabled(PlayerId, true));
+            Assert.Throws<DataAccessException>(() => _states.SaveTwoFactorEnabled(PlayerId, true));
         }
     }
 }
