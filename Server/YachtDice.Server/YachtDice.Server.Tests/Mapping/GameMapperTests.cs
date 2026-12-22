@@ -13,6 +13,7 @@ namespace YachtDice.Server.Tests.Mapping
         private const string PlayerId = "player-1";
         private const string PlayerName = "gabrielhernandez";
         private const int ExperienceGained = 230;
+        private const int NoExperience = 0;
         private const int Total = 130;
         private const int SecondsLeft = 42;
 
@@ -45,6 +46,24 @@ namespace YachtDice.Server.Tests.Mapping
             GameContracts.GameState state = GameMapper.ToContract(snapshot, SecondsLeft);
 
             Assert.True(state.HasResultSaveFailed);
+        }
+
+        [Fact]
+        public void ToContract_ResultNotSaved_SendsNoExperience()
+        {
+            var snapshot = new LogicGame.GameSnapshot { IsFinished = true };
+
+            snapshot.Players.Add(new LogicGame.PlayerSnapshot(PlayerId, PlayerName, true)
+            {
+                ExperienceGained = ExperienceGained
+            });
+            snapshot.MarkResultNotSaved();
+
+            GameContracts.GameState state = GameMapper.ToContract(snapshot, SecondsLeft);
+
+            int experienceResult = state.Players[0].ExperienceGained;
+
+            Assert.Equal(NoExperience, experienceResult);
         }
 
         [Fact]

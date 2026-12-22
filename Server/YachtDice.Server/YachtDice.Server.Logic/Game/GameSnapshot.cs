@@ -10,8 +10,6 @@ namespace YachtDice.Server.Logic.Game
     /// </summary>
     public sealed class GameSnapshot
     {
-        private const int NoExperience = 0;
-
         /// <summary>
         /// Initializes an empty snapshot.
         /// </summary>
@@ -124,17 +122,12 @@ namespace YachtDice.Server.Logic.Game
         }
 
         /// <summary>
-        /// Marks that the result of the game could not be saved, and takes away the experience of the players
-        /// because it was not added to their accounts.
+        /// Marks that the result of the game is not saved yet. The players keep the experience that they earned,
+        /// because the server needs it to save the result later.
         /// </summary>
         public void MarkResultNotSaved()
         {
             HasResultSaveFailed = true;
-
-            foreach (PlayerSnapshot player in Players)
-            {
-                player.ExperienceGained = NoExperience;
-            }
         }
     }
 }

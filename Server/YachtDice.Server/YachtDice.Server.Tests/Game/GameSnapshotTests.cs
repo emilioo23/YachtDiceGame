@@ -14,7 +14,6 @@ namespace YachtDice.Server.Tests.Game
         private const string OtherPlayerId = "player-b";
         private const string OtherPlayerName = "Gabriel";
         private const int ExperienceGained = 280;
-        private const int NoExperience = 0;
 
         [Fact]
         public void IsAnyoneElsePresent_OtherPlayerIsPresent_ReturnsTrue()
@@ -69,7 +68,7 @@ namespace YachtDice.Server.Tests.Game
         }
 
         [Fact]
-        public void MarkResultNotSaved_PlayerWithExperience_TakesAwayTheExperienceAndMarksTheFailure()
+        public void MarkResultNotSaved_PlayerWithExperience_KeepsTheExperienceAndMarksTheFailure()
         {
             var snapshotResult = new GameSnapshot();
             var player = new PlayerSnapshot(PlayerId, PlayerName, true) { ExperienceGained = ExperienceGained };
@@ -78,7 +77,7 @@ namespace YachtDice.Server.Tests.Game
             var snapshotExpected = new
             {
                 HasResultSaveFailed = true,
-                Players = new[] { new { ExperienceGained = NoExperience } }
+                Players = new[] { new { ExperienceGained } }
             };
 
             snapshotResult.MarkResultNotSaved();

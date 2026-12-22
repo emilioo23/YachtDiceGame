@@ -10,8 +10,11 @@ namespace YachtDice.Server.Services.Mapping
     /// </summary>
     internal static class GameMapper
     {
+        private const int NoExperience = 0;
+
         /// <summary>
-        /// Creates the data contract that is sent to the clients.
+        /// Creates the data contract that is sent to the clients. If the result of the game is not saved yet, the
+        /// players are told that they earned no experience, because it is not in their accounts.
         /// </summary>
         /// <param name="snapshot">State of the game in the logic layer.</param>
         /// <param name="turnSecondsLeft">Seconds left for the current turn.</param>
@@ -34,6 +37,11 @@ namespace YachtDice.Server.Services.Mapping
                 Options = snapshot.Options.Select(ToChoice).ToList(),
                 HasResultSaveFailed = snapshot.HasResultSaveFailed
             };
+
+            if (snapshot.HasResultSaveFailed)
+            {
+                HideExperience(state);
+            }
 
             return state;
         }
@@ -65,6 +73,14 @@ namespace YachtDice.Server.Services.Mapping
         public static LogicGame.ScoreCategory ToLogic(Contracts.ScoreCategory category)
         {
             return EnumMapper.Map<Contracts.ScoreCategory, LogicGame.ScoreCategory>(category);
+        }
+
+        private static void HideExperience(Contracts.GameState state)
+        {
+            foreach (Contracts.PlayerScorecard player in state.Players)
+            {
+                player.ExperienceGained = NoExperience;
+            }
         }
 
         private static Contracts.PlayerScorecard ToContract(LogicGame.PlayerSnapshot player)

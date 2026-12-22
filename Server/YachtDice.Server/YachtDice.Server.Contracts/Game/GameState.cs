@@ -84,8 +84,8 @@ namespace YachtDice.Server.Contracts.Game
         public List<ScoreChoice> Options { get; set; }
 
         /// <summary>
-        /// Whether the result of the finished game could not be saved. When it is true, nobody earned
-        /// experience in the game.
+        /// Whether the result of the finished game is not saved yet. When it is true, nobody has received the
+        /// experience of the game, and the server tries to save the result again later.
         /// </summary>
         [DataMember]
         public bool HasResultSaveFailed { get; set; }
