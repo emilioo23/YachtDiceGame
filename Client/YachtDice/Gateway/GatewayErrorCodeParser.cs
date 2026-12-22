@@ -13,7 +13,7 @@ namespace YachtDice.Gateway
         /// </summary>
         /// <param name="serverCode">Code of the fault; it is null if the fault has no known detail.</param>
         /// <returns>The matching error code, or the unexpected error if there is none.</returns>
-        public static GatewayErrorCode Parse(object serverCode)
+        public static GatewayErrorCode Parse(Enum serverCode)
         {
             GatewayErrorCode errorCode;
 
