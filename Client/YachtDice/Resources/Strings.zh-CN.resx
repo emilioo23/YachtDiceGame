@@ -553,7 +553,7 @@
     <value>轮到你了</value>
   </data>
   <data name="Game_ResultNotSaved" xml:space="preserve">
-    <value>无法保存对局结果，因此本局的经验值没有累计。</value>
+    <value>服务器目前无法访问数据，因此未能保存对局结果。系统会再次尝试保存，请稍后查看你的历史记录。如果没有显示，请联系我们的团队。</value>
   </data>
   <data name="Game_Topbar_RoundInfo" xml:space="preserve">
     <value>第 {0} / {1} 轮</value>

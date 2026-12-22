@@ -683,7 +683,7 @@ namespace YachtDice.Views
                 card => CreateFinalPlace(card, IsRegisteredPlayer(card.PlayerId));
             IEnumerable<FinalPlace> entries = _state.Players.Select(createFinalPlace);
 
-            if (_state.HasResultSaveFailed)
+            if (_state.HasResultSaveFailed && !_roomGateway.Session.IsGuest)
             {
                 CustomDialogWindow.ShowMessage(this, Strings.Game_ResultNotSaved);
             }

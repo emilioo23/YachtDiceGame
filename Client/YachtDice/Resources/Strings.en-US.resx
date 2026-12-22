@@ -553,7 +553,7 @@
     <value>Your turn</value>
   </data>
   <data name="Game_ResultNotSaved" xml:space="preserve">
-    <value>The result of the game could not be saved, so the experience of this game was not added.</value>
+    <value>The result of the game could not be saved because the server cannot reach its data right now. It will try to save it again; check your history later. If it does not appear, contact the team.</value>
   </data>
   <data name="Game_Topbar_RoundInfo" xml:space="preserve">
     <value>Round {0} / {1}</value>

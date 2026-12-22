@@ -553,7 +553,7 @@
     <value>Sua vez</value>
   </data>
   <data name="Game_ResultNotSaved" xml:space="preserve">
-    <value>Não foi possível salvar o resultado da partida, então a experiência desta partida não foi somada.</value>
+    <value>Não foi possível salvar o resultado da partida porque o servidor não consegue consultar seus dados neste momento. Ele tentará salvar de novo; confira seu histórico mais tarde. Se não aparecer, entre em contato com a equipe.</value>
   </data>
   <data name="Game_Topbar_RoundInfo" xml:space="preserve">
     <value>Rodada {0} / {1}</value>

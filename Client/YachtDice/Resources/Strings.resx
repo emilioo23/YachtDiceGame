@@ -553,7 +553,7 @@
     <value>Tu turno</value>
   </data>
   <data name="Game_ResultNotSaved" xml:space="preserve">
-    <value>No se pudo guardar el resultado de la partida, así que la experiencia de esta partida no se sumó.</value>
+    <value>No se pudo guardar el resultado de la partida porque el servidor no puede consultar sus datos en este momento. Se intentará guardar de nuevo; revisa tu historial más tarde. Si no aparece, comunícate con el equipo.</value>
   </data>
   <data name="Game_Topbar_RoundInfo" xml:space="preserve">
     <value>Ronda {0} / {1}</value>

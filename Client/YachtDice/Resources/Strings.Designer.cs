@@ -1573,7 +1573,7 @@ namespace YachtDice.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a No se pudo guardar el resultado de la partida, así que la experiencia de esta partida no se sumó..
+        ///   Busca una cadena traducida similar a No se pudo guardar el resultado de la partida porque el servidor no puede consultar sus datos en este momento. Se intentará guardar de nuevo; revisa tu historial más tarde. Si no aparece, comunícate con el equipo..
         /// </summary>
         public static string Game_ResultNotSaved {
             get {
