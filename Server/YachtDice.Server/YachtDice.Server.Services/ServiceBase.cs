@@ -43,15 +43,17 @@ namespace YachtDice.Server.Services
         /// <summary>
         /// Runs a synchronous operation and converts any failure into a fault for the client.
         /// </summary>
+        /// <typeparam name="TData">Type of the data received from the client.</typeparam>
         /// <typeparam name="TResult">Type of the answer of the operation.</typeparam>
         /// <param name="data">Data received from the client.</param>
         /// <param name="operation">Operation to run.</param>
         /// <param name="operationName">Name of the service operation, filled by the compiler, for the log.</param>
         /// <returns>The answer of the operation.</returns>
-        protected TResult Execute<TResult>(
-            object data,
+        protected TResult Execute<TData, TResult>(
+            TData data,
             Func<TResult> operation,
             [CallerMemberName] string operationName = "")
+            where TData : class
         {
             RejectMissingData(data, operationName);
 
@@ -61,10 +63,12 @@ namespace YachtDice.Server.Services
         /// <summary>
         /// Runs a synchronous operation that gives no answer and converts any failure into a fault for the client.
         /// </summary>
+        /// <typeparam name="TData">Type of the data received from the client.</typeparam>
         /// <param name="data">Data received from the client.</param>
         /// <param name="operation">Operation to run.</param>
         /// <param name="operationName">Name of the service operation, filled by the compiler, for the log.</param>
-        protected void Execute(object data, Action operation, [CallerMemberName] string operationName = "")
+        protected void Execute<TData>(TData data, Action operation, [CallerMemberName] string operationName = "")
+            where TData : class
         {
             Execute(data, () => RunOperation(operation), operationName);
         }
@@ -166,7 +170,8 @@ namespace YachtDice.Server.Services
             return true;
         }
 
-        private void RejectMissingData(object data, string operationName)
+        private void RejectMissingData<TData>(TData data, string operationName)
+            where TData : class
         {
             if (data == null)
             {

@@ -37,7 +37,7 @@ namespace YachtDice.Server.Tests.InMemory
         /// <param name="data">Data that the client sent.</param>
         /// <param name="operation">Operation to run.</param>
         /// <returns>The result of the operation.</returns>
-        public string RunWithData(object data, Func<string> operation)
+        public string RunWithData(string data, Func<string> operation)
         {
             return Execute(data, operation);
         }
