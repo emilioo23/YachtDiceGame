@@ -166,8 +166,13 @@ namespace YachtDice.Server.Logic.Authentication
             LoginLock currentLock = _attemptTracker.GetLock(player.Id, now);
             LoginResult result;
 
-            if (currentLock != LoginLock.None)
+            if (currentLock == LoginLock.Reported)
             {
+                result = CheckSuspendedPlayer(player, credentials);
+            }
+            else if (currentLock != LoginLock.None)
+            {
+                CredentialRules.Verify(credentials.Password, _timingEqualizerHash);
                 result = RejectLocked(player, currentLock);
             }
             else if (!CredentialRules.Verify(credentials.Password, player.PwdHash))
@@ -216,10 +221,30 @@ namespace YachtDice.Server.Logic.Authentication
             return string.Format(CultureInfo.InvariantCulture, logFormat, player.Id);
         }
 
+        private LoginResult CheckSuspendedPlayer(Player player, LoginCredentials credentials)
+        {
+            LoginResult result;
+
+            if (CredentialRules.Verify(credentials.Password, player.PwdHash))
+            {
+                result = RejectLocked(player, LoginLock.Reported);
+            }
+            else
+            {
+                result = Reject(LoginStatus.InvalidCredentials, Describe(LogMessages.LoginWrongPasswordLogFormat,
+                    player));
+            }
+
+            return result;
+        }
+
         private LoginResult RejectLocked(Player player, LoginLock currentLock)
         {
-            return Reject(LoginAttemptTracker.ToStatus(currentLock), Describe(LogMessages.LockedLoginLogFormat,
-                player));
+            LoginStatus status = currentLock == LoginLock.Reported
+                ? LoginStatus.SuspendedByReports
+                : LoginStatus.InvalidCredentials;
+
+            return Reject(status, Describe(LogMessages.LockedLoginLogFormat, player));
         }
 
         private LoginResult CompleteLogin(Player player, CultureInfo culture)

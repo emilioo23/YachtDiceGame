@@ -738,6 +738,9 @@
   <data name="Auth_ErrorTemporarilyLocked" xml:space="preserve">
     <value>You typed a wrong password 3 times in a row. Wait 5 minutes to try again.</value>
   </data>
+  <data name="Auth_ErrorInvalidOrLocked" xml:space="preserve">
+    <value>Incorrect details or account locked. Try again later.</value>
+  </data>
   <data name="Auth_ErrorLockedForTheDay" xml:space="preserve">
     <value>Your account was locked for 24 hours because you typed a wrong password 10 times today.</value>
   </data>

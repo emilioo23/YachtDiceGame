@@ -44,9 +44,6 @@ namespace YachtDice.Views
                 case PasswordResetRequestResultCode.MissingRequiredField:
                     message = Strings.ForgotPassword_ErrorRequiredEmail;
                     break;
-                case PasswordResetRequestResultCode.CodeSendFailed:
-                    message = Strings.ForgotPassword_ErrorSendFailed;
-                    break;
                 default:
                     message = Strings.Dialogs_UnexpectedError;
                     break;

@@ -8,16 +8,12 @@ namespace YachtDice.Server.Contracts.Authentication
     [DataContract(Namespace = ServiceNamespaces.Contracts)]
     public enum PasswordResetRequestResultCode
     {
-        /// <summary>The request was accepted, whether or not the email has an account.</summary>
+        /// <summary>The request was accepted, whether or not the email has an account and whether or not the email was sent.</summary>
         [EnumMember]
         CodeSent,
 
         /// <summary>The email was not written.</summary>
         [EnumMember]
-        MissingRequiredField,
-
-        /// <summary>The code was generated but the email could not be sent.</summary>
-        [EnumMember]
-        CodeSendFailed
+        MissingRequiredField
     }
 }

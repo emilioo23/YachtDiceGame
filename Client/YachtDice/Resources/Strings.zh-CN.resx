@@ -2289,6 +2289,9 @@
   <data name="Auth_ErrorTemporarilyLocked" xml:space="preserve">
     <value>你连续3次输错密码。请等待5分钟后再试。</value>
   </data>
+  <data name="Auth_ErrorInvalidOrLocked" xml:space="preserve">
+    <value>信息有误或账号已被锁定。请稍后再试。</value>
+  </data>
   <data name="Auth_ErrorLockedForTheDay" xml:space="preserve">
     <value>你今天输错密码10次，账号已被锁定24小时。</value>
   </data>

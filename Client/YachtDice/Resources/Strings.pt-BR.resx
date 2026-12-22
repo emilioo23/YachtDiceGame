@@ -2289,6 +2289,9 @@
   <data name="Auth_ErrorTemporarilyLocked" xml:space="preserve">
     <value>Você digitou uma senha errada 3 vezes seguidas. Espere 5 minutos para tentar de novo.</value>
   </data>
+  <data name="Auth_ErrorInvalidOrLocked" xml:space="preserve">
+    <value>Dados incorretos ou conta bloqueada. Tente novamente mais tarde.</value>
+  </data>
   <data name="Auth_ErrorLockedForTheDay" xml:space="preserve">
     <value>Sua conta foi bloqueada por 24 horas porque você digitou uma senha errada 10 vezes hoje.</value>
   </data>

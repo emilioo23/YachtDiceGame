@@ -67,7 +67,7 @@ namespace YachtDice.Server.Logic.Authentication
                 if (player != null && !WasCodeSentRecently(player.Id))
                 {
                     _logger.Info(LogMessages.RequestedLogMessage);
-                    status = CreateAndSendCode(player, culture);
+                    CreateAndSendCode(player, culture);
                 }
             }
 
@@ -166,7 +166,7 @@ namespace YachtDice.Server.Logic.Authentication
             return isRecent;
         }
 
-        private PasswordResetRequestStatus CreateAndSendCode(Player player, CultureInfo culture)
+        private void CreateAndSendCode(Player player, CultureInfo culture)
         {
             string code = SecureCodes.Generate(SecureCodes.CodeLength);
             string codeHash = CredentialRules.ComputeResetCodeHash(player.Id, code);
@@ -188,7 +188,6 @@ namespace YachtDice.Server.Logic.Authentication
                 _resetRepository.Delete(player.Id);
             }
 
-            return isSent ? PasswordResetRequestStatus.CodeSent : PasswordResetRequestStatus.CodeSendFailed;
         }
 
         private PasswordResetStatus CheckPlayerCode(string email, string code, string newPassword)

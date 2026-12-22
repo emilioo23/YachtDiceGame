@@ -88,7 +88,17 @@ namespace YachtDice.Server.Tests.Authentication
         }
 
         [Fact]
-        public void LoginPlayer_ThirdWrongPasswordInARow_ReturnsTemporarilyLocked()
+        public void LoginPlayer_AccountSuspendedByReportsWithWrongPassword_ReturnsInvalidCredentials()
+        {
+            _players.SaveLock(PlayerId, LoginLock.Reported.ToString(), DateTime.UtcNow.AddDays(1));
+
+            LoginResult loginResult = _service.LoginPlayer(CreateCredentials(Email, WrongPassword));
+
+            Assert.Equal(LoginStatus.InvalidCredentials, loginResult.Status);
+        }
+
+        [Fact]
+        public void LoginPlayer_ThirdWrongPasswordInARow_ReturnsInvalidCredentials()
         {
             LoginCredentials credentials = CreateCredentials(Email, WrongPassword);
             _service.LoginPlayer(credentials);
@@ -96,11 +106,11 @@ namespace YachtDice.Server.Tests.Authentication
 
             LoginResult loginResult = _service.LoginPlayer(credentials);
 
-            Assert.Equal(LoginStatus.TemporarilyLocked, loginResult.Status);
+            Assert.Equal(LoginStatus.InvalidCredentials, loginResult.Status);
         }
 
         [Fact]
-        public void LoginPlayer_RightPasswordWhileLocked_ReturnsTemporarilyLocked()
+        public void LoginPlayer_RightPasswordWhileLocked_ReturnsInvalidCredentials()
         {
             LoginCredentials wrongCredentials = CreateCredentials(Email, WrongPassword);
             _service.LoginPlayer(wrongCredentials);
@@ -109,7 +119,7 @@ namespace YachtDice.Server.Tests.Authentication
 
             LoginResult loginResult = _service.LoginPlayer(CreateCredentials(Email, Password));
 
-            Assert.Equal(LoginStatus.TemporarilyLocked, loginResult.Status);
+            Assert.Equal(LoginStatus.InvalidCredentials, loginResult.Status);
         }
 
         [Fact]
@@ -315,7 +325,7 @@ namespace YachtDice.Server.Tests.Authentication
         }
 
         [Fact]
-        public void LoginPlayer_ThirdWrongPasswordInARowWithUsername_ReturnsTemporarilyLocked()
+        public void LoginPlayer_ThirdWrongPasswordInARowWithUsername_ReturnsInvalidCredentials()
         {
             LoginCredentials credentials = CreateCredentials(Username, WrongPassword);
             _service.LoginPlayer(credentials);
@@ -323,7 +333,7 @@ namespace YachtDice.Server.Tests.Authentication
 
             LoginResult loginResult = _service.LoginPlayer(credentials);
 
-            Assert.Equal(LoginStatus.TemporarilyLocked, loginResult.Status);
+            Assert.Equal(LoginStatus.InvalidCredentials, loginResult.Status);
         }
 
         [Fact]
@@ -336,7 +346,7 @@ namespace YachtDice.Server.Tests.Authentication
 
             LoginResult loginResult = _service.LoginPlayer(CreateCredentials(Email, Password));
 
-            Assert.Equal(LoginStatus.TemporarilyLocked, loginResult.Status);
+            Assert.Equal(LoginStatus.InvalidCredentials, loginResult.Status);
         }
 
         [Fact]

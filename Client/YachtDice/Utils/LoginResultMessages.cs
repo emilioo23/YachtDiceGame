@@ -24,7 +24,7 @@ namespace YachtDice.Utils
                     message = Strings.Auth_ErrorRequiredFields;
                     break;
                 case LoginResultCode.InvalidCredentials:
-                    message = Strings.Dialogs_InvalidCredentials;
+                    message = Strings.Auth_ErrorInvalidOrLocked;
                     break;
                 case LoginResultCode.InvalidEmail:
                     message = Strings.Auth_ErrorInvalidEmail;

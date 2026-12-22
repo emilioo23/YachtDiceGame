@@ -738,6 +738,9 @@
   <data name="Auth_ErrorTemporarilyLocked" xml:space="preserve">
     <value>Escribiste mal la contraseña 3 veces seguidas. Espera 5 minutos para volver a intentarlo.</value>
   </data>
+  <data name="Auth_ErrorInvalidOrLocked" xml:space="preserve">
+    <value>Datos incorrectos o cuenta bloqueada. Inténtalo de nuevo más tarde.</value>
+  </data>
   <data name="Auth_ErrorLockedForTheDay" xml:space="preserve">
     <value>Tu cuenta se bloqueó por 24 horas porque escribiste mal la contraseña 10 veces en el día.</value>
   </data>

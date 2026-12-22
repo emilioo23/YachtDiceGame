@@ -160,6 +160,15 @@ namespace YachtDice.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Datos incorrectos o cuenta bloqueada. Inténtalo de nuevo más tarde.
+        /// </summary>
+        public static string Auth_ErrorInvalidOrLocked {
+            get {
+                return ResourceManager.GetString("Auth_ErrorInvalidOrLocked", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Tu cuenta se bloqueó por 24 horas porque escribiste mal la contraseña 10 veces en el día.
         /// </summary>
         public static string Auth_ErrorLockedForTheDay {

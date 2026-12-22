@@ -142,13 +142,13 @@ namespace YachtDice.Server.Tests.Authentication
         }
 
         [Fact]
-        public void RequestReset_EmailCannotBeSent_ReturnsCodeSendFailed()
+        public void RequestReset_EmailCannotBeSent_ReturnsCodeSent()
         {
             PasswordService service = CreateService(new InMemoryFailingEmailService());
 
             PasswordResetRequestStatus status = service.RequestReset(Email, CultureInfo.InvariantCulture);
 
-            Assert.Equal(PasswordResetRequestStatus.CodeSendFailed, status);
+            Assert.Equal(PasswordResetRequestStatus.CodeSent, status);
         }
 
         [Fact]

@@ -17,7 +17,7 @@ namespace YachtDice.Client.Tests.Utils
         {
             string message = LoginResultMessages.GetMessage(LoginResultCode.InvalidCredentials);
 
-            Assert.Equal(Strings.Dialogs_InvalidCredentials, message);
+            Assert.Equal(Strings.Auth_ErrorInvalidOrLocked, message);
         }
 
         [Fact]
