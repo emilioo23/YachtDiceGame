@@ -44,6 +44,13 @@ namespace YachtDice.Server.Contracts.Game
         /// The game was cancelled because a player lost the connection and did not come back in time.
         /// </summary>
         [EnumMember]
-        GameAnnulled
+        GameAnnulled,
+
+        /// <summary>
+        /// The database failed, so the game goes on but its progress is not being saved. It is sent only once in
+        /// each game.
+        /// </summary>
+        [EnumMember]
+        ProgressNotSaved
     }
 }

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using YachtDice.Server.Data.Exceptions;
 using YachtDice.Server.Data.Repositories;
 
 namespace YachtDice.Server.Tests.InMemory
@@ -10,8 +11,15 @@ namespace YachtDice.Server.Tests.InMemory
     /// </summary>
     internal sealed class InMemoryGameCheckpointRepository : IGameCheckpointRepository
     {
+        private const string FailureMessage = "The database is down.";
+
         private readonly Dictionary<string, GameCheckpointRecord> _checkpoints =
             new Dictionary<string, GameCheckpointRecord>(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>
+        /// Gets or sets whether saving a game fails, like a database that is down.
+        /// </summary>
+        public bool IsBroken { get; set; }
 
         /// <summary>
         /// Gets how many times a game was saved.
@@ -33,6 +41,11 @@ namespace YachtDice.Server.Tests.InMemory
         /// <inheritdoc />
         public void Save(GameCheckpointRecord checkpoint)
         {
+            if (IsBroken)
+            {
+                throw new DataAccessException(FailureMessage);
+            }
+
             _checkpoints[checkpoint.RoomCode] = checkpoint;
             SaveCount++;
         }

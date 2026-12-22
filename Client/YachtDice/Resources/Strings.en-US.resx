@@ -552,6 +552,9 @@
   <data name="Game_Topbar_YourTurn" xml:space="preserve">
     <value>Your turn</value>
   </data>
+  <data name="Game_ProgressNotSaved" xml:space="preserve">
+    <value>The server cannot save the progress of the game right now. You can keep playing, but if the server restarts, the game cannot be recovered.</value>
+  </data>
   <data name="Game_ResultNotSaved" xml:space="preserve">
     <value>The result of the game could not be saved because the server cannot reach its data right now. It will try to save it again; check your history later. If it does not appear, contact the team.</value>
   </data>

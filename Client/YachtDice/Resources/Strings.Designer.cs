@@ -1573,6 +1573,15 @@ namespace YachtDice.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a El servidor no puede guardar el avance de la partida en este momento. Pueden seguir jugando, pero si el servidor se reinicia, la partida no se podrá recuperar..
+        /// </summary>
+        public static string Game_ProgressNotSaved {
+            get {
+                return ResourceManager.GetString("Game_ProgressNotSaved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a No se pudo guardar el resultado de la partida porque el servidor no puede consultar sus datos en este momento. Se intentará guardar de nuevo; revisa tu historial más tarde. Si no aparece, comunícate con el equipo..
         /// </summary>
         public static string Game_ResultNotSaved {

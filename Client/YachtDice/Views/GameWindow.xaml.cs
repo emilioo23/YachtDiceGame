@@ -254,6 +254,10 @@ namespace YachtDice.Views
             {
                 LeaveBecauseAnnulled();
             }
+            else if (!_isClosed && eventType == GameEventType.ProgressNotSaved)
+            {
+                AddNotice(Strings.Game_ProgressNotSaved);
+            }
             else if (!_isClosed && _versionGate.TryAccept(state.Version))
             {
                 AnnounceEvent(state, eventType);

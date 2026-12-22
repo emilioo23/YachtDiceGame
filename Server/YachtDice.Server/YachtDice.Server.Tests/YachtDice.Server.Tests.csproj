@@ -70,6 +70,7 @@
     <Compile Include="Game\DiceHandTests.cs" />
     <Compile Include="Game\GameCheckpointServiceTests.cs" />
     <Compile Include="Game\GameManagerTests.cs" />
+    <Compile Include="Game\GameProgressSaverTests.cs" />
     <Compile Include="Game\GameResultRecorderTests.cs" />
     <Compile Include="Game\GameResultSaverTests.cs" />
     <Compile Include="Game\GameSnapshotTests.cs" />

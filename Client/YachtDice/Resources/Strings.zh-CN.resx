@@ -552,6 +552,9 @@
   <data name="Game_Topbar_YourTurn" xml:space="preserve">
     <value>轮到你了</value>
   </data>
+  <data name="Game_ProgressNotSaved" xml:space="preserve">
+    <value>服务器目前无法保存对局进度。你们可以继续游戏，但如果服务器重启，对局将无法恢复。</value>
+  </data>
   <data name="Game_ResultNotSaved" xml:space="preserve">
     <value>服务器目前无法访问数据，因此未能保存对局结果。系统会再次尝试保存，请稍后查看你的历史记录。如果没有显示，请联系我们的团队。</value>
   </data>

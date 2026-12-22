@@ -552,6 +552,9 @@
   <data name="Game_Topbar_YourTurn" xml:space="preserve">
     <value>Sua vez</value>
   </data>
+  <data name="Game_ProgressNotSaved" xml:space="preserve">
+    <value>O servidor não consegue salvar o progresso da partida neste momento. Vocês podem continuar jogando, mas, se o servidor reiniciar, não será possível recuperar a partida.</value>
+  </data>
   <data name="Game_ResultNotSaved" xml:space="preserve">
     <value>Não foi possível salvar o resultado da partida porque o servidor não consegue consultar seus dados neste momento. Ele tentará salvar de novo; confira seu histórico mais tarde. Se não aparecer, entre em contato com a equipe.</value>
   </data>

@@ -51,6 +51,7 @@
     <Compile Include="ChatService.cs" />
     <Compile Include="FinishedGame.cs" />
     <Compile Include="GameCoordinator.cs" />
+    <Compile Include="GameProgressSaver.cs" />
     <Compile Include="GameResultSaver.cs" />
     <Compile Include="GameService.cs" />
     <Compile Include="Mapping\CultureParser.cs" />

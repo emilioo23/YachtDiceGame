@@ -1216,6 +1216,12 @@
         public const string RequestedLogMessage = "A password recovery code was requested for an account.";
 
         /// <summary>
+        /// Exception message: The checkpoint service of the game progress saver cannot be null.
+        /// </summary>
+        public const string GameProgressSaverNullDependencyMessage =
+            "The checkpoint service of the game progress saver cannot be null.";
+
+        /// <summary>
         /// Exception message: A dependency of the game result saver cannot be null.
         /// </summary>
         public const string GameResultSaverNullDependencyMessage =

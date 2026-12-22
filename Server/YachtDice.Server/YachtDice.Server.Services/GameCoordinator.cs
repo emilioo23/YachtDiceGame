@@ -40,6 +40,7 @@ namespace YachtDice.Server.Services
 
         private readonly LogicGame.IGameManager _gameManager;
         private readonly GameResultSaver _resultSaver;
+        private readonly GameProgressSaver _progressSaver;
         private readonly LogicGame.IGameCheckpointService _checkpoints;
 
         private readonly ConcurrentDictionary<string, LogicRooms.RoomSettings> _roomSettings =
@@ -74,6 +75,7 @@ namespace YachtDice.Server.Services
                 ?? throw new ArgumentNullException(nameof(checkpoints),
                     LogMessages.GameCoordinatorNullDependencyMessage);
             _resultSaver = new GameResultSaver(resultRecorder, checkpoints, GameResultSaver.DefaultRetrySeconds);
+            _progressSaver = new GameProgressSaver(checkpoints);
             _timer = new TurnTimer(HandleTurnExpired);
             _computerTimer = new TurnTimer(HandleComputerMove);
             _logger = new LogicLogging.AppLogger(GetType());
@@ -108,7 +110,7 @@ namespace YachtDice.Server.Services
 
             _roomSettings[room.Code] = room.Settings;
             _savedGames.TryRemove(room.Code, out _);
-            TrackGame(room, snapshot);
+            _progressSaver.Start(room, snapshot);
             SyncTimer(room.Code, snapshot);
             _logger.Info(string.Format(CultureInfo.InvariantCulture, LogMessages.StartedLogFormat, room.Code));
         }
@@ -231,7 +233,7 @@ namespace YachtDice.Server.Services
 
             if (!_isStopping)
             {
-                UpdateCheckpoint(roomCode, null);
+                _progressSaver.Forget(roomCode);
             }
         }
 
@@ -376,43 +378,20 @@ namespace YachtDice.Server.Services
 
             if (!_isStopping)
             {
-                UpdateCheckpoint(roomCode, snapshot);
+                UpdateProgress(roomCode, snapshot, state);
             }
         }
 
-        private void TrackGame(LogicRooms.RoomDetails room, LogicGame.GameSnapshot snapshot)
+        private void UpdateProgress(string roomCode, LogicGame.GameSnapshot snapshot, Contracts.GameState state)
         {
-            try
+            if (snapshot.IsFinished)
             {
-                if (_checkpoints.Track(room))
-                {
-                    _checkpoints.Save(room.Code, snapshot);
-                }
+                _progressSaver.Forget(roomCode);
             }
-            catch (DataExceptions.DataAccessException ex)
+            else if (_progressSaver.Save(roomCode, snapshot))
             {
-                _logger.Error(ex, LogMessages.CheckpointNotSavedLogMessage);
-            }
-        }
-
-        private void UpdateCheckpoint(string roomCode, LogicGame.GameSnapshot snapshot)
-        {
-            bool isOver = snapshot == null || snapshot.IsFinished;
-
-            try
-            {
-                if (isOver)
-                {
-                    _checkpoints.Forget(roomCode);
-                }
-                else
-                {
-                    _checkpoints.Save(roomCode, snapshot);
-                }
-            }
-            catch (DataExceptions.DataAccessException ex)
-            {
-                _logger.Error(ex, LogMessages.CheckpointNotSavedLogMessage);
+                _callbacks.Notify(roomCode,
+                    callback => callback.GameChanged(state, Contracts.GameEventType.ProgressNotSaved));
             }
         }
 

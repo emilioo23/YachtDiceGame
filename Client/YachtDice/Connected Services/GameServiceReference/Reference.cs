@@ -836,6 +836,9 @@ namespace YachtDice.GameServiceReference {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         GameAnnulled = 8,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ProgressNotSaved = 9,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]

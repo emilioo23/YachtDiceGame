@@ -200,6 +200,7 @@
       <xs:enumeration value="GameFinished" />
       <xs:enumeration value="PlayerForfeited" />
       <xs:enumeration value="GameAnnulled" />
+      <xs:enumeration value="ProgressNotSaved" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="GameEventType" nillable="true" type="tns:GameEventType" />
