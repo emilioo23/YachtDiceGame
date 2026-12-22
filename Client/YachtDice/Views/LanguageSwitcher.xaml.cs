@@ -66,8 +66,7 @@ namespace YachtDice.Views
 
             if (currentWindow != null)
             {
-                ReopenWindowFunc.Invoke().Show();
-                WindowNavigator.Close(currentWindow);
+                WindowNavigator.SwitchTo(currentWindow, ReopenWindowFunc.Invoke());
             }
         }
 

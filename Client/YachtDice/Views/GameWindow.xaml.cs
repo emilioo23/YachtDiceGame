@@ -27,7 +27,7 @@ namespace YachtDice.Views
     /// Window where the match is played: dice, scorecard and chat. The server decides everything about the
     /// game, so the window only shows the state that the server sends and asks for the moves of the player.
     /// </summary>
-    public partial class GameWindow : Window, IClosePromptingWindow
+    public partial class GameWindow : Window
     {
         private const int MaxRolls = 3;
         private const int NoRolls = 0;
@@ -116,14 +116,6 @@ namespace YachtDice.Views
 
         private bool CanHold => CanRoll && _state.RollsLeft < MaxRolls;
 
-        /// <summary>
-        /// Makes the window close without asking the player, because the program decided to close it.
-        /// </summary>
-        public void AllowClose()
-        {
-            _isCloseAllowed = true;
-        }
-
         private static List<GameParticipant> ToParticipants(RoomState room)
         {
             return room.Players.Select(player => new GameParticipant(player.Id, player.DisplayName)).ToList();
@@ -147,6 +139,7 @@ namespace YachtDice.Views
             _connectionRecovery.AttemptStarted += HandleRecoveryAttempt;
             _connectionRecovery.Restored += HandleConnectionRestored;
             _services.ConnectionLoss.UseRecovery(_recoverConnection);
+            _services.ConnectionLoss.ReturningToLogin += HandleReturnToLogin;
             _clock.Interval = TimeSpan.FromSeconds(ClockIntervalSeconds);
             _clock.Tick += HandleClockTick;
             RollButton.IsEnabled = false;
@@ -158,6 +151,17 @@ namespace YachtDice.Views
             Loaded += HandleWindowLoaded;
         }
 
+        private void HandleReturnToLogin()
+        {
+            _isCloseAllowed = true;
+        }
+
+        private void SwitchTo(Window nextWindow)
+        {
+            _isCloseAllowed = true;
+            WindowNavigator.SwitchTo(this, nextWindow);
+        }
+
         private void RememberFinishedMatch()
         {
             _roomGateway.Session.LastOfferedMatchCode = _roomGateway.CurrentRoom.Code;
@@ -166,6 +170,7 @@ namespace YachtDice.Views
         private Window ReopenWindow()
         {
             _isLeavingOnClose = false;
+            _isCloseAllowed = true;
 
             var window = new GameWindow(_roomGateway, _chat);
             window.ContinueTurn(_state, _heldDice);
@@ -210,7 +215,7 @@ namespace YachtDice.Views
             if (errorMessage.Length > NoText)
             {
                 CustomDialogWindow.ShowMessage(this, errorMessage);
-                WindowNavigator.SwitchTo(this, new MenuWindow(_roomGateway.Session));
+                SwitchTo(new MenuWindow(_roomGateway.Session));
             }
             else
             {
@@ -694,7 +699,7 @@ namespace YachtDice.Views
 
             _sounds.Play(SoundEffect.GameOver);
             RememberFinishedMatch();
-            WindowNavigator.SwitchTo(this, new ResultsWindow(
+            SwitchTo(new ResultsWindow(
                 _roomGateway.Session,
                 StandingsBuilder.Build(entries),
                 _playerId));
@@ -756,13 +761,13 @@ namespace YachtDice.Views
         private void LeaveBecauseAnnulled()
         {
             CustomDialogWindow.ShowMessage(this, Strings.Game_Annulled);
-            WindowNavigator.SwitchTo(this, new MenuWindow(_roomGateway.Session));
+            SwitchTo(new MenuWindow(_roomGateway.Session));
         }
 
         private void LeaveBecauseKicked()
         {
             CustomDialogWindow.ShowMessage(this, Strings.Lobby_KickedMessage);
-            WindowNavigator.SwitchTo(this, new MenuWindow(_roomGateway.Session));
+            SwitchTo(new MenuWindow(_roomGateway.Session));
         }
 
         private void AnnouncePresence(RoomState room, RoomEventType eventType)
@@ -842,7 +847,8 @@ namespace YachtDice.Views
 
             if (isConfirmed && !_isClosed)
             {
-                WindowNavigator.Close(this);
+                _isCloseAllowed = true;
+                Close();
             }
         }
 
@@ -857,6 +863,7 @@ namespace YachtDice.Views
             }
 
             _services.ConnectionLoss.ReleaseRecovery(_recoverConnection);
+            _services.ConnectionLoss.ReturningToLogin -= HandleReturnToLogin;
             ChatPanelControl.Detach();
             _roomGateway.RoomChanged -= HandleRoomChanged;
             _gameGateway.GameChanged -= HandleGameChanged;
@@ -888,7 +895,7 @@ namespace YachtDice.Views
         {
             _roomGateway.Session.LastOfferedMatchCode = string.Empty;
             await LobbyNavigator.LeaveRoomAsync(_chat, _roomGateway);
-            WindowNavigator.SwitchTo(this, new MenuWindow(_roomGateway.Session));
+            SwitchTo(new MenuWindow(_roomGateway.Session));
         }
 
         private void CopyCodeButton_Click(object sender, RoutedEventArgs e)

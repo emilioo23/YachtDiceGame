@@ -36,6 +36,12 @@ namespace YachtDice.Navigation
         }
 
         /// <summary>
+        /// Occurs when every open window is about to be closed because the player goes back to the login window.
+        /// A window that asks the player before closing uses it to close without asking.
+        /// </summary>
+        public event Action ReturningToLogin;
+
+        /// <summary>
         /// Registers what to do when the connection is lost before sending the player to the login window.
         /// Only one recovery can be registered, the one of the window that is open.
         /// </summary>
@@ -129,6 +135,7 @@ namespace YachtDice.Navigation
 
                 CustomDialogWindow.ShowMessage(activeWindow, message);
                 new LoginWindow(_services).Show();
+                ReturningToLogin?.Invoke();
                 CloseWindows(openWindows);
                 _gate.Release();
             }
@@ -138,7 +145,7 @@ namespace YachtDice.Navigation
         {
             foreach (Window window in windows)
             {
-                WindowNavigator.Close(window);
+                window.Close();
             }
         }
     }
