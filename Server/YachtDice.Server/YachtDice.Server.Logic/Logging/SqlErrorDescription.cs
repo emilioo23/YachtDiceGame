@@ -47,10 +47,11 @@ namespace YachtDice.Server.Logic.Logging
         };
 
         /// <summary>
-        /// Builds the text that explains the error of SQL Server.
+        /// Builds the text that explains the error of SQL Server and writes its number, which is a public code of
+        /// Microsoft and does not reveal users, tables or columns.
         /// </summary>
         /// <param name="number">Number of the SQL Server error.</param>
-        /// <returns>The cause of the error.</returns>
+        /// <returns>The cause of the error and its number.</returns>
         public static string Describe(int number)
         {
             string cause;
@@ -60,7 +61,7 @@ namespace YachtDice.Server.Logic.Logging
                 cause = LogMessages.SqlOtherErrorText;
             }
 
-            return string.Format(CultureInfo.InvariantCulture, LogMessages.SqlErrorFormat, cause);
+            return string.Format(CultureInfo.InvariantCulture, LogMessages.SqlErrorFormat, cause, number);
         }
 
         /// <summary>
