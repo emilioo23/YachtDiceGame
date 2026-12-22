@@ -69,7 +69,9 @@ namespace YachtDice.Server.Tests.Authentication
         /// </summary>
         public RegistrationServiceTests()
         {
-            _codeService = new TwoFactorCodeService(new InMemoryBackupCodeRepository(), _emailService);
+            _codeService = new TwoFactorCodeService(
+                new InMemoryBackupCodeRepository(),
+                InMemoryEmailSenders.CreateTwoFactor(_emailService));
             _service = CreateService(_codeService);
         }
 
@@ -474,7 +476,7 @@ namespace YachtDice.Server.Tests.Authentication
         {
             var failingCodeService = new TwoFactorCodeService(
                 new InMemoryBackupCodeRepository(),
-                new InMemoryFailingEmailService());
+                InMemoryEmailSenders.CreateTwoFactor(new InMemoryFailingEmailService()));
 
             return CreateService(failingCodeService);
         }

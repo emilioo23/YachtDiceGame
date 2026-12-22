@@ -27,7 +27,6 @@ namespace YachtDice.Server.Logic.Passkeys
         private const int ByteMask = 0xFF;
         private const int BitsPerByte = 8;
 
-        private readonly IPlayerLockRepository _playerRepository;
         private readonly IPasskeyRepository _passkeyRepository;
         private readonly PasskeyChallengeStore _challengeStore;
         private readonly LoginAttemptTracker _attemptTracker;
@@ -36,22 +35,21 @@ namespace YachtDice.Server.Logic.Passkeys
         /// <summary>
         /// Initializes the service with the components it needs.
         /// </summary>
-        /// <param name="playerRepository">Repository used to read players.</param>
-        /// <param name="passkeyRepository">Repository used to read and save passkeys.</param>
+        /// <param name="passkeyRepository">Repository used to read and save passkeys and to find players.</param>
         /// <param name="challengeStore">Store of the challenges that wait for an answer.</param>
+        /// <param name="attemptTracker">Counter of wrong passwords, shared by all the logins of the server.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
         public PasskeyService(
-            IPlayerLockRepository playerRepository,
             IPasskeyRepository passkeyRepository,
-            PasskeyChallengeStore challengeStore)
+            PasskeyChallengeStore challengeStore,
+            LoginAttemptTracker attemptTracker)
         {
-            _playerRepository = playerRepository
-                ?? throw new ArgumentNullException(nameof(playerRepository), LogMessages.PasskeyNullDependencyMessage);
             _passkeyRepository = passkeyRepository
                 ?? throw new ArgumentNullException(nameof(passkeyRepository), LogMessages.PasskeyNullDependencyMessage);
             _challengeStore = challengeStore
                 ?? throw new ArgumentNullException(nameof(challengeStore), LogMessages.PasskeyNullDependencyMessage);
-            _attemptTracker = new LoginAttemptTracker(playerRepository);
+            _attemptTracker = attemptTracker
+                ?? throw new ArgumentNullException(nameof(attemptTracker), LogMessages.PasskeyNullDependencyMessage);
             _logger = new AppLogger(GetType());
         }
 
@@ -256,7 +254,7 @@ namespace YachtDice.Server.Logic.Passkeys
 
             if (!string.IsNullOrWhiteSpace(displayName))
             {
-                player = _playerRepository.FindByName(displayName).FirstOrDefault();
+                player = _passkeyRepository.FindByName(displayName).FirstOrDefault();
             }
 
             return player;

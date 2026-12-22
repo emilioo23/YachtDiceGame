@@ -29,27 +29,24 @@ namespace YachtDice.Server.Logic.TwoFactor
         private const int LockMinutes = 15;
         private const int NoFailedAttempts = 0;
         private const string GuidFormat = "N";
-        private const string SubjectResourceKey = "TwoFactor_EmailSubject";
-        private const string BodyResourceKey = "TwoFactor_EmailBody";
 
         private readonly ConcurrentDictionary<string, TwoFactorCode> _entries =
             new ConcurrentDictionary<string, TwoFactorCode>(StringComparer.OrdinalIgnoreCase);
         private readonly IBackupCodeRepository _backupCodeRepository;
-        private static readonly CodeEmailTemplate _emailTemplate =
-            new CodeEmailTemplate(SubjectResourceKey, BodyResourceKey, SecureCodes.ExpirationMinutes);
         private readonly CodeEmailSender _emailSender;
 
         /// <summary>
-        /// Initializes the service with the data access of the backup codes and the service that sends emails.
+        /// Initializes the service with the data access of the backup codes and the sender of the emails.
         /// </summary>
         /// <param name="backupCodeRepository">Data access of the backup codes.</param>
-        /// <param name="emailService">Service that sends the email with the code.</param>
-        public TwoFactorCodeService(IBackupCodeRepository backupCodeRepository, IEmailService emailService)
+        /// <param name="emailSender">Sender of the email with the code, with the template of this service.</param>
+        public TwoFactorCodeService(IBackupCodeRepository backupCodeRepository, CodeEmailSender emailSender)
         {
             _backupCodeRepository = backupCodeRepository
                 ?? throw new ArgumentNullException(nameof(backupCodeRepository),
                     LogMessages.NullBackupRepositoryMessage);
-            _emailSender = new CodeEmailSender(emailService, _emailTemplate);
+            _emailSender = emailSender
+                ?? throw new ArgumentNullException(nameof(emailSender), LogMessages.NullEmailSenderMessage);
         }
 
         /// <summary>

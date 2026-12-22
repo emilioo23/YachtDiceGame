@@ -58,6 +58,18 @@ namespace YachtDice.Server.Logic.TwoFactor
         }
 
         /// <summary>
+        /// Sends the verification code of a challenge to the email of the player.
+        /// </summary>
+        /// <param name="player">Player who receives the code.</param>
+        /// <param name="challengeId">Challenge that the code answers.</param>
+        /// <param name="culture">Language in which the email is written.</param>
+        /// <returns>True if the email was sent.</returns>
+        public bool SendCode(Player player, string challengeId, CultureInfo culture)
+        {
+            return _codeService.SendCode(player, challengeId, culture);
+        }
+
+        /// <summary>
         /// Indicates whether the player has the two-step verification turned on.
         /// </summary>
         /// <param name="playerId">Identifier of the player.</param>

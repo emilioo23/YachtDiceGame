@@ -191,6 +191,11 @@
         public const string NullEmailServiceMessage = "The email service cannot be null.";
 
         /// <summary>
+        /// Exception message: The sender of the emails with a code cannot be null.
+        /// </summary>
+        public const string NullEmailSenderMessage = "The sender of the emails with a code cannot be null.";
+
+        /// <summary>
         /// Exception message: The exception to log cannot be null.
         /// </summary>
         public const string NullExceptionMessage = "The exception to log cannot be null.";

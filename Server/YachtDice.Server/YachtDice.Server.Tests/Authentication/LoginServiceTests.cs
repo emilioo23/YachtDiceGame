@@ -38,7 +38,9 @@ namespace YachtDice.Server.Tests.Authentication
         /// </summary>
         public LoginServiceTests()
         {
-            var codeService = new TwoFactorCodeService(new InMemoryBackupCodeRepository(), _emailService);
+            var codeService = new TwoFactorCodeService(
+                new InMemoryBackupCodeRepository(),
+                InMemoryEmailSenders.CreateTwoFactor(_emailService));
             var verificationService = new TwoFactorVerificationService(_players, codeService);
 
             _players.Add(new Player
@@ -50,7 +52,7 @@ namespace YachtDice.Server.Tests.Authentication
                 DisplayName = DisplayName,
                 FirstName = FirstName
             });
-            _service = new LoginService(_players, verificationService, codeService);
+            _service = new LoginService(_players, verificationService, new LoginAttemptTracker(_players));
         }
 
         [Fact]

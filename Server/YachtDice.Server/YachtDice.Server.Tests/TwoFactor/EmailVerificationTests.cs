@@ -35,9 +35,11 @@ namespace YachtDice.Server.Tests.TwoFactor
         /// </summary>
         public EmailVerificationTests()
         {
-            _codeService = new TwoFactorCodeService(new InMemoryBackupCodeRepository(), _emailService);
+            _codeService = new TwoFactorCodeService(
+                new InMemoryBackupCodeRepository(),
+                InMemoryEmailSenders.CreateTwoFactor(_emailService));
             _verificationService = new TwoFactorVerificationService(_players, _codeService);
-            _loginService = new LoginService(_players, _verificationService, _codeService);
+            _loginService = new LoginService(_players, _verificationService, new LoginAttemptTracker(_players));
             _players.Add(new Player
             {
                 Id = PlayerId,

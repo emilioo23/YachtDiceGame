@@ -11,7 +11,7 @@ namespace YachtDice.Server.Data.Repositories
     /// <summary>
     /// Entity Framework implementation of the data access of the passkeys.
     /// </summary>
-    public class PasskeyRepository : IPasskeyRepository
+    public class PasskeyRepository : PlayerLookup, IPasskeyRepository
     {
         /// <summary>
         /// Looks for the passkeys of a player.

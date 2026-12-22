@@ -4,9 +4,9 @@ using System.Collections.Generic;
 namespace YachtDice.Server.Data.Repositories
 {
     /// <summary>
-    /// Data access operations for the password recovery codes.
+    /// Data access operations for the password recovery codes and the search of players.
     /// </summary>
-    public interface IPasswordResetRepository
+    public interface IPasswordResetRepository : IPlayerLookup
     {
         /// <summary>
         /// Looks for the recovery code saved for the player.

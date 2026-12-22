@@ -30,6 +30,10 @@ namespace YachtDice.Server.Host.Composition
     /// </summary>
     internal static class ServiceRegistration
     {
+        private const string TwoFactorSubjectResourceKey = "TwoFactor_EmailSubject";
+        private const string TwoFactorBodyResourceKey = "TwoFactor_EmailBody";
+        private const string PasswordResetSubjectResourceKey = "PasswordReset_EmailSubject";
+        private const string PasswordResetBodyResourceKey = "PasswordReset_EmailBody";
         private const string MaxFriendsKey = "Friends.MaxFriends";
         private const string MaxPendingRequestsKey = "Friends.MaxPendingRequests";
         private const string RoomWaitingMinutesKey = "Rooms.WaitingMinutes";
@@ -95,7 +99,8 @@ namespace YachtDice.Server.Host.Composition
             GameRules gameRules = LoadGameRules();
 
             services.AddSingleton<SessionRegistry>();
-            services.AddSingleton<TwoFactorCodeService>();
+            services.AddSingleton<LoginAttemptTracker>();
+            services.AddSingleton(CreateTwoFactorCodeService);
             services.AddSingleton<PasskeyChallengeStore>();
             services.AddSingleton(CreateOffensiveWordFilter());
             services.AddSingleton(gameRules.LevelTable);
@@ -107,10 +112,10 @@ namespace YachtDice.Server.Host.Composition
         {
             services.AddTransient<TwoFactorVerificationService>();
             services.AddTransient<IVerificationService, TwoFactorVerificationService>();
-            services.AddTransient<IPasswordRecoveryService, PasswordService>();
+            services.AddTransient<IPasswordRecoveryService>(CreatePasswordService);
             services.AddTransient<AccountLockNotifier>();
             services.AddTransient(CreateLoginService);
-            services.AddTransient<PasswordService>();
+            services.AddTransient(CreatePasswordService);
             services.AddTransient<IPasskeyService, PasskeyService>();
             services.AddTransient<ITwoFactorSettingsService, TwoFactorSettingsService>();
             services.AddTransient<IRegistrationService, RegistrationService>();
@@ -162,6 +167,28 @@ namespace YachtDice.Server.Host.Composition
             service.PlayerIds = provider.GetRequiredService<IFriendshipService>();
 
             return service;
+        }
+
+        private static TwoFactorCodeService CreateTwoFactorCodeService(IServiceProvider provider)
+        {
+            var template = new CodeEmailTemplate(
+                TwoFactorSubjectResourceKey,
+                TwoFactorBodyResourceKey,
+                SecureCodes.ExpirationMinutes);
+            var emailSender = new CodeEmailSender(provider.GetRequiredService<IEmailService>(), template);
+
+            return ActivatorUtilities.CreateInstance<TwoFactorCodeService>(provider, emailSender);
+        }
+
+        private static PasswordService CreatePasswordService(IServiceProvider provider)
+        {
+            var template = new CodeEmailTemplate(
+                PasswordResetSubjectResourceKey,
+                PasswordResetBodyResourceKey,
+                SecureCodes.ExpirationMinutes);
+            var emailSender = new CodeEmailSender(provider.GetRequiredService<IEmailService>(), template);
+
+            return ActivatorUtilities.CreateInstance<PasswordService>(provider, emailSender);
         }
 
         private static ILoginService CreateLoginService(IServiceProvider provider)

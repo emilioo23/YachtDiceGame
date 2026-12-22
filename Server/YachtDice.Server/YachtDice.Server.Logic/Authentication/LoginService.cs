@@ -20,8 +20,7 @@ namespace YachtDice.Server.Logic.Authentication
         private const string TimingEqualizerPassword = "password-used-only-to-take-the-same-time";
 
         private readonly AppLogger _logger;
-        private readonly IPlayerLockRepository _playerRepository;
-        private readonly TwoFactorCodeService _codeService;
+        private readonly IPlayerLookup _playerRepository;
         private readonly TwoFactorVerificationService _verificationService;
         private readonly LoginAttemptTracker _attemptTracker;
         private readonly string _timingEqualizerHash;
@@ -31,19 +30,18 @@ namespace YachtDice.Server.Logic.Authentication
         /// </summary>
         /// <param name="playerRepository">Repository used to read players.</param>
         /// <param name="verificationService">Service that handles verification challenges and lockouts.</param>
-        /// <param name="codeService">Service that creates and sends the verification codes.</param>
+        /// <param name="attemptTracker">Counter of wrong passwords, shared by all the logins of the server.</param>
         public LoginService(
-            IPlayerLockRepository playerRepository,
+            IPlayerLookup playerRepository,
             TwoFactorVerificationService verificationService,
-            TwoFactorCodeService codeService)
+            LoginAttemptTracker attemptTracker)
         {
             _playerRepository = playerRepository
                 ?? throw new ArgumentNullException(nameof(playerRepository), LogMessages.LoginNullDependencyMessage);
             _verificationService = verificationService
                 ?? throw new ArgumentNullException(nameof(verificationService), LogMessages.LoginNullDependencyMessage);
-            _codeService = codeService
-                ?? throw new ArgumentNullException(nameof(codeService), LogMessages.LoginNullDependencyMessage);
-            _attemptTracker = new LoginAttemptTracker(playerRepository);
+            _attemptTracker = attemptTracker
+                ?? throw new ArgumentNullException(nameof(attemptTracker), LogMessages.LoginNullDependencyMessage);
             _timingEqualizerHash = CredentialRules.ComputeHash(TimingEqualizerPassword);
             _logger = new AppLogger(GetType());
         }
@@ -267,7 +265,7 @@ namespace YachtDice.Server.Logic.Authentication
         private LoginResult SendCode(Player player, CultureInfo culture)
         {
             string challengeId = _verificationService.CreateChallenge();
-            bool isSent = _codeService.SendCode(player, challengeId, culture);
+            bool isSent = _verificationService.SendCode(player, challengeId, culture);
             LoginStatus status = isSent ? LoginStatus.VerificationCodeSent : LoginStatus.CodeSendFailed;
 
             if (isSent)

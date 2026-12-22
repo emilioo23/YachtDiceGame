@@ -1,5 +1,6 @@
 ﻿using System;
 using Xunit;
+using YachtDice.Server.Data;
 using YachtDice.Server.Logic.Authentication;
 using YachtDice.Server.Tests.InMemory;
 
@@ -137,6 +138,24 @@ namespace YachtDice.Server.Tests.Authentication
             LoginLock lockResult = _tracker.GetLock(PlayerId, _start.AddMinutes(TenMinutes));
 
             Assert.Equal(LoginLock.None, lockResult);
+        }
+
+        [Fact]
+        public void FindLastLock_PlayerLockedBefore_ReturnsTheSavedLock()
+        {
+            FailTimes(PlayerId, LoginAttemptTracker.FailuresForTemporaryLock, _start);
+
+            AccountLock lastLock = _tracker.FindLastLock(PlayerId);
+
+            Assert.Equal(LoginLock.Temporary.ToString(), lastLock.LockType);
+        }
+
+        [Fact]
+        public void FindLastLock_PlayerNeverLocked_ReturnsNull()
+        {
+            AccountLock lastLock = _tracker.FindLastLock(OtherPlayerId);
+
+            Assert.Null(lastLock);
         }
 
         [Fact]

@@ -1,4 +1,5 @@
 ﻿using YachtDice.Server.Data;
+using YachtDice.Server.Logic.Authentication;
 using YachtDice.Server.Logic.Passkeys;
 using YachtDice.Server.Tests.InMemory;
 
@@ -36,7 +37,7 @@ namespace YachtDice.Server.Tests.Passkeys
             Passkeys = new InMemoryPasskeyRepository(Players);
             Players.Add(new Player { Id = PlayerId, DisplayName = DisplayName, FirstName = FirstName });
             Players.Add(new Player { Id = OtherPlayerId, DisplayName = OtherDisplayName, FirstName = OtherFirstName });
-            Service = new PasskeyService(Players, Passkeys, new PasskeyChallengeStore());
+            Service = new PasskeyService(Passkeys, new PasskeyChallengeStore(), new LoginAttemptTracker(Players));
         }
 
         /// <summary>

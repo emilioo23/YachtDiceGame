@@ -3,9 +3,9 @@
 namespace YachtDice.Server.Data.Repositories
 {
     /// <summary>
-    /// Data access operations for the passkeys of the players. Only the public key is saved.
+    /// Data access operations for the passkeys of the players and the search of players. Only the public key is saved.
     /// </summary>
-    public interface IPasskeyRepository
+    public interface IPasskeyRepository : IPlayerLookup
     {
         /// <summary>
         /// Looks for the passkeys of a player.

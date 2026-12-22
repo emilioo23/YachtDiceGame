@@ -41,17 +41,17 @@ namespace YachtDice.Server.Tests.TwoFactor
         /// </summary>
         public TwoFactorCodeServiceTests()
         {
-            _service = new TwoFactorCodeService(_backupCodes, _emailService);
+            _service = new TwoFactorCodeService(_backupCodes, InMemoryEmailSenders.CreateTwoFactor(_emailService));
         }
 
         [Fact]
         public void Constructor_NullBackupCodeRepository_ThrowsArgumentNullException()
         {
-            Assert.Throws<ArgumentNullException>(() => new TwoFactorCodeService(null, _emailService));
+            Assert.Throws<ArgumentNullException>(() => new TwoFactorCodeService(null, InMemoryEmailSenders.CreateTwoFactor(_emailService)));
         }
 
         [Fact]
-        public void Constructor_NullEmailService_ThrowsArgumentNullException()
+        public void Constructor_NullEmailSender_ThrowsArgumentNullException()
         {
             Assert.Throws<ArgumentNullException>(() => new TwoFactorCodeService(_backupCodes, null));
         }
@@ -367,7 +367,9 @@ namespace YachtDice.Server.Tests.TwoFactor
         [Fact]
         public void SendCode_FailingEmailService_ReturnsFalse()
         {
-            var service = new TwoFactorCodeService(_backupCodes, new InMemoryFailingEmailService());
+            var service = new TwoFactorCodeService(
+                _backupCodes,
+                InMemoryEmailSenders.CreateTwoFactor(new InMemoryFailingEmailService()));
             var player = new Player { Email = Email, DisplayName = DisplayName };
 
             bool isSent = service.SendCode(player, ChallengeId, _spanishCulture);

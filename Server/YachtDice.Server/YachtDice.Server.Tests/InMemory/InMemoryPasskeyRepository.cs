@@ -30,6 +30,24 @@ namespace YachtDice.Server.Tests.InMemory
         public IReadOnlyList<PasskeyRecord> Records => _records;
 
         /// <inheritdoc />
+        public List<Player> FindByEmail(string email)
+        {
+            return _players.FindByEmail(email);
+        }
+
+        /// <inheritdoc />
+        public List<Player> FindByName(string name)
+        {
+            return _players.FindByName(name);
+        }
+
+        /// <inheritdoc />
+        public List<Player> FindByUsername(string username)
+        {
+            return _players.FindByUsername(username);
+        }
+
+        /// <inheritdoc />
         public List<PasskeyRecord> FindByPlayer(int playerId)
         {
             Func<PasskeyRecord, bool> isOfPlayer = record => record.PlayerId == playerId;

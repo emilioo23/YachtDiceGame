@@ -2,6 +2,7 @@
 using System.Linq;
 using Xunit;
 using YachtDice.Server.Data.Repositories;
+using YachtDice.Server.Logic.Authentication;
 using YachtDice.Server.Logic.Passkeys;
 
 namespace YachtDice.Server.Tests.Passkeys
@@ -279,7 +280,7 @@ namespace YachtDice.Server.Tests.Passkeys
         public void Constructor_NullChallengeStore_ThrowsArgumentNullException()
         {
             Assert.Throws<ArgumentNullException>(
-                () => new PasskeyService(_context.Players, _context.Passkeys, null));
+                () => new PasskeyService(_context.Passkeys, null, new LoginAttemptTracker(_context.Players)));
         }
 
         private void RegisterPasskeys(int count)

@@ -392,7 +392,10 @@ namespace YachtDice.Server.Tests.Authentication
 
         private PasswordService CreateService(IEmailService emailService)
         {
-            return new PasswordService(_players, _resets, emailService);
+            return new PasswordService(
+                _resets,
+                InMemoryEmailSenders.CreatePasswordReset(emailService),
+                new LoginAttemptTracker(_players));
         }
 
         private void ChangePasswordWithANewCode(string newPassword)

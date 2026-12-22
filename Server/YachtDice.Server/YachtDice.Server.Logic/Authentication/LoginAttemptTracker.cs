@@ -58,7 +58,7 @@ namespace YachtDice.Server.Logic.Authentication
         public LoginLock GetLock(int playerId, DateTime now)
         {
             LoginLock currentLock = LoginLock.None;
-            AccountLock savedLock = _playerRepository.FindLocks(playerId).FirstOrDefault();
+            AccountLock savedLock = FindLastLock(playerId);
             bool isRunning = savedLock != null && savedLock.LockedUntil > now;
 
             if (isRunning && Enum.TryParse(savedLock.LockType, out LoginLock savedType))
@@ -76,6 +76,16 @@ namespace YachtDice.Server.Logic.Authentication
         /// <param name="now">Current moment, in UTC.</param>
         /// <returns>The lock that starts with this wrong password, or <see cref="LoginLock.None"/>.</returns>
         /// <exception cref="Data.Exceptions.DataAccessException">The new lock could not be saved.</exception>
+        /// <summary>
+        /// Looks for the last lock saved for the player, even if it already ended.
+        /// </summary>
+        /// <param name="playerId">Player whose lock is searched.</param>
+        /// <returns>The last lock, or null if the player was never locked.</returns>
+        public AccountLock FindLastLock(int playerId)
+        {
+            return _playerRepository.FindLocks(playerId).FirstOrDefault();
+        }
+
         public LoginLock RegisterFailure(int playerId, DateTime now)
         {
             LoginLock newLock;

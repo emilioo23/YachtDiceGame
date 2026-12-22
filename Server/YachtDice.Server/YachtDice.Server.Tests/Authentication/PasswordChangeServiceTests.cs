@@ -40,7 +40,10 @@ namespace YachtDice.Server.Tests.Authentication
                 PwdHash = CredentialRules.ComputeHash(OldPassword)
             });
             _passwords = new InMemoryPasswordResetRepository(_players);
-            _service = new PasswordService(_players, _passwords, new InMemoryEmailService());
+            _service = new PasswordService(
+                _passwords,
+                InMemoryEmailSenders.CreatePasswordReset(new InMemoryEmailService()),
+                new LoginAttemptTracker(_players));
         }
 
         [Fact]
@@ -218,16 +221,20 @@ namespace YachtDice.Server.Tests.Authentication
         }
 
         [Fact]
-        public void Constructor_NullPlayerRepository_ThrowsArgumentNullException()
+        public void Constructor_NullEmailSender_ThrowsArgumentNullException()
         {
             Assert.Throws<ArgumentNullException>(
-                () => new PasswordService(null, _passwords, new InMemoryEmailService()));
+                () => new PasswordService(_passwords, null, new LoginAttemptTracker(_players)));
         }
 
         [Fact]
         public void Constructor_NullPasswordRepository_ThrowsArgumentNullException()
         {
-            Assert.Throws<ArgumentNullException>(() => new PasswordService(_players, null, new InMemoryEmailService()));
+            Assert.Throws<ArgumentNullException>(
+                () => new PasswordService(
+                    null,
+                    InMemoryEmailSenders.CreatePasswordReset(new InMemoryEmailService()),
+                    new LoginAttemptTracker(_players)));
         }
 
         private void RegisterWrongPasswords(int count)

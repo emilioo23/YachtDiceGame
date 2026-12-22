@@ -83,6 +83,7 @@
     <Compile Include="InMemory\InMemoryAvatarLookup.cs" />
     <Compile Include="InMemory\InMemoryBackupCodeRepository.cs" />
     <Compile Include="InMemory\InMemoryDieRoller.cs" />
+    <Compile Include="InMemory\InMemoryEmailSenders.cs" />
     <Compile Include="InMemory\InMemoryEmailService.cs" />
     <Compile Include="InMemory\InMemoryFailingEmailService.cs" />
     <Compile Include="InMemory\InMemoryFailingPlayerIdFinder.cs" />

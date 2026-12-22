@@ -32,7 +32,9 @@ namespace YachtDice.Server.Tests.TwoFactor
         /// </summary>
         public TwoFactorResendTests()
         {
-            var codeService = new TwoFactorCodeService(new InMemoryBackupCodeRepository(), _emailService);
+            var codeService = new TwoFactorCodeService(
+                new InMemoryBackupCodeRepository(),
+                InMemoryEmailSenders.CreateTwoFactor(_emailService));
 
             _players.Add(new Player
             {

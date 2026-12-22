@@ -16,17 +16,9 @@ namespace YachtDice.Server.Logic.Authentication
     /// </summary>
     public class PasswordService : IPasswordRecoveryService
     {
-        private const string EmailSubjectResourceKey = "PasswordReset_EmailSubject";
-        private const string EmailBodyResourceKey = "PasswordReset_EmailBody";
         private const int RecentLockDays = 7;
 
-        private static readonly CodeEmailTemplate _emailTemplate =
-            new CodeEmailTemplate(
-                EmailSubjectResourceKey,
-                EmailBodyResourceKey,
-                SecureCodes.ExpirationMinutes);
         private readonly AppLogger _logger;
-        private readonly IPlayerLockRepository _playerRepository;
         private readonly IPasswordResetRepository _resetRepository;
         private readonly CodeEmailSender _emailSender;
         private readonly PasswordResetAttemptCounter _attempts = new PasswordResetAttemptCounter();
@@ -35,20 +27,20 @@ namespace YachtDice.Server.Logic.Authentication
         /// <summary>
         /// Initializes the service with the components it needs.
         /// </summary>
-        /// <param name="playerRepository">Repository used to read players.</param>
-        /// <param name="resetRepository">Repository that keeps the recovery codes.</param>
-        /// <param name="emailService">Service that delivers the email with the recovery code.</param>
+        /// <param name="resetRepository">Repository that keeps the recovery codes and finds the players.</param>
+        /// <param name="emailSender">Sender of the email with the recovery code, with the template of this service.</param>
+        /// <param name="attemptTracker">Counter of wrong passwords, shared by all the logins of the server.</param>
         public PasswordService(
-            IPlayerLockRepository playerRepository,
             IPasswordResetRepository resetRepository,
-            IEmailService emailService)
+            CodeEmailSender emailSender,
+            LoginAttemptTracker attemptTracker)
         {
-            _playerRepository = playerRepository
-                ?? throw new ArgumentNullException(nameof(playerRepository), LogMessages.PasswordNullDependencyMessage);
             _resetRepository = resetRepository
                 ?? throw new ArgumentNullException(nameof(resetRepository), LogMessages.PasswordNullDependencyMessage);
-            _emailSender = new CodeEmailSender(emailService, _emailTemplate);
-            _attemptTracker = new LoginAttemptTracker(playerRepository);
+            _emailSender = emailSender
+                ?? throw new ArgumentNullException(nameof(emailSender), LogMessages.PasswordNullDependencyMessage);
+            _attemptTracker = attemptTracker
+                ?? throw new ArgumentNullException(nameof(attemptTracker), LogMessages.PasswordNullDependencyMessage);
             _logger = new AppLogger(GetType());
         }
 
@@ -69,7 +61,7 @@ namespace YachtDice.Server.Logic.Authentication
 
             if (!string.IsNullOrWhiteSpace(email))
             {
-                Player player = _playerRepository.FindByEmail(email.Trim()).FirstOrDefault();
+                Player player = _resetRepository.FindByEmail(email.Trim()).FirstOrDefault();
                 status = PasswordResetRequestStatus.CodeSent;
 
                 if (player != null && !WasCodeSentRecently(player.Id))
@@ -143,7 +135,7 @@ namespace YachtDice.Server.Logic.Authentication
             if (player != null)
             {
                 List<DateTime> changeDates = _resetRepository.FindPasswordChangeDates(player.Id);
-                AccountLock lastLock = _playerRepository.FindLocks(player.Id).FirstOrDefault();
+                AccountLock lastLock = _attemptTracker.FindLastLock(player.Id);
 
                 summary.HasPasswordChange = changeDates.Any();
                 summary.LastPasswordChange = changeDates.FirstOrDefault();
@@ -201,7 +193,7 @@ namespace YachtDice.Server.Logic.Authentication
 
         private PasswordResetStatus CheckPlayerCode(string email, string code, string newPassword)
         {
-            Player player = _playerRepository.FindByEmail(email.Trim()).FirstOrDefault();
+            Player player = _resetRepository.FindByEmail(email.Trim()).FirstOrDefault();
             PasswordResetStatus status = PasswordResetStatus.CodeExpired;
 
             if (player != null)
@@ -352,7 +344,7 @@ namespace YachtDice.Server.Logic.Authentication
 
             if (!string.IsNullOrWhiteSpace(displayName))
             {
-                matches = _playerRepository.FindByName(displayName);
+                matches = _resetRepository.FindByName(displayName);
             }
 
             return matches.FirstOrDefault();

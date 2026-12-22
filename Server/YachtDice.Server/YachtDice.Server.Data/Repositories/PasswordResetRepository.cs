@@ -10,7 +10,7 @@ namespace YachtDice.Server.Data.Repositories
     /// <summary>
     /// Entity Framework implementation of the data access of the password recovery codes.
     /// </summary>
-    public class PasswordResetRepository : IPasswordResetRepository
+    public class PasswordResetRepository : PlayerLookup, IPasswordResetRepository
     {
         private const int PreviousPasswordsKept = 2;
 
