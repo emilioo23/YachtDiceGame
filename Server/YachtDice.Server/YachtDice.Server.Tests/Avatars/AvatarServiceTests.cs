@@ -104,7 +104,7 @@ namespace YachtDice.Server.Tests.Avatars
         [Fact]
         public void GetProfile_RegisteredPlayer_ReturnsAvatarLevelAndExperience()
         {
-            PlayerProfile profileExpected = new PlayerProfile
+            var profileExpected = new PlayerProfile
             {
                 AvatarId = CurrentAvatarId,
                 Level = PlayerLevel,
@@ -122,7 +122,7 @@ namespace YachtDice.Server.Tests.Avatars
         [Fact]
         public void GetProfile_UnknownPlayer_ReturnsTheProfileOfANewPlayer()
         {
-            PlayerProfile profileExpected = new PlayerProfile
+            var profileExpected = new PlayerProfile
             {
                 AvatarId = AvatarService.DefaultAvatarId,
                 Level = NewPlayerLevel,
