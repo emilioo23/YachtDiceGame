@@ -3364,15 +3364,6 @@ namespace YachtDice.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Partida terminada.
-        /// </summary>
-        public static string Results_Title {
-            get {
-                return ResourceManager.GetString("Results_Title", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Busca una cadena traducida similar a Empate.
         /// </summary>
         public static string Results_TitleTie {

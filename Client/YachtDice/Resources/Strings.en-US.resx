@@ -606,9 +606,6 @@
   <data name="Game_Category_Yacht" xml:space="preserve">
     <value>YACHT</value>
   </data>
-  <data name="Results_Title" xml:space="preserve">
-    <value>Match finished</value>
-  </data>
   <data name="Results_TitleWinner" xml:space="preserve">
     <value>{0} won</value>
   </data>

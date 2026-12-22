@@ -60,11 +60,6 @@ namespace YachtDice.Server.Logic.Passkeys
         public const int MaxEncodedLength = 8192;
 
         /// <summary>
-        /// Maximum length of the name saved with a passkey.
-        /// </summary>
-        public const int DeviceNameMaxLength = 100;
-
-        /// <summary>
         /// Maximum size in bytes of the identifier of a passkey; encoded in base64url it fills the 400 characters
         /// of its column in the database.
         /// </summary>

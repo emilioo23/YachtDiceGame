@@ -606,9 +606,6 @@
   <data name="Game_Category_Yacht" xml:space="preserve">
     <value>五条</value>
   </data>
-  <data name="Results_Title" xml:space="preserve">
-    <value>对局结束</value>
-  </data>
   <data name="Results_TitleWinner" xml:space="preserve">
     <value>{0} 获胜</value>
   </data>
