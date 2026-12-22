@@ -114,6 +114,22 @@ namespace YachtDice.Server.Logic.Game
         }
 
         /// <inheritdoc />
+        public void RemoveIfForgotten(string roomCode)
+        {
+            bool isForgotten;
+
+            lock (_syncRoot)
+            {
+                isForgotten = !_trackedRooms.ContainsKey(roomCode);
+            }
+
+            if (isForgotten)
+            {
+                _checkpointRepository.Remove(roomCode);
+            }
+        }
+
+        /// <inheritdoc />
         public List<GameSnapshot> LoadAll()
         {
             List<GameSnapshot> games = _checkpointRepository.FindAll().Select(ToSavedGame).ToList();
@@ -128,21 +144,6 @@ namespace YachtDice.Server.Logic.Game
             }
 
             return games;
-        }
-
-        private void RemoveIfForgotten(string roomCode)
-        {
-            bool isForgotten;
-
-            lock (_syncRoot)
-            {
-                isForgotten = !_trackedRooms.ContainsKey(roomCode);
-            }
-
-            if (isForgotten)
-            {
-                _checkpointRepository.Remove(roomCode);
-            }
         }
 
         private static GameCheckpointRecord CreateRecord(string roomCode, RoomSettings settings, GameSnapshot snapshot)

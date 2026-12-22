@@ -20,6 +20,7 @@ namespace YachtDice.Server.Tests.Game
         private const string HostName = "Emilio";
         private const string FriendName = "Gabriel";
         private const string GuestName = "Invitado";
+        private const string LeftoverRoomCode = "ROOM01";
         private const int HostAccountId = 1;
         private const int FriendAccountId = 2;
         private const int TurnSeconds = 60;
@@ -196,6 +197,28 @@ namespace YachtDice.Server.Tests.Game
         public void Constructor_NullCheckpointRepository_ThrowsArgumentNullException()
         {
             Assert.Throws<ArgumentNullException>(() => new GameCheckpointService(_players, null));
+        }
+
+        [Fact]
+        public void RemoveIfForgotten_GameThatStayedSaved_RemovesIt()
+        {
+            _checkpoints.Save(new GameCheckpointRecord { RoomCode = LeftoverRoomCode });
+
+            _service.RemoveIfForgotten(LeftoverRoomCode);
+
+            Assert.Null(_checkpoints.Find(LeftoverRoomCode));
+        }
+
+        [Fact]
+        public void RemoveIfForgotten_RoomThatPlaysAnotherGame_KeepsIt()
+        {
+            RoomDetails room = CreateRoom(FriendName);
+            _service.Track(room);
+            _service.Save(room.Code, StartAndRoll(room));
+
+            _service.RemoveIfForgotten(room.Code);
+
+            Assert.NotNull(_checkpoints.Find(room.Code));
         }
 
         private RoomDetails CreateRoom(string secondPlayerName)

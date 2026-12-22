@@ -49,7 +49,9 @@
     <Compile Include="FriendService.cs" />
     <Compile Include="IPlayerNotifier.cs" />
     <Compile Include="ChatService.cs" />
+    <Compile Include="FinishedGame.cs" />
     <Compile Include="GameCoordinator.cs" />
+    <Compile Include="GameResultSaver.cs" />
     <Compile Include="GameService.cs" />
     <Compile Include="Mapping\CultureParser.cs" />
     <Compile Include="Mapping\EnumMapper.cs" />

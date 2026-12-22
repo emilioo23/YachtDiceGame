@@ -98,6 +98,7 @@
     <Compile Include="Game\GameActionStatus.cs" />
     <Compile Include="Game\GameCheckpointService.cs" />
     <Compile Include="Game\GameManager.cs" />
+    <Compile Include="Game\IGameCheckpointCleaner.cs" />
     <Compile Include="Game\IGameCheckpointService.cs" />
     <Compile Include="Game\GameParticipant.cs" />
     <Compile Include="Game\GameResultRecorder.cs" />

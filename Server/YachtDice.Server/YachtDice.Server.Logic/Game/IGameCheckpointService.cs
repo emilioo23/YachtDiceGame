@@ -6,7 +6,7 @@ namespace YachtDice.Server.Logic.Game
     /// <summary>
     /// Saves the games in progress so the players can go on with them after a restart of the server.
     /// </summary>
-    public interface IGameCheckpointService
+    public interface IGameCheckpointService : IGameCheckpointCleaner
     {
         /// <summary>
         /// Starts saving the game of a room if every player has an account. Games with guests or computer players

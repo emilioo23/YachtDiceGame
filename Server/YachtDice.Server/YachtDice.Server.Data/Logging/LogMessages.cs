@@ -1216,6 +1216,23 @@
         public const string RequestedLogMessage = "A password recovery code was requested for an account.";
 
         /// <summary>
+        /// Exception message: A dependency of the game result saver cannot be null.
+        /// </summary>
+        public const string GameResultSaverNullDependencyMessage =
+            "A dependency of the game result saver cannot be null.";
+
+        /// <summary>
+        /// Log entry: The result of a finished game was saved after trying again.
+        /// </summary>
+        public const string ResultSavedLaterLogMessage = "The result of a finished game was saved after trying again.";
+
+        /// <summary>
+        /// Log entry: The result of a finished game was lost because the server tried to save it too many times.
+        /// </summary>
+        public const string ResultLostLogMessage =
+            "The result of a finished game was lost because the server tried to save it too many times.";
+
+        /// <summary>
         /// Log entry: The result of a finished game could not be saved.
         /// </summary>
         public const string ResultNotSavedLogMessage = "The result of a finished game could not be saved.";

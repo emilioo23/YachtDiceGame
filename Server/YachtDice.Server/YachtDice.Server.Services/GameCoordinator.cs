@@ -39,7 +39,7 @@ namespace YachtDice.Server.Services
         private const int ComputerMoveSeconds = 2;
 
         private readonly LogicGame.IGameManager _gameManager;
-        private readonly LogicGame.IGameResultRecorder _resultRecorder;
+        private readonly GameResultSaver _resultSaver;
         private readonly LogicGame.IGameCheckpointService _checkpoints;
 
         private readonly ConcurrentDictionary<string, LogicRooms.RoomSettings> _roomSettings =
@@ -70,12 +70,10 @@ namespace YachtDice.Server.Services
             _gameManager = gameManager
                 ?? throw new ArgumentNullException(nameof(gameManager),
                     LogMessages.GameCoordinatorNullDependencyMessage);
-            _resultRecorder = resultRecorder
-                ?? throw new ArgumentNullException(nameof(resultRecorder),
-                    LogMessages.GameCoordinatorNullDependencyMessage);
             _checkpoints = checkpoints
                 ?? throw new ArgumentNullException(nameof(checkpoints),
                     LogMessages.GameCoordinatorNullDependencyMessage);
+            _resultSaver = new GameResultSaver(resultRecorder, checkpoints, GameResultSaver.DefaultRetrySeconds);
             _timer = new TurnTimer(HandleTurnExpired);
             _computerTimer = new TurnTimer(HandleComputerMove);
             _logger = new LogicLogging.AppLogger(GetType());
@@ -364,16 +362,7 @@ namespace YachtDice.Server.Services
                 string logFormat = snapshot.IsAnnulled ? LogMessages.AnnulledLogFormat : LogMessages.FinishedLogFormat;
 
                 _logger.Info(string.Format(CultureInfo.InvariantCulture, logFormat, roomCode));
-
-                try
-                {
-                    _resultRecorder.Record(settings, snapshot);
-                }
-                catch (DataExceptions.DataAccessException ex)
-                {
-                    _logger.Error(ex, LogMessages.ResultNotSavedLogMessage);
-                    snapshot.MarkResultNotSaved();
-                }
+                _resultSaver.Save(new FinishedGame(roomCode, settings, snapshot));
             }
         }
 
