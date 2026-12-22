@@ -1,12 +1,12 @@
-USE YachtDiceDB;
-GO
-
 -- Agrega a la tabla Passkey las columnas CredentialId y SignCount.
 -- CredentialId guarda el identificador de la credencial (en base64url) con el que el servidor encuentra la llave publica
 -- cuando el jugador inicia sesion con su passkey. SignCount guarda el contador de firmas que reporta el dispositivo,
 -- y sirve para detectar una passkey clonada.
 -- Borra las passkeys guardadas antes de que existiera CredentialId, porque nunca pudieron usarse para iniciar sesion.
 -- Es seguro de correr varias veces: solo agrega lo que todavia no existe.
+
+USE YachtDiceDB;
+GO
 IF COL_LENGTH('dbo.Passkey', 'CredentialId') IS NULL
 BEGIN
     ALTER TABLE dbo.Passkey ADD CredentialId NVARCHAR(400) NULL;

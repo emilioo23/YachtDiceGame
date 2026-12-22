@@ -1,9 +1,9 @@
-USE YachtDiceDB;
-GO
-
 -- Permite el tipo de sala Computer en la tabla Room, que es como se guardan las partidas contra la computadora.
 -- Es necesario porque el servidor guarda el resultado de esas partidas y la tabla solo aceptaba Public y Private.
 -- Es seguro de correr varias veces: quita el CHECK de RoomType que exista y deja uno que tambien acepta Computer.
+
+USE YachtDiceDB;
+GO
 DECLARE @constraintName SYSNAME;
 DECLARE @dropSql NVARCHAR(MAX);
 

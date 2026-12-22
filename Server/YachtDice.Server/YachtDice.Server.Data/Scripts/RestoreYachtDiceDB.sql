@@ -1,9 +1,9 @@
-﻿USE master;
-GO
-
--- Restaura YachtDiceDB en el contenedor de Docker desde backups/YachtDiceDB.bak, ya sea el respaldo hecho con
+﻿-- Restaura YachtDiceDB en el contenedor de Docker desde backups/YachtDiceDB.bak, ya sea el respaldo hecho con
 -- BackupYachtDiceDB.sql o uno de la base local de Windows. Cierra las conexiones abiertas y reemplaza la base
 -- actual, así que sirve para regresar al estado de antes de una prueba.
+
+USE master;
+GO
 IF DB_ID('YachtDiceDB') IS NOT NULL
 BEGIN
     ALTER DATABASE YachtDiceDB SET SINGLE_USER WITH ROLLBACK IMMEDIATE;

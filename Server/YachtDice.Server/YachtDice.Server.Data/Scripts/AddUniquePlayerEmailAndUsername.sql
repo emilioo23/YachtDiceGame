@@ -1,6 +1,3 @@
-USE YachtDiceDB;
-GO
-
 -- Evita que dos jugadores tengan el mismo correo o el mismo nombre de usuario.
 -- El servidor ya revisa los dos datos antes de guardar, pero esa revision y el guardado son dos pasos distintos:
 -- si dos registros llegan casi al mismo tiempo (o dos servidores apuntan a la misma base), los dos pasan la revision y
@@ -10,6 +7,9 @@ GO
 -- Si ya hay cuentas repetidas, el script las muestra y se detiene sin crear nada: hay que borrar o corregir esas
 -- cuentas y volver a correrlo.
 -- Es seguro de correr varias veces: solo crea lo que todavia no existe.
+
+USE YachtDiceDB;
+GO
 IF EXISTS (SELECT 1 FROM dbo.Player GROUP BY Email HAVING COUNT(*) > 1)
 BEGIN
     SELECT Email, COUNT(*) AS Repetidas, MIN(Id) AS PrimeraCuenta, MAX(Id) AS UltimaCuenta

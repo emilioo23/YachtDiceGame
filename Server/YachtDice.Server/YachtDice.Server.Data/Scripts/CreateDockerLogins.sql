@@ -1,9 +1,9 @@
-﻿USE master;
-GO
-
--- Crea en el contenedor de Docker el inicio de sesión del juego y el del administrador, y los une con los
+﻿-- Crea en el contenedor de Docker el inicio de sesión del juego y el del administrador, y los une con los
 -- usuarios que ya trae la base restaurada. Las contraseñas se pasan al correrlo con sqlcmd -v AppPassword=...
 -- AdminPassword=... y no se guardan en ningún archivo. Es seguro de correr varias veces.
+
+USE master;
+GO
 IF SUSER_ID('YachtAppUser') IS NULL
 BEGIN
     CREATE LOGIN YachtAppUser WITH PASSWORD = '$(AppPassword)', DEFAULT_DATABASE = YachtDiceDB;

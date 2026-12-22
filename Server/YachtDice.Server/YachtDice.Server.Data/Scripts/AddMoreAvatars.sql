@@ -1,9 +1,9 @@
-USE YachtDiceDB;
-GO
-
 -- Agrega a la tabla Avatar los avatares 11 al 20, que son los que se sumaron al juego.
 -- Es necesario porque el jugador guarda su avatar con una llave foranea a esta tabla.
 -- Es segura de correr varias veces: solo inserta los avatares que todavia no existen.
+
+USE YachtDiceDB;
+GO
 SET IDENTITY_INSERT dbo.Avatar ON;
 
 INSERT INTO dbo.Avatar (Id, ImageUrl)

@@ -1,9 +1,9 @@
-USE YachtDiceDB;
-GO
-
 -- Quita la columna Level de Player y la columna DiceValues de TurnState, y crea la tabla RolledDie con un dado por fila.
 -- Es necesario porque el nivel ahora se calcula con la experiencia y los dados del turno se guardan en RolledDie.
 -- Es seguro de correr varias veces: solo quita o crea lo que todavia no se ha cambiado.
+
+USE YachtDiceDB;
+GO
 DECLARE @defaultName NVARCHAR(200);
 SELECT @defaultName = dc.name
 FROM sys.default_constraints dc

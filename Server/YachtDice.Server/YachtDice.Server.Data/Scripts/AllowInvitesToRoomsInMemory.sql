@@ -1,9 +1,9 @@
-USE YachtDiceDB;
-GO
-
 -- Permite que RoomInvite guarde invitaciones sin una sala en la base: RoomId acepta nulos y se agrega la columna RoomCode.
 -- Es necesario porque las salas viven en la memoria del servidor y solo se guardan en Room cuando termina una partida.
 -- Es seguro de correr varias veces: solo cambia la columna, la llave foranea y RoomCode si todavia no se han cambiado.
+
+USE YachtDiceDB;
+GO
 DECLARE @foreignKeyName NVARCHAR(200);
 SELECT @foreignKeyName = fk.name
 FROM sys.foreign_keys fk

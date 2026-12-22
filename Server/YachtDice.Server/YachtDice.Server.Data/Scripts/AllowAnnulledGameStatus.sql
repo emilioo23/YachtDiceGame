@@ -1,10 +1,10 @@
-﻿USE YachtDiceDB;
-GO
-
--- Permite el estado Annulled en la tabla GameHistoryPlayer, que es como se guarda una partida anulada porque un
+﻿-- Permite el estado Annulled en la tabla GameHistoryPlayer, que es como se guarda una partida anulada porque un
 -- jugador perdió la conexión y no volvió a tiempo.
 -- Es necesario solo si la tabla tiene un CHECK sobre Status que no acepta Annulled; si no lo tiene, no cambia nada.
 -- Es seguro de correr varias veces: solo reemplaza el CHECK si todavía no acepta Annulled.
+
+USE YachtDiceDB;
+GO
 DECLARE @sql nvarchar(max);
 DECLARE @constraintName sysname =
 (

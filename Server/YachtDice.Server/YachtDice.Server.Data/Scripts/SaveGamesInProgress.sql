@@ -1,9 +1,9 @@
-USE YachtDiceDB;
-GO
-
 -- Agrega la columna GameSpeed a Room y la columna IsHeld a RolledDie.
 -- Es necesario porque las partidas en curso se guardan para retomarlas si el servidor se reinicia, con su velocidad y los dados apartados.
 -- Es seguro de correr varias veces: solo agrega las columnas que todavia no existen.
+
+USE YachtDiceDB;
+GO
 IF COL_LENGTH('dbo.Room', 'GameSpeed') IS NULL
     ALTER TABLE dbo.Room ADD GameSpeed NVARCHAR(10) NULL;
 GO

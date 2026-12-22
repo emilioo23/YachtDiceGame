@@ -1,9 +1,9 @@
-USE YachtDiceDB;
-GO
-
 -- Permite guardar la tarjeta de un jugador de la computadora en la tabla Scorecard, con PlayerId en NULL.
 -- Es necesario porque el historial muestra la tarjeta de la computadora y ese jugador no tiene cuenta.
 -- Es seguro de correr varias veces: quita la llave foranea de PlayerId, deja la columna como NULL y la vuelve a crear.
+
+USE YachtDiceDB;
+GO
 DECLARE @foreignKeyName SYSNAME;
 DECLARE @dropSql NVARCHAR(MAX);
 

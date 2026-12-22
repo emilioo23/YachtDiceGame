@@ -1,9 +1,9 @@
-USE YachtDiceDB;
-GO
-
 -- Permite el estado Blocked en la tabla Friendship, que es como se guarda que un jugador bloqueo a otro.
 -- Es necesario porque al bloquear el servidor guarda Blocked y la tabla solo aceptaba Accepted y Pending.
 -- Es seguro de correr varias veces: solo cambia el CHECK de Status si todavia no acepta Blocked.
+
+USE YachtDiceDB;
+GO
 IF EXISTS (
     SELECT 1
     FROM sys.check_constraints
