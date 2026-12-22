@@ -127,7 +127,7 @@ namespace YachtDice.Server.Tests.Passkeys
         {
             var challenge = new PasskeyChallenge(PasskeyStartStatus.Created) { Challenge = ChallengeText };
             PasskeyAttestation attestation = authenticator.CreateAttestation(challenge, new AuthenticatorOptions());
-            PasskeyRules.TryDecode(attestation.AttestationObject, out byte[] attestationObject);
+            Base64Url.TryDecode(attestation.AttestationObject, out byte[] attestationObject);
             int start = IndexOfAuthenticatorData(attestationObject);
 
             return attestationObject.Skip(start).ToArray();

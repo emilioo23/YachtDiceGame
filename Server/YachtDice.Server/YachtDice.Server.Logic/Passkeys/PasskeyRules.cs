@@ -8,7 +8,7 @@ using YachtDice.Server.Data.Logging;
 namespace YachtDice.Server.Logic.Passkeys
 {
     /// <summary>
-    /// Rules and helpers of the passkeys: names, PasskeyRules text, ECDSA signatures and the check of the client data.
+    /// Rules and helpers of the passkeys: names, ECDSA signatures and the check of the client data.
     /// </summary>
     public static class PasskeyRules
     {
@@ -53,11 +53,6 @@ namespace YachtDice.Server.Logic.Passkeys
         /// server by asking for challenges and never answering.
         /// </summary>
         public const int MaxPendingChallenges = 500;
-
-        /// <summary>
-        /// Maximum length accepted for the base64url texts that the client sends.
-        /// </summary>
-        public const int MaxEncodedLength = 8192;
 
         /// <summary>
         /// Maximum size in bytes of the identifier of a passkey; encoded in base64url it fills the 400 characters
@@ -125,12 +120,6 @@ namespace YachtDice.Server.Logic.Passkeys
         /// </summary>
         public const string UnknownName = "Passkey";
 
-        private const char StandardPlus = '+';
-        private const char StandardSlash = '/';
-        private const char UrlMinus = '-';
-        private const char UrlUnderscore = '_';
-        private const char Padding = '=';
-        private const int GroupSize = 4;
         private const byte SequenceTag = 0x30;
         private const byte IntegerTag = 0x02;
         private const int LongFormFlag = 0x80;
@@ -161,51 +150,6 @@ namespace YachtDice.Server.Logic.Passkeys
             }
 
             return name;
-        }
-
-        /// <summary>
-        /// Writes the bytes as base64url without padding.
-        /// </summary>
-        /// <param name="data">Bytes to write.</param>
-        /// <returns>The base64url text.</returns>
-        /// <exception cref="ArgumentNullException">The bytes are null.</exception>
-        public static string Encode(byte[] data)
-        {
-            if (data == null)
-            {
-                throw new ArgumentNullException(nameof(data), LogMessages.PasskeyNullDataMessage);
-            }
-
-            string text = Convert.ToBase64String(data)
-                .TrimEnd(Padding)
-                .Replace(StandardPlus, UrlMinus)
-                .Replace(StandardSlash, UrlUnderscore);
-
-            return text;
-        }
-
-        /// <summary>
-        /// Reads a base64url text, with or without padding.
-        /// </summary>
-        /// <param name="text">Text to read.</param>
-        /// <param name="data">Bytes of the text; null if the text is not valid.</param>
-        /// <returns>True if the text is valid base64url.</returns>
-        public static bool TryDecode(string text, out byte[] data)
-        {
-            var isValid = false;
-
-            data = null;
-
-            if (!string.IsNullOrEmpty(text) && text.Length <= PasskeyRules.MaxEncodedLength)
-            {
-                string standard = text.Replace(UrlMinus, StandardPlus).Replace(UrlUnderscore, StandardSlash);
-                int missing = (GroupSize - standard.Length % GroupSize) % GroupSize;
-                string padded = standard.PadRight(standard.Length + missing, Padding);
-
-                isValid = TryConvert(padded, out data);
-            }
-
-            return isValid;
         }
 
         /// <summary>
@@ -247,28 +191,10 @@ namespace YachtDice.Server.Logic.Passkeys
         private static bool MatchesExpected(ClientData clientData, string expectedType, byte[] expectedChallenge)
         {
             bool hasExpectedType = clientData.Type == expectedType;
-            bool hasExpectedChallenge = clientData.Challenge == PasskeyRules.Encode(expectedChallenge);
+            bool hasExpectedChallenge = clientData.Challenge == Base64Url.Encode(expectedChallenge);
             bool hasExpectedOrigin = clientData.Origin == PasskeyRules.Origin;
 
             return hasExpectedType && hasExpectedChallenge && hasExpectedOrigin;
-        }
-
-        private static bool TryConvert(string padded, out byte[] data)
-        {
-            bool isValid;
-
-            try
-            {
-                data = Convert.FromBase64String(padded);
-                isValid = true;
-            }
-            catch (FormatException)
-            {
-                data = null;
-                isValid = false;
-            }
-
-            return isValid;
         }
 
         private sealed class DerReader

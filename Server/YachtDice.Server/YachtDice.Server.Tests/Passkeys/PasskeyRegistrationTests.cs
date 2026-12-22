@@ -57,7 +57,7 @@ namespace YachtDice.Server.Tests.Passkeys
             {
                 var challengeExpected = new
                 {
-                    ExcludedCredentialIds = new[] { PasskeyRules.Encode(authenticator.CredentialId) }
+                    ExcludedCredentialIds = new[] { Base64Url.Encode(authenticator.CredentialId) }
                 };
                 _context.Register(authenticator, new AuthenticatorOptions());
 
@@ -89,7 +89,7 @@ namespace YachtDice.Server.Tests.Passkeys
                 var passkeyExpected = new
                 {
                     PlayerId = PasskeyTestContext.PlayerId,
-                    CredentialId = PasskeyRules.Encode(authenticator.CredentialId)
+                    CredentialId = Base64Url.Encode(authenticator.CredentialId)
                 };
 
                 _context.Register(authenticator, new AuthenticatorOptions());
@@ -199,7 +199,7 @@ namespace YachtDice.Server.Tests.Passkeys
             using (var authenticator = new FakeAuthenticator())
             {
                 PasskeyRegistrationStatus registrationStatusExpected = PasskeyRegistrationStatus.InvalidResponse;
-                var options = new AuthenticatorOptions { Challenge = PasskeyRules.Encode(_otherChallenge) };
+                var options = new AuthenticatorOptions { Challenge = Base64Url.Encode(_otherChallenge) };
 
                 PasskeyRegistrationStatus registrationStatusResult = _context.Register(authenticator, options);
 

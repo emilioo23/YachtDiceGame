@@ -50,7 +50,7 @@ namespace YachtDice.Server.Logic.Passkeys
             if (_pending.Count < PasskeyRules.MaxPendingChallenges)
             {
                 pending = new PendingChallenge(
-                    PasskeyRules.Encode(CreateRandom()),
+                    Base64Url.Encode(CreateRandom()),
                     CreateRandom(),
                     _clock().AddMinutes(PasskeyRules.ChallengeMinutes))
                 {

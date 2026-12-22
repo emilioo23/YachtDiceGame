@@ -111,6 +111,7 @@
     <Compile Include="Moderation\TextSpacingTests.cs" />
     <Compile Include="Passkeys\AuthenticatorDataTests.cs" />
     <Compile Include="Passkeys\AuthenticatorOptions.cs" />
+    <Compile Include="Passkeys\Base64UrlTests.cs" />
     <Compile Include="Passkeys\CborReaderTests.cs" />
     <Compile Include="Passkeys\CoseRsaKey.cs" />
     <Compile Include="Passkeys\FakeAuthenticator.cs" />

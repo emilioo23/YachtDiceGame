@@ -120,6 +120,7 @@
     <Compile Include="Logging\SqlErrorDescription.cs" />
     <Compile Include="Moderation\OffensiveWordFilter.cs" />
     <Compile Include="Passkeys\AuthenticatorData.cs" />
+    <Compile Include="Passkeys\Base64Url.cs" />
     <Compile Include="Passkeys\CborReader.cs" />
     <Compile Include="Passkeys\IPasskeyService.cs" />
     <Compile Include="Passkeys\PasskeyAssertion.cs" />
