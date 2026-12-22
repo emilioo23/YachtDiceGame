@@ -73,8 +73,8 @@ namespace YachtDice.Server.Logic.Game
         GameActionResult Forfeit(RoomMember member);
 
         /// <summary>
-        /// Cancels the game of a room because a player lost the connection and did not come back in time.
-        /// Nobody wins. If the game already ended, it stays as it was.
+        /// Cancels the game of a room because a player lost the connection and did not come back in time, and
+        /// nobody else is connected. Nobody wins. If the game already ended, it stays as it was.
         /// </summary>
         /// <param name="roomCode">Code of the room.</param>
         /// <returns>The state of the game, or the reason why it could not be read.</returns>

@@ -233,8 +233,8 @@ namespace YachtDice.Server.Logic.Game
         }
 
         /// <summary>
-        /// Cancels the game because a player lost the connection and did not come back in time. Nobody wins and
-        /// nobody earns experience, because the player did not leave on purpose. It does nothing if the game
+        /// Cancels the game because a player lost the connection and did not come back in time, and nobody else
+        /// is connected to finish it. Nobody wins and nobody earns experience. It does nothing if the game
         /// already ended.
         /// </summary>
         public void Annul()

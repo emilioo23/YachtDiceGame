@@ -20,8 +20,9 @@ namespace YachtDice.Server.Services
     /// time is played in a thread of the timer, so any error there only goes to the log, because an unhandled
     /// error in that thread would close the whole server. A player who leaves a game in progress has
     /// <see cref="ReconnectSeconds"/> to come back; after that the player is out of the game and loses. A
-    /// player who loses the connection has the same time, but if the player does not come back the game is
-    /// annulled and nobody wins, because the player did not choose to leave.
+    /// player who loses the connection has the same time and also loses if another player is still in the
+    /// game, so the victory goes to the players who came back. The game is only annulled, and nobody wins,
+    /// when nobody else is connected, because then nobody came back to finish it.
     /// </summary>
     public sealed class GameCoordinator
     {
@@ -86,8 +87,9 @@ namespace YachtDice.Server.Services
         public event Action<LogicRooms.RoomMember> ReconnectTimeExpired;
 
         /// <summary>
-        /// Raised when the game of a room was annulled because a player did not come back in time, so the room can
-        /// forget every absent player, since nobody can return to that game.
+        /// Raised when the game of a room was annulled because a player who lost the connection did not come back
+        /// in time and nobody else was connected, so the room can forget every absent player, since nobody can
+        /// return to that game.
         /// </summary>
         public event Action<LogicRooms.RoomMember> GameAnnulled;
 
@@ -186,7 +188,8 @@ namespace YachtDice.Server.Services
 
         /// <summary>
         /// Marks that a player lost the connection, and tells the others. If the player does not come back in
-        /// time, the game is annulled and nobody wins.
+        /// time, the player loses like a player who left, unless nobody else is connected: then the game is
+        /// annulled and nobody wins.
         /// </summary>
         /// <param name="member">Room and identifier of the player who lost the connection.</param>
         public void PlayerDisconnected(LogicRooms.RoomMember member)
@@ -245,7 +248,8 @@ namespace YachtDice.Server.Services
 
         /// <summary>
         /// Puts back the games that were in progress when the server stopped. Each player has
-        /// <see cref="RestartReconnectSeconds"/> to come back before the game is annulled.
+        /// <see cref="RestartReconnectSeconds"/> to come back. A player who does not come back loses if another
+        /// player came back, and the game is annulled if nobody came back.
         /// </summary>
         /// <param name="roomManager">The rooms, where the room of each game is put back.</param>
         /// <returns>How many games were restored.</returns>
@@ -487,6 +491,26 @@ namespace YachtDice.Server.Services
         {
             _reconnectTimer.Cancel(member);
 
+            if (IsAnyoneElsePresent(member))
+            {
+                HandleReconnectExpired(member);
+            }
+            else
+            {
+                AnnulGame(member);
+            }
+        }
+
+        private bool IsAnyoneElsePresent(LogicRooms.RoomMember member)
+        {
+            LogicGame.GameActionResult result = _gameManager.GetState(member);
+
+            return result.Status == LogicGame.GameActionStatus.Success
+                && result.Snapshot.IsAnyoneElsePresent(member.PlayerId);
+        }
+
+        private void AnnulGame(LogicRooms.RoomMember member)
+        {
             LogicGame.GameActionResult result = _gameManager.Annul(member.RoomCode);
 
             CompleteTurn(member.RoomCode, result, Contracts.GameEventType.PlayerDisconnected);
