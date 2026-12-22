@@ -21,6 +21,8 @@ namespace YachtDice.Server.Tests.Game
         private const string SecondName = "Gabriel";
         private const string ThirdId = "player-c";
         private const string ThirdName = "Carlos";
+        private const string FourthId = "player-d";
+        private const string FourthName = "Diana";
         private const string UnknownId = "player-x";
         private const string UnknownRoomCode = "NOROOM";
         private const int RollsPerTurn = 3;
@@ -520,6 +522,59 @@ namespace YachtDice.Server.Tests.Game
         }
 
         [Fact]
+        public void Forfeit_AbsentPlayerOfAFourPlayerGame_KeepsTheGameInProgress()
+        {
+            GameManager manager = CreateManager(_littleStraightDice);
+            StartFourPlayerGame(manager);
+            manager.MarkAbsent(new RoomMember(RoomCode, FourthId));
+
+            GameActionResult forfeitResult = manager.Forfeit(new RoomMember(RoomCode, FourthId));
+
+            Assert.False(forfeitResult.Snapshot.IsFinished);
+        }
+
+        [Fact]
+        public void Forfeit_PlayerWhoDidNotReturnWhileTheOtherReturned_GivesTheVictoryToThePlayerWhoReturned()
+        {
+            GameManager manager = CreateManager(_littleStraightDice);
+            StartTwoPlayerGame(manager);
+            manager.MarkAbsent(new RoomMember(RoomCode, FirstId));
+            manager.MarkAbsent(new RoomMember(RoomCode, SecondId));
+            manager.MarkPresent(new RoomMember(RoomCode, FirstId));
+
+            GameActionResult forfeitResult = manager.Forfeit(new RoomMember(RoomCode, SecondId));
+
+            Assert.True(FindPlayer(forfeitResult.Snapshot, FirstId).IsWinner);
+        }
+
+        [Fact]
+        public void GetState_OnlyTheOtherPlayerReturned_SaysThatSomeoneElseIsPresent()
+        {
+            GameManager manager = CreateManager(_littleStraightDice);
+            StartTwoPlayerGame(manager);
+            manager.MarkAbsent(new RoomMember(RoomCode, FirstId));
+            manager.MarkAbsent(new RoomMember(RoomCode, SecondId));
+            manager.MarkPresent(new RoomMember(RoomCode, FirstId));
+
+            GameActionResult stateResult = manager.GetState(new RoomMember(RoomCode, SecondId));
+
+            Assert.True(stateResult.Snapshot.IsAnyoneElsePresent(SecondId));
+        }
+
+        [Fact]
+        public void GetState_NobodyReturned_SaysThatNobodyElseIsPresent()
+        {
+            GameManager manager = CreateManager(_littleStraightDice);
+            StartTwoPlayerGame(manager);
+            manager.MarkAbsent(new RoomMember(RoomCode, FirstId));
+            manager.MarkAbsent(new RoomMember(RoomCode, SecondId));
+
+            GameActionResult stateResult = manager.GetState(new RoomMember(RoomCode, SecondId));
+
+            Assert.False(stateResult.Snapshot.IsAnyoneElsePresent(SecondId));
+        }
+
+        [Fact]
         public void Forfeit_PlayerWhoIsPresent_KeepsThePlayerInTheGame()
         {
             GameManager manager = CreateManager(_littleStraightDice);
@@ -898,6 +953,19 @@ namespace YachtDice.Server.Tests.Game
                 new GameParticipant(FirstId, FirstName),
                 new GameParticipant(SecondId, SecondName),
                 new GameParticipant(ThirdId, ThirdName)
+            };
+
+            return manager.Start(RoomCode, participants, GameSpeed.Normal);
+        }
+
+        private static GameSnapshot StartFourPlayerGame(GameManager manager)
+        {
+            var participants = new[]
+            {
+                new GameParticipant(FirstId, FirstName),
+                new GameParticipant(SecondId, SecondName),
+                new GameParticipant(ThirdId, ThirdName),
+                new GameParticipant(FourthId, FourthName)
             };
 
             return manager.Start(RoomCode, participants, GameSpeed.Normal);
