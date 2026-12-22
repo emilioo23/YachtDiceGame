@@ -124,7 +124,12 @@
     <Compile Include="Repositories\RoomInviteRepository.cs" />
     <Compile Include="Repositories\KickLogRecord.cs" />
     <Compile Include="Repositories\KickLogRepository.cs" />
-    <Compile Include="Repositories\IPlayerRepository.cs" />
+    <Compile Include="Repositories\IPlayerLookup.cs" />
+    <Compile Include="Repositories\IPlayerRegistrationRepository.cs" />
+    <Compile Include="Repositories\IPlayerProfileRepository.cs" />
+    <Compile Include="Repositories\IPlayerAvatarRepository.cs" />
+    <Compile Include="Repositories\IPlayerStateRepository.cs" />
+    <Compile Include="Repositories\IPlayerLockRepository.cs" />
     <Compile Include="Repositories\PlayerReportRepository.cs" />
     <Compile Include="Repositories\IPasskeyRepository.cs" />
     <Compile Include="Repositories\PasskeyRecord.cs" />

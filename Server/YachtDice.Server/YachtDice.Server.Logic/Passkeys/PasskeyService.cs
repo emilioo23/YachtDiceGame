@@ -27,7 +27,7 @@ namespace YachtDice.Server.Logic.Passkeys
         private const int ByteMask = 0xFF;
         private const int BitsPerByte = 8;
 
-        private readonly IPlayerRepository _playerRepository;
+        private readonly IPlayerLockRepository _playerRepository;
         private readonly IPasskeyRepository _passkeyRepository;
         private readonly PasskeyChallengeStore _challengeStore;
         private readonly LoginAttemptTracker _attemptTracker;
@@ -41,7 +41,7 @@ namespace YachtDice.Server.Logic.Passkeys
         /// <param name="challengeStore">Store of the challenges that wait for an answer.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
         public PasskeyService(
-            IPlayerRepository playerRepository,
+            IPlayerLockRepository playerRepository,
             IPasskeyRepository passkeyRepository,
             PasskeyChallengeStore challengeStore)
         {

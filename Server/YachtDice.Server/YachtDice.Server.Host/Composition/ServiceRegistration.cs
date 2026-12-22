@@ -72,7 +72,12 @@ namespace YachtDice.Server.Host.Composition
 
         private static void AddRepositories(IServiceCollection services)
         {
-            services.AddTransient<IPlayerRepository, PlayerRepository>();
+            services.AddTransient<IPlayerLookup, PlayerRepository>();
+            services.AddTransient<IPlayerRegistrationRepository, PlayerRepository>();
+            services.AddTransient<IPlayerProfileRepository, PlayerRepository>();
+            services.AddTransient<IPlayerAvatarRepository, PlayerRepository>();
+            services.AddTransient<IPlayerStateRepository, PlayerRepository>();
+            services.AddTransient<IPlayerLockRepository, PlayerRepository>();
             services.AddTransient<IBackupCodeRepository, BackupCodeRepository>();
             services.AddTransient<IPasskeyRepository, PasskeyRepository>();
             services.AddTransient<IPasswordResetRepository, PasswordResetRepository>();

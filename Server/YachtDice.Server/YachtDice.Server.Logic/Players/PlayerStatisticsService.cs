@@ -21,23 +21,23 @@ namespace YachtDice.Server.Logic.Players
         private const int MaxHistoryGames = 20;
         private const string OpponentSeparator = ", ";
 
-        private readonly IPlayerRepository _playerRepository;
+        private readonly IPlayerLookup _playerLookup;
         private readonly IGameHistoryRepository _gameHistoryRepository;
         private readonly LevelTable _levelTable;
 
         /// <summary>
         /// Initializes the service with the data access and the table of levels it needs.
         /// </summary>
-        /// <param name="playerRepository">Repository used to read players.</param>
+        /// <param name="playerLookup">Repository used to read players.</param>
         /// <param name="gameHistoryRepository">Repository used to read the game results.</param>
         /// <param name="levelTable">Experience that each level needs, used to calculate the level.</param>
         public PlayerStatisticsService(
-            IPlayerRepository playerRepository,
+            IPlayerLookup playerLookup,
             IGameHistoryRepository gameHistoryRepository,
             LevelTable levelTable)
         {
-            _playerRepository = playerRepository
-                ?? throw new ArgumentNullException(nameof(playerRepository),
+            _playerLookup = playerLookup
+                ?? throw new ArgumentNullException(nameof(playerLookup),
                     LogMessages.PlayerStatisticsNullDependencyMessage);
             _gameHistoryRepository = gameHistoryRepository
                 ?? throw new ArgumentNullException(nameof(gameHistoryRepository),
@@ -53,7 +53,7 @@ namespace YachtDice.Server.Logic.Players
         /// <returns>The statistics; they are empty if the player does not exist.</returns>
         public PlayerStatistics GetStatistics(string playerName)
         {
-            List<Player> matches = _playerRepository.FindByName(playerName);
+            List<Player> matches = _playerLookup.FindByName(playerName);
             Player player = matches.FirstOrDefault();
             var statistics = new PlayerStatistics();
 
@@ -101,7 +101,7 @@ namespace YachtDice.Server.Logic.Players
         /// <exception cref="DataAccessException">The history could not be read.</exception>
         public List<PlayedGameSummary> GetRecentGames(string playerName)
         {
-            Player player = _playerRepository.FindByName(playerName).FirstOrDefault();
+            Player player = _playerLookup.FindByName(playerName).FirstOrDefault();
             var games = new List<PlayedGameSummary>();
 
             if (player != null)

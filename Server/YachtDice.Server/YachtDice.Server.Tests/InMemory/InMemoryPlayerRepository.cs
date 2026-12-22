@@ -11,7 +11,12 @@ namespace YachtDice.Server.Tests.InMemory
     /// Keeps the players in memory so the tests do not need the database. Texts are compared ignoring the
     /// case, as a case-insensitive collation does.
     /// </summary>
-    internal sealed class InMemoryPlayerRepository : IPlayerRepository
+    internal sealed class InMemoryPlayerRepository :
+        IPlayerRegistrationRepository,
+        IPlayerProfileRepository,
+        IPlayerAvatarRepository,
+        IPlayerStateRepository,
+        IPlayerLockRepository
     {
         private const int SingleResultCount = 1;
         private const string AddFailedMessage = "The database rejected the player.";

@@ -20,7 +20,7 @@ namespace YachtDice.Server.Logic.Authentication
         private const string TimingEqualizerPassword = "password-used-only-to-take-the-same-time";
 
         private readonly AppLogger _logger;
-        private readonly IPlayerRepository _playerRepository;
+        private readonly IPlayerLockRepository _playerRepository;
         private readonly TwoFactorCodeService _codeService;
         private readonly TwoFactorVerificationService _verificationService;
         private readonly LoginAttemptTracker _attemptTracker;
@@ -33,7 +33,7 @@ namespace YachtDice.Server.Logic.Authentication
         /// <param name="verificationService">Service that handles verification challenges and lockouts.</param>
         /// <param name="codeService">Service that creates and sends the verification codes.</param>
         public LoginService(
-            IPlayerRepository playerRepository,
+            IPlayerLockRepository playerRepository,
             TwoFactorVerificationService verificationService,
             TwoFactorCodeService codeService)
         {
@@ -233,7 +233,7 @@ namespace YachtDice.Server.Logic.Authentication
                 _logger.Warning(LogMessages.LockedAccountLogMessage);
                 result = new LoginResult(LoginStatus.VerificationLocked, string.Empty);
             }
-            else if (IsUnverified(player) || _playerRepository.HasTwoFactorEnabled(player.Id))
+            else if (IsUnverified(player) || _verificationService.HasTwoFactorEnabled(player.Id))
             {
                 result = SendCode(player, culture);
             }

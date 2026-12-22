@@ -23,7 +23,7 @@ namespace YachtDice.Server.Logic.Players
         private const char LastLetter = 'z';
 
         private readonly AppLogger _logger = new AppLogger(typeof(ProfileService));
-        private readonly IPlayerRepository _playerRepository;
+        private readonly IPlayerProfileRepository _playerRepository;
         private readonly OffensiveWordFilter _wordFilter;
         private readonly PlayerAchievements _achievements;
 
@@ -35,7 +35,7 @@ namespace YachtDice.Server.Logic.Players
         /// <param name="achievements">Achievements and titles that each player has unlocked.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
         public ProfileService(
-            IPlayerRepository playerRepository,
+            IPlayerProfileRepository playerRepository,
             OffensiveWordFilter wordFilter,
             PlayerAchievements achievements)
         {

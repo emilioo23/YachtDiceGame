@@ -18,7 +18,7 @@ namespace YachtDice.Server.Logic.TwoFactor
     public class TwoFactorVerificationService : IVerificationService
     {
         private readonly AppLogger _logger;
-        private readonly IPlayerRepository _playerRepository;
+        private readonly IPlayerStateRepository _playerRepository;
         private readonly TwoFactorCodeService _codeService;
 
         /// <summary>
@@ -27,7 +27,7 @@ namespace YachtDice.Server.Logic.TwoFactor
         /// <param name="playerRepository">Repository used to read players.</param>
         /// <param name="codeService">Service that keeps the verification codes.</param>
         public TwoFactorVerificationService(
-            IPlayerRepository playerRepository,
+            IPlayerStateRepository playerRepository,
             TwoFactorCodeService codeService)
         {
             _playerRepository = playerRepository
@@ -55,6 +55,16 @@ namespace YachtDice.Server.Logic.TwoFactor
         public bool IsLocked(string email)
         {
             return _codeService.IsLocked(email);
+        }
+
+        /// <summary>
+        /// Indicates whether the player has the two-step verification turned on.
+        /// </summary>
+        /// <param name="playerId">Identifier of the player.</param>
+        /// <returns>True if the player must enter a code to log in.</returns>
+        public bool HasTwoFactorEnabled(int playerId)
+        {
+            return _playerRepository.HasTwoFactorEnabled(playerId);
         }
 
         /// <summary>

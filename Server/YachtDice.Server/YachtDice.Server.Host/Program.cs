@@ -79,7 +79,7 @@ namespace YachtDice.Server.Host
         {
             try
             {
-                provider.GetRequiredService<IPlayerRepository>().EmailExists(WarmUpEmail);
+                provider.GetRequiredService<IPlayerRegistrationRepository>().EmailExists(WarmUpEmail);
             }
             catch (DataAccessException ex)
             {

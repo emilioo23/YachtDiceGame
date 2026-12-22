@@ -17,7 +17,7 @@ namespace YachtDice.Server.Logic.Game
         private const int NoPoints = 0;
         private const int NoVersion = 0;
 
-        private readonly IPlayerRepository _playerRepository;
+        private readonly IPlayerLookup _playerLookup;
         private readonly IGameCheckpointRepository _checkpointRepository;
         private readonly object _syncRoot = new object();
         private readonly Dictionary<string, RoomSettings> _trackedRooms =
@@ -28,14 +28,14 @@ namespace YachtDice.Server.Logic.Game
         /// <summary>
         /// Initializes a new instance of the <see cref="GameCheckpointService"/> class.
         /// </summary>
-        /// <param name="playerRepository">The accounts, to know whether every player is registered.</param>
+        /// <param name="playerLookup">The accounts, to know whether every player is registered.</param>
         /// <param name="checkpointRepository">The repository where the games in progress are saved.</param>
         public GameCheckpointService(
-            IPlayerRepository playerRepository,
+            IPlayerLookup playerLookup,
             IGameCheckpointRepository checkpointRepository)
         {
-            _playerRepository = playerRepository
-                ?? throw new ArgumentNullException(nameof(playerRepository),
+            _playerLookup = playerLookup
+                ?? throw new ArgumentNullException(nameof(playerLookup),
                     LogMessages.GameCheckpointNullDependencyMessage);
             _checkpointRepository = checkpointRepository
                 ?? throw new ArgumentNullException(nameof(checkpointRepository),
@@ -51,7 +51,7 @@ namespace YachtDice.Server.Logic.Game
             }
 
             Func<RoomPlayer, bool> isRegisteredPerson =
-                player => !player.IsComputer && _playerRepository.FindByName(player.DisplayName).Any();
+                player => !player.IsComputer && _playerLookup.FindByName(player.DisplayName).Any();
             bool canBeSaved = room.Players.Any() && room.Players.All(isRegisteredPerson);
 
             if (canBeSaved)

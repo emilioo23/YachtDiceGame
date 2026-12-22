@@ -36,13 +36,13 @@ namespace YachtDice.Server.Logic.Authentication
 
         private readonly object _syncRoot = new object();
         private readonly Dictionary<int, LoginAttempts> _attemptsByPlayer = new Dictionary<int, LoginAttempts>();
-        private readonly IPlayerRepository _playerRepository;
+        private readonly IPlayerLockRepository _playerRepository;
 
         /// <summary>
         /// Initializes the tracker with the data access where the locks are saved.
         /// </summary>
         /// <param name="playerRepository">Data access of the players, which keeps their locks.</param>
-        public LoginAttemptTracker(IPlayerRepository playerRepository)
+        public LoginAttemptTracker(IPlayerLockRepository playerRepository)
         {
             _playerRepository = playerRepository
                 ?? throw new ArgumentNullException(nameof(playerRepository), LogMessages.NullPlayerRepositoryMessage);

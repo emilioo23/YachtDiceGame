@@ -23,7 +23,7 @@ namespace YachtDice.Server.Logic.TwoFactor
         private const char AtSign = '@';
 
         private readonly AppLogger _logger;
-        private readonly IPlayerRepository _playerRepository;
+        private readonly IPlayerStateRepository _playerRepository;
         private readonly TwoFactorVerificationService _verificationService;
         private readonly TwoFactorCodeService _codeService;
 
@@ -34,7 +34,7 @@ namespace YachtDice.Server.Logic.TwoFactor
         /// <param name="verificationService">Service that handles verification challenges and codes.</param>
         /// <param name="codeService">Service that creates and sends the verification codes.</param>
         public TwoFactorSettingsService(
-            IPlayerRepository playerRepository,
+            IPlayerStateRepository playerRepository,
             TwoFactorVerificationService verificationService,
             TwoFactorCodeService codeService)
         {

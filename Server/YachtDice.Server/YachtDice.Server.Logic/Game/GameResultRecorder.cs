@@ -21,18 +21,18 @@ namespace YachtDice.Server.Logic.Game
         private const int NoExperience = 0;
         private const int NoBonusPoints = 0;
 
-        private readonly IPlayerRepository _playerRepository;
+        private readonly IPlayerLookup _playerLookup;
         private readonly IGameHistoryRepository _gameHistoryRepository;
 
         /// <summary>
         /// Initializes the recorder with the data access it needs.
         /// </summary>
-        /// <param name="playerRepository">Data access used to find the accounts by their name.</param>
+        /// <param name="playerLookup">Data access used to find the accounts by their name.</param>
         /// <param name="gameHistoryRepository">Data access where the results are saved.</param>
-        public GameResultRecorder(IPlayerRepository playerRepository, IGameHistoryRepository gameHistoryRepository)
+        public GameResultRecorder(IPlayerLookup playerLookup, IGameHistoryRepository gameHistoryRepository)
         {
-            _playerRepository = playerRepository
-                ?? throw new ArgumentNullException(nameof(playerRepository), LogMessages.NullPlayerRepositoryMessage);
+            _playerLookup = playerLookup
+                ?? throw new ArgumentNullException(nameof(playerLookup), LogMessages.NullPlayerRepositoryMessage);
             _gameHistoryRepository = gameHistoryRepository
                 ?? throw new ArgumentNullException(nameof(gameHistoryRepository),
                     LogMessages.NullGameHistoryRepositoryMessage);
@@ -83,7 +83,7 @@ namespace YachtDice.Server.Logic.Game
 
         private void AddIfRegistered(GameResultRecord result, ISet<int> savedPlayerIds, PlayerSnapshot player)
         {
-            Player account = _playerRepository.FindByName(player.Name).FirstOrDefault();
+            Player account = _playerLookup.FindByName(player.Name).FirstOrDefault();
 
             if (account != null && savedPlayerIds.Add(account.Id))
             {

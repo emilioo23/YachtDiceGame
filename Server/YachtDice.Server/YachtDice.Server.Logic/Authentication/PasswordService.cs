@@ -26,7 +26,7 @@ namespace YachtDice.Server.Logic.Authentication
                 EmailBodyResourceKey,
                 SecureCodes.ExpirationMinutes);
         private readonly AppLogger _logger;
-        private readonly IPlayerRepository _playerRepository;
+        private readonly IPlayerLockRepository _playerRepository;
         private readonly IPasswordResetRepository _resetRepository;
         private readonly CodeEmailSender _emailSender;
         private readonly PasswordResetAttemptCounter _attempts = new PasswordResetAttemptCounter();
@@ -39,7 +39,7 @@ namespace YachtDice.Server.Logic.Authentication
         /// <param name="resetRepository">Repository that keeps the recovery codes.</param>
         /// <param name="emailService">Service that delivers the email with the recovery code.</param>
         public PasswordService(
-            IPlayerRepository playerRepository,
+            IPlayerLockRepository playerRepository,
             IPasswordResetRepository resetRepository,
             IEmailService emailService)
         {

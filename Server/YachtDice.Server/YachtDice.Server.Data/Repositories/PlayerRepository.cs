@@ -10,7 +10,12 @@ namespace YachtDice.Server.Data.Repositories
     /// <summary>
     /// Entity Framework implementation of the player data access.
     /// </summary>
-    public class PlayerRepository : IPlayerRepository
+    public class PlayerRepository :
+        IPlayerRegistrationRepository,
+        IPlayerProfileRepository,
+        IPlayerAvatarRepository,
+        IPlayerStateRepository,
+        IPlayerLockRepository
     {
         private const int SingleResultCount = 1;
         private const string EmailMethod = "Email";

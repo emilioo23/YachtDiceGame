@@ -40,7 +40,7 @@ namespace YachtDice.Server.Logic.Avatars
         private const int MythicLevel = 19;
         private const int LegendLevel = 20;
 
-        private readonly IPlayerRepository _playerRepository;
+        private readonly IPlayerAvatarRepository _playerRepository;
         private readonly LevelTable _levelTable;
         private static readonly int[] _requiredLevels =
         {
@@ -74,7 +74,7 @@ namespace YachtDice.Server.Logic.Avatars
         /// </summary>
         /// <param name="playerRepository">Repository used to read and save the players.</param>
         /// <param name="levelTable">Experience that each level needs.</param>
-        public AvatarService(IPlayerRepository playerRepository, LevelTable levelTable)
+        public AvatarService(IPlayerAvatarRepository playerRepository, LevelTable levelTable)
         {
             _playerRepository = playerRepository
                 ?? throw new ArgumentNullException(nameof(playerRepository), LogMessages.NullPlayerRepositoryMessage);

@@ -15,19 +15,19 @@ namespace YachtDice.Server.Logic.Rooms
     {
         private const int MaxHistoryEntries = 20;
 
-        private readonly IPlayerRepository _playerRepository;
+        private readonly IPlayerLookup _playerLookup;
         private readonly IKickLogRepository _kickLogRepository;
 
         /// <summary>
         /// Initializes the service with the repositories it needs.
         /// </summary>
-        /// <param name="playerRepository">Repository used to find the accounts by their name.</param>
+        /// <param name="playerLookup">Repository used to find the accounts by their name.</param>
         /// <param name="kickLogRepository">Repository where the expulsions are saved.</param>
         /// <exception cref="ArgumentNullException">Any of the repositories is null.</exception>
-        public KickHistoryService(IPlayerRepository playerRepository, IKickLogRepository kickLogRepository)
+        public KickHistoryService(IPlayerLookup playerLookup, IKickLogRepository kickLogRepository)
         {
-            _playerRepository = playerRepository
-                ?? throw new ArgumentNullException(nameof(playerRepository),
+            _playerLookup = playerLookup
+                ?? throw new ArgumentNullException(nameof(playerLookup),
                     LogMessages.KickHistoryNullDependencyMessage);
             _kickLogRepository = kickLogRepository
                 ?? throw new ArgumentNullException(nameof(kickLogRepository),
@@ -96,7 +96,7 @@ namespace YachtDice.Server.Logic.Rooms
 
             if (!string.IsNullOrWhiteSpace(displayName))
             {
-                player = _playerRepository.FindByName(displayName).FirstOrDefault();
+                player = _playerLookup.FindByName(displayName).FirstOrDefault();
             }
 
             return player;

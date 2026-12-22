@@ -22,7 +22,7 @@ namespace YachtDice.Server.Logic.Authentication
         private const int InitialExperience = 0;
 
         private readonly AppLogger _logger;
-        private readonly IPlayerRepository _playerRepository;
+        private readonly IPlayerRegistrationRepository _playerRepository;
         private readonly OffensiveWordFilter _wordFilter;
         private readonly TwoFactorCodeService _codeService;
 
@@ -34,7 +34,7 @@ namespace YachtDice.Server.Logic.Authentication
         /// <param name="wordFilter">Filter that rejects the usernames with offensive words.</param>
         /// <param name="codeService">Service that creates and sends the verification codes.</param>
         public RegistrationService(
-            IPlayerRepository playerRepository,
+            IPlayerRegistrationRepository playerRepository,
             OffensiveWordFilter wordFilter,
             TwoFactorCodeService codeService)
         {

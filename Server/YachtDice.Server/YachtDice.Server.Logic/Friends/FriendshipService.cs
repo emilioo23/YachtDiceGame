@@ -41,7 +41,7 @@ namespace YachtDice.Server.Logic.Friends
         private const int SuspensionHours = 24;
 
         private readonly AppLogger _logger = new AppLogger(typeof(FriendshipService));
-        private readonly IPlayerRepository _playerRepository;
+        private readonly IPlayerLockRepository _playerRepository;
         private readonly IFriendRepository _friendRepository;
         private readonly IPlayerReportRepository _reportRepository;
 
@@ -52,7 +52,7 @@ namespace YachtDice.Server.Logic.Friends
         /// <param name="friendRepository">Repository used to read and save the friendships.</param>
         /// <param name="reportRepository">Repository used to save the reports between players.</param>
         public FriendshipService(
-            IPlayerRepository playerRepository,
+            IPlayerLockRepository playerRepository,
             IFriendRepository friendRepository,
             IPlayerReportRepository reportRepository)
         {
