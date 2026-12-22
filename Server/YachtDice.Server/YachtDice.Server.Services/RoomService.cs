@@ -238,7 +238,7 @@ namespace YachtDice.Server.Services
             Execute(member, () => ProcessLeave(leaving));
         }
 
-        private static string Describe(string logFormat, params object[] values)
+        private static string Describe(string logFormat, params string[] values)
         {
             return string.Format(CultureInfo.InvariantCulture, logFormat, values);
         }
