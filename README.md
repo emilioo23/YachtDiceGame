@@ -4,7 +4,7 @@ Yacht Dice Multiplayer es un videojuego de dados basado en las reglas originales
 
 ## Características del Sistema
 
-- **Modos de Partida**: Partidas locales y en red de 2 a 4 jugadores, con dos variantes de tiempo por turno: Ritmo Normal (60 segundos) y Ritmo Rápido (30 segundos). También se puede jugar contra la computadora, con tres dificultades (fácil, normal y difícil). Si un jugador pierde la conexión tiene 60 segundos para volver; si no vuelve, la partida se anula: no tiene ganador, no da experiencia y no cuenta en el ranking.
+- **Modos de Partida**: Partidas locales y en red de 2 a 4 jugadores, con dos variantes de tiempo por turno: Ritmo Normal (60 segundos) y Ritmo Rápido (30 segundos). También se puede jugar contra la computadora, con tres dificultades (fácil, normal y difícil). Si un jugador pierde la conexión tiene 60 segundos para volver; si no vuelve, pierde como si hubiera abandonado: si queda un solo jugador, ese gana, y con 3 o 4 jugadores los demás siguen la partida. La partida solo se anula si nadie más sigue conectado: no tiene ganador, no da experiencia y no cuenta en el ranking.
 
 - **Autenticación y Seguridad**: Registro de usuarios con verificación del correo en el momento del registro (el código llega al correo y se confirma en una ventana), inicio de sesión, doble factor de autenticación (2FA) por correo electrónico, acceso como invitado y soporte para Passkeys mediante FIDO2/WebAuthn vinculadas al dispositivo.
 
