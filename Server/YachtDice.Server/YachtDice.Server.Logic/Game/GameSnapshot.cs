@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using YachtDice.Server.Logic.Rooms;
 
 namespace YachtDice.Server.Logic.Game
@@ -106,6 +108,20 @@ namespace YachtDice.Server.Logic.Game
         /// true, nobody earned experience in the game.
         /// </summary>
         public bool HasResultSaveFailed { get; private set; }
+
+        /// <summary>
+        /// Tells whether a player other than the given one is still connected to the game and has not lost it
+        /// for leaving.
+        /// </summary>
+        /// <param name="playerId">Identifier of the player who is left out of the search.</param>
+        /// <returns>True if another player is still present in the game.</returns>
+        public bool IsAnyoneElsePresent(string playerId)
+        {
+            Func<PlayerSnapshot, bool> isOtherPresentPlayer =
+                player => player.PlayerId != playerId && player.IsPresent && !player.HasForfeited;
+
+            return Players.Any(isOtherPresentPlayer);
+        }
 
         /// <summary>
         /// Marks that the result of the game could not be saved, and takes away the experience of the players
