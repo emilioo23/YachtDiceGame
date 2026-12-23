@@ -42,7 +42,7 @@ namespace YachtDice.Server.Tests.Logging
         [Fact]
         public void Describe_DatabaseNotAvailable_WritesAGenericPlayer()
         {
-            var finder = new InMemoryFailingPlayerIdFinder();
+            var finder = new InMemoryPlayerIdFinder { IsBroken = true };
 
             string textResult = PlayerLogName.Describe(_logger, finder, PlayerName);
 

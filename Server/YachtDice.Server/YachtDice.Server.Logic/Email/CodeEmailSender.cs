@@ -60,7 +60,7 @@ namespace YachtDice.Server.Logic.Email
                 Body = BuildBody(player.DisplayName, code, culture)
             };
 
-            bool isSent = EmailService.TrySend(_emailService, message, _logger);
+            bool isSent = _emailService.TrySend(message);
             string logFormat = isSent ? LogMessages.SentLogFormat : LogMessages.SendFailedLogFormat;
 
             _logger.Info(DescribeEmail(logFormat));

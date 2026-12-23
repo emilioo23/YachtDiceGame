@@ -27,6 +27,8 @@ namespace YachtDice.Server.Tests.Services
         private readonly InMemoryFriendshipService _playerIds = new InMemoryFriendshipService();
         private readonly InMemoryService _service;
 
+        private Exception _failure;
+
         /// <summary>
         /// Prepares a service whose sessions are kept in memory and with one registered account.
         /// </summary>
@@ -123,7 +125,7 @@ namespace YachtDice.Server.Tests.Services
         public void FindCaller_GuestWhileTheDatabaseIsDown_SendsADatabaseFault()
         {
             ServiceErrorCode codeExpected = ServiceErrorCode.DatabaseUnavailable;
-            _service.PlayerIds = new InMemoryFailingPlayerIdFinder();
+            _service.PlayerIds = new InMemoryPlayerIdFinder { IsBroken = true };
 
             ServiceErrorCode codeResult = ReadFaultCode(() => _service.FindCaller(NoToken, GuestName));
 
@@ -177,8 +179,9 @@ namespace YachtDice.Server.Tests.Services
         {
             ServiceErrorCode codeExpected = ServiceErrorCode.ValidationFailed;
             string token = _sessions.Start(PlayerName);
+            _failure = new ArgumentException(FailureMessage);
 
-            ServiceErrorCode codeResult = ReadFaultCode(() => _service.RunForPlayer(token, RejectData));
+            ServiceErrorCode codeResult = ReadFaultCode(() => _service.RunForPlayer(token, playerName => FailAsConfigured()));
 
             Assert.Equal(codeExpected, codeResult);
         }
@@ -205,8 +208,9 @@ namespace YachtDice.Server.Tests.Services
         public void RunWithData_DatabaseFails_SendsADatabaseFault()
         {
             ServiceErrorCode codeExpected = ServiceErrorCode.DatabaseUnavailable;
+            _failure = new DataAccessException(FailureMessage);
 
-            ServiceErrorCode codeResult = ReadFaultCode(() => _service.RunWithData(PlayerName, FailDatabase));
+            ServiceErrorCode codeResult = ReadFaultCode(() => _service.RunWithData(PlayerName, FailAsConfigured));
 
             Assert.Equal(codeExpected, codeResult);
         }
@@ -215,8 +219,9 @@ namespace YachtDice.Server.Tests.Services
         public void RunWithData_UnexpectedFailure_SendsAnUnexpectedFault()
         {
             ServiceErrorCode codeExpected = ServiceErrorCode.UnexpectedError;
+            _failure = new InvalidOperationException(FailureMessage);
 
-            ServiceErrorCode codeResult = ReadFaultCode(() => _service.RunWithData(PlayerName, FailUnexpectedly));
+            ServiceErrorCode codeResult = ReadFaultCode(() => _service.RunWithData(PlayerName, FailAsConfigured));
 
             Assert.Equal(codeExpected, codeResult);
         }
@@ -224,8 +229,10 @@ namespace YachtDice.Server.Tests.Services
         [Fact]
         public void RunWithData_UnexpectedFailure_HidesTheMessageOfTheException()
         {
+            _failure = new InvalidOperationException(FailureMessage);
+
             var fault = (FaultException<ServiceFault>)Record.Exception(
-                () => _service.RunWithData(PlayerName, FailUnexpectedly));
+                () => _service.RunWithData(PlayerName, FailAsConfigured));
 
             Assert.DoesNotContain(FailureMessage, fault.Detail.Message);
         }
@@ -237,19 +244,14 @@ namespace YachtDice.Server.Tests.Services
             return fault.Detail.Code;
         }
 
-        private static string RejectData(string playerName)
+        private string FailAsConfigured()
         {
-            throw new ArgumentException(FailureMessage, nameof(playerName));
-        }
+            if (_failure != null)
+            {
+                throw _failure;
+            }
 
-        private static string FailDatabase()
-        {
-            throw new DataAccessException(FailureMessage);
-        }
-
-        private static string FailUnexpectedly()
-        {
-            throw new InvalidOperationException(FailureMessage);
+            return OperationResult;
         }
     }
 }

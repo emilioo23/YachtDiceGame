@@ -21,10 +21,12 @@ namespace YachtDice.Server.Tests.InMemory
         public EmailMessage LastMessage { get; private set; }
 
         /// <inheritdoc />
-        public void Send(EmailMessage message)
+        public bool TrySend(EmailMessage message)
         {
             _recipients.Add(message.ToAddress);
             LastMessage = message;
+
+            return true;
         }
     }
 }

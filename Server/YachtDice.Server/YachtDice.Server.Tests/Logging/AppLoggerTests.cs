@@ -80,21 +80,24 @@ namespace YachtDice.Server.Tests.Logging
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
-        private static void ThrowFailure()
+        private static void ThrowFailure(bool isFailing)
         {
-            throw new InvalidOperationException(SecretPath);
+            if (isFailing)
+            {
+                throw new InvalidOperationException(SecretPath);
+            }
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
-        private static void CallFromLevelTwo()
+        private static void CallFromLevelTwo(bool isFailing)
         {
-            ThrowFailure();
+            ThrowFailure(isFailing);
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
-        private static void CallFromLevelThree()
+        private static void CallFromLevelThree(bool isFailing)
         {
-            CallFromLevelTwo();
+            CallFromLevelTwo(isFailing);
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
@@ -104,7 +107,7 @@ namespace YachtDice.Server.Tests.Logging
 
             try
             {
-                ThrowFailure();
+                ThrowFailure(true);
             }
             catch (InvalidOperationException ex)
             {
@@ -121,7 +124,7 @@ namespace YachtDice.Server.Tests.Logging
 
             try
             {
-                CallFromLevelThree();
+                CallFromLevelThree(true);
             }
             catch (InvalidOperationException ex)
             {

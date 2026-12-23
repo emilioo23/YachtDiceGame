@@ -86,7 +86,7 @@
     <Compile Include="InMemory\InMemoryEmailSenders.cs" />
     <Compile Include="InMemory\InMemoryEmailService.cs" />
     <Compile Include="InMemory\InMemoryFailingEmailService.cs" />
-    <Compile Include="InMemory\InMemoryFailingPlayerIdFinder.cs" />
+    <Compile Include="InMemory\InMemoryPlayerIdFinder.cs" />
     <Compile Include="InMemory\InMemoryService.cs" />
     <Compile Include="InMemory\InMemoryFriendRepository.cs" />
     <Compile Include="InMemory\InMemoryFriendshipService.cs" />

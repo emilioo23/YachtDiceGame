@@ -20,6 +20,8 @@ namespace YachtDice.Server.Tests.Game
 
         private readonly ManualResetEventSlim _expired = new ManualResetEventSlim();
 
+        private bool _isFailing;
+
         /// <summary>
         /// Releases the event that the tests wait on.
         /// </summary>
@@ -51,6 +53,8 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Expire_ActionThatThrows_KeepsTheServerRunning()
         {
+            _isFailing = true;
+
             using (new TurnClock(TurnNumber, OneSecond, FailAfterSignaling))
             {
                 bool hasExpired = _expired.Wait(LongWaitMilliseconds);
@@ -75,7 +79,10 @@ namespace YachtDice.Server.Tests.Game
         {
             _expired.Set();
 
-            throw new InvalidOperationException(FailureMessage);
+            if (_isFailing)
+            {
+                throw new InvalidOperationException(FailureMessage);
+            }
         }
     }
 }

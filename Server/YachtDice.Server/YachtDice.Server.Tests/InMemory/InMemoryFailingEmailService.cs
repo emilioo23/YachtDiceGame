@@ -1,5 +1,4 @@
-﻿using System;
-using YachtDice.Server.Logic.Email;
+﻿using YachtDice.Server.Logic.Email;
 
 namespace YachtDice.Server.Tests.InMemory
 {
@@ -8,12 +7,10 @@ namespace YachtDice.Server.Tests.InMemory
     /// </summary>
     internal sealed class InMemoryFailingEmailService : IEmailService
     {
-        private const string FailureMessage = "The email could not be sent.";
-
         /// <inheritdoc />
-        public void Send(EmailMessage message)
+        public bool TrySend(EmailMessage message)
         {
-            throw new InvalidOperationException(FailureMessage);
+            return false;
         }
     }
 }

@@ -19,14 +19,31 @@ namespace YachtDice.Server.Logic.Email
         private const string SmtpPasswordVariable = "YACHTDICE_SMTP_PASSWORD";
         private const int SmtpTimeoutMilliseconds = 10000;
 
+        private readonly AppLogger _logger = new AppLogger(typeof(EmailService));
+
         /// <summary>
-        /// Sends a plain-text email to its recipient.
+        /// Sends a plain-text email to its recipient. The failure to deliver it is written in the log.
         /// </summary>
         /// <param name="message">Email to send, with its recipient, subject and body.</param>
-        /// <exception cref="ArgumentNullException">The email is null.</exception>
-        /// <exception cref="ArgumentException">The recipient address is empty.</exception>
-        /// <exception cref="InvalidOperationException">A setting or an environment variable is missing.</exception>
-        public void Send(EmailMessage message)
+        /// <returns>True if the email was delivered to the mail server.</returns>
+        public bool TrySend(EmailMessage message)
+        {
+            var isSent = false;
+
+            try
+            {
+                SendMessage(message);
+                isSent = true;
+            }
+            catch (Exception ex) when (IsDeliveryFailure(ex))
+            {
+                _logger.Error(ex, LogMessages.EmailSendFailedLogMessage);
+            }
+
+            return isSent;
+        }
+
+        private static void SendMessage(EmailMessage message)
         {
             if (message == null)
             {
@@ -54,30 +71,6 @@ namespace YachtDice.Server.Logic.Email
                     client.Send(mail);
                 }
             }
-        }
-
-        /// <summary>
-        /// Sends the email.
-        /// </summary>
-        /// <param name="emailService">Service that delivers the emails.</param>
-        /// <param name="message">Email to send.</param>
-        /// <param name="logger">Logger of the class that sends the email.</param>
-        /// <returns>True if the email was delivered to the mail server.</returns>
-        internal static bool TrySend(IEmailService emailService, EmailMessage message, AppLogger logger)
-        {
-            var isSent = false;
-
-            try
-            {
-                emailService.Send(message);
-                isSent = true;
-            }
-            catch (Exception ex) when (IsDeliveryFailure(ex))
-            {
-                logger.Error(ex, LogMessages.EmailSendFailedLogMessage);
-            }
-
-            return isSent;
         }
 
         private static string ReadSetting(string key)

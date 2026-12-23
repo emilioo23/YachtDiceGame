@@ -1,11 +1,10 @@
-﻿using System;
-using Xunit;
+﻿using Xunit;
 using YachtDice.Server.Logic.Email;
 
 namespace YachtDice.Server.Tests.Email
 {
     /// <summary>
-    /// Checks that the email service rejects the emails that cannot be sent.
+    /// Checks that the email service reports the emails that cannot be sent.
     /// </summary>
     public class EmailServiceTests
     {
@@ -15,20 +14,24 @@ namespace YachtDice.Server.Tests.Email
         private readonly EmailService _service = new EmailService();
 
         [Fact]
-        public void Send_NullMessage_ThrowsArgumentNullException()
+        public void TrySend_NullMessage_ReturnsFalse()
         {
-            Assert.Throws<ArgumentNullException>(() => _service.Send(null));
+            bool isSent = _service.TrySend(null);
+
+            Assert.False(isSent);
         }
 
         [Theory]
         [InlineData(null)]
         [InlineData("")]
         [InlineData("   ")]
-        public void Send_EmptyRecipient_ThrowsArgumentException(string toAddress)
+        public void TrySend_EmptyRecipient_ReturnsFalse(string toAddress)
         {
             var message = new EmailMessage { ToAddress = toAddress, Subject = AnySubject, Body = AnyBody };
 
-            Assert.Throws<ArgumentException>(() => _service.Send(message));
+            bool isSent = _service.TrySend(message);
+
+            Assert.False(isSent);
         }
     }
 }

@@ -64,7 +64,7 @@ namespace YachtDice.Server.Logic.Email
                 Body = string.Format(culture, body, player.DisplayName, LockHours)
             };
 
-            bool isSent = EmailService.TrySend(_emailService, message, _logger);
+            bool isSent = _emailService.TrySend(message);
             string logMessage = isSent
                 ? LogMessages.SentLogMessage
                 : LogMessages.AccountLockNotifierSendFailedLogMessage;
