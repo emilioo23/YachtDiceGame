@@ -1,10 +1,11 @@
 ﻿using YachtDice.Gateway;
+using YachtDice.Navigation;
 using YachtDice.Resources;
 
 namespace YachtDice.Utils
 {
     /// <summary>
-    /// Chooses the message shown to the player when a request to the server fails.
+    /// Chooses the message shown to the player when a request to the server fails or the connection is lost.
     /// </summary>
     public static class GatewayErrorMessages
     {
@@ -39,6 +40,28 @@ namespace YachtDice.Utils
                     break;
                 default:
                     message = Strings.Dialogs_UnexpectedError;
+                    break;
+            }
+
+            return message;
+        }
+
+        /// <summary>
+        /// Gets the localized message that tells the player that the connection was lost and how to continue.
+        /// </summary>
+        /// <param name="situation">Situation of the player when the connection was lost.</param>
+        /// <returns>The text to show to the player.</returns>
+        public static string GetConnectionLossMessage(ConnectionLossSituation situation)
+        {
+            string message;
+
+            switch (situation)
+            {
+                case ConnectionLossSituation.Guest:
+                    message = Strings.Dialogs_ConnectionLostGuest;
+                    break;
+                default:
+                    message = Strings.Dialogs_ConnectionLost;
                     break;
             }
 

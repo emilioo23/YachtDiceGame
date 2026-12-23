@@ -7,6 +7,7 @@ using YachtDice.Client.Logic.Logging;
 using YachtDice.Composition;
 using YachtDice.Gateway;
 using YachtDice.Resources;
+using YachtDice.Utils;
 using YachtDice.Views;
 
 namespace YachtDice.Navigation
@@ -40,6 +41,12 @@ namespace YachtDice.Navigation
         /// A window that asks the player before closing uses it to close without asking.
         /// </summary>
         public event Action ReturningToLogin;
+
+        /// <summary>
+        /// Gets or sets the situation of the player, which decides the message shown when the connection is lost.
+        /// The menu and the entrance to a room set it.
+        /// </summary>
+        public ConnectionLossSituation Situation { get; set; }
 
         /// <summary>
         /// Registers what to do when the connection is lost before sending the player to the login window.
@@ -103,7 +110,7 @@ namespace YachtDice.Navigation
 
             if (recovery == null)
             {
-                ReturnToLogin(Strings.Dialogs_ConnectionLost);
+                ReturnToLogin(GatewayErrorMessages.GetConnectionLossMessage(Situation));
             }
             else if (_recoveryGate.TryEnter())
             {
@@ -119,7 +126,7 @@ namespace YachtDice.Navigation
 
                     if (!isRecovered)
                     {
-                        ReturnToLogin(Strings.Dialogs_ConnectionLost);
+                        ReturnToLogin(GatewayErrorMessages.GetConnectionLossMessage(Situation));
                     }
                 }
             }

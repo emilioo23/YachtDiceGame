@@ -1,5 +1,6 @@
 ﻿using Xunit;
 using YachtDice.Gateway;
+using YachtDice.Navigation;
 using YachtDice.Resources;
 using YachtDice.Utils;
 
@@ -76,6 +77,22 @@ namespace YachtDice.Client.Tests.Utils
             string message = GatewayErrorMessages.GetMessage(unknownCode);
 
             Assert.Equal(Strings.Dialogs_UnexpectedError, message);
+        }
+
+        [Fact]
+        public void GetConnectionLossMessage_RegisteredPlayer_ReturnsTheLogInAgainMessage()
+        {
+            string message = GatewayErrorMessages.GetConnectionLossMessage(ConnectionLossSituation.RegisteredPlayer);
+
+            Assert.Equal(Strings.Dialogs_ConnectionLost, message);
+        }
+
+        [Fact]
+        public void GetConnectionLossMessage_Guest_ReturnsTheGuestMessage()
+        {
+            string message = GatewayErrorMessages.GetConnectionLossMessage(ConnectionLossSituation.Guest);
+
+            Assert.Equal(Strings.Dialogs_ConnectionLostGuest, message);
         }
     }
 }

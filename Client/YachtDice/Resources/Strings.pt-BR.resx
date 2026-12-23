@@ -1020,6 +1020,9 @@
   <data name="Dialogs_ConnectionLost" xml:space="preserve">
     <value>A conexão com o servidor foi perdida. Entre novamente para continuar jogando.</value>
   </data>
+  <data name="Dialogs_ConnectionLostGuest" xml:space="preserve">
+    <value>A conexão com o servidor foi perdida. Sua sessão de convidado terminou. Entre novamente como convidado para continuar jogando.</value>
+  </data>
   <data name="Lobby_Result_PlayerNotFound" xml:space="preserve">
     <value>Esse jogador não está mais na sala.</value>
   </data>

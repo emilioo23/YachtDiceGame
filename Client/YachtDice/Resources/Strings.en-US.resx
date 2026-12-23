@@ -1035,6 +1035,9 @@
   <data name="Dialogs_ConnectionLost" xml:space="preserve">
     <value>The connection with the server was lost. Log in again to keep playing.</value>
   </data>
+  <data name="Dialogs_ConnectionLostGuest" xml:space="preserve">
+    <value>The connection with the server was lost. Your guest session ended. Enter as a guest again to keep playing.</value>
+  </data>
   <data name="Lobby_Result_PlayerNotFound" xml:space="preserve">
     <value>That player is no longer in the room.</value>
   </data>

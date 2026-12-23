@@ -403,6 +403,15 @@ namespace YachtDice.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Se perdió la conexión con el servidor. Tu sesión de invitado terminó. Vuelve a entrar como invitado para seguir jugando..
+        /// </summary>
+        public static string Dialogs_ConnectionLostGuest {
+            get {
+                return ResourceManager.GetString("Dialogs_ConnectionLostGuest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Se perdió la conexión con el servidor. La red o el servidor se cayeron; inténtalo de nuevo en unos momentos..
         /// </summary>
         public static string Dialogs_NetworkDown {

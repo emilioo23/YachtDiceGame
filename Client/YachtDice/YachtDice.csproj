@@ -306,6 +306,7 @@
     <Compile Include="Gateway\IConnectionLossSource.cs" />
     <Compile Include="Composition\ClientServices.cs" />
     <Compile Include="Navigation\ConnectionLossHandler.cs" />
+    <Compile Include="Navigation\ConnectionLossSituation.cs" />
     <Compile Include="Navigation\GameConnectionRecovery.cs" />
     <Compile Include="Utils\AppLogger.cs" />
     <Compile Include="Utils\DialogContent.cs" />

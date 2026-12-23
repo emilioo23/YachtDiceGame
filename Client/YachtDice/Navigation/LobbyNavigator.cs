@@ -129,6 +129,9 @@ namespace YachtDice.Navigation
 
             ConnectionLossHandler connectionLoss = roomGateway.Session.Services.ConnectionLoss;
 
+            connectionLoss.Situation = roomGateway.Session.IsGuest
+                ? ConnectionLossSituation.Guest
+                : ConnectionLossSituation.RegisteredPlayer;
             connectionLoss.Watch(roomGateway);
             connectionLoss.Watch(chatGateway);
             WindowNavigator.SwitchTo(currentWindow, CreateRoomWindow(roomGateway, chatGateway));

@@ -125,6 +125,7 @@ namespace YachtDice.Views
         {
             if (!_session.IsGuest)
             {
+                _session.Services.ConnectionLoss.Situation = ConnectionLossSituation.RegisteredPlayer;
                 await _session.Presence.ConnectAsync(playerName, _session.SessionToken);
                 _session.Services.ConnectionLoss.Watch(_session.Presence);
                 _session.Services.ConnectionLoss.WatchSession(_session.Presence);
