@@ -40,7 +40,7 @@ namespace YachtDice.Server.Tests.TwoFactor
             {
                 Id = PlayerId,
                 Email = Email,
-                PwdHash = CredentialRules.ComputeHash(Password),
+                PwdHash = PasswordHasher.ComputeHash(Password),
                 DisplayName = DisplayName
             });
             _verificationService = new TwoFactorVerificationService(_players, codeService);

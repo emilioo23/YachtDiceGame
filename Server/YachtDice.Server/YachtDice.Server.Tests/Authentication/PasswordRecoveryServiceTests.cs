@@ -52,7 +52,7 @@ namespace YachtDice.Server.Tests.Authentication
                 Id = PlayerId,
                 Email = Email,
                 DisplayName = DisplayName,
-                PwdHash = CredentialRules.ComputeHash(OldPassword)
+                PwdHash = PasswordHasher.ComputeHash(OldPassword)
             });
             _resets = new InMemoryPasswordResetRepository(_players);
             _service = CreateService(_emailService);
@@ -406,7 +406,7 @@ namespace YachtDice.Server.Tests.Authentication
 
         private bool IsCurrentPassword(string password)
         {
-            return CredentialRules.Verify(password, _players.Players[0].PwdHash);
+            return PasswordHasher.Verify(password, _players.Players[0].PwdHash);
         }
 
         private PasswordResetStatus TryWrongCodeUntilDiscarded()
@@ -439,7 +439,7 @@ namespace YachtDice.Server.Tests.Authentication
             return new PwdResetToken
             {
                 PlayerId = PlayerId,
-                Token = CredentialRules.ComputeResetCodeHash(PlayerId, code),
+                Token = PasswordHasher.ComputeResetCodeHash(PlayerId, code),
                 ExpireDate = expireDate
             };
         }

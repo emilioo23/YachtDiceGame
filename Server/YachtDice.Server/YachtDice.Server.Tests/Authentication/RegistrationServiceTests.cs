@@ -136,7 +136,7 @@ namespace YachtDice.Server.Tests.Authentication
             var savedPasswordResult = new
             {
                 IsPlainText = savedPlayer.PwdHash == Password,
-                MatchesThePassword = CredentialRules.Verify(Password, savedPlayer.PwdHash)
+                MatchesThePassword = PasswordHasher.Verify(Password, savedPlayer.PwdHash)
             };
             Assert.Equal(savedPasswordExpected, savedPasswordResult);
         }

@@ -178,6 +178,7 @@
     <Compile Include="Rooms\RoomStatus.cs" />
     <Compile Include="Rooms\RoomSummary.cs" />
     <Compile Include="Security\CredentialRules.cs" />
+    <Compile Include="Security\PasswordHasher.cs" />
     <Compile Include="Security\SessionRegistry.cs" />
     <Compile Include="TwoFactor\BackupCodeCreation.cs" />
     <Compile Include="TwoFactor\BackupCodeCreationStatus.cs" />

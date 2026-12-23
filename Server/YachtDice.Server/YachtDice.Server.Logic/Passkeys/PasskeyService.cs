@@ -146,7 +146,7 @@ namespace YachtDice.Server.Logic.Passkeys
             {
                 status = PasskeyRemovalStatus.PlayerNotFound;
             }
-            else if (string.IsNullOrEmpty(password) || !CredentialRules.Verify(password, player.PwdHash))
+            else if (string.IsNullOrEmpty(password) || !PasswordHasher.Verify(password, player.PwdHash))
             {
                 _logger.Warning(LogMessages.PasskeyWrongPasswordLogMessage);
                 status = PasskeyRemovalStatus.InvalidPassword;

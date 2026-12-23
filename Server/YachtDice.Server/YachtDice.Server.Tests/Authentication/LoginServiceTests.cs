@@ -48,7 +48,7 @@ namespace YachtDice.Server.Tests.Authentication
                 Id = PlayerId,
                 Email = Email,
                 Username = Username,
-                PwdHash = CredentialRules.ComputeHash(Password),
+                PwdHash = PasswordHasher.ComputeHash(Password),
                 DisplayName = DisplayName,
                 FirstName = FirstName
             });

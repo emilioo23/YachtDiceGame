@@ -37,7 +37,7 @@ namespace YachtDice.Server.Tests.Authentication
             {
                 Id = PlayerId,
                 DisplayName = DisplayName,
-                PwdHash = CredentialRules.ComputeHash(OldPassword)
+                PwdHash = PasswordHasher.ComputeHash(OldPassword)
             });
             _passwords = new InMemoryPasswordResetRepository(_players);
             _service = new PasswordService(
@@ -59,7 +59,7 @@ namespace YachtDice.Server.Tests.Authentication
         {
             _service.ChangePassword(DisplayName, OldPassword, NewPassword);
 
-            Assert.True(CredentialRules.Verify(NewPassword, _players.Players.Single().PwdHash));
+            Assert.True(PasswordHasher.Verify(NewPassword, _players.Players.Single().PwdHash));
         }
 
         [Fact]
@@ -77,7 +77,7 @@ namespace YachtDice.Server.Tests.Authentication
         {
             _service.ChangePassword(DisplayName, WrongPassword, NewPassword);
 
-            Assert.True(CredentialRules.Verify(OldPassword, _players.Players.Single().PwdHash));
+            Assert.True(PasswordHasher.Verify(OldPassword, _players.Players.Single().PwdHash));
         }
 
         [Fact]
@@ -128,7 +128,7 @@ namespace YachtDice.Server.Tests.Authentication
         {
             _service.ChangePassword(DisplayName, OldPassword, WeakPassword);
 
-            Assert.True(CredentialRules.Verify(OldPassword, _players.Players.Single().PwdHash));
+            Assert.True(PasswordHasher.Verify(OldPassword, _players.Players.Single().PwdHash));
         }
 
         [Fact]
@@ -190,7 +190,7 @@ namespace YachtDice.Server.Tests.Authentication
 
             _service.ChangePassword(DisplayName, OldPassword, NewPassword);
 
-            Assert.True(CredentialRules.Verify(OldPassword, _players.Players.Single().PwdHash));
+            Assert.True(PasswordHasher.Verify(OldPassword, _players.Players.Single().PwdHash));
         }
 
         [Fact]

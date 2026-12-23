@@ -133,6 +133,7 @@
     <Compile Include="Rooms\KickHistoryServiceTests.cs" />
     <Compile Include="Rooms\RoomManagerTests.cs" />
     <Compile Include="Security\CredentialRulesTests.cs" />
+    <Compile Include="Security\PasswordHasherTests.cs" />
     <Compile Include="Security\SecureCodesTests.cs" />
     <Compile Include="Security\SessionRegistryTests.cs" />
     <Compile Include="Services\PresenceServiceTests.cs" />

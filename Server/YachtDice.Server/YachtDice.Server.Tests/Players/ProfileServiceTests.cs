@@ -511,7 +511,7 @@ namespace YachtDice.Server.Tests.Players
                 Id = id,
                 Username = username,
                 DisplayName = username,
-                PwdHash = CredentialRules.ComputeHash(CurrentPassword)
+                PwdHash = PasswordHasher.ComputeHash(CurrentPassword)
             };
 
             return player;

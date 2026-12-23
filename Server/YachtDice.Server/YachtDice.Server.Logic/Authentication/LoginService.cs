@@ -42,7 +42,7 @@ namespace YachtDice.Server.Logic.Authentication
                 ?? throw new ArgumentNullException(nameof(verificationService), LogMessages.LoginNullDependencyMessage);
             _attemptTracker = attemptTracker
                 ?? throw new ArgumentNullException(nameof(attemptTracker), LogMessages.LoginNullDependencyMessage);
-            _timingEqualizerHash = CredentialRules.ComputeHash(TimingEqualizerPassword);
+            _timingEqualizerHash = PasswordHasher.ComputeHash(TimingEqualizerPassword);
             _logger = new AppLogger(GetType());
         }
 
@@ -149,7 +149,7 @@ namespace YachtDice.Server.Logic.Authentication
 
             if (player == null)
             {
-                CredentialRules.Verify(credentials.Password, _timingEqualizerHash);
+                PasswordHasher.Verify(credentials.Password, _timingEqualizerHash);
                 result = Reject(LoginStatus.InvalidCredentials, unknownLogMessage);
             }
             else
@@ -172,10 +172,10 @@ namespace YachtDice.Server.Logic.Authentication
             }
             else if (currentLock != LoginLock.None)
             {
-                CredentialRules.Verify(credentials.Password, _timingEqualizerHash);
+                PasswordHasher.Verify(credentials.Password, _timingEqualizerHash);
                 result = RejectLocked(player, currentLock);
             }
-            else if (!CredentialRules.Verify(credentials.Password, player.PwdHash))
+            else if (!PasswordHasher.Verify(credentials.Password, player.PwdHash))
             {
                 result = RejectWrongPassword(player, credentials.Culture, now);
             }
@@ -225,7 +225,7 @@ namespace YachtDice.Server.Logic.Authentication
         {
             LoginResult result;
 
-            if (CredentialRules.Verify(credentials.Password, player.PwdHash))
+            if (PasswordHasher.Verify(credentials.Password, player.PwdHash))
             {
                 result = RejectLocked(player, LoginLock.Reported);
             }

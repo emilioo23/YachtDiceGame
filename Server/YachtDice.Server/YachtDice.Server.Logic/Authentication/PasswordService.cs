@@ -169,7 +169,7 @@ namespace YachtDice.Server.Logic.Authentication
         private void CreateAndSendCode(Player player, CultureInfo culture)
         {
             string code = SecureCodes.Generate(SecureCodes.CodeLength);
-            string codeHash = CredentialRules.ComputeResetCodeHash(player.Id, code);
+            string codeHash = PasswordHasher.ComputeResetCodeHash(player.Id, code);
 
             var token = new PwdResetToken
             {
@@ -223,7 +223,7 @@ namespace YachtDice.Server.Logic.Authentication
         private PasswordResetStatus CheckCodeMatch(PwdResetToken token, string code, string newPassword)
         {
             int playerId = token.PlayerId;
-            string enteredHash = CredentialRules.ComputeResetCodeHash(playerId, code.Trim());
+            string enteredHash = PasswordHasher.ComputeResetCodeHash(playerId, code.Trim());
             bool isCorrect = string.Equals(enteredHash, token.Token, StringComparison.OrdinalIgnoreCase);
             PasswordResetStatus status;
 
@@ -241,13 +241,13 @@ namespace YachtDice.Server.Logic.Authentication
 
         private PasswordResetStatus SaveRecoveredPassword(int playerId, string newPassword)
         {
-            Func<string, bool> isSamePassword = passwordHash => CredentialRules.Verify(newPassword, passwordHash);
+            Func<string, bool> isSamePassword = passwordHash => PasswordHasher.Verify(newPassword, passwordHash);
             bool isUsedBefore = _resetRepository.FindRecentPasswordHashes(playerId).Any(isSamePassword);
             PasswordResetStatus status = PasswordResetStatus.PasswordUsedBefore;
 
             if (!isUsedBefore)
             {
-                _resetRepository.CompleteReset(playerId, CredentialRules.ComputeHash(newPassword));
+                _resetRepository.CompleteReset(playerId, PasswordHasher.ComputeHash(newPassword));
                 _attempts.Reset(playerId);
                 _logger.Info(LogMessages.ChangedLogMessage);
                 status = PasswordResetStatus.PasswordChanged;
@@ -277,7 +277,7 @@ namespace YachtDice.Server.Logic.Authentication
 
             if (status == PasswordChangeStatus.Success)
             {
-                _resetRepository.CompleteReset(player.Id, CredentialRules.ComputeHash(newPassword));
+                _resetRepository.CompleteReset(player.Id, PasswordHasher.ComputeHash(newPassword));
                 _attemptTracker.RegisterSuccess(player.Id);
                 _logger.Info(LogMessages.ChangedFromSettingsLogMessage);
             }
@@ -315,12 +315,12 @@ namespace YachtDice.Server.Logic.Authentication
         {
             bool hasValidSize = !string.IsNullOrEmpty(password) && password.Length <= CredentialRules.PasswordMaxLength;
 
-            return hasValidSize && CredentialRules.Verify(password, player.PwdHash);
+            return hasValidSize && PasswordHasher.Verify(password, player.PwdHash);
         }
 
         private bool IsUsedBefore(int playerId, string newPassword)
         {
-            Func<string, bool> isSamePassword = passwordHash => CredentialRules.Verify(newPassword, passwordHash);
+            Func<string, bool> isSamePassword = passwordHash => PasswordHasher.Verify(newPassword, passwordHash);
 
             return _resetRepository.FindRecentPasswordHashes(playerId).Any(isSamePassword);
         }
