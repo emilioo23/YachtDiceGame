@@ -317,11 +317,11 @@ namespace YachtDice.Server.Tests.Security
         }
 
         [Fact]
-        public void Verify_RightPasswordAgainstTheOldUnsaltedHash_ReturnsTrue()
+        public void Verify_RightPasswordAgainstTheOldUnsaltedHash_ReturnsFalse()
         {
             bool isValid = CredentialRules.Verify(Password, LegacyHashOfPassword);
 
-            Assert.True(isValid);
+            Assert.False(isValid);
         }
 
         [Fact]

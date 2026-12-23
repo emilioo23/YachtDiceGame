@@ -184,7 +184,7 @@ namespace YachtDice.Server.Logic.Security
         /// answer does not depend on how many characters match.
         /// </summary>
         /// <param name="plainPassword">Password written by the player.</param>
-        /// <param name="storedHash">Hash saved in the database, salted or from the old SHA-256 format.</param>
+        /// <param name="storedHash">Hash saved in the database, in the salted format.</param>
         /// <returns>True if the password is the one that produced the hash.</returns>
         /// <exception cref="ArgumentException">The password or the saved hash is empty.</exception>
         public static bool Verify(string plainPassword, string storedHash)
@@ -199,18 +199,7 @@ namespace YachtDice.Server.Logic.Security
                 throw new ArgumentException(LogMessages.BlankValueMessage, nameof(storedHash));
             }
 
-            bool isValid;
-
-            if (IsSalted(storedHash))
-            {
-                isValid = VerifySalted(plainPassword, storedHash);
-            }
-            else
-            {
-                isValid = VerifyLegacy(plainPassword, storedHash);
-            }
-
-            return isValid;
+            return IsSalted(storedHash) && VerifySalted(plainPassword, storedHash);
         }
 
         /// <summary>
@@ -269,14 +258,6 @@ namespace YachtDice.Server.Logic.Security
             }
 
             return isValid;
-        }
-
-        private static bool VerifyLegacy(string plainPassword, string storedHash)
-        {
-            byte[] computed = Encoding.UTF8.GetBytes(ComputeSha256(plainPassword));
-            byte[] stored = Encoding.UTF8.GetBytes(storedHash.ToLowerInvariant());
-
-            return AreEqual(computed, stored);
         }
 
         private static byte[] DeriveKey(string plainPassword, byte[] salt, int iterations)
