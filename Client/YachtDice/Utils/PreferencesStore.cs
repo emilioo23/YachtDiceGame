@@ -1,4 +1,5 @@
 ﻿using System.Configuration;
+using System.Threading.Tasks;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Client.Logic.Settings;
 using YachtDice.Properties;
@@ -16,10 +17,25 @@ namespace YachtDice.Utils
         private readonly AppLogger _logger = new AppLogger(typeof(PreferencesStore));
 
         /// <summary>
-        /// Reads the preferences saved in the last session.
+        /// Reads the preferences saved in the last session without blocking the window that is open.
         /// </summary>
         /// <returns>The saved preferences, checked, or the default ones when they cannot be read.</returns>
-        public UserPreferences Load()
+        public async Task<UserPreferences> LoadAsync()
+        {
+            return await Task.Run(Load);
+        }
+
+        /// <summary>
+        /// Saves the preferences so the next session starts with them, without blocking the window that is open.
+        /// </summary>
+        /// <param name="preferences">Current preferences of the player.</param>
+        /// <returns>A task that ends when the preferences are written.</returns>
+        public async Task SaveAsync(UserPreferences preferences)
+        {
+            await Task.Run(() => Save(preferences));
+        }
+
+        private UserPreferences Load()
         {
             var preferences = new UserPreferences();
 
@@ -45,11 +61,7 @@ namespace YachtDice.Utils
             return preferences.Normalize();
         }
 
-        /// <summary>
-        /// Saves the preferences so the next session starts with them.
-        /// </summary>
-        /// <param name="preferences">Current preferences of the player.</param>
-        public void Save(UserPreferences preferences)
+        private void Save(UserPreferences preferences)
         {
             try
             {

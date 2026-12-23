@@ -52,6 +52,7 @@ namespace YachtDice.Views
             if (App.CurrentCultureCode != cultureCode)
             {
                 App.SetCulture(cultureCode);
+                _ = App.SavePreferencesAsync();
                 ReopenParentWindow();
             }
         }

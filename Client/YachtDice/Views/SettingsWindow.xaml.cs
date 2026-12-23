@@ -96,6 +96,17 @@ namespace YachtDice.Views
             }
         }
 
+        /// <summary>
+        /// Saves the preferences of the player when the settings window closes.
+        /// </summary>
+        /// <param name="e">Event arguments.</param>
+        protected override void OnClosed(EventArgs e)
+        {
+            base.OnClosed(e);
+
+            _ = App.SavePreferencesAsync();
+        }
+
         private void ApplyGuestRestrictions()
         {
             SecurityNavButton.IsEnabled = false;

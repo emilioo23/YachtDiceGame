@@ -47,14 +47,19 @@ namespace YachtDice
         public static string CurrentCultureCode => CultureInfo.CurrentUICulture.Name;
 
         /// <summary>
-        /// Executes when the application starts: builds the container, applies the language, the theme and the
-        /// audio that the player chose in the last session, and opens the initial window.
+        /// Saves the language, the theme and the audio that the player has now, so the next session starts with
+        /// them. It is called when the settings window closes and when the language changes.
         /// </summary>
-        /// <param name="e">Startup event arguments.</param>
-        protected override void OnStartup(StartupEventArgs e)
+        /// <returns>A task that ends when the preferences are written.</returns>
+        public static async Task SavePreferencesAsync()
         {
-            base.OnStartup(e);
+            var app = (App)Current;
 
+            await app._preferencesStore.SaveAsync(app.CreateCurrentPreferences());
+        }
+
+        private async void App_Startup(object sender, StartupEventArgs e)
+        {
             _logger.Info(LogMessages.StartedLogMessage);
             DispatcherUnhandledException += HandleDispatcherUnhandledException;
             TextLimitNotice.Register();
@@ -66,7 +71,7 @@ namespace YachtDice
                 .BuildServiceProvider();
             _services = _provider.GetRequiredService<ClientServices>();
             _clickSounds = new SoundEffectPlayer(_services.Audio);
-            ApplyPreferences(_preferencesStore.Load());
+            ApplyPreferences(await _preferencesStore.LoadAsync());
             EventManager.RegisterClassHandler(
                 typeof(ButtonBase),
                 ButtonBase.ClickEvent,
@@ -103,12 +108,11 @@ namespace YachtDice
         }
 
         /// <summary>
-        /// Executes when the application closes: saves the language, the theme and the audio of the player.
+        /// Executes when the application closes: releases the container.
         /// </summary>
         /// <param name="e">Exit event arguments.</param>
         protected override void OnExit(ExitEventArgs e)
         {
-            _preferencesStore.Save(CreateCurrentPreferences());
             _provider.Dispose();
             _logger.Info(LogMessages.ClosedLogMessage);
             base.OnExit(e);
