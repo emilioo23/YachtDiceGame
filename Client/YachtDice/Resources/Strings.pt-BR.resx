@@ -1023,6 +1023,12 @@
   <data name="Dialogs_ConnectionLostGuest" xml:space="preserve">
     <value>A conexão com o servidor foi perdida. Sua sessão de convidado terminou. Entre novamente como convidado para continuar jogando.</value>
   </data>
+  <data name="Dialogs_ConnectionLostResultSaved" xml:space="preserve">
+    <value>A conexão com o servidor foi perdida. O resultado da partida já foi salvo. Entre novamente para continuar jogando.</value>
+  </data>
+  <data name="Dialogs_ConnectionLostResultNotSaved" xml:space="preserve">
+    <value>A conexão com o servidor foi perdida. Não foi possível salvar o resultado da partida quando ela terminou; o servidor tentará salvar de novo. Entre e confira seu histórico mais tarde. Se não aparecer, entre em contato com a equipe.</value>
+  </data>
   <data name="Lobby_Result_PlayerNotFound" xml:space="preserve">
     <value>Esse jogador não está mais na sala.</value>
   </data>

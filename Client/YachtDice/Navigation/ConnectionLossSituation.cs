@@ -9,6 +9,14 @@
         RegisteredPlayer,
 
         /// <summary>The player entered as a guest, so there is no account to log in with.</summary>
-        Guest
+        Guest,
+
+        /// <summary>The player has an account and is seeing the results of a game that was saved.</summary>
+        ResultSaved,
+
+        /// <summary>
+        /// The player has an account and is seeing the results of a game that could not be saved when it ended.
+        /// </summary>
+        ResultNotSaved
     }
 }

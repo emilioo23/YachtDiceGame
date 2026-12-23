@@ -44,7 +44,7 @@ namespace YachtDice.Navigation
 
         /// <summary>
         /// Gets or sets the situation of the player, which decides the message shown when the connection is lost.
-        /// The menu and the entrance to a room set it.
+        /// The menu, the entrance to a room and the end of a game set it.
         /// </summary>
         public ConnectionLossSituation Situation { get; set; }
 

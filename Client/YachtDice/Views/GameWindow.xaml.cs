@@ -692,9 +692,9 @@ namespace YachtDice.Views
                 card => CreateFinalPlace(card, IsRegisteredPlayer(card.PlayerId));
             IEnumerable<FinalPlace> entries = _state.Players.Select(createFinalPlace);
 
-            if (_state.HasResultSaveFailed && !_roomGateway.Session.IsGuest)
+            if (!_roomGateway.Session.IsGuest)
             {
-                CustomDialogWindow.ShowMessage(this, Strings.Game_ResultNotSaved);
+                TellIfResultWasSaved();
             }
 
             _sounds.Play(SoundEffect.GameOver);
@@ -703,6 +703,19 @@ namespace YachtDice.Views
                 _roomGateway.Session,
                 StandingsBuilder.Build(entries),
                 _playerId));
+        }
+
+        private void TellIfResultWasSaved()
+        {
+            if (_state.HasResultSaveFailed)
+            {
+                _services.ConnectionLoss.Situation = ConnectionLossSituation.ResultNotSaved;
+                CustomDialogWindow.ShowMessage(this, Strings.Game_ResultNotSaved);
+            }
+            else
+            {
+                _services.ConnectionLoss.Situation = ConnectionLossSituation.ResultSaved;
+            }
         }
 
         private bool IsRegisteredPlayer(string playerId)

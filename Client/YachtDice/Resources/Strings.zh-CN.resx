@@ -1023,6 +1023,12 @@
   <data name="Dialogs_ConnectionLostGuest" xml:space="preserve">
     <value>与服务器的连接已断开。你的游客会话已结束。请重新以游客身份进入以继续游戏。</value>
   </data>
+  <data name="Dialogs_ConnectionLostResultSaved" xml:space="preserve">
+    <value>与服务器的连接已断开。对局结果已保存。请重新登录以继续游戏。</value>
+  </data>
+  <data name="Dialogs_ConnectionLostResultNotSaved" xml:space="preserve">
+    <value>与服务器的连接已断开。对局结束时未能保存结果，系统会再次尝试保存。请重新登录，稍后查看你的历史记录。如果没有显示，请联系我们的团队。</value>
+  </data>
   <data name="Lobby_Result_PlayerNotFound" xml:space="preserve">
     <value>该玩家已不在房间中。</value>
   </data>

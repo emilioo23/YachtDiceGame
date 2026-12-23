@@ -94,5 +94,21 @@ namespace YachtDice.Client.Tests.Utils
 
             Assert.Equal(Strings.Dialogs_ConnectionLostGuest, message);
         }
+
+        [Fact]
+        public void GetConnectionLossMessage_ResultSaved_ReturnsTheResultSavedMessage()
+        {
+            string message = GatewayErrorMessages.GetConnectionLossMessage(ConnectionLossSituation.ResultSaved);
+
+            Assert.Equal(Strings.Dialogs_ConnectionLostResultSaved, message);
+        }
+
+        [Fact]
+        public void GetConnectionLossMessage_ResultNotSaved_ReturnsTheResultNotSavedMessage()
+        {
+            string message = GatewayErrorMessages.GetConnectionLossMessage(ConnectionLossSituation.ResultNotSaved);
+
+            Assert.Equal(Strings.Dialogs_ConnectionLostResultNotSaved, message);
+        }
     }
 }

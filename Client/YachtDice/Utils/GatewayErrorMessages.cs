@@ -60,6 +60,12 @@ namespace YachtDice.Utils
                 case ConnectionLossSituation.Guest:
                     message = Strings.Dialogs_ConnectionLostGuest;
                     break;
+                case ConnectionLossSituation.ResultSaved:
+                    message = Strings.Dialogs_ConnectionLostResultSaved;
+                    break;
+                case ConnectionLossSituation.ResultNotSaved:
+                    message = Strings.Dialogs_ConnectionLostResultNotSaved;
+                    break;
                 default:
                     message = Strings.Dialogs_ConnectionLost;
                     break;

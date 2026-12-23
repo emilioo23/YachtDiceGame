@@ -412,6 +412,24 @@ namespace YachtDice.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Se perdió la conexión con el servidor. El resultado de la partida ya se guardó. Inicia sesión de nuevo para seguir jugando..
+        /// </summary>
+        public static string Dialogs_ConnectionLostResultSaved {
+            get {
+                return ResourceManager.GetString("Dialogs_ConnectionLostResultSaved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Se perdió la conexión con el servidor. El resultado de la partida no se pudo guardar al terminar; se intentará guardar de nuevo. Inicia sesión y revisa tu historial más tarde. Si no aparece, comunícate con el equipo..
+        /// </summary>
+        public static string Dialogs_ConnectionLostResultNotSaved {
+            get {
+                return ResourceManager.GetString("Dialogs_ConnectionLostResultNotSaved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Se perdió la conexión con el servidor. La red o el servidor se cayeron; inténtalo de nuevo en unos momentos..
         /// </summary>
         public static string Dialogs_NetworkDown {

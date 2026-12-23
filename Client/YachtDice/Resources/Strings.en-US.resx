@@ -1038,6 +1038,12 @@
   <data name="Dialogs_ConnectionLostGuest" xml:space="preserve">
     <value>The connection with the server was lost. Your guest session ended. Enter as a guest again to keep playing.</value>
   </data>
+  <data name="Dialogs_ConnectionLostResultSaved" xml:space="preserve">
+    <value>The connection with the server was lost. The result of the game was already saved. Log in again to keep playing.</value>
+  </data>
+  <data name="Dialogs_ConnectionLostResultNotSaved" xml:space="preserve">
+    <value>The connection with the server was lost. The result of the game could not be saved when it ended; the server will try to save it again. Log in and check your history later. If it does not appear, contact the team.</value>
+  </data>
   <data name="Lobby_Result_PlayerNotFound" xml:space="preserve">
     <value>That player is no longer in the room.</value>
   </data>
