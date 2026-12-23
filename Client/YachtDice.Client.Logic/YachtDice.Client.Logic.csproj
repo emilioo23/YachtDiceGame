@@ -55,6 +55,7 @@
     <Compile Include="Avatars\AvatarResourceKey.cs" />
     <Compile Include="Chat\ChatLinkDetector.cs" />
     <Compile Include="Connection\ConnectionLossGate.cs" />
+    <Compile Include="Connection\ReconnectAttemptResult.cs" />
     <Compile Include="Connection\ReconnectLoop.cs" />
     <Compile Include="Dice\DiceFaceOrientation.cs" />
     <Compile Include="Dice\DiceLanding.cs" />

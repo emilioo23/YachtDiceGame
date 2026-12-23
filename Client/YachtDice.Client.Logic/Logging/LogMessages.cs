@@ -288,6 +288,12 @@
         public const string AttemptFailedLogMessage = "An attempt to reconnect to the match failed.";
 
         /// <summary>
+        /// Log entry: The server ended the session of the player, so the attempts to reconnect stop.
+        /// </summary>
+        public const string SessionEndedLogMessage =
+            "The server ended the session of the player; the attempts to reconnect to the match stop.";
+
+        /// <summary>
         /// Log entry: The list of rooms could not be updated.
         /// </summary>
         public const string AutoRefreshFailedLogMessage = "The list of rooms could not be updated.";

@@ -25,6 +25,7 @@ namespace YachtDice.Client.Tests.Connection
 
         private readonly List<int> _waits = new List<int>();
         private readonly List<int> _startedAttempts = new List<int>();
+        private bool _isSessionEnded;
         private int _failuresBeforeSuccess = NoFailures;
         private int _elapsedSeconds = NoSeconds;
         private int _attempts = NoAttempts;
@@ -126,6 +127,30 @@ namespace YachtDice.Client.Tests.Connection
         }
 
         [Fact]
+        public async Task RunAsync_SessionEnded_ReturnsFalse()
+        {
+            _isSessionEnded = true;
+            ReconnectLoop loop = CreateLoop();
+
+            bool isRestored = await loop.RunAsync();
+
+            Assert.False(isRestored);
+        }
+
+        [Fact]
+        public async Task RunAsync_SessionEnded_StopsAfterTheFirstAttemptWithoutWaiting()
+        {
+            _isSessionEnded = true;
+            ReconnectLoop loop = CreateLoop();
+
+            await loop.RunAsync();
+
+            var attemptsAndWaits = new { Attempts = _attempts, Waits = _waits };
+
+            Assert.Equivalent(new { Attempts = OneAttempt, Waits = new List<int>() }, attemptsAndWaits);
+        }
+
+        [Fact]
         public async Task RunAsync_TimeAlreadyOver_DoesNotTry()
         {
             _elapsedSeconds = ReconnectWaitTracker.ReconnectSeconds;
@@ -141,11 +166,22 @@ namespace YachtDice.Client.Tests.Connection
             return new ReconnectLoop(TryRestoreAsync, WaitAsync, GetElapsedSeconds);
         }
 
-        private Task<bool> TryRestoreAsync()
+        private Task<ReconnectAttemptResult> TryRestoreAsync()
         {
+            ReconnectAttemptResult result = ReconnectAttemptResult.Failed;
+
             _attempts += OneAttempt;
 
-            return Task.FromResult(_attempts > _failuresBeforeSuccess);
+            if (_isSessionEnded)
+            {
+                result = ReconnectAttemptResult.SessionEnded;
+            }
+            else if (_attempts > _failuresBeforeSuccess)
+            {
+                result = ReconnectAttemptResult.Restored;
+            }
+
+            return Task.FromResult(result);
         }
 
         private Task WaitAsync(int seconds)

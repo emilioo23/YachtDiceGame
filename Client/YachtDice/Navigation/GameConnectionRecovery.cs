@@ -82,31 +82,33 @@ namespace YachtDice.Navigation
             AttemptStarted?.Invoke(attempt);
         }
 
-        private async Task<bool> TryRestoreAsync()
+        private async Task<ReconnectAttemptResult> TryRestoreAsync()
         {
-            var isRestored = false;
+            ReconnectAttemptResult result = ReconnectAttemptResult.Failed;
 
             AbandonConnections();
 
             try
             {
-                isRestored = await ConnectAgainAsync();
-                LogRestoration(isRestored);
+                bool isRestored = await ConnectAgainAsync();
+
+                if (isRestored)
+                {
+                    _logger.Info(LogMessages.RestoredLogMessage);
+                    result = ReconnectAttemptResult.Restored;
+                }
+            }
+            catch (GatewayException ex) when (ex.ErrorCode == GatewayErrorCode.SessionExpired)
+            {
+                _logger.Warning(ex, LogMessages.SessionEndedLogMessage);
+                result = ReconnectAttemptResult.SessionEnded;
             }
             catch (GatewayException ex)
             {
                 _logger.Warning(ex, LogMessages.AttemptFailedLogMessage);
             }
 
-            return isRestored;
-        }
-
-        private void LogRestoration(bool isRestored)
-        {
-            if (isRestored)
-            {
-                _logger.Info(LogMessages.RestoredLogMessage);
-            }
+            return result;
         }
 
         private void AbandonConnections()
