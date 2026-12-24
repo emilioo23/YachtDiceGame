@@ -127,6 +127,7 @@
     <Compile Include="Passkeys\PasskeyRemovalTests.cs" />
     <Compile Include="Passkeys\PasskeyTestContext.cs" />
     <Compile Include="Players\AchievementCatalogTests.cs" />
+    <Compile Include="Players\AchievementRulesTests.cs" />
     <Compile Include="Players\LevelTableTests.cs" />
     <Compile Include="Players\PlayerStatisticsServiceTests.cs" />
     <Compile Include="Players\ProfileServiceTests.cs" />

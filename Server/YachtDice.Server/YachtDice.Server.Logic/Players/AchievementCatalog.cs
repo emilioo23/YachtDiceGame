@@ -6,8 +6,8 @@ using YachtDice.Server.Data.Logging;
 namespace YachtDice.Server.Logic.Players
 {
     /// <summary>
-    /// Achievements of the game, read from the configuration of the server, and the rules that decide which ones a
-    /// player has unlocked.
+    /// List of the achievements of the game, read from the configuration of the server, and their titles.
+    /// <see cref="AchievementRules"/> decides which ones a player has unlocked.
     /// </summary>
     public sealed class AchievementCatalog
     {
@@ -15,8 +15,6 @@ namespace YachtDice.Server.Logic.Players
         /// Identifier of the title that every player has from the start.
         /// </summary>
         public const int DefaultTitleId = 0;
-
-        private const int NoMeasuredValue = 0;
 
         private readonly IReadOnlyList<AchievementRule> _rules;
 
@@ -56,39 +54,6 @@ namespace YachtDice.Server.Logic.Players
         public IReadOnlyList<AchievementRule> Rules => _rules;
 
         /// <summary>
-        /// Decides if the statistics of a player unlock an achievement.
-        /// </summary>
-        /// <param name="rule">Rule of the achievement.</param>
-        /// <param name="statistics">Statistics of the player.</param>
-        /// <returns>True if the player has unlocked the achievement.</returns>
-        public static bool IsUnlocked(AchievementRule rule, PlayerStatistics statistics)
-        {
-            bool hasPlayedEnough = statistics.GamesPlayed >= rule.MinimumGames;
-
-            return hasPlayedEnough && Measure(rule.Metric, statistics) >= rule.RequiredValue;
-        }
-
-        /// <summary>
-        /// Gets the identifiers of the achievements that the statistics of a player unlock.
-        /// </summary>
-        /// <param name="statistics">Statistics of the player.</param>
-        /// <returns>The identifiers of the unlocked achievements.</returns>
-        public List<int> GetUnlockedIds(PlayerStatistics statistics)
-        {
-            var unlockedIds = new List<int>();
-
-            foreach (AchievementRule rule in _rules)
-            {
-                if (IsUnlocked(rule, statistics))
-                {
-                    unlockedIds.Add(rule.Id);
-                }
-            }
-
-            return unlockedIds;
-        }
-
-        /// <summary>
         /// Decides if a player can use a title.
         /// </summary>
         /// <param name="titleId">Identifier of the title.</param>
@@ -114,44 +79,6 @@ namespace YachtDice.Server.Logic.Players
         private static bool IsDefaultTitleRule(AchievementRule rule)
         {
             return rule.Id == DefaultTitleId;
-        }
-
-        private static int Measure(AchievementMetric metric, PlayerStatistics statistics)
-        {
-            int value;
-
-            switch (metric)
-            {
-                case AchievementMetric.GamesPlayed:
-                    value = statistics.GamesPlayed;
-                    break;
-                case AchievementMetric.Wins:
-                    value = statistics.Wins;
-                    break;
-                case AchievementMetric.BestScore:
-                    value = statistics.BestScore;
-                    break;
-                case AchievementMetric.WinRatePercentage:
-                    value = statistics.WinRatePercentage;
-                    break;
-                case AchievementMetric.Level:
-                    value = statistics.Level;
-                    break;
-                case AchievementMetric.Experience:
-                    value = statistics.Experience;
-                    break;
-                case AchievementMetric.GamesAgainstComputer:
-                    value = statistics.GamesAgainstComputer;
-                    break;
-                case AchievementMetric.WinsAgainstComputer:
-                    value = statistics.WinsAgainstComputer;
-                    break;
-                default:
-                    value = NoMeasuredValue;
-                    break;
-            }
-
-            return value;
         }
     }
 }

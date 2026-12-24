@@ -143,6 +143,7 @@
     <Compile Include="Players\AccountDeletionStatus.cs" />
     <Compile Include="Players\AchievementMetric.cs" />
     <Compile Include="Players\AchievementRule.cs" />
+    <Compile Include="Players\AchievementRules.cs" />
     <Compile Include="Players\AchievementCatalog.cs" />
     <Compile Include="Players\AchievementStatus.cs" />
     <Compile Include="Players\TitleChangeStatus.cs" />

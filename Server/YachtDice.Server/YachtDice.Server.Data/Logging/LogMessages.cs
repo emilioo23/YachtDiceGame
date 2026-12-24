@@ -326,6 +326,11 @@
         public const string NullRuleMessage = "A rule of the game cannot be null.";
 
         /// <summary>
+        /// Exception message: The statistics of the player cannot be null.
+        /// </summary>
+        public const string NullStatisticsMessage = "The statistics of the player cannot be null.";
+
+        /// <summary>
         /// Exception message: The rules of the achievements cannot be null.
         /// </summary>
         public const string NullRulesMessage = "The rules of the achievements cannot be null.";

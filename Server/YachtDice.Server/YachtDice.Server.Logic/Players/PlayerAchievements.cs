@@ -78,7 +78,7 @@ namespace YachtDice.Server.Logic.Players
 
         private List<int> GetUnlockedIds(string playerName)
         {
-            return _catalog.GetUnlockedIds(_statisticsService.GetStatistics(playerName));
+            return AchievementRules.GetUnlockedIds(_catalog.Rules, _statisticsService.GetStatistics(playerName));
         }
     }
 }
