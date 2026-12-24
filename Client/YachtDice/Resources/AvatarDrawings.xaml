@@ -1,0 +1,264 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <DrawingImage x:Key="Avatar_01">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Avatars/Avatar_01.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="Avatar_02">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Avatars/Avatar_02.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="Avatar_03">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Avatars/Avatar_03.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="Avatar_04">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Avatars/Avatar_04.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="Avatar_05">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Avatars/Avatar_05.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="Avatar_06">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Avatars/Avatar_06.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="Avatar_07">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Avatars/Avatar_07.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="Avatar_08">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Avatars/Avatar_08.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="Avatar_09">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Avatars/Avatar_09.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="Avatar_10">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Avatars/Avatar_10.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="Avatar_11">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Avatars/Avatar_11.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="Avatar_12">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Avatars/Avatar_12.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="Avatar_13">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Avatars/Avatar_13.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="Avatar_14">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Avatars/Avatar_14.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="Avatar_15">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Avatars/Avatar_15.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="Avatar_16">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Avatars/Avatar_16.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="Avatar_17">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Avatars/Avatar_17.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="Avatar_18">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Avatars/Avatar_18.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="Avatar_19">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Avatars/Avatar_19.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="Avatar_20">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Avatars/Avatar_20.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+</ResourceDictionary>

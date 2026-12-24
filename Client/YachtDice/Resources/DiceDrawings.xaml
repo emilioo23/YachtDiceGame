@@ -1,0 +1,82 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <DrawingImage x:Key="Die_1">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Dice/Die_1.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="Die_2">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Dice/Die_2.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="Die_3">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Dice/Die_3.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="Die_4">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Dice/Die_4.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="Die_5">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Dice/Die_5.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+    <DrawingImage x:Key="Die_6">
+        <DrawingImage.Drawing>
+            <DrawingGroup RenderOptions.BitmapScalingMode="HighQuality">
+                <ImageDrawing Rect="0,0,256,256">
+                    <ImageDrawing.ImageSource>
+                        <BitmapImage UriSource="Dice/Die_6.png"
+                                     DecodePixelWidth="256"/>
+                    </ImageDrawing.ImageSource>
+                </ImageDrawing>
+            </DrawingGroup>
+        </DrawingImage.Drawing>
+    </DrawingImage>
+
+</ResourceDictionary>

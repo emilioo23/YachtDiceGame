@@ -8,9 +8,9 @@ namespace YachtDice.Utils
     /// </summary>
     public static class AvatarImages
     {
-        private const string ImagesFolder = "Resources/Avatars";
+        private const string DrawingsSource = "/YachtDice;component/Resources/AvatarDrawings.xaml";
 
-        private static readonly ImageCatalog _catalog = new ImageCatalog(ImagesFolder);
+        private static readonly DrawingCatalog _catalog = new DrawingCatalog(DrawingsSource);
 
         /// <summary>
         /// Gets the image of an avatar.

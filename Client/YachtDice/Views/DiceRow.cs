@@ -14,9 +14,9 @@ namespace YachtDice.Views
         private const int DieSize = 40;
         private const int DieGap = 3;
         private const double DimmedOpacity = 0.3;
-        private const string DiceImagesFolder = "Resources/Dice";
+        private const string DiceDrawingsSource = "/YachtDice;component/Resources/DiceDrawings.xaml";
 
-        private static readonly ImageCatalog _diceCatalog = new ImageCatalog(DiceImagesFolder);
+        private static readonly DrawingCatalog _diceCatalog = new DrawingCatalog(DiceDrawingsSource);
 
         /// <summary>
         /// Property that holds the text that describes the dice of the row.

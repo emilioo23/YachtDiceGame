@@ -87,11 +87,6 @@
         public const string NullFirstNameMessage = "The first name of the player cannot be null.";
 
         /// <summary>
-        /// Exception message: The folder of the images cannot be null.
-        /// </summary>
-        public const string NullFolderMessage = "The folder of the images cannot be null.";
-
-        /// <summary>
         /// Exception message: The choices of the player about the help cannot be null.
         /// </summary>
         public const string NullGameplayMessage = "The choices of the player about the help cannot be null.";
@@ -185,6 +180,11 @@
         /// Exception message: The material of the shadow cannot be null.
         /// </summary>
         public const string NullShadowMessage = "The material of the shadow cannot be null.";
+
+        /// <summary>
+        /// Exception message: The path of the drawings cannot be null.
+        /// </summary>
+        public const string NullSourceMessage = "The path of the drawings cannot be null.";
 
         /// <summary>
         /// Exception message: The final places cannot be null.
