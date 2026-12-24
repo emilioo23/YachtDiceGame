@@ -42,6 +42,7 @@ namespace YachtDice.Views
         private readonly string _playerId;
         private readonly RoomGateway _roomGateway;
         private readonly ChatGateway _chat;
+        private readonly ChatSession _chatSession;
         private readonly ClientServices _services;
         private readonly GameGateway _gameGateway;
         private readonly DiceBoard _diceBoard;
@@ -86,6 +87,7 @@ namespace YachtDice.Views
             MusicVolumeSlider.Maximum = AudioSettings.MaxVolume;
 
             _playerId = roomGateway.PlayerId;
+            _chatSession = new ChatSession(chat, _playerId);
             _gameGateway = new GameGateway(new RoomMembership(_playerId, roomGateway.CurrentRoom.Code));
             _connectionRecovery = new GameConnectionRecovery(roomGateway, chat, _gameGateway);
             _recoverConnection = RecoverConnectionAsync;
@@ -192,12 +194,8 @@ namespace YachtDice.Views
 
         private void StartChat()
         {
-            ChatPanelControl.AddMessage(
-                Strings.Game_Chat_SystemName,
-                Strings.Game_Chat_MatchStartedMessage,
-                ChatMessageKind.System);
-
-            ChatPanelControl.Attach(_chat, _playerId);
+            ChatPanelControl.ShowNotice(Strings.Game_Chat_MatchStartedMessage);
+            _chatSession.Attach(ChatPanelControl);
         }
 
         private async void HandleWindowLoaded(object sender, RoutedEventArgs e)
@@ -261,7 +259,7 @@ namespace YachtDice.Views
             }
             else if (!_isClosed && eventType == GameEventType.ProgressNotSaved)
             {
-                AddNotice(Strings.Game_ProgressNotSaved);
+                ChatPanelControl.ShowNotice(Strings.Game_ProgressNotSaved);
             }
             else if (!_isClosed && _versionGate.TryAccept(state.Version))
             {
@@ -448,7 +446,7 @@ namespace YachtDice.Views
             if (!_isClosed)
             {
                 AcceptState(state);
-                AddNotice(Strings.Game_Chat_ConnectionRestored);
+                ChatPanelControl.ShowNotice(Strings.Game_Chat_ConnectionRestored);
             }
         }
 
@@ -612,7 +610,9 @@ namespace YachtDice.Views
 
             if (isTurnTimedOut)
             {
-                AddNotice(string.Format(Strings.Game_Chat_TurnTimedOut, FindPlayerName(_state.CurrentPlayerId)));
+                ChatPanelControl.ShowNotice(string.Format(
+                    Strings.Game_Chat_TurnTimedOut,
+                    FindPlayerName(_state.CurrentPlayerId)));
             }
 
             if (isCategoryScored)
@@ -631,7 +631,7 @@ namespace YachtDice.Views
         {
             foreach (string playerId in _reconnectWait.TakeExpiredPlayerIds())
             {
-                AddNotice(string.Format(Strings.Game_Chat_PlayerForfeited, FindPlayerName(playerId)));
+                ChatPanelControl.ShowNotice(string.Format(Strings.Game_Chat_PlayerForfeited, FindPlayerName(playerId)));
             }
         }
 
@@ -641,7 +641,9 @@ namespace YachtDice.Views
 
             if (hasNewBonus)
             {
-                AddNotice(string.Format(Strings.Game_Chat_YachtBonus, FindPlayerName(_state.CurrentPlayerId)));
+                ChatPanelControl.ShowNotice(string.Format(
+                    Strings.Game_Chat_YachtBonus,
+                    FindPlayerName(_state.CurrentPlayerId)));
             }
         }
 
@@ -789,12 +791,12 @@ namespace YachtDice.Views
 
             foreach (GameParticipant departed in PresenceComparer.FindDeparted(_presentPlayers, currentPlayers))
             {
-                AddNotice(PresenceMessages.GetDepartureMessage(eventType, departed.Name));
+                ChatPanelControl.ShowNotice(PresenceMessages.GetDepartureMessage(eventType, departed.Name));
             }
 
             foreach (GameParticipant arrived in PresenceComparer.FindArrived(_presentPlayers, currentPlayers))
             {
-                AddNotice(PresenceMessages.GetReturnMessage(arrived.Name));
+                ChatPanelControl.ShowNotice(PresenceMessages.GetReturnMessage(arrived.Name));
             }
 
             _presentPlayers = currentPlayers;
@@ -808,15 +810,10 @@ namespace YachtDice.Views
 
             if (host != null && room.HostId != _hostId)
             {
-                AddNotice(string.Format(Strings.Lobby_Chat_NewHost, host.DisplayName));
+                ChatPanelControl.ShowNotice(string.Format(Strings.Lobby_Chat_NewHost, host.DisplayName));
             }
 
             _hostId = room.HostId;
-        }
-
-        private void AddNotice(string text)
-        {
-            ChatPanelControl.AddMessage(Strings.Game_Chat_SystemName, text, ChatMessageKind.System);
         }
 
         private void ApplyHostControls(RoomState room)
@@ -877,7 +874,7 @@ namespace YachtDice.Views
 
             _services.ConnectionLoss.ReleaseRecovery(_recoverConnection);
             _services.ConnectionLoss.ReturningToLogin -= HandleReturnToLogin;
-            ChatPanelControl.Detach();
+            _chatSession.Detach();
             _roomGateway.RoomChanged -= HandleRoomChanged;
             _gameGateway.GameChanged -= HandleGameChanged;
             await _gameGateway.CloseAsync();

@@ -1,13 +1,10 @@
 ﻿using System;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
-using YachtDice.ChatServiceReference;
 using YachtDice.Client.Logic.Chat;
-using YachtDice.Gateway;
 using YachtDice.Models;
 using YachtDice.Resources;
 using YachtDice.Utils;
@@ -15,10 +12,10 @@ using YachtDice.Utils;
 namespace YachtDice.Views
 {
     /// <summary>
-    /// Chat of a room, used in the waiting room and in the match. Once it is attached to the chat connection of
-    /// the player, it shows the messages that arrive and sends the ones that the player writes. It can be hidden
-    /// with a button; while it is hidden, it shows a notice with the number of messages that were not read, and
-    /// a click on the notice shows the chat again.
+    /// Chat of a room, used in the waiting room and in the match. It only shows messages and tells with an event
+    /// what the player writes; <see cref="ChatSession"/> joins it with the connection to the chat. It can be
+    /// hidden with a button; while it is hidden, it shows a notice with the number of messages that were not
+    /// read, and a click on the notice shows the chat again.
     /// </summary>
     public partial class ChatPanel : UserControl
     {
@@ -55,9 +52,6 @@ namespace YachtDice.Views
             GoodLuckMessageKey
         };
 
-        private ChatGateway _gateway;
-        private string _playerId;
-        private bool _isSubscribed;
         private bool _isCollapsed;
         private int _unreadCount;
 
@@ -69,6 +63,11 @@ namespace YachtDice.Views
             InitializeComponent();
             MessageTextBox.MaxLength = MaxMessageLength;
         }
+
+        /// <summary>
+        /// Occurs when the player writes a valid message or chooses a quick one. It gives the text to send.
+        /// </summary>
+        public event Action<string> MessageSubmitted;
 
         /// <summary>
         /// Gets or sets the height of the chat while it is shown. A parent that gives the chat a fixed place
@@ -94,24 +93,6 @@ namespace YachtDice.Views
         public bool IsInWaitingRoom { get; set; }
 
         /// <summary>
-        /// Adds a message at the end of the chat. If the chat is hidden and the message was written by another
-        /// player, it counts as unread and the notice shows it.
-        /// </summary>
-        /// <param name="author">Name of the player who wrote the message, or of the game for a notice.</param>
-        /// <param name="content">Text of the message.</param>
-        /// <param name="kind">Who wrote the message.</param>
-        public void AddMessage(string author, string content, ChatMessageKind kind)
-        {
-            AddMessage(new ChatEntry
-            {
-                Author = author,
-                Content = content,
-                Kind = kind,
-                AvatarId = ChatEntry.NoAvatar
-            });
-        }
-
-        /// <summary>
         /// Adds a message at the end of the chat, with the avatar of its author next to the name. If the chat
         /// is hidden and the message was written by another player, it counts as unread and the notice shows it.
         /// </summary>
@@ -129,99 +110,28 @@ namespace YachtDice.Views
         }
 
         /// <summary>
-        /// Connects the chat with the connection of the player. It shows the messages that arrived before and
-        /// the new ones as they come. If the chat is not available, it tells the player and stops the writing.
+        /// Adds a notice of the game at the end of the chat, such as the start of the match.
         /// </summary>
-        /// <param name="chat">Connection of the player to the chat of the room.</param>
-        /// <param name="playerId">Identifier of the player, to know which messages are their own.</param>
-        public void Attach(ChatGateway chat, string playerId)
+        /// <param name="notice">Text of the notice.</param>
+        public void ShowNotice(string notice)
         {
-            _gateway = chat;
-            _playerId = playerId;
-
-            if (chat.IsJoined)
+            AddMessage(new ChatEntry
             {
-                _isSubscribed = true;
-
-                foreach (ChatMessage message in _gateway.Subscribe(HandleMessageReceived))
-                {
-                    ShowChatMessage(message);
-                }
-            }
-            else
-            {
-                AddMessage(Strings.Game_Chat_SystemName, Strings.Game_Chat_Unavailable, ChatMessageKind.System);
-                DisableSending();
-            }
+                Author = Strings.Game_Chat_SystemName,
+                Content = notice,
+                Kind = ChatMessageKind.System,
+                AvatarId = ChatEntry.NoAvatar
+            });
         }
 
         /// <summary>
-        /// Stops showing the messages of the chat connection. The connection stays open for the next window.
+        /// Stops the writing of messages, when the chat is not available.
         /// </summary>
-        public void Detach()
-        {
-            if (_isSubscribed)
-            {
-                _isSubscribed = false;
-                _gateway.Unsubscribe(HandleMessageReceived);
-            }
-        }
-
-        private void DisableSending()
+        public void DisableSending()
         {
             MessageTextBox.IsEnabled = false;
             SendButton.IsEnabled = false;
             QuickMessagesButton.IsEnabled = false;
-        }
-
-        private void ShowChatMessage(ChatMessage message)
-        {
-            if (message.IsInfractionNotice)
-            {
-                ShowInfractionNotice(message.Author);
-            }
-            else
-            {
-                ShowPlayerMessage(message);
-            }
-        }
-
-        private void ShowInfractionNotice(string offenderName)
-        {
-            string notice = string.Format(Strings.Game_Chat_InfractionNotice, offenderName);
-
-            AddMessage(Strings.Game_Chat_SystemName, notice, ChatMessageKind.System);
-        }
-
-        private void ShowPlayerMessage(ChatMessage message)
-        {
-            ChatMessageKind kind = message.AuthorId == _playerId ? ChatMessageKind.Own : ChatMessageKind.Other;
-
-            AddMessage(new ChatEntry
-            {
-                Author = message.Author,
-                Content = message.Content,
-                Kind = kind,
-                AvatarId = message.AvatarId,
-                Level = message.AuthorLevel
-            });
-        }
-
-        private void HandleMessageReceived(ChatMessage message)
-        {
-            Dispatcher.BeginInvoke(new Action(() => ShowChatMessage(message)));
-        }
-
-        private async Task SendMessageAsync(string content)
-        {
-            try
-            {
-                await _gateway.SendAsync(content);
-            }
-            catch (GatewayException)
-            {
-                AddMessage(Strings.Game_Chat_SystemName, Strings.Game_Chat_SendFailed, ChatMessageKind.System);
-            }
         }
 
         private TextBlock CreateMessageBlock(ChatEntry chatEntry)
@@ -330,10 +240,7 @@ namespace YachtDice.Views
 
         private void SubmitMessage()
         {
-            if (_isSubscribed)
-            {
-                SubmitContent(MessageTextBox.Text.Trim());
-            }
+            SubmitContent(MessageTextBox.Text.Trim());
         }
 
         private void SubmitContent(string content)
@@ -341,22 +248,17 @@ namespace YachtDice.Views
             if (content.Length == EmptyLength)
             {
                 MessageTextBox.Clear();
-                ShowSystemNotice(Strings.Game_Chat_EmptyMessage);
+                ShowNotice(Strings.Game_Chat_EmptyMessage);
             }
             else if (ChatLinkDetector.ContainsLink(content))
             {
-                ShowSystemNotice(Strings.Game_Chat_LinksNotAllowed);
+                ShowNotice(Strings.Game_Chat_LinksNotAllowed);
             }
             else
             {
                 MessageTextBox.Clear();
-                _ = SendMessageAsync(content);
+                MessageSubmitted?.Invoke(content);
             }
-        }
-
-        private void ShowSystemNotice(string notice)
-        {
-            AddMessage(Strings.Game_Chat_SystemName, notice, ChatMessageKind.System);
         }
 
         private void HideChatButton_Click(object sender, RoutedEventArgs e)
@@ -380,19 +282,11 @@ namespace YachtDice.Views
                 string text = Strings.ResourceManager.GetString(key, Strings.Culture);
                 var item = new MenuItem { Header = text };
 
-                item.Click += (itemSender, itemArgs) => SendQuickMessage(text);
+                item.Click += (itemSender, itemArgs) => MessageSubmitted?.Invoke(text);
                 menu.Items.Add(item);
             }
 
             menu.IsOpen = true;
-        }
-
-        private void SendQuickMessage(string text)
-        {
-            if (_isSubscribed)
-            {
-                _ = SendMessageAsync(text);
-            }
         }
 
         private void SendButton_Click(object sender, RoutedEventArgs e)

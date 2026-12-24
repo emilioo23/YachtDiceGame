@@ -303,6 +303,7 @@
     <Compile Include="Utils\HowToPlayContent.cs" />
     <Compile Include="Utils\GatewayCallRunner.cs" />
     <Compile Include="Utils\RoomCodeCopier.cs" />
+    <Compile Include="Utils\ChatSession.cs" />
     <Compile Include="Gateway\IConnectionLossSource.cs" />
     <Compile Include="Composition\ClientServices.cs" />
     <Compile Include="Navigation\ConnectionLossHandler.cs" />

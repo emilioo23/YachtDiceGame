@@ -1,27 +1,20 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using YachtDice.FriendServiceReference;
-using YachtDice.Gateway;
 using YachtDice.Models;
 using YachtDice.Resources;
-using YachtDice.Utils;
 
 namespace YachtDice.Views
 {
     /// <summary>
     /// List of the friends of the player inside the waiting room. A right click on a friend who is online
-    /// offers to invite the friend to the room. A guest has no friends, so the panel only says so.
+    /// offers to invite the friend to the room. It only shows the friends and tells with an event who was
+    /// chosen; the window sends the invitation.
     /// </summary>
     public partial class InviteFriendsPanel : UserControl
     {
-        private readonly FriendGateway _friendGateway = new FriendGateway();
-        private RoomGateway _roomGateway;
-        private Dictionary<string, int> _friends = new Dictionary<string, int>();
-
         /// <summary>
         /// Initializes the panel without friends.
         /// </summary>
@@ -31,64 +24,16 @@ namespace YachtDice.Views
         }
 
         /// <summary>
-        /// Connects the panel with the room where the player is and loads the friends of the player.
+        /// Occurs when the player chooses a friend to invite. It gives the name of the friend.
         /// </summary>
-        /// <param name="roomGateway">Connection of the player to the room, already inside it.</param>
-        public void Attach(RoomGateway roomGateway)
-        {
-            _roomGateway = roomGateway;
-
-            if (roomGateway.Session.IsGuest)
-            {
-                ShowNotice(Strings.Lobby_Friends_GuestNotice);
-            }
-            else
-            {
-                roomGateway.Session.Presence.PlayersChanged += HandlePresenceChanged;
-                roomGateway.Session.Presence.FriendsChanged += HandlePresenceChanged;
-                _ = LoadFriendsAsync();
-            }
-        }
+        public event Action<string> FriendInvited;
 
         /// <summary>
-        /// Stops listening to the changes of the friends. The window calls it when it closes.
+        /// Shows the friends of the player, or a notice if there are none.
         /// </summary>
-        public void Detach()
+        /// <param name="friends">Friends in the order in which they are shown.</param>
+        public void ShowFriends(IReadOnlyList<FriendItem> friends)
         {
-            if (_roomGateway != null)
-            {
-                _roomGateway.Session.Presence.PlayersChanged -= HandlePresenceChanged;
-                _roomGateway.Session.Presence.FriendsChanged -= HandlePresenceChanged;
-            }
-        }
-
-        private void HandlePresenceChanged()
-        {
-            Dispatcher.BeginInvoke(new Func<Task>(LoadFriendsAsync));
-        }
-
-        private async Task LoadFriendsAsync()
-        {
-            try
-            {
-                _friends = await _friendGateway.GetFriendsAsync(
-                    _roomGateway.Session.SessionToken,
-                    _roomGateway.Session.DisplayName);
-                ShowFriends();
-            }
-            catch (GatewayException ex)
-            {
-                ShowNotice(GatewayErrorMessages.GetMessage(ex.ErrorCode));
-            }
-        }
-
-        private void ShowFriends()
-        {
-            List<string> onlineNames = _roomGateway.Session.Presence.OnlinePlayers;
-            List<FriendItem> friends = FriendItemFactory.CreateOnline(_friends, onlineNames)
-                .Concat(FriendItemFactory.CreateOffline(_friends, onlineNames))
-                .ToList();
-
             FriendsItemsControl.ItemsSource = friends;
 
             if (friends.Any())
@@ -103,7 +48,11 @@ namespace YachtDice.Views
             }
         }
 
-        private void ShowNotice(string notice)
+        /// <summary>
+        /// Shows a text in place of the friends, such as why they could not be loaded.
+        /// </summary>
+        /// <param name="notice">Text to show.</param>
+        public void ShowNotice(string notice)
         {
             NoticeTextBlock.Text = notice;
             NoticeTextBlock.Visibility = Visibility.Visible;
@@ -111,32 +60,9 @@ namespace YachtDice.Views
             HintTextBlock.Visibility = Visibility.Collapsed;
         }
 
-        private async Task InviteAsync(string friendName)
+        private void InviteButton_Click(object sender, RoutedEventArgs e)
         {
-            string message;
-
-            try
-            {
-                var sender = new RoomMember
-                {
-                    PlayerId = _roomGateway.PlayerId,
-                    RoomCode = _roomGateway.CurrentRoom.Code
-                };
-                InvitationResultCode result = await _friendGateway.InviteToRoomAsync(sender, friendName);
-
-                message = InvitationResultMessages.GetMessage(result, friendName);
-            }
-            catch (GatewayException ex)
-            {
-                message = GatewayErrorMessages.GetMessage(ex.ErrorCode);
-            }
-
-            CustomDialogWindow.ShowMessage(Window.GetWindow(this), message);
-        }
-
-        private async void InviteButton_Click(object sender, RoutedEventArgs e)
-        {
-            await InviteAsync((string)((FrameworkElement)sender).Tag);
+            FriendInvited?.Invoke((string)((FrameworkElement)sender).Tag);
         }
     }
 }
