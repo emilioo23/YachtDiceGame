@@ -21,7 +21,7 @@ namespace YachtDice.Server.Services
         private const int InfractionsToWarnHost = 3;
         private const int FirstCharacterIndex = 0;
 
-        private readonly LogicRooms.IRoomManager _roomManager;
+        private readonly LogicRooms.IRoomChatRules _roomRules;
         private readonly LogicModeration.OffensiveWordFilter _wordFilter;
 
         private readonly CallbackRegistry<Contracts.IChatCallback> _callbacks =
@@ -32,12 +32,12 @@ namespace YachtDice.Server.Services
         /// <summary>
         /// Initializes a new instance of the ChatService class.
         /// </summary>
-        /// <param name="roomManager">The rules and the state of the rooms. It is shared with the room service.</param>
+        /// <param name="roomRules">The rules and the state of the rooms. It is shared with the room service.</param>
         /// <param name="wordFilter">Filter that finds the offensive words of the messages.</param>
-        public ChatService(LogicRooms.IRoomManager roomManager, LogicModeration.OffensiveWordFilter wordFilter)
+        public ChatService(LogicRooms.IRoomChatRules roomRules, LogicModeration.OffensiveWordFilter wordFilter)
         {
-            _roomManager = roomManager
-                ?? throw new ArgumentNullException(nameof(roomManager), LogMessages.ChatNullDependencyMessage);
+            _roomRules = roomRules
+                ?? throw new ArgumentNullException(nameof(roomRules), LogMessages.ChatNullDependencyMessage);
             _wordFilter = wordFilter ?? throw new ArgumentNullException(nameof(wordFilter),
                 LogMessages.NullWordFilterMessage);
             _logger = new LogicLogging.AppLogger(GetType());
@@ -65,7 +65,7 @@ namespace YachtDice.Server.Services
             LogicRooms.RoomMember member = Mapping.RoomMapper.ToLogic(author);
             bool hasContent = !string.IsNullOrWhiteSpace(content);
 
-            if (hasContent && _roomManager.TryGetPlayer(member, out LogicRooms.RoomPlayer writer))
+            if (hasContent && _roomRules.TryGetPlayer(member, out LogicRooms.RoomPlayer writer))
             {
                 Contracts.ChatMessage delivered = CreateDeliveredMessage(writer, content);
 
@@ -99,7 +99,7 @@ namespace YachtDice.Server.Services
 
             if (hasOffensiveWord)
             {
-                int infractions = _roomManager.RegisterChatInfraction(member);
+                int infractions = _roomRules.RegisterChatInfraction(member);
 
                 if (infractions == InfractionsToWarnHost)
                 {
@@ -110,7 +110,7 @@ namespace YachtDice.Server.Services
 
         private void WarnHost(string roomCode, LogicRooms.RoomPlayer offender)
         {
-            bool hasHost = _roomManager.TryGetHost(roomCode, out LogicRooms.RoomPlayer host);
+            bool hasHost = _roomRules.TryGetHost(roomCode, out LogicRooms.RoomPlayer host);
 
             if (hasHost && host.Id != offender.Id)
             {
@@ -153,7 +153,7 @@ namespace YachtDice.Server.Services
 
         private void ProcessJoin(LogicRooms.RoomMember member)
         {
-            if (_roomManager.TryGetPlayer(member, out _))
+            if (_roomRules.TryGetPlayer(member, out _))
             {
                 Contracts.IChatCallback callback =
                     OperationContext.Current.GetCallbackChannel<Contracts.IChatCallback>();

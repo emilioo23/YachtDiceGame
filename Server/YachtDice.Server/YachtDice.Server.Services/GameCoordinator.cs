@@ -251,14 +251,14 @@ namespace YachtDice.Server.Services
         /// <see cref="RestartReconnectSeconds"/> to come back. A player who does not come back loses if another
         /// player came back, and the game is annulled if nobody came back.
         /// </summary>
-        /// <param name="roomManager">The rooms, where the room of each game is put back.</param>
+        /// <param name="roomRestorer">The rooms, where the room of each game is put back.</param>
         /// <returns>How many games were restored.</returns>
-        /// <exception cref="ArgumentNullException">The room manager is null.</exception>
-        public int RestoreSavedGames(LogicRooms.IRoomManager roomManager)
+        /// <exception cref="ArgumentNullException">What puts back the rooms is null.</exception>
+        public int RestoreSavedGames(LogicRooms.IRoomRestorer roomRestorer)
         {
-            if (roomManager == null)
+            if (roomRestorer == null)
             {
-                throw new ArgumentNullException(nameof(roomManager), LogMessages.GameCoordinatorNullDependencyMessage);
+                throw new ArgumentNullException(nameof(roomRestorer), LogMessages.GameCoordinatorNullDependencyMessage);
             }
 
             var restoredCount = 0;
@@ -267,7 +267,7 @@ namespace YachtDice.Server.Services
             {
                 foreach (LogicGame.GameSnapshot saved in _checkpoints.LoadAll())
                 {
-                    if (roomManager.TryRestoreRoom(saved, out LogicRooms.RoomDetails room))
+                    if (roomRestorer.TryRestoreRoom(saved, out LogicRooms.RoomDetails room))
                     {
                         _startedRooms[room.Code] = room;
                         ResumeSavedGame(saved);

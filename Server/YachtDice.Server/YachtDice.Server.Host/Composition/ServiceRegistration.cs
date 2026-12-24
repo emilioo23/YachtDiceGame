@@ -129,6 +129,10 @@ namespace YachtDice.Server.Host.Composition
         private static void AddGameComponents(IServiceCollection services)
         {
             services.AddSingleton(CreateRoomManager);
+            services.AddSingleton<IRoomOperations>(GetRoomManager);
+            services.AddSingleton<IRoomQueries>(GetRoomManager);
+            services.AddSingleton<IRoomChatRules>(GetRoomManager);
+            services.AddSingleton<IRoomRestorer>(GetRoomManager);
             services.AddTransient<KickHistoryService>();
             services.AddTransient<IDieRoller, RandomDieRoller>();
             services.AddTransient<IGameResultRecorder, GameResultRecorder>();
@@ -202,13 +206,18 @@ namespace YachtDice.Server.Host.Composition
             return loginService;
         }
 
-        private static IRoomManager CreateRoomManager(IServiceProvider provider)
+        private static RoomManager CreateRoomManager(IServiceProvider provider)
         {
             RoomManager roomManager = ActivatorUtilities.CreateInstance<RoomManager>(provider);
 
             roomManager.WaitingMinutes = ReadPositiveNumber(RoomWaitingMinutesKey);
 
             return roomManager;
+        }
+
+        private static RoomManager GetRoomManager(IServiceProvider provider)
+        {
+            return provider.GetRequiredService<RoomManager>();
         }
 
         private static IFriendshipService CreateFriendshipService(IServiceProvider provider)

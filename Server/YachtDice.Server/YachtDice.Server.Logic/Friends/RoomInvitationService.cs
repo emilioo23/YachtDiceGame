@@ -17,23 +17,23 @@ namespace YachtDice.Server.Logic.Friends
         private const int InvitationLifetimeHours = 24;
         private const int MaxReceivedInvitations = 20;
 
-        private readonly IRoomManager _roomManager;
+        private readonly IRoomQueries _roomQueries;
         private readonly IFriendLookup _friendLookup;
         private readonly IRoomInviteRepository _inviteRepository;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="RoomInvitationService"/> class.
         /// </summary>
-        /// <param name="roomManager">The rooms, to know who is inside each one.</param>
+        /// <param name="roomQueries">The rooms, to know who is inside each one.</param>
         /// <param name="friendLookup">The friendships, to know who is a friend of whom.</param>
         /// <param name="inviteRepository">The repository where the invitations are saved.</param>
         public RoomInvitationService(
-            IRoomManager roomManager,
+            IRoomQueries roomQueries,
             IFriendLookup friendLookup,
             IRoomInviteRepository inviteRepository)
         {
-            _roomManager = roomManager
-                ?? throw new ArgumentNullException(nameof(roomManager),
+            _roomQueries = roomQueries
+                ?? throw new ArgumentNullException(nameof(roomQueries),
                     LogMessages.RoomInvitationNullDependencyMessage);
             _friendLookup = friendLookup
                 ?? throw new ArgumentNullException(nameof(friendLookup),
@@ -48,7 +48,7 @@ namespace YachtDice.Server.Logic.Friends
         {
             InvitationResult result;
 
-            if (_roomManager.TryGetPlayer(sender, out RoomPlayer senderPlayer))
+            if (_roomQueries.TryGetPlayer(sender, out RoomPlayer senderPlayer))
             {
                 result = CheckFriendship(senderPlayer.DisplayName, friendName);
             }
@@ -102,7 +102,7 @@ namespace YachtDice.Server.Logic.Friends
         /// <inheritdoc />
         public bool ArePlayingTogether(string firstName, string secondName)
         {
-            return _roomManager.ArePlayingTogether(firstName, secondName);
+            return _roomQueries.ArePlayingTogether(firstName, secondName);
         }
 
         private ReceivedInvitation ToReceivedInvitation(RoomInviteRecord record)
@@ -112,7 +112,7 @@ namespace YachtDice.Server.Logic.Friends
                 SenderName = record.InviterName,
                 RoomCode = record.RoomCode,
                 SentAt = record.SendDate,
-                IsRoomOpen = _roomManager.TryGetHost(record.RoomCode, out _)
+                IsRoomOpen = _roomQueries.TryGetHost(record.RoomCode, out _)
             };
         }
 

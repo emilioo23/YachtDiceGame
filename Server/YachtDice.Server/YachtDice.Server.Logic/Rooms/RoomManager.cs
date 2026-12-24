@@ -17,7 +17,7 @@ namespace YachtDice.Server.Logic.Rooms
     /// The private steps that receive a room only run while the lock is held. The codes of the rooms come from a
     /// secure generator, so a private room cannot be entered by guessing its code.
     /// </summary>
-    public class RoomManager : IRoomManager
+    public class RoomManager : IRoomOperations, IRoomChatRules, IRoomRestorer
     {
         /// <summary>
         /// Minutes that a room waits to start its game when the server does not configure another time.

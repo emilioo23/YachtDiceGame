@@ -20,7 +20,7 @@ namespace YachtDice.Server.Services
     {
         private const int ExpiredRoomsCheckSeconds = 60;
 
-        private readonly LogicRooms.IRoomManager _roomManager;
+        private readonly LogicRooms.IRoomOperations _rooms;
         private readonly GameCoordinator _gameCoordinator;
         private readonly LogicRooms.KickHistoryService _kickHistoryService;
 
@@ -32,16 +32,16 @@ namespace YachtDice.Server.Services
         /// <summary>
         /// Initializes a new instance of the RoomService class.
         /// </summary>
-        /// <param name="roomManager">The rules and the state of the rooms. It is shared with the chat.</param>
+        /// <param name="rooms">The rules and the state of the rooms. It is shared with the chat.</param>
         /// <param name="gameCoordinator">The games of the rooms. It is shared with the game service.</param>
         /// <param name="kickHistoryService">The history where the expulsions are saved.</param>
         public RoomService(
-            LogicRooms.IRoomManager roomManager,
+            LogicRooms.IRoomOperations rooms,
             GameCoordinator gameCoordinator,
             LogicRooms.KickHistoryService kickHistoryService)
         {
-            _roomManager = roomManager
-                ?? throw new ArgumentNullException(nameof(roomManager), LogMessages.RoomServiceNullDependencyMessage);
+            _rooms = rooms
+                ?? throw new ArgumentNullException(nameof(rooms), LogMessages.RoomServiceNullDependencyMessage);
             _gameCoordinator = gameCoordinator
                 ?? throw new ArgumentNullException(nameof(gameCoordinator),
                     LogMessages.RoomServiceNullDependencyMessage);
@@ -79,7 +79,7 @@ namespace YachtDice.Server.Services
         {
             Contracts.JoinRoomResult result = Execute(
                 displayName,
-                () => FinishJoin(_roomManager.Join(roomCode, ClaimPlayerName(sessionToken, displayName))));
+                () => FinishJoin(_rooms.Join(roomCode, ClaimPlayerName(sessionToken, displayName))));
 
             return result;
         }
@@ -104,7 +104,7 @@ namespace YachtDice.Server.Services
         public List<Contracts.RoomSummary> GetRoomList()
         {
             List<Contracts.RoomSummary> rooms =
-                Execute(() => Mapping.RoomMapper.ToSummaries(_roomManager.GetOpenRooms()));
+                Execute(() => Mapping.RoomMapper.ToSummaries(_rooms.GetOpenRooms()));
 
             return rooms;
         }
@@ -221,7 +221,7 @@ namespace YachtDice.Server.Services
         /// <returns>The code of the room, or an empty string if the player has no pending game.</returns>
         public string FindPendingRoom(string sessionToken)
         {
-            string roomCode = ExecuteForPlayer(sessionToken, _roomManager.FindPendingRoomCode);
+            string roomCode = ExecuteForPlayer(sessionToken, _rooms.FindPendingRoomCode);
 
             return roomCode;
         }
@@ -273,7 +273,7 @@ namespace YachtDice.Server.Services
 
         private Contracts.CreateRoomResult ProcessCreation(string displayName)
         {
-            LogicRooms.RoomResult result = _roomManager.CreateRoom(displayName);
+            LogicRooms.RoomResult result = _rooms.CreateRoom(displayName);
 
             Subscribe(new LogicRooms.RoomMember(result.Room.Code, result.PlayerId));
             LogInfo(Describe(LogMessages.CreatedLogFormat, DescribePlayer(displayName), result.Room.Id));
@@ -298,14 +298,14 @@ namespace YachtDice.Server.Services
 
         private Contracts.JoinRoomResult ProcessJoinListed(string displayName, Contracts.RoomAccess roomAccess)
         {
-            LogicRooms.RoomResult result = _roomManager.JoinListed(displayName, Mapping.RoomMapper.ToLogic(roomAccess));
+            LogicRooms.RoomResult result = _rooms.JoinListed(displayName, Mapping.RoomMapper.ToLogic(roomAccess));
 
             return FinishJoin(result);
         }
 
         private Contracts.RoomResultCode ProcessSettings(LogicRooms.RoomMember member, Contracts.RoomSettings settings)
         {
-            LogicRooms.RoomResult result = _roomManager.UpdateSettings(member, Mapping.RoomMapper.ToLogic(settings));
+            LogicRooms.RoomResult result = _rooms.UpdateSettings(member, Mapping.RoomMapper.ToLogic(settings));
 
             if (result.Status == LogicRooms.RoomStatus.Success)
             {
@@ -317,7 +317,7 @@ namespace YachtDice.Server.Services
 
         private Contracts.RoomResultCode ProcessStart(LogicRooms.RoomMember member)
         {
-            LogicRooms.RoomResult result = _roomManager.StartGame(member);
+            LogicRooms.RoomResult result = _rooms.StartGame(member);
 
             if (result.Status == LogicRooms.RoomStatus.Success)
             {
@@ -333,7 +333,7 @@ namespace YachtDice.Server.Services
             LogicRooms.RoomMember member,
             LogicRooms.ComputerDifficulty difficulty)
         {
-            LogicRooms.RoomResult result = _roomManager.AddComputer(member, difficulty);
+            LogicRooms.RoomResult result = _rooms.AddComputer(member, difficulty);
 
             if (result.Status == LogicRooms.RoomStatus.Success)
             {
@@ -345,7 +345,7 @@ namespace YachtDice.Server.Services
 
         private Contracts.RoomResultCode ProcessReady(LogicRooms.RoomMember member, bool isReady)
         {
-            LogicRooms.RoomResult result = _roomManager.SetReady(member, isReady);
+            LogicRooms.RoomResult result = _rooms.SetReady(member, isReady);
 
             if (result.Status == LogicRooms.RoomStatus.Success)
             {
@@ -384,7 +384,7 @@ namespace YachtDice.Server.Services
         {
             string displayName = string.Empty;
 
-            if (_roomManager.TryGetPlayer(member, out LogicRooms.RoomPlayer player))
+            if (_rooms.TryGetPlayer(member, out LogicRooms.RoomPlayer player))
             {
                 displayName = player.DisplayName;
             }
@@ -398,7 +398,7 @@ namespace YachtDice.Server.Services
             bool isComputer = IsComputerPlayer(expelled);
             string hostName = ReadDisplayName(member);
             string targetName = ReadDisplayName(expelled);
-            LogicRooms.RoomResult result = _roomManager.KickPlayer(member, targetPlayerId);
+            LogicRooms.RoomResult result = _rooms.KickPlayer(member, targetPlayerId);
 
             if (result.Status == LogicRooms.RoomStatus.Success && isComputer)
             {
@@ -415,7 +415,7 @@ namespace YachtDice.Server.Services
 
         private bool IsComputerPlayer(LogicRooms.RoomMember member)
         {
-            return _roomManager.TryGetPlayer(member, out LogicRooms.RoomPlayer player) && player.IsComputer;
+            return _rooms.TryGetPlayer(member, out LogicRooms.RoomPlayer player) && player.IsComputer;
         }
 
         private void AnnounceExpulsion(LogicRooms.RoomDetails room, LogicRooms.RoomMember expelled)
@@ -428,7 +428,7 @@ namespace YachtDice.Server.Services
 
         private Contracts.RoomResultCode ProcessHostTransfer(LogicRooms.RoomMember member, string newHostId)
         {
-            LogicRooms.RoomResult result = _roomManager.TransferHost(member, newHostId);
+            LogicRooms.RoomResult result = _rooms.TransferHost(member, newHostId);
 
             if (result.Status == LogicRooms.RoomStatus.Success)
             {
@@ -441,7 +441,7 @@ namespace YachtDice.Server.Services
 
         private void ForgetPlayerWhoDidNotReturn(LogicRooms.RoomMember member)
         {
-            LogicRooms.RoomResult result = _roomManager.ForgetAbsentPlayer(member);
+            LogicRooms.RoomResult result = _rooms.ForgetAbsentPlayer(member);
 
             if (result.Status == LogicRooms.RoomStatus.Success
                 && result.Room.IsEmpty
@@ -453,7 +453,7 @@ namespace YachtDice.Server.Services
 
         private void CloseAnnulledGame(LogicRooms.RoomMember member)
         {
-            LogicRooms.RoomResult result = _roomManager.ForgetAbsentPlayers(member.RoomCode);
+            LogicRooms.RoomResult result = _rooms.ForgetAbsentPlayers(member.RoomCode);
 
             if (result.Status == LogicRooms.RoomStatus.Success && result.Room.IsEmpty)
             {
@@ -481,7 +481,7 @@ namespace YachtDice.Server.Services
 
             if (!string.IsNullOrEmpty(sessionToken))
             {
-                foreach (LogicRooms.RoomMember staleSeat in _roomManager.FindWaitingSeats(playerName))
+                foreach (LogicRooms.RoomMember staleSeat in _rooms.FindWaitingSeats(playerName))
                 {
                     ProcessLeave(staleSeat);
                 }
@@ -517,7 +517,7 @@ namespace YachtDice.Server.Services
         private void ApplyDisconnect(LogicRooms.RoomMember member)
         {
             string playerDescription = DescribeMember(member);
-            LogicRooms.RoomResult result = _roomManager.Disconnect(member);
+            LogicRooms.RoomResult result = _rooms.Disconnect(member);
 
             if (result.Status == LogicRooms.RoomStatus.Success)
             {
@@ -551,7 +551,7 @@ namespace YachtDice.Server.Services
         private void ApplyLeave(LogicRooms.RoomMember member)
         {
             string playerDescription = DescribeMember(member);
-            LogicRooms.RoomResult result = _roomManager.Leave(member);
+            LogicRooms.RoomResult result = _rooms.Leave(member);
 
             if (result.Status == LogicRooms.RoomStatus.Success)
             {
@@ -594,7 +594,7 @@ namespace YachtDice.Server.Services
         {
             try
             {
-                foreach (LogicRooms.RoomDetails room in _roomManager.CloseExpiredRooms(DateTime.UtcNow))
+                foreach (LogicRooms.RoomDetails room in _rooms.CloseExpiredRooms(DateTime.UtcNow))
                 {
                     Broadcast(room, Contracts.RoomEventType.RoomClosed);
 

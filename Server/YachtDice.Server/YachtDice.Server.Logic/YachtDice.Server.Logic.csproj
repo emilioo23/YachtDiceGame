@@ -170,7 +170,16 @@
     <Compile Include="Rooms\KickHistoryService.cs" />
     <Compile Include="Rooms\ComputerDifficulty.cs" />
     <Compile Include="Rooms\GameSpeed.cs" />
-    <Compile Include="Rooms\IRoomManager.cs" />
+    <Compile Include="Rooms\IRoomChatRules.cs" />
+    <Compile Include="Rooms\IRoomCleanup.cs" />
+    <Compile Include="Rooms\IRoomEntry.cs" />
+    <Compile Include="Rooms\IRoomExit.cs" />
+    <Compile Include="Rooms\IRoomHosting.cs" />
+    <Compile Include="Rooms\IRoomOperations.cs" />
+    <Compile Include="Rooms\IRoomPreparation.cs" />
+    <Compile Include="Rooms\IRoomQueries.cs" />
+    <Compile Include="Rooms\IRoomRestorer.cs" />
+    <Compile Include="Rooms\IRoomSearch.cs" />
     <Compile Include="Rooms\RoomAccess.cs" />
     <Compile Include="Rooms\RoomApplicant.cs" />
     <Compile Include="Rooms\RoomDetails.cs" />

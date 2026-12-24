@@ -92,7 +92,7 @@ namespace YachtDice.Server.Tests.Friends
         }
 
         [Fact]
-        public void Constructor_NullRoomManager_ThrowsArgumentNullException()
+        public void Constructor_NullRoomQueries_ThrowsArgumentNullException()
         {
             Assert.Throws<ArgumentNullException>(() => new RoomInvitationService(null, _friendships, _invites));
         }
