@@ -82,14 +82,6 @@ namespace YachtDice.Server.Logic.Authentication
             return result;
         }
 
-        /// <summary>
-        /// Looks for the account by email when the text has an at sign and by username when it does not, because a
-        /// username cannot have one. When the account is not registered and when the password is wrong the answer is
-        /// the same, so the screen cannot be used to find out which emails or usernames have an account (section 8.8
-        /// of the standard).
-        /// </summary>
-        /// <param name="credentials">The login credentials provided by the user.</param>
-        /// <returns>The login result status.</returns>
         private LoginResult Authenticate(LoginCredentials credentials)
         {
             string identifier = credentials.Identifier.Trim();
@@ -281,12 +273,6 @@ namespace YachtDice.Server.Logic.Authentication
             return new LoginResult(status, string.Empty);
         }
 
-        /// <summary>
-        /// Sends the verification code synchronously to the authenticated user.
-        /// </summary>
-        /// <param name="player">The authenticated player entity.</param>
-        /// <param name="culture">The culture information for localization.</param>
-        /// <returns>The result containing the challenge ID if successful.</returns>
         private LoginResult SendCode(Player player, CultureInfo culture)
         {
             string challengeId = _verificationService.CreateChallenge();

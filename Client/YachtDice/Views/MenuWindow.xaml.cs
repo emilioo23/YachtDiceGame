@@ -76,13 +76,6 @@ namespace YachtDice.Views
             _ = GatewayCallRunner.RunAsync(this, _logger, () => LoadPlayerDataAsync(session.DisplayName));
         }
 
-        /// <summary>
-        /// Loads what the menu shows about the player one call after the other, so if the server is not
-        /// available the player is told only once.
-        /// </summary>
-        /// <param name="playerName">Name of the player who entered the menu.</param>
-        /// <returns>A task that finishes when everything is loaded.</returns>
-        /// <exception cref="GatewayException">The server reported an error or could not be reached.</exception>
         private async Task LoadPlayerDataAsync(string playerName)
         {
             await ConnectPresenceAsync(playerName);

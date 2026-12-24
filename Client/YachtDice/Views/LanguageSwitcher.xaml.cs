@@ -40,10 +40,6 @@ namespace YachtDice.Views
             ApplyLanguage(optionButton.Tag.ToString());
         }
 
-        /// <summary>
-        /// Applies the chosen culture and reopens the current window to refresh the texts.
-        /// </summary>
-        /// <param name="cultureCode">Culture code, for example "es-MX" or "pt-BR".</param>
         private void ApplyLanguage(string cultureCode)
         {
             LanguagePopup.IsOpen = false;
@@ -57,10 +53,6 @@ namespace YachtDice.Views
             }
         }
 
-        /// <summary>
-        /// Closes the window that contains this control and opens a new instance
-        /// of the same type, already with the language applied (same pattern used in Settings).
-        /// </summary>
         private void ReopenParentWindow()
         {
             Window currentWindow = Window.GetWindow(this);

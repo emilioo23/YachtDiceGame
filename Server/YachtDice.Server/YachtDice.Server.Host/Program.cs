@@ -24,10 +24,6 @@ namespace YachtDice.Server.Host
 
         private static readonly ManualResetEvent _quitEvent = new ManualResetEvent(false);
 
-        /// <summary>
-        /// Builds the dependency injection container, opens the service hosts and keeps the application running
-        /// until stopped.
-        /// </summary>
         private static void Main()
         {
             var logger = new AppLogger(typeof(Program));

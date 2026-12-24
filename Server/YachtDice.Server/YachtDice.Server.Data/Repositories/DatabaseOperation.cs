@@ -103,11 +103,6 @@ namespace YachtDice.Server.Data.Repositories
                 string.Join(PropertySeparator, propertyNames));
         }
 
-        /// <summary>
-        /// Builds the connection string with the server, the user and the password of the environment.
-        /// </summary>
-        /// <returns>The Entity Framework connection string of the database.</returns>
-        /// <exception cref="DataAccessException">One of the environment variables is not defined.</exception>
         private static string BuildConnectionString()
         {
             var databaseConnection = new SqlConnectionStringBuilder

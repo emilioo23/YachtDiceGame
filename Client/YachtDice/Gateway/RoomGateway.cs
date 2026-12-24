@@ -270,10 +270,6 @@ namespace YachtDice.Gateway
             RoomChanged?.Invoke(room, eventType);
         }
 
-        /// <summary>
-        /// Creates the identity of the player inside the current room, as the server expects it.
-        /// </summary>
-        /// <returns>The code of the room and the identifier of the player.</returns>
         private RoomMember CreateMember()
         {
             var member = new RoomMember

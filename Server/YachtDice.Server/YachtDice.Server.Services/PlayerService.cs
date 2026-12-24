@@ -282,11 +282,6 @@ namespace YachtDice.Server.Services
             return contract;
         }
 
-        /// <summary>
-        /// Creates the profile that is sent back to the client.
-        /// </summary>
-        /// <param name="profile">Profile produced by the logic layer.</param>
-        /// <returns>Answer for the client.</returns>
         private static Contracts.PlayerProfile ToContract(LogicAvatars.PlayerProfile profile)
         {
             var contract = new Contracts.PlayerProfile
@@ -303,11 +298,6 @@ namespace YachtDice.Server.Services
             return contract;
         }
 
-        /// <summary>
-        /// Creates the list of avatars that is sent back to the client.
-        /// </summary>
-        /// <param name="avatars">Avatars of the catalog.</param>
-        /// <returns>Answer for the client.</returns>
         private static List<Contracts.UnlockableAvatar> ToContracts(List<LogicAvatars.UnlockableAvatar> avatars)
         {
             Func<LogicAvatars.UnlockableAvatar, Contracts.UnlockableAvatar> createUnlockableAvatar = ToContract;
@@ -318,21 +308,11 @@ namespace YachtDice.Server.Services
             return contracts;
         }
 
-        /// <summary>
-        /// Converts the result of changing an avatar into the code that the client receives.
-        /// </summary>
-        /// <param name="status">Result produced by the logic layer.</param>
-        /// <returns>The code for the client.</returns>
         private static Contracts.AvatarChangeResultCode ToResultCode(LogicAvatars.AvatarChangeStatus status)
         {
             return Mapping.EnumMapper.Map<LogicAvatars.AvatarChangeStatus, Contracts.AvatarChangeResultCode>(status);
         }
 
-        /// <summary>
-        /// Converts an avatar of the catalog into the version that travels to the clients.
-        /// </summary>
-        /// <param name="avatar">Avatar of the catalog in the logic layer.</param>
-        /// <returns>The avatar for the clients.</returns>
         private static Contracts.UnlockableAvatar ToContract(LogicAvatars.UnlockableAvatar avatar)
         {
             var contract = new Contracts.UnlockableAvatar
@@ -344,11 +324,6 @@ namespace YachtDice.Server.Services
             return contract;
         }
 
-        /// <summary>
-        /// Creates the data contract that is sent back to the client.
-        /// </summary>
-        /// <param name="statistics">Statistics produced by the logic layer.</param>
-        /// <returns>Answer for the client.</returns>
         private static Contracts.PlayerStatistics ToContract(LogicPlayers.PlayerStatistics statistics)
         {
             var contract = new Contracts.PlayerStatistics
@@ -366,11 +341,6 @@ namespace YachtDice.Server.Services
             return contract;
         }
 
-        /// <summary>
-        /// Converts the recent games of a player into the version that travels to the clients.
-        /// </summary>
-        /// <param name="games">Games of the logic layer.</param>
-        /// <returns>The games for the clients.</returns>
         private static List<Contracts.GameHistoryEntry> ToHistoryContracts(List<LogicPlayers.PlayedGameSummary> games)
         {
             Func<LogicPlayers.PlayedGameSummary, Contracts.GameHistoryEntry> createEntry = ToHistoryContract;
@@ -378,11 +348,6 @@ namespace YachtDice.Server.Services
             return games.Select(createEntry).ToList();
         }
 
-        /// <summary>
-        /// Converts the scorecards of a past game into the objects that travel to the clients.
-        /// </summary>
-        /// <param name="scorecards">Scorecards of the logic layer.</param>
-        /// <returns>The scorecards for the clients.</returns>
         private static List<Contracts.SavedScorecard> ToScorecardContracts(List<LogicPlayers.SavedScorecard> scorecards)
         {
             Func<LogicPlayers.SavedScorecard, Contracts.SavedScorecard> createScorecard = ToScorecardContract;

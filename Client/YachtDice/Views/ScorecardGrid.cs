@@ -245,9 +245,6 @@ namespace YachtDice.Views
             return (SolidColorBrush)_resources.FindResource(resourceKey);
         }
 
-        /// <summary>
-        /// Everything that a render needs to know about the state and the player who looks at it.
-        /// </summary>
         private sealed class RenderContext
         {
             /// <summary>

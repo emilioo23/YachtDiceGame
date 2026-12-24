@@ -131,11 +131,6 @@ namespace YachtDice.Server.Services.Mapping
             return EnumMapper.Map<Logic.Rooms.RoomStatus, Contracts.RoomResultCode>(status);
         }
 
-        /// <summary>
-        /// Creates the data contract of the options of a room.
-        /// </summary>
-        /// <param name="settings">Options in the logic layer.</param>
-        /// <returns>The options for the clients.</returns>
         private static Contracts.RoomSettings ToContract(Logic.Rooms.RoomSettings settings)
         {
             var contract = new Contracts.RoomSettings
@@ -149,11 +144,6 @@ namespace YachtDice.Server.Services.Mapping
             return contract;
         }
 
-        /// <summary>
-        /// Creates the data contract of a room of the list of rooms.
-        /// </summary>
-        /// <param name="room">Description of the room in the logic layer.</param>
-        /// <returns>The description for the clients.</returns>
         private static Contracts.RoomSummary ToContract(Logic.Rooms.RoomSummary room)
         {
             var contract = new Contracts.RoomSummary
@@ -170,11 +160,6 @@ namespace YachtDice.Server.Services.Mapping
             return contract;
         }
 
-        /// <summary>
-        /// Creates the data contract of a player inside a room.
-        /// </summary>
-        /// <param name="player">Player in the logic layer.</param>
-        /// <returns>The player for the clients.</returns>
         private static Contracts.RoomPlayer ToContract(Logic.Rooms.RoomPlayer player)
         {
             var contract = new Contracts.RoomPlayer

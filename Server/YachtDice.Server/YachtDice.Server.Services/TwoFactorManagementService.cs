@@ -393,11 +393,6 @@ namespace YachtDice.Server.Services
                 logicResult);
         }
 
-        /// <summary>
-        /// Converts the challenge of the logic layer into the contract.
-        /// </summary>
-        /// <param name="challenge">Challenge of the logic layer.</param>
-        /// <returns>The challenge for the client.</returns>
         private static Contracts.PasskeyChallengeData ToContract(LogicPasskeys.PasskeyChallenge challenge)
         {
             return new Contracts.PasskeyChallengeData
@@ -412,11 +407,6 @@ namespace YachtDice.Server.Services
             };
         }
 
-        /// <summary>
-        /// Converts the passkeys of the logic layer into the contract.
-        /// </summary>
-        /// <param name="summaries">Passkeys of the logic layer.</param>
-        /// <returns>The passkeys for the client.</returns>
         private static List<Contracts.PasskeyInfoData> ToContract(IEnumerable<LogicPasskeys.PasskeySummary> summaries)
         {
             return summaries
@@ -424,12 +414,6 @@ namespace YachtDice.Server.Services
                 .ToList();
         }
 
-        /// <summary>
-        /// Converts the answer of a registration into the type of the logic layer.
-        /// </summary>
-        /// <param name="attestation">Answer received from the client.</param>
-        /// <returns>The answer for the logic layer.</returns>
-        /// <exception cref="ArgumentNullException">The answer is null.</exception>
         private static LogicPasskeys.PasskeyAttestation ToLogic(Contracts.PasskeyAttestationData attestation)
         {
             if (attestation == null)
@@ -446,12 +430,6 @@ namespace YachtDice.Server.Services
             };
         }
 
-        /// <summary>
-        /// Converts the answer of a login into the type of the logic layer.
-        /// </summary>
-        /// <param name="assertion">Answer received from the client.</param>
-        /// <returns>The answer for the logic layer.</returns>
-        /// <exception cref="ArgumentNullException">The answer is null.</exception>
         private static LogicPasskeys.PasskeyAssertion ToLogic(Contracts.PasskeyAssertionData assertion)
         {
             if (assertion == null)

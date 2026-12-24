@@ -235,13 +235,6 @@ namespace YachtDice.Server.Host.Composition
             return provider.GetRequiredService<PresenceService>();
         }
 
-        /// <summary>
-        /// Reads a whole number greater than zero, such as a limit or a time of a rule.
-        /// </summary>
-        /// <param name="key">Key of the setting.</param>
-        /// <returns>The configured number.</returns>
-        /// <exception cref="InvalidOperationException">The setting is missing or is not a positive whole
-        /// number.</exception>
         private static int ReadPositiveNumber(string key)
         {
             string configuredValue = ConfigurationManager.AppSettings[key];
@@ -262,13 +255,6 @@ namespace YachtDice.Server.Host.Composition
             return value;
         }
 
-        /// <summary>
-        /// Reads the game modes, the levels and the achievements from the file of the rules of the game.
-        /// </summary>
-        /// <returns>The rules of the game.</returns>
-        /// <exception cref="IOException">The file could not be read.</exception>
-        /// <exception cref="XmlException">The file is not a valid XML document.</exception>
-        /// <exception cref="InvalidOperationException">A rule of the file is missing or is not valid.</exception>
         private static GameRules LoadGameRules()
         {
             string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, GameRulesPath);
@@ -285,11 +271,6 @@ namespace YachtDice.Server.Host.Composition
             return gameRules;
         }
 
-        /// <summary>
-        /// Reads the offensive words from the file of the server.
-        /// </summary>
-        /// <returns>The filter with the words of the file.</returns>
-        /// <exception cref="IOException">The file could not be read.</exception>
         private static OffensiveWordFilter CreateOffensiveWordFilter()
         {
             string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, OffensiveWordsPath);
