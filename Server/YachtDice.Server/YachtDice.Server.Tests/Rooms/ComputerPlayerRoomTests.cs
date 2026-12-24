@@ -205,9 +205,8 @@ namespace YachtDice.Server.Tests.Rooms
             RoomMember host = StartGameWithComputer();
             var seatExpected = new { HasReturned = true, host.PlayerId };
 
-            RoomResult returnResult = _manager.Join(host.RoomCode, HostName);
+            RoomResult seatResult = _manager.Join(host.RoomCode, HostName);
 
-            var seatResult = new { returnResult.HasReturned, returnResult.PlayerId };
             Assert.Equivalent(seatExpected, seatResult);
         }
 

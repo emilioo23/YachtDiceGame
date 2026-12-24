@@ -103,12 +103,11 @@ namespace YachtDice.Server.Tests.Players
         {
             _history.AddComputerGame(PlayerId, PlayerScore, true);
             _history.AddComputerGame(PlayerId, LowerOpponentScore, false);
-            var computerStatisticsExpected = new { GamesAgainstComputer = TwoGames, WinsAgainstComputer = OneWin };
+            var statisticsExpected = new { GamesAgainstComputer = TwoGames, WinsAgainstComputer = OneWin };
 
-            PlayerStatistics statistics = _service.GetStatistics(PlayerName);
+            PlayerStatistics statisticsResult = _service.GetStatistics(PlayerName);
 
-            var computerStatisticsResult = new { statistics.GamesAgainstComputer, statistics.WinsAgainstComputer };
-            Assert.Equal(computerStatisticsExpected, computerStatisticsResult);
+            Assert.Equivalent(statisticsExpected, statisticsResult);
         }
 
         [Fact]

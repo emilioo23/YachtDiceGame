@@ -895,10 +895,9 @@ namespace YachtDice.Server.Tests.Rooms
                 IsPrivate = false
             };
 
-            RoomSummary summary = _manager.GetOpenRooms().Single();
+            RoomSummary summaryResult = _manager.GetOpenRooms().Single();
 
-            var summaryResult = new { summary.HostName, summary.PlayerCount, summary.MaxPlayers, summary.IsPrivate };
-            Assert.Equal(summaryExpected, summaryResult);
+            Assert.Equivalent(summaryExpected, summaryResult);
         }
 
         [Fact]
@@ -967,12 +966,11 @@ namespace YachtDice.Server.Tests.Rooms
             string roomId = _manager.GetOpenRooms().Single().RoomId;
 
             RoomAccess roomAccess = CreateListedRoom(roomId, host.Room.Code.ToLowerInvariant());
-            var joinedPlayerExpected = new { Status = RoomStatus.Success, host.Room.Code };
+            var joinedPlayerExpected = new { Status = RoomStatus.Success, Room = new { host.Room.Code } };
 
-            RoomResult player = _manager.JoinListed(PlayerName, roomAccess);
+            RoomResult joinedPlayerResult = _manager.JoinListed(PlayerName, roomAccess);
 
-            var joinedPlayerResult = new { player.Status, player.Room.Code };
-            Assert.Equal(joinedPlayerExpected, joinedPlayerResult);
+            Assert.Equivalent(joinedPlayerExpected, joinedPlayerResult);
         }
 
         [Theory]

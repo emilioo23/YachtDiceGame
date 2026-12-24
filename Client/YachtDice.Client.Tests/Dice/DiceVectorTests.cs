@@ -31,11 +31,9 @@ namespace YachtDice.Client.Tests.Dice
         {
             var valuesExpected = new { X = FirstValue, Y = SecondValue, Z = ThirdValue };
 
-            var vector = new DiceVector(FirstValue, SecondValue, ThirdValue);
+            var vectorResult = new DiceVector(FirstValue, SecondValue, ThirdValue);
 
-            var valuesResult = new { vector.X, vector.Y, vector.Z };
-
-            Assert.Equivalent(valuesExpected, valuesResult);
+            Assert.Equivalent(valuesExpected, vectorResult);
         }
 
         [Fact]
