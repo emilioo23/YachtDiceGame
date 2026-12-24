@@ -5,7 +5,7 @@ namespace YachtDice.Server.Logic.Friends
     /// <summary>
     /// Rules to add friends, answer friend requests and list the friends of a player.
     /// </summary>
-    public interface IFriendshipService : IPlayerIdFinder
+    public interface IFriendshipService : IFriendLookup
     {
         /// <summary>
         /// Sends a friend request to the player who owns the username.
@@ -67,13 +67,6 @@ namespace YachtDice.Server.Logic.Friends
         /// <param name="displayName">Name of the player.</param>
         /// <returns>The username of the player, or an empty text if the player does not exist.</returns>
         string GetUsername(string displayName);
-
-        /// <summary>
-        /// Gets the names of the friends of the player.
-        /// </summary>
-        /// <param name="displayName">Name of the player.</param>
-        /// <returns>The names of the friends, or an empty list if the player has none.</returns>
-        List<string> GetFriendNames(string displayName);
 
         /// <summary>
         /// Gets the friends of the player with the avatar that each one shows.

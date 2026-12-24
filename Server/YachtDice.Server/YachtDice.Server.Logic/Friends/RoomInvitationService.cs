@@ -18,25 +18,25 @@ namespace YachtDice.Server.Logic.Friends
         private const int MaxReceivedInvitations = 20;
 
         private readonly IRoomManager _roomManager;
-        private readonly IFriendshipService _friendshipService;
+        private readonly IFriendLookup _friendLookup;
         private readonly IRoomInviteRepository _inviteRepository;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="RoomInvitationService"/> class.
         /// </summary>
         /// <param name="roomManager">The rooms, to know who is inside each one.</param>
-        /// <param name="friendshipService">The friendships, to know who is a friend of whom.</param>
+        /// <param name="friendLookup">The friendships, to know who is a friend of whom.</param>
         /// <param name="inviteRepository">The repository where the invitations are saved.</param>
         public RoomInvitationService(
             IRoomManager roomManager,
-            IFriendshipService friendshipService,
+            IFriendLookup friendLookup,
             IRoomInviteRepository inviteRepository)
         {
             _roomManager = roomManager
                 ?? throw new ArgumentNullException(nameof(roomManager),
                     LogMessages.RoomInvitationNullDependencyMessage);
-            _friendshipService = friendshipService
-                ?? throw new ArgumentNullException(nameof(friendshipService),
+            _friendLookup = friendLookup
+                ?? throw new ArgumentNullException(nameof(friendLookup),
                     LogMessages.RoomInvitationNullDependencyMessage);
             _inviteRepository = inviteRepository
                 ?? throw new ArgumentNullException(nameof(inviteRepository),
@@ -63,8 +63,8 @@ namespace YachtDice.Server.Logic.Friends
         /// <inheritdoc />
         public void SaveInvitation(string senderName, string friendName, string roomCode)
         {
-            int senderId = _friendshipService.FindPlayerId(senderName);
-            int friendId = _friendshipService.FindPlayerId(friendName);
+            int senderId = _friendLookup.FindPlayerId(senderName);
+            int friendId = _friendLookup.FindPlayerId(friendName);
             bool areRegistered = senderId != FriendshipService.NoPlayerId && friendId != FriendshipService.NoPlayerId;
 
             if (areRegistered)
@@ -82,7 +82,7 @@ namespace YachtDice.Server.Logic.Friends
         /// <inheritdoc />
         public List<ReceivedInvitation> GetReceivedInvitations(string displayName)
         {
-            int playerId = _friendshipService.FindPlayerId(displayName);
+            int playerId = _friendLookup.FindPlayerId(displayName);
             var invitations = new List<ReceivedInvitation>();
 
             if (playerId != FriendshipService.NoPlayerId)
@@ -120,7 +120,7 @@ namespace YachtDice.Server.Logic.Friends
         {
             InvitationStatus status = InvitationStatus.NotFriends;
 
-            if (_friendshipService.GetFriendNames(senderName).Contains(friendName, StringComparer.OrdinalIgnoreCase))
+            if (_friendLookup.GetFriendNames(senderName).Contains(friendName, StringComparer.OrdinalIgnoreCase))
             {
                 status = InvitationStatus.Allowed;
             }

@@ -18,6 +18,9 @@ namespace YachtDice.Server.Tests.Authentication
         private const string DisplayName = "emilio";
         private const string UnknownName = "nobody";
         private const string BlankName = "  ";
+        private const int OtherPlayerId = 2;
+        private const string OtherDisplayName = "gabriel";
+        private const string OtherPassword = "OtherPass321!";
         private const string OldPassword = "OldPass123!";
         private const string NewPassword = "NewPass456!";
         private const string WrongPassword = "WrongPass789!";
@@ -151,6 +154,38 @@ namespace YachtDice.Server.Tests.Authentication
                 NewPassword, OldPassword);
 
             Assert.Equal(PasswordChangeStatus.PasswordUsedBefore, status);
+        }
+
+        [Fact]
+        public void ChangePassword_PreviousPasswordOfAnotherPlayer_ReturnsSuccess()
+        {
+            _players.Add(new Player
+            {
+                Id = OtherPlayerId,
+                DisplayName = OtherDisplayName,
+                PwdHash = PasswordHasher.ComputeHash(OtherPassword)
+            });
+            _service.ChangePassword(DisplayName, OldPassword, NewPassword);
+
+            PasswordChangeStatus status = _service.ChangePassword(OtherDisplayName, OtherPassword, OldPassword);
+
+            Assert.Equal(PasswordChangeStatus.Success, status);
+        }
+
+        [Fact]
+        public void GetSecuritySummary_AnotherPlayerChangedThePassword_SaysNothingHappened()
+        {
+            _players.Add(new Player
+            {
+                Id = OtherPlayerId,
+                DisplayName = OtherDisplayName,
+                PwdHash = PasswordHasher.ComputeHash(OtherPassword)
+            });
+            _service.ChangePassword(OtherDisplayName, OtherPassword, NewPassword);
+
+            SecuritySummary summary = _service.GetSecuritySummary(DisplayName);
+
+            Assert.False(summary.HasPasswordChange);
         }
 
         [Fact]

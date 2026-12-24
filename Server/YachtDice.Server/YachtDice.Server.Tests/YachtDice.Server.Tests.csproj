@@ -89,7 +89,7 @@
     <Compile Include="InMemory\InMemoryPlayerIdFinder.cs" />
     <Compile Include="InMemory\InMemoryService.cs" />
     <Compile Include="InMemory\InMemoryFriendRepository.cs" />
-    <Compile Include="InMemory\InMemoryFriendshipService.cs" />
+    <Compile Include="InMemory\InMemoryFriendLookup.cs" />
     <Compile Include="InMemory\InMemoryGameCheckpointRepository.cs" />
     <Compile Include="InMemory\InMemoryGameCheckpointCleaner.cs" />
     <Compile Include="InMemory\InMemoryGameHistoryRepository.cs" />

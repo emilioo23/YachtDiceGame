@@ -24,7 +24,7 @@ namespace YachtDice.Server.Tests.Services
         private const int AccountId = 7;
 
         private readonly SessionRegistry _sessions = new SessionRegistry();
-        private readonly InMemoryFriendshipService _playerIds = new InMemoryFriendshipService();
+        private readonly InMemoryFriendLookup _playerIds = new InMemoryFriendLookup();
         private readonly InMemoryService _service;
 
         private Exception _failure;

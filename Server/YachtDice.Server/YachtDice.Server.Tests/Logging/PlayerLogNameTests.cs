@@ -21,7 +21,7 @@ namespace YachtDice.Server.Tests.Logging
         [Fact]
         public void Describe_PlayerWithAccount_WritesTheIdentifier()
         {
-            var finder = new InMemoryFriendshipService();
+            var finder = new InMemoryFriendLookup();
             finder.AddAccount(PlayerName, PlayerId);
 
             string textResult = PlayerLogName.Describe(_logger, finder, PlayerName);
@@ -32,7 +32,7 @@ namespace YachtDice.Server.Tests.Logging
         [Fact]
         public void Describe_NameWithoutAccount_WritesAGenericPlayer()
         {
-            var finder = new InMemoryFriendshipService();
+            var finder = new InMemoryFriendLookup();
 
             string textResult = PlayerLogName.Describe(_logger, finder, GuestName);
 

@@ -27,7 +27,7 @@ namespace YachtDice.Server.Tests.Services
         /// </summary>
         public PresenceServiceTests()
         {
-            _service = new PresenceService(new InMemoryFriendshipService(), _sessions);
+            _service = new PresenceService(new InMemoryPlayerIdFinder(), _sessions);
         }
 
         [Fact]
@@ -39,7 +39,7 @@ namespace YachtDice.Server.Tests.Services
         [Fact]
         public void Constructor_NullSessions_ThrowsArgumentNullException()
         {
-            Assert.Throws<ArgumentNullException>(() => new PresenceService(new InMemoryFriendshipService(), null));
+            Assert.Throws<ArgumentNullException>(() => new PresenceService(new InMemoryPlayerIdFinder(), null));
         }
 
         [Fact]

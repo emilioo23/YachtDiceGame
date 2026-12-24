@@ -82,6 +82,7 @@
     <Compile Include="Friends\FriendRequestResult.cs" />
     <Compile Include="Friends\FriendRequestStatus.cs" />
     <Compile Include="Friends\FriendshipService.cs" />
+    <Compile Include="Friends\IFriendLookup.cs" />
     <Compile Include="Friends\IFriendshipService.cs" />
     <Compile Include="Friends\IPlayerIdFinder.cs" />
     <Compile Include="Friends\IRoomInvitationService.cs" />

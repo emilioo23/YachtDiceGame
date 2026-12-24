@@ -141,6 +141,7 @@ namespace YachtDice.Server.Host.Composition
         {
             services.AddTransient(CreateFriendshipService);
             services.AddTransient<IPlayerIdFinder>(provider => provider.GetRequiredService<IFriendshipService>());
+            services.AddTransient<IFriendLookup>(provider => provider.GetRequiredService<IFriendshipService>());
             services.AddTransient<IRoomInvitationService, RoomInvitationService>();
             services.AddSingleton<PresenceService>();
             services.AddSingleton<IPlayerNotifier>(GetPresenceService);

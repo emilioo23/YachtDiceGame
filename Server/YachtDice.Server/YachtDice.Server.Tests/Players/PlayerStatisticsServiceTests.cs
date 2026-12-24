@@ -113,11 +113,7 @@ namespace YachtDice.Server.Tests.Players
         [Fact]
         public void GetScorecards_PlayerWhoTookPart_ReturnsTheScorecardsOfTheGame()
         {
-            _history.Scorecards = new List<ScorecardRecord>
-            {
-                CreateScorecard(PlayerName),
-                CreateScorecard(FirstOpponentName)
-            };
+            _history.AddScorecards(FirstGameId, CreateScorecard(PlayerName), CreateScorecard(FirstOpponentName));
             var scorecardsExpected = new[]
             {
                 new { PlayerName, Total = PlayerScore },
@@ -130,9 +126,25 @@ namespace YachtDice.Server.Tests.Players
         }
 
         [Fact]
+        public void GetScorecards_TwoGames_ReturnsOnlyTheScorecardsOfTheRequestedGame()
+        {
+            _history.AddScorecards(FirstGameId, CreateScorecard(PlayerName), CreateScorecard(FirstOpponentName));
+            _history.AddScorecards(SecondGameId, CreateScorecard(PlayerName), CreateScorecard(SecondOpponentName));
+            var scorecardsExpected = new[]
+            {
+                new { PlayerName, Total = PlayerScore },
+                new { PlayerName = SecondOpponentName, Total = PlayerScore }
+            };
+
+            List<SavedScorecard> scorecardsResult = _service.GetScorecards(PlayerName, SecondGameId);
+
+            Assert.Equivalent(scorecardsExpected, scorecardsResult);
+        }
+
+        [Fact]
         public void GetScorecards_PlayerWhoDidNotTakePart_ReturnsAnEmptyList()
         {
-            _history.Scorecards = new List<ScorecardRecord> { CreateScorecard(FirstOpponentName) };
+            _history.AddScorecards(FirstGameId, CreateScorecard(FirstOpponentName));
 
             List<SavedScorecard> scorecards = _service.GetScorecards(PlayerName, FirstGameId);
 

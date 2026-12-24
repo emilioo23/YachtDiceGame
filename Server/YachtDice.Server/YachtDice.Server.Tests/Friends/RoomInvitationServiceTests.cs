@@ -26,7 +26,7 @@ namespace YachtDice.Server.Tests.Friends
         private readonly RoomManager _roomManager = new RoomManager(
             new InMemoryAvatarLookup(),
             new OffensiveWordFilter(new string[0]));
-        private readonly InMemoryFriendshipService _friendships = new InMemoryFriendshipService();
+        private readonly InMemoryFriendLookup _friendships = new InMemoryFriendLookup();
         private readonly InMemoryPlayerRepository _players = new InMemoryPlayerRepository();
         private readonly InMemoryRoomInviteRepository _invites;
         private readonly RoomInvitationService _service;
@@ -98,7 +98,7 @@ namespace YachtDice.Server.Tests.Friends
         }
 
         [Fact]
-        public void Constructor_NullFriendshipService_ThrowsArgumentNullException()
+        public void Constructor_NullFriendLookup_ThrowsArgumentNullException()
         {
             Assert.Throws<ArgumentNullException>(() => new RoomInvitationService(_roomManager, null, _invites));
         }

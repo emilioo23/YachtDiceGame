@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Xunit;
 using YachtDice.Server.Data;
@@ -66,6 +67,26 @@ namespace YachtDice.Server.Tests.Friends
             FriendRequestResult requestResult = _service.SendRequest(RequesterName, TargetUsername);
 
             Assert.Equal(FriendRequestStatus.RequestSent, requestResult.Status);
+        }
+
+        [Fact]
+        public void GetRequesterNames_PendingRequest_ReturnsWhoSentIt()
+        {
+            _service.SendRequest(RequesterName, TargetUsername);
+
+            List<string> requesterNames = _service.GetRequesterNames(TargetDisplayName);
+
+            Assert.Equal(new[] { RequesterName }, requesterNames);
+        }
+
+        [Fact]
+        public void GetRequesterNames_PlayerWhoSentTheRequest_ReturnsAnEmptyList()
+        {
+            _service.SendRequest(RequesterName, TargetUsername);
+
+            List<string> requesterNames = _service.GetRequesterNames(RequesterName);
+
+            Assert.Empty(requesterNames);
         }
 
         [Fact]

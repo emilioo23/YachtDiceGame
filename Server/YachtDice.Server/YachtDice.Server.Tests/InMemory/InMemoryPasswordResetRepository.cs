@@ -16,8 +16,7 @@ namespace YachtDice.Server.Tests.InMemory
 
         private readonly InMemoryPlayerRepository _players;
         private readonly List<PwdResetToken> _tokens = new List<PwdResetToken>();
-        private readonly List<string> _previousHashes = new List<string>();
-        private readonly List<DateTime> _changeDates = new List<DateTime>();
+        private readonly List<PreviousPassword> _previousPasswords = new List<PreviousPassword>();
 
         /// <summary>
         /// Initializes the repository with the players whose password can change.
@@ -80,8 +79,7 @@ namespace YachtDice.Server.Tests.InMemory
             Func<Player, bool> isSameId = row => row.Id == playerId;
             Player player = _players.Players.First(isSameId);
 
-            _previousHashes.Insert(0, player.PwdHash);
-            _changeDates.Insert(0, DateTime.UtcNow);
+            _previousPasswords.Insert(0, new PreviousPassword(playerId, player.PwdHash));
             player.PwdHash = newPasswordHash;
             Delete(playerId);
         }
@@ -89,7 +87,7 @@ namespace YachtDice.Server.Tests.InMemory
         /// <inheritdoc />
         public List<DateTime> FindPasswordChangeDates(int playerId)
         {
-            return _changeDates.ToList();
+            return FindPreviousPasswords(playerId).Select(password => password.ChangedAt).ToList();
         }
 
         /// <inheritdoc />
@@ -98,9 +96,32 @@ namespace YachtDice.Server.Tests.InMemory
             Func<Player, bool> isSameId = row => row.Id == playerId;
             var hashes = new List<string> { _players.Players.First(isSameId).PwdHash };
 
-            hashes.AddRange(_previousHashes.Take(PreviousPasswordsKept));
+            hashes.AddRange(FindPreviousPasswords(playerId)
+                .Select(password => password.Hash)
+                .Take(PreviousPasswordsKept));
 
             return hashes;
+        }
+
+        private IEnumerable<PreviousPassword> FindPreviousPasswords(int playerId)
+        {
+            return _previousPasswords.Where(password => password.PlayerId == playerId);
+        }
+
+        private sealed class PreviousPassword
+        {
+            public PreviousPassword(int playerId, string hash)
+            {
+                PlayerId = playerId;
+                Hash = hash;
+                ChangedAt = DateTime.UtcNow;
+            }
+
+            public int PlayerId { get; }
+
+            public string Hash { get; }
+
+            public DateTime ChangedAt { get; }
         }
     }
 }

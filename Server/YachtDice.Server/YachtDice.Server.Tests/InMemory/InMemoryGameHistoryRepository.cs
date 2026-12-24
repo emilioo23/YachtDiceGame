@@ -17,15 +17,13 @@ namespace YachtDice.Server.Tests.InMemory
         private readonly List<PlayedGameRecord> _playedGames = new List<PlayedGameRecord>();
         private readonly List<PlayerRankingRecord> _rankingRecords = new List<PlayerRankingRecord>();
 
+        private readonly Dictionary<int, List<ScorecardRecord>> _scorecardsByGame =
+            new Dictionary<int, List<ScorecardRecord>>();
+
         /// <summary>
         /// Gets the results saved so far, in the order in which they were saved.
         /// </summary>
         public IReadOnlyList<GameResultRecord> SavedResults => _savedResults;
-
-        /// <summary>
-        /// Gets or sets the scorecards that <see cref="FindScorecards"/> returns for any game.
-        /// </summary>
-        public List<ScorecardRecord> Scorecards { get; set; } = new List<ScorecardRecord>();
 
         /// <inheritdoc />
         public List<GameHistoryPlayer> FindByPlayerId(int playerId)
@@ -118,7 +116,24 @@ namespace YachtDice.Server.Tests.InMemory
         /// <inheritdoc />
         public List<ScorecardRecord> FindScorecards(int gameId)
         {
-            return Scorecards;
+            var scorecards = new List<ScorecardRecord>();
+
+            if (_scorecardsByGame.TryGetValue(gameId, out List<ScorecardRecord> savedScorecards))
+            {
+                scorecards.AddRange(savedScorecards);
+            }
+
+            return scorecards;
+        }
+
+        /// <summary>
+        /// Saves the scorecards of a game that already finished.
+        /// </summary>
+        /// <param name="gameId">Identifier of the game.</param>
+        /// <param name="scorecards">Scorecard of each player of the game.</param>
+        public void AddScorecards(int gameId, params ScorecardRecord[] scorecards)
+        {
+            _scorecardsByGame[gameId] = scorecards.ToList();
         }
 
         /// <inheritdoc />

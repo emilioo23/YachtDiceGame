@@ -60,7 +60,12 @@ namespace YachtDice.Server.Tests.InMemory
         /// <inheritdoc />
         public List<Player> FindPendingRequesters(int playerId)
         {
-            return new List<Player>();
+            List<int> requesterIds = _friendships
+                .Where(friendship => IsPendingFor(friendship, playerId))
+                .Select(friendship => friendship.RequesterId)
+                .ToList();
+
+            return _players.Players.Where(player => requesterIds.Contains(player.Id)).ToList();
         }
 
         /// <inheritdoc />
@@ -137,6 +142,11 @@ namespace YachtDice.Server.Tests.InMemory
         private static bool IsBlockedBy(Friendship friendship, int playerId)
         {
             return friendship.RequesterId == playerId && friendship.Status == FriendshipStatus.Blocked;
+        }
+
+        private static bool IsPendingFor(Friendship friendship, int playerId)
+        {
+            return friendship.AddresseeId == playerId && friendship.Status == FriendshipStatus.Pending;
         }
 
         private static bool IsAcceptedWith(Friendship friendship, int playerId)
