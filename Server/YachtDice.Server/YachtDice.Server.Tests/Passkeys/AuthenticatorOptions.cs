@@ -31,7 +31,7 @@ namespace YachtDice.Server.Tests.Passkeys
         /// <summary>
         /// Origin written in the client data.
         /// </summary>
-        public string Origin { get; set; } = PasskeyRules.Origin;
+        public string Origin { get; set; } = ClientDataValidator.Origin;
 
         /// <summary>
         /// Identifier of the relying party that the authenticator hashes.

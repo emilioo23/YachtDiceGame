@@ -66,7 +66,7 @@ namespace YachtDice.Server.Tests.Passkeys
         /// <returns>The answer of the authenticator.</returns>
         public PasskeyAttestation CreateAttestation(PasskeyChallenge challenge, AuthenticatorOptions options)
         {
-            byte[] clientData = CreateClientData(PasskeyRules.CreateClientDataType, challenge, options);
+            byte[] clientData = CreateClientData(ClientDataValidator.CreateClientDataType, challenge, options);
             byte[] authenticatorData = CreateAuthenticatorData(options, true);
 
             return new PasskeyAttestation
@@ -86,7 +86,7 @@ namespace YachtDice.Server.Tests.Passkeys
         /// <returns>The answer of the authenticator.</returns>
         public PasskeyAssertion CreateAssertion(PasskeyChallenge challenge, AuthenticatorOptions options)
         {
-            byte[] clientData = CreateClientData(PasskeyRules.GetClientDataType, challenge, options);
+            byte[] clientData = CreateClientData(ClientDataValidator.GetClientDataType, challenge, options);
             byte[] authenticatorData = CreateAuthenticatorData(options, false);
 
             return new PasskeyAssertion

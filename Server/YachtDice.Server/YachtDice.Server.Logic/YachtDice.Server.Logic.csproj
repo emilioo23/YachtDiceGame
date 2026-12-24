@@ -133,6 +133,9 @@
     <Compile Include="Passkeys\PasskeyRegistrationStatus.cs" />
     <Compile Include="Passkeys\PasskeyRemovalStatus.cs" />
     <Compile Include="Passkeys\PasskeyRules.cs" />
+    <Compile Include="Passkeys\AuthenticatorNames.cs" />
+    <Compile Include="Passkeys\ClientDataValidator.cs" />
+    <Compile Include="Passkeys\DerSignature.cs" />
     <Compile Include="Passkeys\PasskeyService.cs" />
     <Compile Include="Passkeys\PasskeyStartStatus.cs" />
     <Compile Include="Passkeys\PasskeySummary.cs" />

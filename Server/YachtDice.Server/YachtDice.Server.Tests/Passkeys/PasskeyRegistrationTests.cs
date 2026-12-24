@@ -106,9 +106,9 @@ namespace YachtDice.Server.Tests.Passkeys
         {
             using (var authenticator = new FakeAuthenticator())
             {
-                string nameExpected = PasskeyRules.WindowsHelloName;
+                string nameExpected = AuthenticatorNames.WindowsHelloName;
 
-                var options = new AuthenticatorOptions { Transport = PasskeyRules.InternalTransport };
+                var options = new AuthenticatorOptions { Transport = AuthenticatorNames.InternalTransport };
 
                 _context.Register(authenticator, options);
 
@@ -121,9 +121,9 @@ namespace YachtDice.Server.Tests.Passkeys
         {
             using (var authenticator = new FakeAuthenticator())
             {
-                string nameExpected = PasskeyRules.PhoneName;
+                string nameExpected = AuthenticatorNames.PhoneName;
 
-                var options = new AuthenticatorOptions { Transport = PasskeyRules.HybridTransport };
+                var options = new AuthenticatorOptions { Transport = AuthenticatorNames.HybridTransport };
 
                 _context.Register(authenticator, options);
 
@@ -136,9 +136,9 @@ namespace YachtDice.Server.Tests.Passkeys
         {
             using (var authenticator = new FakeAuthenticator())
             {
-                string nameExpected = PasskeyRules.SecurityKeyName;
+                string nameExpected = AuthenticatorNames.SecurityKeyName;
 
-                var options = new AuthenticatorOptions { Transport = PasskeyRules.UsbTransport };
+                var options = new AuthenticatorOptions { Transport = AuthenticatorNames.UsbTransport };
 
                 _context.Register(authenticator, options);
 
@@ -151,9 +151,9 @@ namespace YachtDice.Server.Tests.Passkeys
         {
             using (var authenticator = new FakeAuthenticator())
             {
-                string nameExpected = PasskeyRules.UnknownName;
+                string nameExpected = AuthenticatorNames.UnknownName;
 
-                var options = new AuthenticatorOptions { Transport = PasskeyRules.UnknownTransport };
+                var options = new AuthenticatorOptions { Transport = AuthenticatorNames.UnknownTransport };
 
                 _context.Register(authenticator, options);
 

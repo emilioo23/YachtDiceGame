@@ -118,7 +118,9 @@
     <Compile Include="Passkeys\CoseRsaKey.cs" />
     <Compile Include="Passkeys\FakeAuthenticator.cs" />
     <Compile Include="Passkeys\PasskeyChallengeStoreTests.cs" />
-    <Compile Include="Passkeys\PasskeyRulesTests.cs" />
+    <Compile Include="Passkeys\AuthenticatorNamesTests.cs" />
+    <Compile Include="Passkeys\ClientDataValidatorTests.cs" />
+    <Compile Include="Passkeys\DerSignatureTests.cs" />
     <Compile Include="Passkeys\PasskeyLoginTests.cs" />
     <Compile Include="Passkeys\PasskeyPublicKeyTests.cs" />
     <Compile Include="Passkeys\PasskeyRegistrationTests.cs" />

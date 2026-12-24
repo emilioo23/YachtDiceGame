@@ -342,7 +342,7 @@ namespace YachtDice.Server.Logic.Passkeys
             return string.Format(
                 CultureInfo.InvariantCulture,
                 DeviceNameFormat,
-                PasskeyRules.GetName(transport),
+                AuthenticatorNames.GetName(transport),
                 DateTime.UtcNow.ToString(DateFormat, CultureInfo.InvariantCulture));
         }
 
@@ -378,7 +378,7 @@ namespace YachtDice.Server.Logic.Passkeys
             bool isDecoded = Base64Url.TryDecode(attestation.ClientDataJson, out clientData)
                 && Base64Url.TryDecode(attestation.AttestationObject, out attestationObject);
             bool isClientDataValid = isDecoded
-                && PasskeyRules.IsValid(clientData, PasskeyRules.CreateClientDataType, pending.Challenge);
+                && ClientDataValidator.IsValid(clientData, ClientDataValidator.CreateClientDataType, pending.Challenge);
             bool isReadable = isClientDataValid && TryReadAuthenticatorData(attestationObject, out parsed);
 
             if (isReadable && IsAcceptable(parsed) && parsed.CredentialId != null)
@@ -479,7 +479,7 @@ namespace YachtDice.Server.Logic.Passkeys
                 && Base64Url.TryDecode(assertion.AuthenticatorData, out authenticatorBytes)
                 && Base64Url.TryDecode(assertion.Signature, out signature);
             bool isClientDataValid = isDecoded
-                && PasskeyRules.IsValid(clientData, PasskeyRules.GetClientDataType, pending.Challenge);
+                && ClientDataValidator.IsValid(clientData, ClientDataValidator.GetClientDataType, pending.Challenge);
             bool isReadable = isClientDataValid && AuthenticatorData.TryParse(authenticatorBytes, out data);
 
             if (isReadable && IsAcceptable(data))
