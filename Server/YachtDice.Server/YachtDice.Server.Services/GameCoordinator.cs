@@ -49,7 +49,7 @@ namespace YachtDice.Server.Services
         private readonly ConcurrentDictionary<string, bool> _savedGames = new ConcurrentDictionary<string, bool>();
 
         private readonly CallbackRegistry<Contracts.IGameCallback> _callbacks =
-            new CallbackRegistry<Contracts.IGameCallback>();
+            new CallbackRegistry<Contracts.IGameCallback>(new WcfChannelState<Contracts.IGameCallback>());
 
         private readonly TurnTimer _timer;
         private readonly TurnTimer _computerTimer;

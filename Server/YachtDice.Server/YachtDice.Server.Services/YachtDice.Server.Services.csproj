@@ -45,6 +45,8 @@
   <ItemGroup>
     <Compile Include="AuthenticationService.cs" />
     <Compile Include="CallbackDelivery.cs" />
+    <Compile Include="IChannelState.cs" />
+    <Compile Include="WcfChannelState.cs" />
     <Compile Include="CallbackRegistry.cs" />
     <Compile Include="FriendService.cs" />
     <Compile Include="IPlayerNotifier.cs" />

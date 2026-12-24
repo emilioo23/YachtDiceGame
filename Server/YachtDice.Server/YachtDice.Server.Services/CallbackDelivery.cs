@@ -10,26 +10,38 @@ namespace YachtDice.Server.Services
     /// Delivers one notification to a client callback channel. The room registry and the presence service use it,
     /// so the rule of what counts as a lost client lives in one place.
     /// </summary>
-    internal static class CallbackDelivery
+    /// <typeparam name="TCallback">Callback contract that the clients implement.</typeparam>
+    internal sealed class CallbackDelivery<TCallback>
+        where TCallback : class
     {
+        private readonly IChannelState<TCallback> _channelState;
+        private readonly LogicLogging.AppLogger _logger;
+
+        /// <summary>
+        /// Initializes the delivery of one kind of notification.
+        /// </summary>
+        /// <param name="channelState">Tells whether the channel of a client is open.</param>
+        /// <param name="logger">Logger of the class that sends the notifications.</param>
+        /// <exception cref="ArgumentNullException">One of the two dependencies is null.</exception>
+        public CallbackDelivery(IChannelState<TCallback> channelState, LogicLogging.AppLogger logger)
+        {
+            _channelState = channelState
+                ?? throw new ArgumentNullException(nameof(channelState), LogMessages.NullChannelStateMessage);
+            _logger = logger ?? throw new ArgumentNullException(nameof(logger), LogMessages.NullLoggerMessage);
+        }
+
         /// <summary>
         /// Makes the call on the channel if it is open. A channel that is closed, broken or too slow counts as a
         /// client that cannot be reached; any other error is a bug and is not caught.
         /// </summary>
-        /// <typeparam name="TCallback">Callback contract the client implements.</typeparam>
         /// <param name="callback">Callback channel of the client.</param>
         /// <param name="notification">Call to make on the channel.</param>
-        /// <param name="logger">Logger of the class that sends the notification.</param>
         /// <returns>True if the notification reached the client.</returns>
-        public static bool TryDeliver<TCallback>(
-            TCallback callback,
-            Action<TCallback> notification,
-            LogicLogging.AppLogger logger)
+        public bool TryDeliver(TCallback callback, Action<TCallback> notification)
         {
             var isDelivered = false;
-            var communicationObject = (ICommunicationObject)callback;
 
-            if (communicationObject.State == CommunicationState.Opened)
+            if (_channelState.IsOpen(callback))
             {
                 try
                 {
@@ -38,11 +50,11 @@ namespace YachtDice.Server.Services
                 }
                 catch (CommunicationException ex)
                 {
-                    logger.Warning(ex, LogMessages.DeliveryFailedMessage);
+                    _logger.Warning(ex, LogMessages.DeliveryFailedMessage);
                 }
                 catch (TimeoutException ex)
                 {
-                    logger.Warning(ex, LogMessages.DeliveryFailedMessage);
+                    _logger.Warning(ex, LogMessages.DeliveryFailedMessage);
                 }
             }
 

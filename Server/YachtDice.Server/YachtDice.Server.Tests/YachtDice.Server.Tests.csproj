@@ -80,6 +80,7 @@
     <Compile Include="Game\TurnClockTests.cs" />
     <Compile Include="Game\TurnDurationTests.cs" />
     <Compile Include="InMemory\FakeCallbackChannel.cs" />
+    <Compile Include="InMemory\FakeChannelState.cs" />
     <Compile Include="InMemory\InMemoryAvatarLookup.cs" />
     <Compile Include="InMemory\InMemoryBackupCodeRepository.cs" />
     <Compile Include="InMemory\InMemoryDieRoller.cs" />

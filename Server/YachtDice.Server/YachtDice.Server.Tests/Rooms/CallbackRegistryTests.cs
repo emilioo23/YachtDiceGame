@@ -20,10 +20,42 @@ namespace YachtDice.Server.Tests.Rooms
 
         private static readonly Action<FakeCallbackChannel> _deliver = channel => channel.Receive();
 
-        private readonly CallbackRegistry<FakeCallbackChannel> _registry = new CallbackRegistry<FakeCallbackChannel>();
+        private readonly CallbackRegistry<FakeCallbackChannel> _registry =
+            new CallbackRegistry<FakeCallbackChannel>(new FakeChannelState());
+
         private readonly FakeCallbackChannel _channel = new FakeCallbackChannel();
         private readonly FakeCallbackChannel _otherChannel = new FakeCallbackChannel();
         private readonly RoomMember _member = new RoomMember(RoomCode, PlayerId);
+
+        [Fact]
+        public void Constructor_NullChannelState_ThrowsArgumentNullException()
+        {
+            Assert.Throws<ArgumentNullException>(() => new CallbackRegistry<FakeCallbackChannel>(null));
+        }
+
+        [Fact]
+        public void Notify_ClosedChannel_DoesNotDeliver()
+        {
+            _channel.IsOpen = false;
+            _registry.Register(_member, _channel);
+
+            _registry.Notify(RoomCode, _deliver);
+
+            Assert.Equal(0, _channel.ReceivedCount);
+        }
+
+        [Fact]
+        public void Notify_ClosedChannel_RemovesThePlayer()
+        {
+            _channel.IsOpen = false;
+            _registry.Register(_member, _channel);
+            _registry.Notify(RoomCode, _deliver);
+            _channel.IsOpen = true;
+
+            _registry.Notify(RoomCode, _deliver);
+
+            Assert.Equal(0, _channel.ReceivedCount);
+        }
 
         [Fact]
         public void Notify_TwoPlayersOfTheRoom_DeliversToBoth()

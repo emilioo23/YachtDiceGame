@@ -201,6 +201,16 @@
         public const string NullExceptionMessage = "The exception to log cannot be null.";
 
         /// <summary>
+        /// Exception message: What tells the state of the channels cannot be null.
+        /// </summary>
+        public const string NullChannelStateMessage = "What tells the state of the channels cannot be null.";
+
+        /// <summary>
+        /// Exception message: The logger cannot be null.
+        /// </summary>
+        public const string NullLoggerMessage = "The logger cannot be null.";
+
+        /// <summary>
         /// Exception message: What finds the identifiers of the players cannot be null.
         /// </summary>
         public const string NullFinderMessage = "What finds the identifiers of the players cannot be null.";

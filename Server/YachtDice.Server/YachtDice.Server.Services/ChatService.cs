@@ -25,7 +25,7 @@ namespace YachtDice.Server.Services
         private readonly LogicModeration.OffensiveWordFilter _wordFilter;
 
         private readonly CallbackRegistry<Contracts.IChatCallback> _callbacks =
-            new CallbackRegistry<Contracts.IChatCallback>();
+            new CallbackRegistry<Contracts.IChatCallback>(new WcfChannelState<Contracts.IChatCallback>());
 
         private readonly LogicLogging.AppLogger _logger;
 

@@ -25,7 +25,7 @@ namespace YachtDice.Server.Services
         private readonly LogicRooms.KickHistoryService _kickHistoryService;
 
         private readonly CallbackRegistry<Contracts.IRoomCallback> _callbacks =
-            new CallbackRegistry<Contracts.IRoomCallback>();
+            new CallbackRegistry<Contracts.IRoomCallback>(new WcfChannelState<Contracts.IRoomCallback>());
 
         private TurnClock _expiredRoomsCheck;
 

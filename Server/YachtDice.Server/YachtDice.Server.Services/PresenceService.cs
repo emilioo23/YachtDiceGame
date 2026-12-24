@@ -24,6 +24,7 @@ namespace YachtDice.Server.Services
         private readonly ConcurrentDictionary<string, OnlinePlayer> _players =
             new ConcurrentDictionary<string, OnlinePlayer>(StringComparer.OrdinalIgnoreCase);
 
+        private readonly CallbackDelivery<Contracts.IPresenceCallback> _delivery;
         private readonly LogicLogging.AppLogger _logger;
         private readonly LogicFriends.IPlayerIdFinder _playerIds;
         private readonly LogicSecurity.SessionRegistry _sessions;
@@ -38,6 +39,9 @@ namespace YachtDice.Server.Services
             _playerIds = playerIds ?? throw new ArgumentNullException(nameof(playerIds), LogMessages.NullFinderMessage);
             _sessions = sessions ?? throw new ArgumentNullException(nameof(sessions), LogMessages.NullSessionsMessage);
             _logger = new LogicLogging.AppLogger(GetType());
+            _delivery = new CallbackDelivery<Contracts.IPresenceCallback>(
+                new WcfChannelState<Contracts.IPresenceCallback>(),
+                _logger);
         }
 
         /// <summary>
@@ -95,10 +99,9 @@ namespace YachtDice.Server.Services
         {
             if (_players.TryGetValue(recipientName, out OnlinePlayer recipient))
             {
-                bool isDelivered = CallbackDelivery.TryDeliver(
+                bool isDelivered = _delivery.TryDeliver(
                     recipient.Callback,
-                    callback => callback.PresenceChanged(subjectName, eventType),
-                    _logger);
+                    callback => callback.PresenceChanged(subjectName, eventType));
 
                 if (!isDelivered)
                 {
@@ -119,10 +122,9 @@ namespace YachtDice.Server.Services
 
             if (_players.TryGetValue(recipientName, out OnlinePlayer recipient))
             {
-                isDelivered = CallbackDelivery.TryDeliver(
+                isDelivered = _delivery.TryDeliver(
                     recipient.Callback,
-                    callback => callback.InvitationReceived(invitation),
-                    _logger);
+                    callback => callback.InvitationReceived(invitation));
 
                 if (!isDelivered)
                 {
@@ -146,10 +148,9 @@ namespace YachtDice.Server.Services
 
             if (isOnline && previous.SessionId != sessionId)
             {
-                CallbackDelivery.TryDeliver(
+                _delivery.TryDeliver(
                     previous.Callback,
-                    callback => callback.PresenceChanged(displayName, Contracts.PresenceEventType.SessionReplaced),
-                    _logger);
+                    callback => callback.PresenceChanged(displayName, Contracts.PresenceEventType.SessionReplaced));
             }
         }
 

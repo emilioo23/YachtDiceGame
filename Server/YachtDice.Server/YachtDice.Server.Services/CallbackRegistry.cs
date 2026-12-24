@@ -20,14 +20,18 @@ namespace YachtDice.Server.Services
         private readonly Dictionary<string, Dictionary<string, TCallback>> _callbacksByRoom =
             new Dictionary<string, Dictionary<string, TCallback>>(StringComparer.OrdinalIgnoreCase);
 
-        private readonly LogicLogging.AppLogger _logger;
+        private readonly CallbackDelivery<TCallback> _delivery;
 
         /// <summary>
         /// Initializes an empty registry.
         /// </summary>
-        public CallbackRegistry()
+        /// <param name="channelState">Tells whether the channel of a player is open.</param>
+        /// <exception cref="ArgumentNullException">What tells the state of the channels is null.</exception>
+        public CallbackRegistry(IChannelState<TCallback> channelState)
         {
-            _logger = new LogicLogging.AppLogger(typeof(CallbackRegistry<>));
+            var logger = new LogicLogging.AppLogger(typeof(CallbackRegistry<>));
+
+            _delivery = new CallbackDelivery<TCallback>(channelState, logger);
         }
 
         /// <summary>
@@ -95,7 +99,7 @@ namespace YachtDice.Server.Services
         {
             foreach (KeyValuePair<string, TCallback> recipient in CopyRecipients(roomCode))
             {
-                if (!CallbackDelivery.TryDeliver(recipient.Value, notification, _logger))
+                if (!_delivery.TryDeliver(recipient.Value, notification))
                 {
                     RemoveIfCurrent(new LogicRooms.RoomMember(roomCode, recipient.Key), recipient.Value);
                 }
@@ -118,7 +122,7 @@ namespace YachtDice.Server.Services
                 isSubscribed = TryGetCallback(member, out callback);
             }
 
-            if (isSubscribed && !CallbackDelivery.TryDeliver(callback, notification, _logger))
+            if (isSubscribed && !_delivery.TryDeliver(callback, notification))
             {
                 RemoveIfCurrent(member, callback);
             }
