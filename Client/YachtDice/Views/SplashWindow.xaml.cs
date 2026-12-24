@@ -38,7 +38,7 @@ namespace YachtDice.Views
             {
                 _hasContinued = true;
 
-                WindowNavigator.SwitchTo(this, new LoginWindow(_services));
+                WindowNavigator.SwitchTo(this, _services.Windows.Create<LoginWindow>());
             }
         }
     }

@@ -19,11 +19,13 @@ namespace YachtDice.Composition
         /// </summary>
         /// <param name="audio">Choices of the player about the sound effects and the music.</param>
         /// <param name="music">Player of the background music.</param>
+        /// <param name="windows">Creates the windows with their gateways.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
-        public ClientServices(AudioSettings audio, MusicPlayer music)
+        public ClientServices(AudioSettings audio, MusicPlayer music, WindowFactory windows)
         {
             Audio = audio ?? throw new ArgumentNullException(nameof(audio), LogMessages.NullDependencyMessage);
             Music = music ?? throw new ArgumentNullException(nameof(music), LogMessages.NullDependencyMessage);
+            Windows = windows ?? throw new ArgumentNullException(nameof(windows), LogMessages.NullDependencyMessage);
             Gameplay = new GameplaySettings();
             ConnectionLoss = new ConnectionLossHandler(this);
         }
@@ -42,6 +44,11 @@ namespace YachtDice.Composition
         /// Gets the player of the background music, which keeps playing while the windows change.
         /// </summary>
         public MusicPlayer Music { get; }
+
+        /// <summary>
+        /// Gets what creates the windows with their gateways.
+        /// </summary>
+        public WindowFactory Windows { get; }
 
         /// <summary>
         /// Gets the component that takes the player back to the login window when the connection is lost.

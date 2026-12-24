@@ -57,7 +57,7 @@ namespace YachtDice.Views
             }
             else
             {
-                WindowNavigator.SwitchTo(this, new MenuWindow(_session));
+                WindowNavigator.SwitchTo(this, _session.Services.Windows.CreateMenu(_session));
             }
         }
     }

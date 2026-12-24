@@ -27,7 +27,7 @@ namespace YachtDice.Views
         private const int MaxSearchLength = 40;
 
         private readonly AppLogger _logger;
-        private readonly RoomListGateway _roomListGateway = new RoomListGateway();
+        private readonly RoomListGateway _roomListGateway;
         private readonly PlayerSession _session;
         private readonly InvitationListener _invitationListener;
         private readonly DispatcherTimer _refreshTimer;
@@ -40,14 +40,18 @@ namespace YachtDice.Views
         /// Initializes the window for the player and loads the list of rooms.
         /// </summary>
         /// <param name="session">Session of the player who looks for a room.</param>
-        public RoomsWindow(PlayerSession session)
+        /// <param name="roomListGateway">Connection to the list of rooms.</param>
+        public RoomsWindow(PlayerSession session, RoomListGateway roomListGateway)
         {
             InitializeComponent();
 
             _logger = new AppLogger(GetType());
             _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);
+            _roomListGateway = roomListGateway ?? throw new ArgumentNullException(nameof(roomListGateway),
+                LogMessages.NullDependencyMessage);
             SearchTextBox.MaxLength = MaxSearchLength;
-            LanguageSwitcherControl.ReopenWindowFunc = () => new RoomsWindow(session);
+            LanguageSwitcherControl.ReopenWindowFunc =
+                () => session.Services.Windows.Create<RoomsWindow, PlayerSession>(session);
 
             _invitationListener = new InvitationListener(this, session);
             _invitationListener.Start();
@@ -179,7 +183,7 @@ namespace YachtDice.Views
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
-            WindowNavigator.SwitchTo(this, new MenuWindow(_session));
+            WindowNavigator.SwitchTo(this, _session.Services.Windows.CreateMenu(_session));
         }
     }
 }

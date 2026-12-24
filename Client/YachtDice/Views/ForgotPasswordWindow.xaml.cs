@@ -20,19 +20,22 @@ namespace YachtDice.Views
     {
         private readonly AppLogger _logger;
         private readonly ClientServices _services;
-        private readonly AuthenticationGateway _gateway = new AuthenticationGateway();
+        private readonly AuthenticationGateway _gateway;
 
         /// <summary>
         /// Initializes the password recovery window.
         /// </summary>
         /// <param name="services">Components that the windows share while the application is open.</param>
-        public ForgotPasswordWindow(ClientServices services)
+        /// <param name="gateway">Connection to the service of the accounts.</param>
+        public ForgotPasswordWindow(ClientServices services, AuthenticationGateway gateway)
         {
             InitializeComponent();
             EmailTextBox.MaxLength = RegistrationLimits.EmailMaxLength;
             _logger = new AppLogger(GetType());
             _services = services ?? throw new ArgumentNullException(nameof(services), LogMessages.NullServicesMessage);
-            LanguageSwitcherControl.ReopenWindowFunc = () => new ForgotPasswordWindow(services);
+            _gateway = gateway ?? throw new ArgumentNullException(nameof(gateway),
+                LogMessages.NullDependencyMessage);
+            LanguageSwitcherControl.ReopenWindowFunc = services.Windows.Create<ForgotPasswordWindow>;
         }
 
         private static string GetRequestMessage(PasswordResetRequestResultCode code)
@@ -61,7 +64,7 @@ namespace YachtDice.Views
 
         private void BackToLoginLink_Click(object sender, MouseButtonEventArgs e)
         {
-            WindowNavigator.SwitchTo(this, new LoginWindow(_services));
+            WindowNavigator.SwitchTo(this, _services.Windows.Create<LoginWindow>());
         }
 
         private async Task RequestCodeAsync()
@@ -73,7 +76,7 @@ namespace YachtDice.Views
             if (result == PasswordResetRequestResultCode.CodeSent)
             {
                 CustomDialogWindow.ShowMessage(this, Strings.ForgotPassword_CodeSentMessage);
-                WindowNavigator.SwitchTo(this, new ResetPasswordWindow(email, _services));
+                WindowNavigator.SwitchTo(this, _services.Windows.Create<ResetPasswordWindow, string>(email));
             }
             else
             {

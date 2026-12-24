@@ -48,7 +48,7 @@ namespace YachtDice.Views
         private const string LockedBackgroundBrushKey = "BrushBorder";
 
         private readonly PlayerSession _session;
-        private readonly PlayerGateway _playerGateway = new PlayerGateway();
+        private readonly PlayerGateway _playerGateway;
         private readonly AppLogger _logger = new AppLogger(typeof(ProfileWindow));
 
         private List<AvatarRequirement> _catalog = new List<AvatarRequirement>();
@@ -63,14 +63,18 @@ namespace YachtDice.Views
         /// Initializes the profile window for the given player and starts loading the avatars.
         /// </summary>
         /// <param name="session">Session of the player whose profile is being edited.</param>
-        public ProfileWindow(PlayerSession session)
+        /// <param name="playerGateway">Connection to the service of the players.</param>
+        public ProfileWindow(PlayerSession session, PlayerGateway playerGateway)
         {
             InitializeComponent();
             UsernameTextBox.MaxLength = RegistrationLimits.UsernameMaxLength;
             FlagSearchTextBox.MaxLength = MaxFlagSearchLength;
             _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);
+            _playerGateway = playerGateway ?? throw new ArgumentNullException(nameof(playerGateway),
+                LogMessages.NullDependencyMessage);
             UsernameTextBox.Text = session.DisplayName;
-            LanguageSwitcherControl.ReopenWindowFunc = () => new ProfileWindow(session);
+            LanguageSwitcherControl.ReopenWindowFunc =
+                () => session.Services.Windows.Create<ProfileWindow, PlayerSession>(session);
 
             if (session.IsGuest)
             {
@@ -498,7 +502,9 @@ namespace YachtDice.Views
                 CustomDialogWindow.ShowMessage(this, Strings.Profile_SavedMessage);
             }
 
-            WindowNavigator.SwitchTo(this, new ProfileWindow(renamedSession));
+            WindowNavigator.SwitchTo(
+                this,
+                renamedSession.Services.Windows.Create<ProfileWindow, PlayerSession>(renamedSession));
         }
 
         private bool HasUnsavedChanges()
@@ -517,7 +523,7 @@ namespace YachtDice.Views
 
             if (canLeave)
             {
-                WindowNavigator.SwitchTo(this, new MenuWindow(_session));
+                WindowNavigator.SwitchTo(this, _session.Services.Windows.CreateMenu(_session));
             }
         }
     }

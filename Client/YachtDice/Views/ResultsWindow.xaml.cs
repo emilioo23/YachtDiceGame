@@ -31,7 +31,7 @@ namespace YachtDice.Views
         private const double ExperienceFillSeconds = 1.4;
 
         private readonly PlayerSession _session;
-        private readonly PlayerGateway _playerGateway = new PlayerGateway();
+        private readonly PlayerGateway _playerGateway;
         private readonly AppLogger _logger = new AppLogger(typeof(ResultsWindow));
         private readonly int _experienceGained;
 
@@ -39,28 +39,26 @@ namespace YachtDice.Views
         /// Initializes the results window with the final standings that the server calculated.
         /// </summary>
         /// <param name="session">Session of the player who played the game.</param>
-        /// <param name="standings">Players ordered from the first place to the last one.</param>
-        /// <param name="playerId">Identifier of the local player in the game.</param>
-        public ResultsWindow(PlayerSession session, IReadOnlyList<FinalPlace> standings, string playerId)
+        /// <param name="outcome">Final places and who the local player is.</param>
+        /// <param name="playerGateway">Connection to the service of the players.</param>
+        public ResultsWindow(PlayerSession session, MatchOutcome outcome, PlayerGateway playerGateway)
         {
-            if (standings == null)
+            if (outcome == null)
             {
-                throw new ArgumentNullException(nameof(standings), LogMessages.NullStandingsMessage);
-            }
-
-            if (playerId == null)
-            {
-                throw new ArgumentNullException(nameof(playerId), LogMessages.NullPlayerIdMessage);
+                throw new ArgumentNullException(nameof(outcome), LogMessages.NullOutcomeMessage);
             }
 
             InitializeComponent();
             _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);
-            _experienceGained = FindExperienceGained(standings, playerId);
-            LanguageSwitcherControl.ReopenWindowFunc = () => new ResultsWindow(session, standings, playerId);
+            _playerGateway = playerGateway ?? throw new ArgumentNullException(nameof(playerGateway),
+                LogMessages.NullDependencyMessage);
+            _experienceGained = FindExperienceGained(outcome.Standings, outcome.PlayerId);
+            LanguageSwitcherControl.ReopenWindowFunc =
+                () => session.Services.Windows.Create<ResultsWindow, PlayerSession, MatchOutcome>(session, outcome);
 
-            ShowWinner(standings);
-            Func<FinalPlace, StandingRow> createRow = standing => CreateRow(standing, playerId);
-            StandingsItemsControl.ItemsSource = standings.Select(createRow).ToList();
+            ShowWinner(outcome.Standings);
+            Func<FinalPlace, StandingRow> createRow = standing => CreateRow(standing, outcome.PlayerId);
+            StandingsItemsControl.ItemsSource = outcome.Standings.Select(createRow).ToList();
 
             if (!session.IsGuest)
             {
@@ -151,7 +149,7 @@ namespace YachtDice.Views
             ExperiencePanel.Visibility = Visibility.Visible;
 
             AnimateExperienceBar(startFraction, endFraction);
-            await new AchievementNotifier(_session).CheckAsync();
+            await new AchievementNotifier(_session, _playerGateway).CheckAsync();
         }
 
         private void AnimateExperienceBar(double startFraction, double endFraction)
@@ -169,17 +167,18 @@ namespace YachtDice.Views
         private void ReportButton_Click(object sender, RoutedEventArgs e)
         {
             var row = (StandingRow)((FrameworkElement)sender).DataContext;
-            var reportWindow = new ReportPlayerWindow(_session, row.Name)
-            {
-                Owner = this
-            };
+            ReportPlayerWindow reportWindow =
+                _session.Services.Windows.Create<ReportPlayerWindow, PlayerSession, string>(
+                    _session,
+                    row.Name);
 
+            reportWindow.Owner = this;
             reportWindow.ShowDialog();
         }
 
         private void MenuButton_Click(object sender, RoutedEventArgs e)
         {
-            WindowNavigator.SwitchTo(this, new MenuWindow(_session));
+            WindowNavigator.SwitchTo(this, _session.Services.Windows.CreateMenu(_session));
         }
 
         private async void NewGameButton_Click(object sender, RoutedEventArgs e)

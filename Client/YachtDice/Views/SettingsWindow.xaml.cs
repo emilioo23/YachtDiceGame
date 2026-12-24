@@ -43,8 +43,8 @@ namespace YachtDice.Views
 
         private readonly PlayerSession _session;
         private readonly AudioSettings _audio;
-        private readonly TwoFactorManagementGateway _twoFactorGateway = new TwoFactorManagementGateway();
-        private readonly PlayerGateway _playerGateway = new PlayerGateway();
+        private readonly TwoFactorManagementGateway _twoFactorGateway;
+        private readonly PlayerGateway _playerGateway;
         private readonly WindowsPasskeyAuthenticator _passkeys = new WindowsPasskeyAuthenticator();
         private readonly AppLogger _logger = new AppLogger(typeof(SettingsWindow));
         private bool _isInitializing;
@@ -54,8 +54,12 @@ namespace YachtDice.Views
         /// Initializes the settings window for the given player.
         /// </summary>
         /// <param name="session">Session of the player who opens the settings.</param>
-        /// <param name="initialSection">Section that must be shown when the window opens.</param>
-        public SettingsWindow(PlayerSession session, string initialSection = AccountSection)
+        /// <param name="twoFactorGateway">Connection to the service of the two-factor verification.</param>
+        /// <param name="playerGateway">Connection to the service of the players.</param>
+        public SettingsWindow(
+            PlayerSession session,
+            TwoFactorManagementGateway twoFactorGateway,
+            PlayerGateway playerGateway)
         {
             InitializeComponent();
             MusicVolumeSlider.Minimum = AudioSettings.MinVolume;
@@ -67,6 +71,10 @@ namespace YachtDice.Views
             ConfirmNewPasswordBox.MaxLength = RegistrationLimits.PasswordMaxLength;
             DeleteAccountPasswordBox.MaxLength = RegistrationLimits.PasswordMaxLength;
             _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);
+            _twoFactorGateway = twoFactorGateway ?? throw new ArgumentNullException(nameof(twoFactorGateway),
+                LogMessages.NullDependencyMessage);
+            _playerGateway = playerGateway ?? throw new ArgumentNullException(nameof(playerGateway),
+                LogMessages.NullDependencyMessage);
             _audio = session.Services.Audio;
             _isInitializing = true;
 
@@ -81,7 +89,7 @@ namespace YachtDice.Views
                 session.Services.Gameplay.ShowsPotentialPoints);
             MusicVolumeSlider.Value = _audio.MusicVolume;
 
-            ShowSection(initialSection);
+            ShowSection(AccountSection);
             _isInitializing = false;
 
             if (session.IsGuest)
@@ -116,7 +124,11 @@ namespace YachtDice.Views
             EditProfileButton.IsEnabled = false;
         }
 
-        private void ShowSection(string sectionName)
+        /// <summary>
+        /// Shows one section of the settings. The window starts with the account.
+        /// </summary>
+        /// <param name="sectionName">Name of the section.</param>
+        public void ShowSection(string sectionName)
         {
             ShowSectionPanel(AccountPanel, AccountNavButton, sectionName == AccountSection);
             ShowSectionPanel(AppearancePanel, AppearanceNavButton, sectionName == AppearanceSection);
@@ -374,7 +386,9 @@ namespace YachtDice.Views
                     IsActivation = true
                 };
 
-                WindowNavigator.SwitchTo(this, new TwoFactorWindow(challenge));
+                WindowNavigator.SwitchTo(
+                    this,
+                    _session.Services.Windows.Create<TwoFactorWindow, VerificationChallenge>(challenge));
             }
             else if (data.Code == TwoFactorActivationResultCode.AlreadyEnabled)
             {
@@ -505,7 +519,10 @@ namespace YachtDice.Views
 
         private void ReopenSettingsWindow(string sectionToShow)
         {
-            WindowNavigator.SwitchTo(this, new SettingsWindow(_session, sectionToShow));
+            SettingsWindow settingsWindow = _session.Services.Windows.Create<SettingsWindow, PlayerSession>(_session);
+
+            settingsWindow.ShowSection(sectionToShow);
+            WindowNavigator.SwitchTo(this, settingsWindow);
         }
 
         private void AccountNavButton_Click(object sender, RoutedEventArgs e)
@@ -586,7 +603,9 @@ namespace YachtDice.Views
 
         private void EditProfileButton_Click(object sender, RoutedEventArgs e)
         {
-            WindowNavigator.SwitchTo(this, new ProfileWindow(_session));
+            WindowNavigator.SwitchTo(
+                this,
+                _session.Services.Windows.Create<ProfileWindow, PlayerSession>(_session));
         }
 
         private async void DeleteAccountButton_Click(object sender, RoutedEventArgs e)
@@ -616,7 +635,7 @@ namespace YachtDice.Views
                 await Task.Run(() => _session.Presence.Disconnect());
 
                 CustomDialogWindow.ShowMessage(this, Strings.Settings_DeleteAccount_DoneMessage);
-                WindowNavigator.SwitchTo(this, new LoginWindow(_session.Services));
+                WindowNavigator.SwitchTo(this, _session.Services.Windows.Create<LoginWindow>());
             }
             else if (result == AccountDeletionResultCode.WrongPassword)
             {
@@ -706,7 +725,7 @@ namespace YachtDice.Views
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
-            WindowNavigator.SwitchTo(this, new MenuWindow(_session));
+            WindowNavigator.SwitchTo(this, _session.Services.Windows.CreateMenu(_session));
         }
     }
 }

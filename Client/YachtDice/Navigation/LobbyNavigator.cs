@@ -98,6 +98,19 @@ namespace YachtDice.Navigation
             }
         }
 
+        /// <summary>
+        /// Creates the window of the match of a room, with a new connection to the game.
+        /// </summary>
+        /// <param name="roomGateway">Connection of the player to the room.</param>
+        /// <param name="chat">Connection of the player to the chat of the room.</param>
+        /// <returns>The window, not shown yet.</returns>
+        public static GameWindow CreateGameWindow(RoomGateway roomGateway, ChatGateway chat)
+        {
+            var membership = new RoomMembership(roomGateway.PlayerId, roomGateway.CurrentRoom.Code);
+
+            return new GameWindow(roomGateway, chat, new GameGateway(membership));
+        }
+
         private static async Task JoinAndOpenAsync(
             Window currentWindow,
             RoomGateway roomGateway,
@@ -143,11 +156,13 @@ namespace YachtDice.Navigation
 
             if (roomGateway.CurrentRoom.IsStarted)
             {
-                roomWindow = new GameWindow(roomGateway, chat);
+                roomWindow = CreateGameWindow(roomGateway, chat);
             }
             else
             {
-                roomWindow = new LobbyWindow(roomGateway, chat);
+                roomWindow = roomGateway.Session.Services.Windows.Create<LobbyWindow, RoomGateway, ChatGateway>(
+                    roomGateway,
+                    chat);
             }
 
             return roomWindow;

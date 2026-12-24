@@ -34,8 +34,8 @@ namespace YachtDice.Views
         private readonly bool _isActivation;
         private readonly bool _isRegistration;
 
-        private readonly AuthenticationGateway _authGateway = new AuthenticationGateway();
-        private readonly TwoFactorManagementGateway _twoFactorGateway = new TwoFactorManagementGateway();
+        private readonly AuthenticationGateway _authGateway;
+        private readonly TwoFactorManagementGateway _twoFactorGateway;
 
         private readonly TextBox[] _digitBoxes;
 
@@ -43,7 +43,12 @@ namespace YachtDice.Views
         /// Initializes the verification window for a pending login.
         /// </summary>
         /// <param name="challenge">Data of the verification code that was sent to the player.</param>
-        public TwoFactorWindow(VerificationChallenge challenge)
+        /// <param name="authGateway">Connection to the service of the accounts.</param>
+        /// <param name="twoFactorGateway">Connection to the service of the two-factor verification.</param>
+        public TwoFactorWindow(
+            VerificationChallenge challenge,
+            AuthenticationGateway authGateway,
+            TwoFactorManagementGateway twoFactorGateway)
         {
             if (challenge == null)
             {
@@ -52,6 +57,10 @@ namespace YachtDice.Views
 
             InitializeComponent();
 
+            _authGateway = authGateway ?? throw new ArgumentNullException(nameof(authGateway),
+                LogMessages.NullDependencyMessage);
+            _twoFactorGateway = twoFactorGateway ?? throw new ArgumentNullException(nameof(twoFactorGateway),
+                LogMessages.NullDependencyMessage);
             _email = challenge.Email;
             _session = challenge.Session;
             _challengeId = challenge.ChallengeId;
@@ -71,7 +80,8 @@ namespace YachtDice.Views
             ShowDestination();
             BackupCodeTextBox.MaxLength = BackupCodeValidator.BackupCodeLength;
 
-            LanguageSwitcherControl.ReopenWindowFunc = () => new TwoFactorWindow(challenge);
+            LanguageSwitcherControl.ReopenWindowFunc =
+                () => _session.Services.Windows.Create<TwoFactorWindow, VerificationChallenge>(challenge);
             Digit1TextBox.Focus();
         }
 
@@ -203,7 +213,7 @@ namespace YachtDice.Views
             }
             else
             {
-                WindowNavigator.SwitchTo(this, new LoginWindow(_session.Services));
+                WindowNavigator.SwitchTo(this, _session.Services.Windows.Create<LoginWindow>());
             }
         }
 
@@ -298,7 +308,7 @@ namespace YachtDice.Views
             else if (_isRegistration)
             {
                 CustomDialogWindow.ShowMessage(this, Strings.Auth_SuccessRegister);
-                WindowNavigator.SwitchTo(this, new LoginWindow(_session.Services));
+                WindowNavigator.SwitchTo(this, _session.Services.Windows.Create<LoginWindow>());
             }
             else
             {
@@ -308,12 +318,15 @@ namespace YachtDice.Views
 
         private void OpenSettingsWindow()
         {
-            WindowNavigator.SwitchTo(this, new SettingsWindow(_session, SettingsWindow.SecuritySection));
+            SettingsWindow settingsWindow = _session.Services.Windows.Create<SettingsWindow, PlayerSession>(_session);
+
+            settingsWindow.ShowSection(SettingsWindow.SecuritySection);
+            WindowNavigator.SwitchTo(this, settingsWindow);
         }
 
         private void OpenMenuWindow()
         {
-            WindowNavigator.SwitchTo(this, new MenuWindow(_session));
+            WindowNavigator.SwitchTo(this, _session.Services.Windows.CreateMenu(_session));
         }
 
         private void PasteCodeFromClipboard()

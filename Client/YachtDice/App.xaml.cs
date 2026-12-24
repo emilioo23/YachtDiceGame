@@ -64,11 +64,7 @@ namespace YachtDice
             DispatcherUnhandledException += HandleDispatcherUnhandledException;
             TextLimitNotice.Register();
             TaskScheduler.UnobservedTaskException += HandleUnobservedTaskException;
-            _provider = new ServiceCollection()
-                .AddSingleton<AudioSettings>()
-                .AddSingleton<MusicPlayer>()
-                .AddSingleton<ClientServices>()
-                .BuildServiceProvider();
+            _provider = ClientRegistration.CreateProvider();
             _services = _provider.GetRequiredService<ClientServices>();
             _clickSounds = new SoundEffectPlayer(_services.Audio);
             ApplyPreferences(await _preferencesStore.LoadAsync());

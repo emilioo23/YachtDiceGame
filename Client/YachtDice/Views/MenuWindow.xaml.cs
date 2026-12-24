@@ -32,8 +32,8 @@ namespace YachtDice.Views
         private const double LevelBarAnimationSeconds = 0.8;
 
         private readonly AppLogger _logger;
-        private readonly PlayerGateway _gateway = new PlayerGateway();
-        private readonly FriendGateway _friendGateway = new FriendGateway();
+        private readonly PlayerOverview _overview;
+        private readonly FriendGateway _friendGateway;
         private readonly PlayerSession _session;
         private readonly InvitationListener _invitationListener;
         private Dictionary<string, int> _friends = new Dictionary<string, int>();
@@ -42,7 +42,9 @@ namespace YachtDice.Views
         /// Initializes the main menu for the given player.
         /// </summary>
         /// <param name="session">Session of the player who enters the menu.</param>
-        public MenuWindow(PlayerSession session)
+        /// <param name="overview">What the menu shows about the player.</param>
+        /// <param name="friendGateway">Connection to the service of the friends.</param>
+        public MenuWindow(PlayerSession session, PlayerOverview overview, FriendGateway friendGateway)
         {
             InitializeComponent();
             JoinRoomCodeTextBox.MaxLength = RoomListItem.AccessCodeLength;
@@ -51,12 +53,17 @@ namespace YachtDice.Views
 
             _logger = new AppLogger(GetType());
             _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);
+            _overview = overview ?? throw new ArgumentNullException(nameof(overview),
+                LogMessages.NullDependencyMessage);
+            _friendGateway = friendGateway ?? throw new ArgumentNullException(nameof(friendGateway),
+                LogMessages.NullDependencyMessage);
             PlayerNameTextBlock.Text = session.DisplayName;
             EditProfileButton.IsEnabled = !session.IsGuest;
             PlayerNameHeadingTextBlock.Text = GetGreetingName(session);
             PlayerInitialTextBlock.Text = InitialLetter.From(session.DisplayName, Strings.Global_UnknownInitial);
             PlayerLevelTextBlock.Text = string.Format(Strings.MainMenu_PlayerLevel, DefaultPlayerLevel);
-            LanguageSwitcherControl.ReopenWindowFunc = () => new MenuWindow(session);
+            LanguageSwitcherControl.ReopenWindowFunc =
+                () => session.Services.Windows.CreateMenu(session);
 
             _invitationListener = new InvitationListener(this, session);
             _invitationListener.Start();
@@ -81,7 +88,7 @@ namespace YachtDice.Views
             await ConnectPresenceAsync(playerName);
             await ShowPlayerStatisticsAsync(playerName);
             await LoadAvatarAsync(playerName);
-            await new AchievementNotifier(_session).CheckAsync();
+            await _overview.ShowNewAchievementsAsync(_session);
             await LoadFriendsAsync();
             await OfferPendingMatchAsync();
         }
@@ -95,7 +102,7 @@ namespace YachtDice.Views
         {
             if (!_session.IsGuest)
             {
-                string roomCode = await new RoomListGateway().FindPendingRoomAsync(_session.SessionToken);
+                string roomCode = await _overview.FindPendingRoomAsync(_session.SessionToken);
 
                 await AskToReturnAsync(roomCode);
             }
@@ -219,7 +226,7 @@ namespace YachtDice.Views
 
         private async Task ShowPlayerStatisticsAsync(string playerName)
         {
-            PlayerStatistics statistics = await _gateway.GetStatisticsAsync(playerName);
+            PlayerStatistics statistics = await _overview.GetStatisticsAsync(playerName);
             ShowStatistics(statistics);
         }
 
@@ -227,7 +234,7 @@ namespace YachtDice.Views
         {
             if (!_session.IsGuest)
             {
-                PlayerProfile profile = await _gateway.GetProfileAsync(playerName);
+                PlayerProfile profile = await _overview.GetProfileAsync(playerName);
 
                 AnimateLevelBar(LevelProgress.GetFraction(
                     profile.Experience,
@@ -449,17 +456,19 @@ namespace YachtDice.Views
 
         private void RoomsNavButton_Click(object sender, RoutedEventArgs e)
         {
-            WindowNavigator.SwitchTo(this, new RoomsWindow(_session));
+            WindowNavigator.SwitchTo(this, _session.Services.Windows.Create<RoomsWindow, PlayerSession>(_session));
         }
 
         private void HistoryNavButton_Click(object sender, RoutedEventArgs e)
         {
-            WindowNavigator.SwitchTo(this, new HistoryWindow(_session));
+            WindowNavigator.SwitchTo(this, _session.Services.Windows.Create<HistoryWindow, PlayerSession>(_session));
         }
 
         private void LeaderboardNavButton_Click(object sender, RoutedEventArgs e)
         {
-            WindowNavigator.SwitchTo(this, new LeaderboardWindow(_session));
+            WindowNavigator.SwitchTo(
+                this,
+                _session.Services.Windows.Create<LeaderboardWindow, PlayerSession>(_session));
         }
 
         private void HowToPlayNavButton_Click(object sender, RoutedEventArgs e)
@@ -469,12 +478,12 @@ namespace YachtDice.Views
 
         private void SettingsNavButton_Click(object sender, RoutedEventArgs e)
         {
-            WindowNavigator.SwitchTo(this, new SettingsWindow(_session));
+            WindowNavigator.SwitchTo(this, _session.Services.Windows.Create<SettingsWindow, PlayerSession>(_session));
         }
 
         private void EditProfileButton_Click(object sender, RoutedEventArgs e)
         {
-            WindowNavigator.SwitchTo(this, new ProfileWindow(_session));
+            WindowNavigator.SwitchTo(this, _session.Services.Windows.Create<ProfileWindow, PlayerSession>(_session));
         }
 
         private async void LogoutButton_Click(object sender, RoutedEventArgs e)
@@ -483,7 +492,7 @@ namespace YachtDice.Views
             {
                 await Task.Run(() => _session.Presence.Disconnect());
 
-                WindowNavigator.SwitchTo(this, new LoginWindow(_session.Services));
+                WindowNavigator.SwitchTo(this, _session.Services.Windows.Create<LoginWindow>());
             }
         }
 

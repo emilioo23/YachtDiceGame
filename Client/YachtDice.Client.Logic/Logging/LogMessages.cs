@@ -187,6 +187,11 @@
         public const string NullSourceMessage = "The path of the drawings cannot be null.";
 
         /// <summary>
+        /// Exception message: The outcome of the match cannot be null.
+        /// </summary>
+        public const string NullOutcomeMessage = "The outcome of the match cannot be null.";
+
+        /// <summary>
         /// Exception message: The final places cannot be null.
         /// </summary>
         public const string NullStandingsMessage = "The final places cannot be null.";

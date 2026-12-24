@@ -22,18 +22,21 @@ namespace YachtDice.Views
 
         private readonly PlayerSession _session;
         private readonly string _reportedName;
-        private readonly FriendGateway _friendGateway = new FriendGateway();
+        private readonly FriendGateway _friendGateway;
 
         /// <summary>
         /// Initializes the dialog to report a player.
         /// </summary>
         /// <param name="session">Session of the player who reports.</param>
         /// <param name="reportedName">Name of the player who is reported.</param>
-        /// <exception cref="ArgumentNullException">The session is null.</exception>
-        public ReportPlayerWindow(PlayerSession session, string reportedName)
+        /// <param name="friendGateway">Connection to the service of the friends.</param>
+        /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
+        public ReportPlayerWindow(PlayerSession session, string reportedName, FriendGateway friendGateway)
         {
             InitializeComponent();
             _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);
+            _friendGateway = friendGateway ?? throw new ArgumentNullException(nameof(friendGateway),
+                LogMessages.NullDependencyMessage);
             _reportedName = reportedName
                 ?? throw new ArgumentNullException(nameof(reportedName), LogMessages.NullReportedNameMessage);
 

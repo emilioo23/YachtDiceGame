@@ -16,15 +16,18 @@ namespace YachtDice.Utils
     public class AchievementNotifier
     {
         private readonly PlayerSession _session;
-        private readonly PlayerGateway _gateway = new PlayerGateway();
+        private readonly PlayerGateway _gateway;
 
         /// <summary>
         /// Initializes the notifier for the player of a session.
         /// </summary>
         /// <param name="session">Session of the player.</param>
-        public AchievementNotifier(PlayerSession session)
+        /// <param name="gateway">Connection to the service of the players.</param>
+        public AchievementNotifier(PlayerSession session, PlayerGateway gateway)
         {
             _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);
+            _gateway = gateway ?? throw new ArgumentNullException(nameof(gateway),
+                LogMessages.NullDependencyMessage);
         }
 
         /// <summary>

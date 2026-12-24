@@ -21,18 +21,26 @@ namespace YachtDice.Views
     public partial class HistoryWindow : Window
     {
         private readonly PlayerSession _session;
-        private readonly PlayerGateway _gateway = new PlayerGateway();
+        private readonly PlayerGateway _gateway;
+        private readonly RoomListGateway _roomListGateway;
         private readonly AppLogger _logger = new AppLogger(typeof(HistoryWindow));
 
         /// <summary>
         /// Opens the history of the player and starts loading the games.
         /// </summary>
         /// <param name="session">Session of the player who opens the history.</param>
-        public HistoryWindow(PlayerSession session)
+        /// <param name="gateway">Connection to the service of the players.</param>
+        /// <param name="roomListGateway">Connection to the list of rooms.</param>
+        public HistoryWindow(PlayerSession session, PlayerGateway gateway, RoomListGateway roomListGateway)
         {
             InitializeComponent();
             _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);
-            LanguageSwitcherControl.ReopenWindowFunc = () => new HistoryWindow(session);
+            _gateway = gateway ?? throw new ArgumentNullException(nameof(gateway),
+                LogMessages.NullDependencyMessage);
+            _roomListGateway = roomListGateway ?? throw new ArgumentNullException(nameof(roomListGateway),
+                LogMessages.NullDependencyMessage);
+            LanguageSwitcherControl.ReopenWindowFunc =
+                () => session.Services.Windows.Create<HistoryWindow, PlayerSession>(session);
 
             _ = GatewayCallRunner.RunAsync(this, _logger, LoadHistoryAsync);
         }
@@ -54,7 +62,7 @@ namespace YachtDice.Views
 
         private async Task LoadKicksAsync()
         {
-            List<KickHistoryEntry> kicks = await new RoomListGateway().GetKickHistoryAsync(_session.SessionToken);
+            List<KickHistoryEntry> kicks = await _roomListGateway.GetKickHistoryAsync(_session.SessionToken);
             Func<KickHistoryEntry, KickRow> createRow = CreateKickRow;
 
             KicksItemsControl.ItemsSource = kicks.Select(createRow).ToList();
@@ -144,7 +152,7 @@ namespace YachtDice.Views
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
-            WindowNavigator.SwitchTo(this, new MenuWindow(_session));
+            WindowNavigator.SwitchTo(this, _session.Services.Windows.CreateMenu(_session));
         }
     }
 }

@@ -34,7 +34,7 @@ namespace YachtDice.Views
         private readonly RoomGateway _roomGateway;
         private readonly ChatGateway _chat;
         private readonly ChatSession _chatSession;
-        private readonly FriendGateway _friendGateway = new FriendGateway();
+        private readonly FriendGateway _friendGateway;
         private readonly InvitationListener _invitationListener;
         private readonly AppLogger _logger = new AppLogger(typeof(LobbyWindow));
 
@@ -50,7 +50,8 @@ namespace YachtDice.Views
         /// </summary>
         /// <param name="roomGateway">Connection of the player to the room, already inside it.</param>
         /// <param name="chat">Connection of the player to the chat of the room and whether it is available.</param>
-        public LobbyWindow(RoomGateway roomGateway, ChatGateway chat)
+        /// <param name="friendGateway">Connection to the service of the friends.</param>
+        public LobbyWindow(RoomGateway roomGateway, ChatGateway chat, FriendGateway friendGateway)
         {
             InitializeComponent();
             RoomNameTextBox.MaxLength = MaxRoomNameLength;
@@ -59,6 +60,8 @@ namespace YachtDice.Views
             _roomGateway = roomGateway ?? throw new ArgumentNullException(nameof(roomGateway),
                 LogMessages.NullRoomGatewayMessage);
             _chat = chat ?? throw new ArgumentNullException(nameof(chat), LogMessages.NullChatMessage);
+            _friendGateway = friendGateway ?? throw new ArgumentNullException(nameof(friendGateway),
+                LogMessages.NullDependencyMessage);
             LanguageSwitcherControl.ReopenWindowFunc = ReopenWindow;
             _roomGateway.RoomChanged += HandleRoomChanged;
             Closed += HandleWindowClosed;
@@ -184,7 +187,9 @@ namespace YachtDice.Views
         {
             _isLeavingOnClose = false;
 
-            return new LobbyWindow(_roomGateway, _chat);
+            return _roomGateway.Session.Services.Windows.Create<LobbyWindow, RoomGateway, ChatGateway>(
+                _roomGateway,
+                _chat);
         }
 
         private void StartChat()
@@ -412,16 +417,23 @@ namespace YachtDice.Views
             return room.Players.Any(isSameId);
         }
 
+        private void OpenMenu()
+        {
+            PlayerSession session = _roomGateway.Session;
+
+            WindowNavigator.SwitchTo(this, session.Services.Windows.CreateMenu(session));
+        }
+
         private void LeaveBecauseKicked()
         {
             CustomDialogWindow.ShowMessage(this, Strings.Lobby_KickedMessage);
-            WindowNavigator.SwitchTo(this, new MenuWindow(_roomGateway.Session));
+            OpenMenu();
         }
 
         private void LeaveBecauseLeftOut()
         {
             CustomDialogWindow.ShowMessage(this, Strings.Lobby_LeftOutMessage);
-            WindowNavigator.SwitchTo(this, new MenuWindow(_roomGateway.Session));
+            OpenMenu();
         }
 
         private Task<RoomResultCode> ToggleReadyAsync()
@@ -432,7 +444,7 @@ namespace YachtDice.Views
         private void LeaveBecauseClosed()
         {
             CustomDialogWindow.ShowMessage(this, Strings.Lobby_ClosedMessage);
-            WindowNavigator.SwitchTo(this, new MenuWindow(_roomGateway.Session));
+            OpenMenu();
         }
 
         private void AnnounceHostChange(RoomState room)
@@ -487,7 +499,7 @@ namespace YachtDice.Views
             {
                 _isOpeningGame = true;
                 _isLeavingOnClose = false;
-                WindowNavigator.SwitchTo(this, new GameWindow(_roomGateway, _chat));
+                WindowNavigator.SwitchTo(this, LobbyNavigator.CreateGameWindow(_roomGateway, _chat));
             }
         }
 
@@ -557,7 +569,7 @@ namespace YachtDice.Views
 
         private void BackToMenuButton_Click(object sender, RoutedEventArgs e)
         {
-            WindowNavigator.SwitchTo(this, new MenuWindow(_roomGateway.Session));
+            OpenMenu();
         }
 
         private void HowToPlayButton_Click(object sender, RoutedEventArgs e)

@@ -22,22 +22,26 @@ namespace YachtDice.Views
         private readonly string _email;
         private readonly AppLogger _logger;
         private readonly ClientServices _services;
-        private readonly AuthenticationGateway _gateway = new AuthenticationGateway();
+        private readonly AuthenticationGateway _gateway;
 
         /// <summary>
         /// Initializes the window for the account that asked for the recovery code.
         /// </summary>
         /// <param name="email">Email of the account to recover.</param>
         /// <param name="services">Components that the windows share while the application is open.</param>
-        public ResetPasswordWindow(string email, ClientServices services)
+        /// <param name="gateway">Connection to the service of the accounts.</param>
+        public ResetPasswordWindow(string email, ClientServices services, AuthenticationGateway gateway)
         {
             InitializeComponent();
             _email = email ?? throw new ArgumentNullException(nameof(email), LogMessages.NullEmailMessage);
             _logger = new AppLogger(GetType());
             _services = services ?? throw new ArgumentNullException(nameof(services), LogMessages.NullServicesMessage);
+            _gateway = gateway ?? throw new ArgumentNullException(nameof(gateway),
+                LogMessages.NullDependencyMessage);
             EmailTextBlock.Text = email;
             CodeTextBox.MaxLength = ResetPasswordValidator.CodeLength;
-            LanguageSwitcherControl.ReopenWindowFunc = () => new ResetPasswordWindow(email, services);
+            LanguageSwitcherControl.ReopenWindowFunc =
+                () => services.Windows.Create<ResetPasswordWindow, string>(email);
             CodeTextBox.Focus();
         }
 
@@ -115,7 +119,7 @@ namespace YachtDice.Views
 
         private void BackToLoginLink_Click(object sender, MouseButtonEventArgs e)
         {
-            WindowNavigator.SwitchTo(this, new LoginWindow(_services));
+            WindowNavigator.SwitchTo(this, _services.Windows.Create<LoginWindow>());
         }
 
         private async Task ChangePasswordAsync()
@@ -149,7 +153,7 @@ namespace YachtDice.Views
             if (result == PasswordResetResultCode.PasswordChanged)
             {
                 CustomDialogWindow.ShowMessage(this, Strings.ResetPassword_SuccessMessage);
-                WindowNavigator.SwitchTo(this, new LoginWindow(_services));
+                WindowNavigator.SwitchTo(this, _services.Windows.Create<LoginWindow>());
             }
             else
             {

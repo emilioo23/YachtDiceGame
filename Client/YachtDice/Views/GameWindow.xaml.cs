@@ -75,11 +75,14 @@ namespace YachtDice.Views
         /// </summary>
         /// <param name="roomGateway">Connection of the player to the room.</param>
         /// <param name="chat">Connection of the player to the chat of the room and whether it is available.</param>
-        public GameWindow(RoomGateway roomGateway, ChatGateway chat)
+        /// <param name="gameGateway">Connection of the player to the game of the room, not started yet.</param>
+        public GameWindow(RoomGateway roomGateway, ChatGateway chat, GameGateway gameGateway)
         {
             _roomGateway = roomGateway ?? throw new ArgumentNullException(nameof(roomGateway),
                 LogMessages.NullRoomGatewayMessage);
             _chat = chat ?? throw new ArgumentNullException(nameof(chat), LogMessages.NullChatMessage);
+            _gameGateway = gameGateway ?? throw new ArgumentNullException(nameof(gameGateway),
+                LogMessages.NullGatewayMessage);
             _services = _roomGateway.Session.Services;
             _sounds = new SoundEffectPlayer(_services.Audio);
             InitializeComponent();
@@ -88,7 +91,6 @@ namespace YachtDice.Views
 
             _playerId = roomGateway.PlayerId;
             _chatSession = new ChatSession(chat, _playerId);
-            _gameGateway = new GameGateway(new RoomMembership(_playerId, roomGateway.CurrentRoom.Code));
             _connectionRecovery = new GameConnectionRecovery(roomGateway, chat, _gameGateway);
             _recoverConnection = RecoverConnectionAsync;
             _diceBoard = new DiceBoard(DiceCanvas, this);
@@ -174,7 +176,7 @@ namespace YachtDice.Views
             _isLeavingOnClose = false;
             _isCloseAllowed = true;
 
-            var window = new GameWindow(_roomGateway, _chat);
+            GameWindow window = LobbyNavigator.CreateGameWindow(_roomGateway, _chat);
             window.ContinueTurn(_state, _heldDice);
 
             return window;
@@ -213,7 +215,7 @@ namespace YachtDice.Views
             if (errorMessage.Length > NoText)
             {
                 CustomDialogWindow.ShowMessage(this, errorMessage);
-                SwitchTo(new MenuWindow(_roomGateway.Session));
+                SwitchTo(_services.Windows.CreateMenu(_roomGateway.Session));
             }
             else
             {
@@ -701,10 +703,9 @@ namespace YachtDice.Views
 
             _sounds.Play(SoundEffect.GameOver);
             RememberFinishedMatch();
-            SwitchTo(new ResultsWindow(
+            SwitchTo(_services.Windows.Create<ResultsWindow, PlayerSession, MatchOutcome>(
                 _roomGateway.Session,
-                StandingsBuilder.Build(entries),
-                _playerId));
+                new MatchOutcome(StandingsBuilder.Build(entries), _playerId)));
         }
 
         private void TellIfResultWasSaved()
@@ -776,13 +777,13 @@ namespace YachtDice.Views
         private void LeaveBecauseAnnulled()
         {
             CustomDialogWindow.ShowMessage(this, Strings.Game_Annulled);
-            SwitchTo(new MenuWindow(_roomGateway.Session));
+            SwitchTo(_services.Windows.CreateMenu(_roomGateway.Session));
         }
 
         private void LeaveBecauseKicked()
         {
             CustomDialogWindow.ShowMessage(this, Strings.Lobby_KickedMessage);
-            SwitchTo(new MenuWindow(_roomGateway.Session));
+            SwitchTo(_services.Windows.CreateMenu(_roomGateway.Session));
         }
 
         private void AnnouncePresence(RoomState room, RoomEventType eventType)
@@ -905,7 +906,7 @@ namespace YachtDice.Views
         {
             _roomGateway.Session.LastOfferedMatchCode = string.Empty;
             await LobbyNavigator.LeaveRoomAsync(_chat, _roomGateway);
-            SwitchTo(new MenuWindow(_roomGateway.Session));
+            SwitchTo(_services.Windows.CreateMenu(_roomGateway.Session));
         }
 
         private void CopyCodeButton_Click(object sender, RoutedEventArgs e)
@@ -1007,11 +1008,12 @@ namespace YachtDice.Views
         private void ReportMenuItem_Click(object sender, RoutedEventArgs e)
         {
             var item = (MenuItem)sender;
-            var reportWindow = new ReportPlayerWindow(_roomGateway.Session, (string)item.Header)
-            {
-                Owner = this
-            };
+            ReportPlayerWindow reportWindow =
+                _roomGateway.Session.Services.Windows.Create<ReportPlayerWindow, PlayerSession, string>(
+                    _roomGateway.Session,
+                    (string)item.Header);
 
+            reportWindow.Owner = this;
             reportWindow.ShowDialog();
         }
 

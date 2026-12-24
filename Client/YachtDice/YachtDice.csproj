@@ -304,8 +304,12 @@
     <Compile Include="Utils\GatewayCallRunner.cs" />
     <Compile Include="Utils\RoomCodeCopier.cs" />
     <Compile Include="Utils\ChatSession.cs" />
+    <Compile Include="Utils\PlayerLogin.cs" />
+    <Compile Include="Utils\PlayerOverview.cs" />
     <Compile Include="Gateway\IConnectionLossSource.cs" />
     <Compile Include="Composition\ClientServices.cs" />
+    <Compile Include="Composition\ClientRegistration.cs" />
+    <Compile Include="Composition\WindowFactory.cs" />
     <Compile Include="Navigation\ConnectionLossHandler.cs" />
     <Compile Include="Navigation\ConnectionLossSituation.cs" />
     <Compile Include="Navigation\GameConnectionRecovery.cs" />
@@ -359,6 +363,7 @@
     </Compile>
     <Compile Include="Models\FriendItem.cs" />
     <Compile Include="Models\FriendPresence.cs" />
+    <Compile Include="Models\MatchOutcome.cs" />
     <Compile Include="Views\GameWindow.xaml.cs">
       <DependentUpon>GameWindow.xaml</DependentUpon>
     </Compile>

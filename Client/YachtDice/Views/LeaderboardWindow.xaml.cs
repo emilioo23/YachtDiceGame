@@ -53,8 +53,8 @@ namespace YachtDice.Views
         };
 
         private readonly PlayerSession _session;
-        private readonly FriendGateway _friendGateway = new FriendGateway();
-        private readonly PlayerGateway _playerGateway = new PlayerGateway();
+        private readonly FriendGateway _friendGateway;
+        private readonly PlayerGateway _playerGateway;
         private readonly AppLogger _logger = new AppLogger(typeof(LeaderboardWindow));
         private List<LeaderboardEntry> _ranking = new List<LeaderboardEntry>();
 
@@ -62,11 +62,18 @@ namespace YachtDice.Views
         /// Initializes the leaderboard window and starts loading the ranking.
         /// </summary>
         /// <param name="session">Session of the player who opens the leaderboard.</param>
-        public LeaderboardWindow(PlayerSession session)
+        /// <param name="friendGateway">Connection to the service of the friends.</param>
+        /// <param name="playerGateway">Connection to the service of the players.</param>
+        public LeaderboardWindow(PlayerSession session, FriendGateway friendGateway, PlayerGateway playerGateway)
         {
             InitializeComponent();
             _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);
-            LanguageSwitcherControl.ReopenWindowFunc = () => new LeaderboardWindow(session);
+            _friendGateway = friendGateway ?? throw new ArgumentNullException(nameof(friendGateway),
+                LogMessages.NullDependencyMessage);
+            _playerGateway = playerGateway ?? throw new ArgumentNullException(nameof(playerGateway),
+                LogMessages.NullDependencyMessage);
+            LanguageSwitcherControl.ReopenWindowFunc =
+                () => session.Services.Windows.Create<LeaderboardWindow, PlayerSession>(session);
 
             _ = GatewayCallRunner.RunAsync(this, _logger, LoadRankingAsync);
         }
@@ -88,7 +95,7 @@ namespace YachtDice.Views
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
-            WindowNavigator.SwitchTo(this, new MenuWindow(_session));
+            WindowNavigator.SwitchTo(this, _session.Services.Windows.CreateMenu(_session));
         }
 
         private static string GetMedalForRank(int rank)

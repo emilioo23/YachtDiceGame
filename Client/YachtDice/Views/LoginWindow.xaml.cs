@@ -29,20 +29,26 @@ namespace YachtDice.Views
     {
         private readonly AppLogger _logger;
         private readonly ClientServices _services;
-        private readonly AuthenticationGateway _gateway = new AuthenticationGateway();
-        private readonly TwoFactorManagementGateway _passkeyGateway = new TwoFactorManagementGateway();
+        private readonly PlayerLogin _login;
+        private readonly RegistrationGateway _registrationGateway;
         private readonly WindowsPasskeyAuthenticator _passkeys = new WindowsPasskeyAuthenticator();
 
         /// <summary>
         /// Initializes the login and registration window.
         /// </summary>
         /// <param name="services">Components that the windows share while the application is open.</param>
-        public LoginWindow(ClientServices services)
+        /// <param name="login">Logs in the player with a password or a passkey.</param>
+        /// <param name="registrationGateway">Connection to the service that creates the accounts.</param>
+        public LoginWindow(ClientServices services, PlayerLogin login, RegistrationGateway registrationGateway)
         {
             InitializeComponent();
             _logger = new AppLogger(GetType());
             _services = services ?? throw new ArgumentNullException(nameof(services), LogMessages.NullServicesMessage);
-            LanguageSwitcherControl.ReopenWindowFunc = () => new LoginWindow(services);
+            _login = login ?? throw new ArgumentNullException(nameof(login),
+                LogMessages.NullDependencyMessage);
+            _registrationGateway = registrationGateway ?? throw new ArgumentNullException(nameof(registrationGateway),
+                LogMessages.NullDependencyMessage);
+            LanguageSwitcherControl.ReopenWindowFunc = services.Windows.Create<LoginWindow>;
             ApplyFieldLimits();
             _ = WarmUpConnectionAsync();
         }
@@ -51,7 +57,7 @@ namespace YachtDice.Views
         {
             try
             {
-                await _gateway.WarmUpAsync();
+                await _login.WarmUpAsync();
             }
             catch (GatewayException)
             {
@@ -145,7 +151,7 @@ namespace YachtDice.Views
             }
             else
             {
-                PasskeyChallengeData challenge = await _passkeyGateway.BeginPasskeyLoginAsync();
+                PasskeyChallengeData challenge = await _login.BeginPasskeyLoginAsync();
 
                 if (challenge.Code == PasskeyStartResultCode.Created)
                 {
@@ -164,7 +170,7 @@ namespace YachtDice.Views
 
             if (assertion != null)
             {
-                TwoFactorLoginData loginData = await _passkeyGateway.CompletePasskeyLoginAsync(assertion);
+                TwoFactorLoginData loginData = await _login.CompletePasskeyLoginAsync(assertion);
 
                 if (loginData.Code == TwoFactorLoginResultCode.LoggedIn)
                 {
@@ -173,7 +179,7 @@ namespace YachtDice.Views
                         SessionToken = loginData.SessionToken ?? string.Empty
                     };
 
-                    WindowNavigator.SwitchTo(this, new MenuWindow(session));
+                    WindowNavigator.SwitchTo(this, _services.Windows.CreateMenu(session));
                 }
                 else
                 {
@@ -212,12 +218,12 @@ namespace YachtDice.Views
                 IsGuest = true
             };
 
-            WindowNavigator.SwitchTo(this, new MenuWindow(session));
+            WindowNavigator.SwitchTo(this, _services.Windows.CreateMenu(session));
         }
 
         private void ForgotPasswordLink_Click(object sender, MouseButtonEventArgs e)
         {
-            WindowNavigator.SwitchTo(this, new ForgotPasswordWindow(_services));
+            WindowNavigator.SwitchTo(this, _services.Windows.Create<ForgotPasswordWindow>());
         }
 
         private static string GetRegisterMessage(RegisterResultCode code)
@@ -284,7 +290,7 @@ namespace YachtDice.Views
                 CultureName = App.CurrentCultureCode
             };
 
-            LoginData loginData = await _gateway.LoginAsync(credentials);
+            LoginData loginData = await _login.LoginAsync(credentials);
             var session = new PlayerSession(loginData.DisplayName, loginData.FirstName, _services)
             {
                 SessionToken = loginData.SessionToken ?? string.Empty
@@ -296,7 +302,7 @@ namespace YachtDice.Views
             }
             else if (loginData.Code == LoginResultCode.LoggedIn)
             {
-                WindowNavigator.SwitchTo(this, new MenuWindow(session));
+                WindowNavigator.SwitchTo(this, _services.Windows.CreateMenu(session));
             }
             else
             {
@@ -316,8 +322,7 @@ namespace YachtDice.Views
                 CultureName = App.CurrentCultureCode
             };
 
-            var registrationGateway = new RegistrationGateway();
-            RegistrationData registration = await registrationGateway.RegisterPlayerAsync(newPlayer);
+            RegistrationData registration = await _registrationGateway.RegisterPlayerAsync(newPlayer);
 
             if (registration.Code == RegisterResultCode.Success)
             {
@@ -347,7 +352,9 @@ namespace YachtDice.Views
                 IsRegistration = true
             };
 
-            WindowNavigator.SwitchTo(this, new TwoFactorWindow(challenge));
+            WindowNavigator.SwitchTo(
+                this,
+                _services.Windows.Create<TwoFactorWindow, VerificationChallenge>(challenge));
         }
 
         private void OpenVerificationWindow(string email, PlayerSession session, string challengeId)
@@ -360,7 +367,9 @@ namespace YachtDice.Views
                 IsActivation = false
             };
 
-            WindowNavigator.SwitchTo(this, new TwoFactorWindow(challenge));
+            WindowNavigator.SwitchTo(
+                this,
+                _services.Windows.Create<TwoFactorWindow, VerificationChallenge>(challenge));
         }
     }
 }
