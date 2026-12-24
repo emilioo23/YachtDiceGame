@@ -488,13 +488,13 @@
                                                 Background="{StaticResource BrushWood}"
                                                 Margin="0,0,10,0">
 
-                                            <Image Source="{Binding AvatarId, Converter={StaticResource AvatarImageConverter}}"
-                                                   Width="34"
-                                                   Height="34">
-                                                <Image.Clip>
+                                            <views:AvatarImage AvatarId="{Binding AvatarId}"
+                                                               Width="34"
+                                                               Height="34">
+                                                <views:AvatarImage.Clip>
                                                     <EllipseGeometry Center="17,17" RadiusX="17" RadiusY="17"/>
-                                                </Image.Clip>
-                                            </Image>
+                                                </views:AvatarImage.Clip>
+                                            </views:AvatarImage>
                                         </Border>
 
                                         <StackPanel Grid.Column="1"

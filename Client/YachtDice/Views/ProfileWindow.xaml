@@ -119,12 +119,12 @@
                                     </Border.Style>
 
                                     <Grid>
-                                        <Image Width="46"
-                                               Height="46"
-                                               Source="{Binding Id, Converter={StaticResource AvatarImageConverter}}">
+                                        <views:AvatarImage AvatarId="{Binding Id}"
+                                                           Width="46"
+                                                           Height="46">
 
-                                            <Image.Style>
-                                                <Style TargetType="Image">
+                                            <views:AvatarImage.Style>
+                                                <Style TargetType="views:AvatarImage">
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding IsUnlocked}"
                                                                      Value="False">
@@ -133,8 +133,8 @@
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>
-                                            </Image.Style>
-                                        </Image>
+                                            </views:AvatarImage.Style>
+                                        </views:AvatarImage>
 
                                         <Border Background="{StaticResource BrushWoodDark}"
                                                 CornerRadius="8"

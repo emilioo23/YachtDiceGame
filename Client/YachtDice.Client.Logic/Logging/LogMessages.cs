@@ -217,11 +217,6 @@
         public const string CallFailedMessage = "Windows could not complete the passkey operation. HRESULT: 0x{0:X8}.";
 
         /// <summary>
-        /// Exception message: A picture cannot be converted back to an avatar identifier.
-        /// </summary>
-        public const string ConvertBackMessage = "A picture cannot be converted back to an avatar identifier.";
-
-        /// <summary>
         /// Exception message: The challenge of the server cannot be empty.
         /// </summary>
         public const string EmptyChallengeMessage = "The challenge of the server cannot be empty.";

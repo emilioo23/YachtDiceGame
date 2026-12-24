@@ -278,12 +278,11 @@
 
                                             <StackPanel Orientation="Horizontal">
 
-                                                <Image Source="{Binding AvatarId,
-                                                               Converter={StaticResource AvatarImageConverter}}"
-                                                       Width="36"
-                                                       Height="36"
-                                                       VerticalAlignment="Top"
-                                                       Margin="0,0,8,0"/>
+                                                <views:AvatarImage AvatarId="{Binding AvatarId}"
+                                                                   Width="36"
+                                                                   Height="36"
+                                                                   VerticalAlignment="Top"
+                                                                   Margin="0,0,8,0"/>
 
                                                 <StackPanel VerticalAlignment="Center">
 
