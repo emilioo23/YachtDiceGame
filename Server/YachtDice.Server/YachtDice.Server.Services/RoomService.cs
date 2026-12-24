@@ -276,7 +276,7 @@ namespace YachtDice.Server.Services
             LogicRooms.RoomResult result = _roomManager.CreateRoom(displayName);
 
             Subscribe(new LogicRooms.RoomMember(result.Room.Code, result.PlayerId));
-            LogInfo(Describe(LogMessages.CreatedLogFormat, DescribePlayer(displayName), result.Room.Code));
+            LogInfo(Describe(LogMessages.CreatedLogFormat, DescribePlayer(displayName), result.Room.Id));
 
             return Mapping.RoomMapper.ToCreateResult(result);
         }
@@ -289,7 +289,7 @@ namespace YachtDice.Server.Services
 
                 Subscribe(member);
                 ResumeGameIfReturned(result);
-                LogInfo(Describe(LogMessages.JoinedLogFormat, DescribeMember(member), result.Room.Code));
+                LogInfo(Describe(LogMessages.JoinedLogFormat, DescribeMember(member), result.Room.Id));
                 Broadcast(result.Room, GetJoinEventType(result));
             }
 
@@ -406,7 +406,7 @@ namespace YachtDice.Server.Services
             }
             else if (result.Status == LogicRooms.RoomStatus.Success)
             {
-                AnnounceExpulsion(result.Room, member, expelled);
+                AnnounceExpulsion(result.Room, expelled);
                 _kickHistoryService.Record(member.RoomCode, hostName, targetName);
             }
 
@@ -418,12 +418,9 @@ namespace YachtDice.Server.Services
             return _roomManager.TryGetPlayer(member, out LogicRooms.RoomPlayer player) && player.IsComputer;
         }
 
-        private void AnnounceExpulsion(
-            LogicRooms.RoomDetails room,
-            LogicRooms.RoomMember host,
-            LogicRooms.RoomMember expelled)
+        private void AnnounceExpulsion(LogicRooms.RoomDetails room, LogicRooms.RoomMember expelled)
         {
-            LogInfo(Describe(LogMessages.KickLogFormat, host.RoomCode));
+            LogInfo(Describe(LogMessages.KickLogFormat, room.Id));
             TellRemovedPlayer(room, expelled, Contracts.RoomEventType.PlayerKicked);
             _gameCoordinator.PlayerRemoved(expelled);
             Broadcast(room, Contracts.RoomEventType.PlayerKicked);
@@ -435,7 +432,7 @@ namespace YachtDice.Server.Services
 
             if (result.Status == LogicRooms.RoomStatus.Success)
             {
-                LogInfo(Describe(LogMessages.NewHostLogFormat, member.RoomCode));
+                LogInfo(Describe(LogMessages.NewHostLogFormat, result.Room.Id));
                 Broadcast(result.Room, Contracts.RoomEventType.HostChanged);
             }
 
@@ -524,7 +521,7 @@ namespace YachtDice.Server.Services
 
             if (result.Status == LogicRooms.RoomStatus.Success)
             {
-                LogInfo(Describe(LogMessages.LostConnectionLogFormat, playerDescription, member.RoomCode));
+                LogInfo(Describe(LogMessages.LostConnectionLogFormat, playerDescription, result.Room.Id));
                 UpdateGameAfterDisconnect(result, member);
             }
 
@@ -558,7 +555,7 @@ namespace YachtDice.Server.Services
 
             if (result.Status == LogicRooms.RoomStatus.Success)
             {
-                LogInfo(Describe(LogMessages.LeftLogFormat, playerDescription, member.RoomCode));
+                LogInfo(Describe(LogMessages.LeftLogFormat, playerDescription, result.Room.Id));
                 UpdateGameAfterLeave(result, member);
             }
 
@@ -606,7 +603,7 @@ namespace YachtDice.Server.Services
                         _callbacks.Remove(new LogicRooms.RoomMember(room.Code, player.Id));
                     }
 
-                    LogInfo(string.Format(CultureInfo.InvariantCulture, LogMessages.ClosedRoomLogFormat, room.Code));
+                    LogInfo(string.Format(CultureInfo.InvariantCulture, LogMessages.ClosedRoomLogFormat, room.Id));
                 }
             }
             finally

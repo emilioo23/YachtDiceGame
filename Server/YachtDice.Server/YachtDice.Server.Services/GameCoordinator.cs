@@ -43,8 +43,8 @@ namespace YachtDice.Server.Services
         private readonly GameProgressSaver _progressSaver;
         private readonly LogicGame.IGameCheckpointService _checkpoints;
 
-        private readonly ConcurrentDictionary<string, LogicRooms.RoomSettings> _roomSettings =
-            new ConcurrentDictionary<string, LogicRooms.RoomSettings>();
+        private readonly ConcurrentDictionary<string, LogicRooms.RoomDetails> _startedRooms =
+            new ConcurrentDictionary<string, LogicRooms.RoomDetails>();
 
         private readonly ConcurrentDictionary<string, bool> _savedGames = new ConcurrentDictionary<string, bool>();
 
@@ -108,11 +108,11 @@ namespace YachtDice.Server.Services
                 .ToList();
             LogicGame.GameSnapshot snapshot = _gameManager.Start(room.Code, participants, room.Settings.Speed);
 
-            _roomSettings[room.Code] = room.Settings;
+            _startedRooms[room.Code] = room;
             _savedGames.TryRemove(room.Code, out _);
             _progressSaver.Start(room, snapshot);
             SyncTimer(room.Code, snapshot);
-            _logger.Info(string.Format(CultureInfo.InvariantCulture, LogMessages.StartedLogFormat, room.Code));
+            _logger.Info(string.Format(CultureInfo.InvariantCulture, LogMessages.StartedLogFormat, room.Id));
         }
 
         /// <summary>
@@ -228,7 +228,7 @@ namespace YachtDice.Server.Services
             _computerTimer.Stop(roomCode);
             _reconnectTimer.CancelRoom(roomCode);
             _gameManager.End(roomCode);
-            _roomSettings.TryRemove(roomCode, out _);
+            _startedRooms.TryRemove(roomCode, out _);
             _savedGames.TryRemove(roomCode, out _);
 
             if (!_isStopping)
@@ -267,8 +267,9 @@ namespace YachtDice.Server.Services
             {
                 foreach (LogicGame.GameSnapshot saved in _checkpoints.LoadAll())
                 {
-                    if (roomManager.TryRestoreRoom(saved))
+                    if (roomManager.TryRestoreRoom(saved, out LogicRooms.RoomDetails room))
                     {
+                        _startedRooms[room.Code] = room;
                         ResumeSavedGame(saved);
                         restoredCount++;
                     }
@@ -359,12 +360,12 @@ namespace YachtDice.Server.Services
         {
             bool isFirstTime = _savedGames.TryAdd(roomCode, true);
 
-            if (isFirstTime && _roomSettings.TryGetValue(roomCode, out LogicRooms.RoomSettings settings))
+            if (isFirstTime && _startedRooms.TryGetValue(roomCode, out LogicRooms.RoomDetails room))
             {
                 string logFormat = snapshot.IsAnnulled ? LogMessages.AnnulledLogFormat : LogMessages.FinishedLogFormat;
 
-                _logger.Info(string.Format(CultureInfo.InvariantCulture, logFormat, roomCode));
-                _resultSaver.Save(new FinishedGame(roomCode, settings, snapshot));
+                _logger.Info(string.Format(CultureInfo.InvariantCulture, logFormat, room.Id));
+                _resultSaver.Save(new FinishedGame(roomCode, room.Settings, snapshot));
             }
         }
 
@@ -400,7 +401,6 @@ namespace YachtDice.Server.Services
             Func<LogicGame.PlayerSnapshot, bool> isStillPlaying = player => !player.HasForfeited;
 
             _gameManager.Restore(saved);
-            _roomSettings[saved.RoomCode] = saved.Settings;
             _savedGames.TryRemove(saved.RoomCode, out _);
 
             foreach (LogicGame.PlayerSnapshot player in saved.Players.Where(isStillPlaying))

@@ -9,6 +9,11 @@ namespace YachtDice.Server.Logic.Rooms
     public class RoomDetails
     {
         /// <summary>
+        /// Gets the identifier of the room. It gives no access to the room, so it is the one written in the log.
+        /// </summary>
+        public string Id { get; internal set; }
+
+        /// <summary>
         /// Gets the code that the players type to enter the room.
         /// </summary>
         public string Code { get; internal set; }
@@ -44,13 +49,14 @@ namespace YachtDice.Server.Logic.Rooms
         public bool IsEmpty => Players.All(player => player.IsComputer);
 
         /// <summary>
-        /// Creates the details that stand for "no room": no code, no host and no players.
+        /// Creates the details that stand for "no room": no identifier, no code, no host and no players.
         /// </summary>
         /// <returns>Details of an empty room.</returns>
         public static RoomDetails CreateEmpty()
         {
             var details = new RoomDetails
             {
+                Id = string.Empty,
                 Code = string.Empty,
                 HostId = string.Empty,
                 Players = new List<RoomPlayer>(),

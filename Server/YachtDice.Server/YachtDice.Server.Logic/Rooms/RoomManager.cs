@@ -188,7 +188,7 @@ namespace YachtDice.Server.Logic.Rooms
         }
 
         /// <inheritdoc />
-        public bool TryRestoreRoom(GameSnapshot saved)
+        public bool TryRestoreRoom(GameSnapshot saved, out RoomDetails details)
         {
             if (saved == null)
             {
@@ -198,6 +198,8 @@ namespace YachtDice.Server.Logic.Rooms
             GameRoom room = CreateRestoredRoom(saved);
             bool isRestored;
 
+            details = RoomDetails.CreateEmpty();
+
             lock (_syncRoot)
             {
                 isRestored = !_rooms.ContainsKey(saved.RoomCode);
@@ -205,6 +207,7 @@ namespace YachtDice.Server.Logic.Rooms
                 if (isRestored)
                 {
                     _rooms[saved.RoomCode] = room;
+                    details = room.ToDetails();
                 }
             }
 

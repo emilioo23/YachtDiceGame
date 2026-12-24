@@ -65,7 +65,7 @@ namespace YachtDice.Server.Tests.Rooms
         [Fact]
         public void TryRestoreRoom_SavedGame_OffersThePlayerToGoBack()
         {
-            _manager.TryRestoreRoom(CreateSavedGame(false));
+            _manager.TryRestoreRoom(CreateSavedGame(false), out _);
 
             string roomCode = _manager.FindPendingRoomCode(PlayerName);
 
@@ -75,7 +75,7 @@ namespace YachtDice.Server.Tests.Rooms
         [Fact]
         public void TryRestoreRoom_PlayerWhoLost_IsNotOfferedToGoBack()
         {
-            _manager.TryRestoreRoom(CreateSavedGame(true));
+            _manager.TryRestoreRoom(CreateSavedGame(true), out _);
 
             string roomCode = _manager.FindPendingRoomCode(PlayerName);
 
@@ -86,7 +86,7 @@ namespace YachtDice.Server.Tests.Rooms
         public void TryRestoreRoom_PlayerComesBack_GetsTheIdentifierThatTheGameUses()
         {
             GameSnapshot saved = CreateSavedGame(false);
-            _manager.TryRestoreRoom(saved);
+            _manager.TryRestoreRoom(saved, out _);
 
             RoomResult joinResult = _manager.Join(SavedRoomCode, PlayerName);
 
@@ -96,7 +96,7 @@ namespace YachtDice.Server.Tests.Rooms
         [Fact]
         public void TryRestoreRoom_FirstPlayerToComeBackIsNotTheHost_BecomesTheHost()
         {
-            _manager.TryRestoreRoom(CreateSavedGame(false));
+            _manager.TryRestoreRoom(CreateSavedGame(false), out _);
 
             RoomResult joinResult = _manager.Join(SavedRoomCode, PlayerName);
 
@@ -106,11 +106,41 @@ namespace YachtDice.Server.Tests.Rooms
         [Fact]
         public void TryRestoreRoom_CodeAlreadyUsed_ReturnsFalse()
         {
-            _manager.TryRestoreRoom(CreateSavedGame(false));
+            _manager.TryRestoreRoom(CreateSavedGame(false), out _);
 
-            bool isRestored = _manager.TryRestoreRoom(CreateSavedGame(false));
+            bool isRestored = _manager.TryRestoreRoom(CreateSavedGame(false), out _);
 
             Assert.False(isRestored);
+        }
+
+        [Fact]
+        public void TryRestoreRoom_SavedGame_GivesTheIdentifierOfTheRoom()
+        {
+            _manager.TryRestoreRoom(CreateSavedGame(false), out RoomDetails restoredRoom);
+
+            RoomResult joinResult = _manager.Join(SavedRoomCode, PlayerName);
+
+            Assert.Equal(restoredRoom.Id, joinResult.Room.Id);
+        }
+
+        [Fact]
+        public void TryRestoreRoom_CodeAlreadyUsed_GivesAnEmptyRoom()
+        {
+            _manager.TryRestoreRoom(CreateSavedGame(false), out _);
+
+            _manager.TryRestoreRoom(CreateSavedGame(false), out RoomDetails roomResult);
+
+            Assert.Equivalent(RoomDetails.CreateEmpty(), roomResult);
+        }
+
+        [Fact]
+        public void CreateRoom_ValidName_GivesTheIdentifierOfTheListOfRooms()
+        {
+            RoomResult createdRoom = _manager.CreateRoom(HostName);
+
+            RoomSummary summary = _manager.GetOpenRooms().Single();
+
+            Assert.Equal(summary.RoomId, createdRoom.Room.Id);
         }
 
         [Fact]

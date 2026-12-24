@@ -375,6 +375,7 @@ namespace YachtDice.Server.Logic.Rooms
 
             var details = new RoomDetails
             {
+                Id = Id,
                 Code = Code,
                 HostId = HostId,
                 Players = _players.ToList(),
