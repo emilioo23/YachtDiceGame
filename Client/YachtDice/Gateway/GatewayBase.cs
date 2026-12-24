@@ -16,8 +16,8 @@ namespace YachtDice.Gateway
         where TClient : ClientBase<TChannel>, new()
         where TChannel : class
     {
-
         private readonly AppLogger _logger;
+        private readonly ConnectionFailureHandler _connectionFailures;
 
         /// <summary>
         /// Initializes the logger with the type of the gateway that inherits from this class.
@@ -25,6 +25,7 @@ namespace YachtDice.Gateway
         protected GatewayBase()
         {
             _logger = new AppLogger(GetType());
+            _connectionFailures = new ConnectionFailureHandler(_logger, LogMessages.ServerUnavailableLogMessage);
         }
 
         /// <summary>
@@ -58,24 +59,15 @@ namespace YachtDice.Gateway
             }
             catch (EndpointNotFoundException ex)
             {
-                _logger.Error(ex, LogMessages.ServerUnavailableLogMessage);
-                throw new GatewayException(
-                    GatewayErrorCode.ServerUnavailable,
-                    LogMessages.ServerUnavailableMessage,
-                    ex);
+                throw _connectionFailures.Handle(ex);
             }
             catch (CommunicationException ex)
             {
-                _logger.Error(ex, LogMessages.ServerUnavailableLogMessage);
-                throw new GatewayException(GatewayErrorCode.ConnectionLost, LogMessages.ConnectionLostMessage, ex);
+                throw _connectionFailures.Handle(ex);
             }
             catch (TimeoutException ex)
             {
-                _logger.Error(ex, LogMessages.ServerUnavailableLogMessage);
-                throw new GatewayException(
-                    GatewayErrorCode.ServerUnavailable,
-                    LogMessages.ServerUnavailableMessage,
-                    ex);
+                throw _connectionFailures.Handle(ex);
             }
             finally
             {

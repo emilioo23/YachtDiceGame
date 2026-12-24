@@ -112,6 +112,16 @@
         public const string NullOnClickMessage = "The action of the click cannot be null.";
 
         /// <summary>
+        /// Exception message: The logger cannot be null.
+        /// </summary>
+        public const string NullLoggerMessage = "The logger cannot be null.";
+
+        /// <summary>
+        /// Exception message: The line of the log cannot be null.
+        /// </summary>
+        public const string NullLogLineMessage = "The line of the log cannot be null.";
+
+        /// <summary>
         /// Exception message: The type that owns the logger cannot be null.
         /// </summary>
         public const string NullOwnerTypeMessage = "The type that owns the logger cannot be null.";

@@ -19,6 +19,7 @@ namespace YachtDice.Gateway
     {
         private readonly object _syncRoot = new object();
         private readonly AppLogger _logger;
+        private readonly ConnectionFailureHandler _connectionFailures;
         private TClient _client;
 
         /// <summary>
@@ -27,6 +28,7 @@ namespace YachtDice.Gateway
         protected DuplexGatewayBase()
         {
             _logger = new AppLogger(GetType());
+            _connectionFailures = new ConnectionFailureHandler(_logger, LogMessages.ServerUnavailableLogMessage);
         }
 
         /// <summary>
@@ -144,26 +146,17 @@ namespace YachtDice.Gateway
             catch (EndpointNotFoundException ex)
             {
                 DiscardClient(client);
-                _logger.Error(ex, LogMessages.ServerUnavailableLogMessage);
-                throw new GatewayException(
-                    GatewayErrorCode.ServerUnavailable,
-                    LogMessages.ServerUnavailableMessage,
-                    ex);
+                throw _connectionFailures.Handle(ex);
             }
             catch (CommunicationException ex)
             {
                 DiscardClient(client);
-                _logger.Error(ex, LogMessages.ServerUnavailableLogMessage);
-                throw new GatewayException(GatewayErrorCode.ConnectionLost, LogMessages.ConnectionLostMessage, ex);
+                throw _connectionFailures.Handle(ex);
             }
             catch (TimeoutException ex)
             {
                 DiscardClient(client);
-                _logger.Error(ex, LogMessages.ServerUnavailableLogMessage);
-                throw new GatewayException(
-                    GatewayErrorCode.ServerUnavailable,
-                    LogMessages.ServerUnavailableMessage,
-                    ex);
+                throw _connectionFailures.Handle(ex);
             }
 
             return result;

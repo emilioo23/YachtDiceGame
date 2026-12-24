@@ -22,6 +22,7 @@ namespace YachtDice.Gateway
         private readonly object _syncRoot = new object();
         private readonly HashSet<string> _onlinePlayers = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         private readonly AppLogger _logger;
+        private readonly ConnectionFailureHandler _connectionFailures;
         private PresenceServiceClient _client;
         private string _displayName;
 
@@ -31,6 +32,7 @@ namespace YachtDice.Gateway
         public PresenceGateway()
         {
             _logger = new AppLogger(GetType());
+            _connectionFailures = new ConnectionFailureHandler(_logger, LogMessages.PresenceUnavailableLogMessage);
         }
 
         /// <summary>
@@ -172,26 +174,17 @@ namespace YachtDice.Gateway
             catch (EndpointNotFoundException ex)
             {
                 client.Abort();
-                _logger.Error(ex, LogMessages.PresenceUnavailableLogMessage);
-                throw new GatewayException(
-                    GatewayErrorCode.ServerUnavailable,
-                    LogMessages.ServerUnavailableMessage,
-                    ex);
+                throw _connectionFailures.Handle(ex);
             }
             catch (CommunicationException ex)
             {
                 client.Abort();
-                _logger.Error(ex, LogMessages.PresenceUnavailableLogMessage);
-                throw new GatewayException(GatewayErrorCode.ConnectionLost, LogMessages.ConnectionLostMessage, ex);
+                throw _connectionFailures.Handle(ex);
             }
             catch (TimeoutException ex)
             {
                 client.Abort();
-                _logger.Error(ex, LogMessages.PresenceUnavailableLogMessage);
-                throw new GatewayException(
-                    GatewayErrorCode.ServerUnavailable,
-                    LogMessages.ServerUnavailableMessage,
-                    ex);
+                throw _connectionFailures.Handle(ex);
             }
         }
 
