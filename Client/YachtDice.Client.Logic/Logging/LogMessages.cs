@@ -82,6 +82,11 @@
         public const string NullFacesMessage = "The materials of the faces cannot be null.";
 
         /// <summary>
+        /// Exception message: The required fields of the form cannot be null.
+        /// </summary>
+        public const string NullFieldsMessage = "The required fields of the form cannot be null.";
+
+        /// <summary>
         /// Exception message: The first name of the player cannot be null.
         /// </summary>
         public const string NullFirstNameMessage = "The first name of the player cannot be null.";

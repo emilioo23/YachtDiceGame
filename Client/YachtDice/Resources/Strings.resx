@@ -174,6 +174,21 @@
   <data name="Auth_ErrorRequiredFields" xml:space="preserve">
     <value>Todos los campos son obligatorios.</value>
   </data>
+  <data name="Auth_ErrorEmptyIdentifier" xml:space="preserve">
+    <value>Escribe tu correo o usuario.</value>
+  </data>
+  <data name="Auth_ErrorEmptyFirstName" xml:space="preserve">
+    <value>Escribe tu nombre.</value>
+  </data>
+  <data name="Auth_ErrorEmptyLastName" xml:space="preserve">
+    <value>Escribe tus apellidos.</value>
+  </data>
+  <data name="Auth_ErrorEmptyEmail" xml:space="preserve">
+    <value>Escribe tu correo.</value>
+  </data>
+  <data name="Auth_ErrorEmptyPassword" xml:space="preserve">
+    <value>Escribe tu contraseña.</value>
+  </data>
   <data name="Auth_SuccessRegister" xml:space="preserve">
     <value>Registro exitoso. Tu correo quedó confirmado y ya puedes iniciar sesión.</value>
   </data>

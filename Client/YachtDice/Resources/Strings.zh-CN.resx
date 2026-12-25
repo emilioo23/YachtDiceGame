@@ -174,6 +174,21 @@
   <data name="Auth_ErrorRequiredFields" xml:space="preserve">
     <value>所有字段均为必填项。</value>
   </data>
+  <data name="Auth_ErrorEmptyIdentifier" xml:space="preserve">
+    <value>请输入邮箱或用户名。</value>
+  </data>
+  <data name="Auth_ErrorEmptyFirstName" xml:space="preserve">
+    <value>请输入名字。</value>
+  </data>
+  <data name="Auth_ErrorEmptyLastName" xml:space="preserve">
+    <value>请输入姓氏。</value>
+  </data>
+  <data name="Auth_ErrorEmptyEmail" xml:space="preserve">
+    <value>请输入邮箱。</value>
+  </data>
+  <data name="Auth_ErrorEmptyPassword" xml:space="preserve">
+    <value>请输入密码。</value>
+  </data>
   <data name="Auth_SuccessRegister" xml:space="preserve">
     <value>注册成功。你的邮箱已确认，现在可以登录了。</value>
   </data>

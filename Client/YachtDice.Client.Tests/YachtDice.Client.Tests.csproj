@@ -52,6 +52,7 @@
     <Compile Include="Authentication\BackupCodeValidatorTests.cs" />
     <Compile Include="Authentication\PasswordChangeValidatorTests.cs" />
     <Compile Include="Authentication\ResetPasswordValidatorTests.cs" />
+    <Compile Include="Authentication\RequiredFieldFinderTests.cs" />
     <Compile Include="Avatars\AvatarOptionBuilderTests.cs" />
     <Compile Include="Avatars\AvatarResourceKeyTests.cs" />
     <Compile Include="Connection\ConnectionLossGateTests.cs" />
@@ -95,6 +96,7 @@
     <Compile Include="Utils\KickHistoryTextsTests.cs" />
     <Compile Include="Utils\ReceivedInvitationTextsTests.cs" />
     <Compile Include="Utils\ReportResultMessagesTests.cs" />
+    <Compile Include="Utils\RequiredFieldMessagesTests.cs" />
     <Compile Include="Utils\SavedScorecardTextsTests.cs" />
     <Compile Include="Utils\SecuritySummaryTextsTests.cs" />
     <Compile Include="Utils\PasswordChangeMessagesTests.cs" />

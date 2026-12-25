@@ -325,6 +325,7 @@
     <Compile Include="Passkeys\WindowsPasskeyAuthenticator.cs" />
     <Compile Include="Utils\PasskeyMessages.cs" />
     <Compile Include="Utils\LoginResultMessages.cs" />
+    <Compile Include="Utils\RequiredFieldMessages.cs" />
     <Compile Include="Utils\GamePlayerFactory.cs" />
     <Compile Include="Utils\BackupCodesMessages.cs" />
     <Compile Include="Utils\PasswordChangeMessages.cs" />

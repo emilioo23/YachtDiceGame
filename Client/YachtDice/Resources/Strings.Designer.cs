@@ -223,6 +223,51 @@ namespace YachtDice.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Escribe tu correo o usuario..
+        /// </summary>
+        public static string Auth_ErrorEmptyIdentifier {
+            get {
+                return ResourceManager.GetString("Auth_ErrorEmptyIdentifier", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Escribe tu nombre..
+        /// </summary>
+        public static string Auth_ErrorEmptyFirstName {
+            get {
+                return ResourceManager.GetString("Auth_ErrorEmptyFirstName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Escribe tus apellidos..
+        /// </summary>
+        public static string Auth_ErrorEmptyLastName {
+            get {
+                return ResourceManager.GetString("Auth_ErrorEmptyLastName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Escribe tu correo..
+        /// </summary>
+        public static string Auth_ErrorEmptyEmail {
+            get {
+                return ResourceManager.GetString("Auth_ErrorEmptyEmail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Escribe tu contraseña..
+        /// </summary>
+        public static string Auth_ErrorEmptyPassword {
+            get {
+                return ResourceManager.GetString("Auth_ErrorEmptyPassword", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Nombre.
         /// </summary>
         public static string Auth_FirstName {

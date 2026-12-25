@@ -290,6 +290,25 @@ namespace YachtDice.Views
                 CultureName = App.CurrentCultureCode
             };
 
+            var fields = new[]
+            {
+                new RequiredField(AccountField.Identifier, credentials.Identifier),
+                new RequiredField(AccountField.Password, credentials.Password)
+            };
+            AccountField emptyField = RequiredFieldFinder.FindFirstEmpty(fields);
+
+            if (emptyField == AccountField.None)
+            {
+                await LoginAsync(credentials);
+            }
+            else
+            {
+                CustomDialogWindow.ShowMessage(this, RequiredFieldMessages.GetMessage(emptyField));
+            }
+        }
+
+        private async Task LoginAsync(LoginCredentials credentials)
+        {
             LoginData loginData = await _login.LoginAsync(credentials);
             var session = new PlayerSession(loginData.DisplayName, loginData.FirstName, _services)
             {
@@ -322,6 +341,28 @@ namespace YachtDice.Views
                 CultureName = App.CurrentCultureCode
             };
 
+            var fields = new[]
+            {
+                new RequiredField(AccountField.FirstName, newPlayer.FirstName),
+                new RequiredField(AccountField.LastName, newPlayer.LastName),
+                new RequiredField(AccountField.Username, newPlayer.Username),
+                new RequiredField(AccountField.Email, newPlayer.Email),
+                new RequiredField(AccountField.Password, newPlayer.Password)
+            };
+            AccountField emptyField = RequiredFieldFinder.FindFirstEmpty(fields);
+
+            if (emptyField == AccountField.None)
+            {
+                await RegisterAsync(newPlayer);
+            }
+            else
+            {
+                CustomDialogWindow.ShowMessage(this, RequiredFieldMessages.GetMessage(emptyField));
+            }
+        }
+
+        private async Task RegisterAsync(RegistrationServiceReference.Player newPlayer)
+        {
             RegistrationData registration = await _registrationGateway.RegisterPlayerAsync(newPlayer);
 
             if (registration.Code == RegisterResultCode.Success)

@@ -44,6 +44,9 @@
     <Compile Include="Audio\AudioSettings.cs" />
     <Compile Include="Authentication\EmailMask.cs" />
     <Compile Include="Authentication\RegistrationLimits.cs" />
+    <Compile Include="Authentication\AccountField.cs" />
+    <Compile Include="Authentication\RequiredField.cs" />
+    <Compile Include="Authentication\RequiredFieldFinder.cs" />
     <Compile Include="Authentication\PasswordChangeStatus.cs" />
     <Compile Include="Authentication\BackupCodeValidator.cs" />
     <Compile Include="Authentication\PasswordChangeValidator.cs" />
