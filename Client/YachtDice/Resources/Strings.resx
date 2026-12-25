@@ -390,9 +390,6 @@
   <data name="Settings_Account_Username" xml:space="preserve">
     <value>Nombre de usuario</value>
   </data>
-  <data name="Settings_Account_Email" xml:space="preserve">
-    <value>Correo electrónico</value>
-  </data>
   <data name="Settings_Account_Avatar" xml:space="preserve">
     <value>Avatar y personalización</value>
   </data>
@@ -450,12 +447,6 @@
   <data name="Settings_Security_TwoFactorUnavailableMessage" xml:space="preserve">
     <value>Necesitas una cuenta registrada para usar esta opción.</value>
   </data>
-  <data name="Settings_Notifications_Match" xml:space="preserve">
-    <value>Notificaciones de partida</value>
-  </data>
-  <data name="Settings_Notifications_MatchSub" xml:space="preserve">
-    <value>Cuando te inviten a jugar</value>
-  </data>
   <data name="Settings_Notifications_SoundsGame" xml:space="preserve">
     <value>Sonidos del juego</value>
   </data>
@@ -488,12 +479,6 @@
   </data>
   <data name="Settings_Appearance_DarkThemeSub" xml:space="preserve">
     <value>Cambia la apariencia de toda la interfaz</value>
-  </data>
-  <data name="Settings_Privacy_PublicProfile" xml:space="preserve">
-    <value>Perfil público</value>
-  </data>
-  <data name="Settings_Privacy_PublicProfileSub" xml:space="preserve">
-    <value>Permitir que otros vean tu perfil</value>
   </data>
   <data name="Settings_Privacy_ButtonDeleteAccount" xml:space="preserve">
     <value>Eliminar cuenta</value>

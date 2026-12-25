@@ -120,7 +120,6 @@ namespace YachtDice.Views
             SecurityNavButton.IsEnabled = false;
             PrivacyNavButton.IsEnabled = false;
             ChangeUsernameButton.IsEnabled = false;
-            ChangeEmailButton.IsEnabled = false;
             EditProfileButton.IsEnabled = false;
         }
 

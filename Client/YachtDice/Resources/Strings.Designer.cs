@@ -3562,15 +3562,6 @@ namespace YachtDice.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Correo electrónico.
-        /// </summary>
-        public static string Settings_Account_Email {
-            get {
-                return ResourceManager.GetString("Settings_Account_Email", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Busca una cadena traducida similar a Nombre de usuario.
         /// </summary>
         public static string Settings_Account_Username {
@@ -3724,24 +3715,6 @@ namespace YachtDice.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Notificaciones de partida.
-        /// </summary>
-        public static string Settings_Notifications_Match {
-            get {
-                return ResourceManager.GetString("Settings_Notifications_Match", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Cuando te inviten a jugar.
-        /// </summary>
-        public static string Settings_Notifications_MatchSub {
-            get {
-                return ResourceManager.GetString("Settings_Notifications_MatchSub", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Busca una cadena traducida similar a Sonidos del juego.
         /// </summary>
         public static string Settings_Notifications_SoundsGame {
@@ -3864,24 +3837,6 @@ namespace YachtDice.Resources {
         public static string Settings_DeleteAccount_Error {
             get {
                 return ResourceManager.GetString("Settings_DeleteAccount_Error", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Perfil público.
-        /// </summary>
-        public static string Settings_Privacy_PublicProfile {
-            get {
-                return ResourceManager.GetString("Settings_Privacy_PublicProfile", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Busca una cadena traducida similar a Permitir que otros vean tu perfil.
-        /// </summary>
-        public static string Settings_Privacy_PublicProfileSub {
-            get {
-                return ResourceManager.GetString("Settings_Privacy_PublicProfileSub", resourceCulture);
             }
         }
         

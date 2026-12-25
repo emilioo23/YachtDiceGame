@@ -135,36 +135,6 @@
                                 Background="{StaticResource BrushBorder}"
                                 Margin="0,0,0,16"/>
 
-                        <Grid Margin="0,0,0,16">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-
-                            <StackPanel Grid.Column="0">
-
-                                <TextBlock Foreground="{StaticResource BrushText}" Text="{x:Static properties:Strings.Settings_Account_Email}"
-                                           FontWeight="Bold"
-                                           FontSize="22"/>
-
-                                <TextBlock
-                                           FontSize="18"
-                                           Foreground="{StaticResource BrushTextMuted}"/>
-
-                            </StackPanel>
-
-                            <Button x:Name="ChangeEmailButton"
-                                    Grid.Column="1"
-                                    Content="{x:Static properties:Strings.Settings_ButtonChange}"
-                                    Style="{StaticResource BtnOutline}"
-                                    Padding="22,10"
-                                    FontSize="19"/>
-                        </Grid>
-
-                        <Border Height="1"
-                                Background="{StaticResource BrushBorder}"
-                                Margin="0,0,0,16"/>
-
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
@@ -501,44 +471,6 @@
                     <StackPanel x:Name="NotificationsPanel"
                                 Visibility="Collapsed">
 
-                        <Grid Margin="0,0,0,16">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-
-                            <StackPanel Grid.Column="0">
-
-                                <TextBlock Foreground="{StaticResource BrushText}" Text="{x:Static properties:Strings.Settings_Notifications_Match}"
-                                           FontWeight="Bold"
-                                           FontSize="22"/>
-
-                                <TextBlock Text="{x:Static properties:Strings.Settings_Notifications_MatchSub}"
-                                           FontSize="18"
-                                           Foreground="{StaticResource BrushTextMuted}"/>
-
-                            </StackPanel>
-
-                            <Border Width="46"
-                                    Height="24"
-                                    CornerRadius="12"
-                                    Background="{StaticResource BrushFeltLight}"
-                                    Grid.Column="1">
-
-                                <Border Width="18"
-                                        Height="18"
-                                        CornerRadius="9"
-                                        Background="{DynamicResource BrushWhite}"
-                                        HorizontalAlignment="Right"
-                                        Margin="0,0,3,0"/>
-
-                            </Border>
-                        </Grid>
-
-                        <Border Height="1"
-                                Background="{StaticResource BrushBorder}"
-                                Margin="0,0,0,16"/>
-
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*"/>
@@ -712,44 +644,6 @@
 
                     <StackPanel x:Name="PrivacyPanel"
                                 Visibility="Collapsed">
-
-                        <Grid Margin="0,0,0,16">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-
-                            <StackPanel Grid.Column="0">
-
-                                <TextBlock Foreground="{StaticResource BrushText}" Text="{x:Static properties:Strings.Settings_Privacy_PublicProfile}"
-                                           FontWeight="Bold"
-                                           FontSize="22"/>
-
-                                <TextBlock Text="{x:Static properties:Strings.Settings_Privacy_PublicProfileSub}"
-                                           FontSize="18"
-                                           Foreground="{StaticResource BrushTextMuted}"/>
-
-                            </StackPanel>
-
-                            <Border Width="46"
-                                    Height="24"
-                                    CornerRadius="12"
-                                    Background="{StaticResource BrushFeltLight}"
-                                    Grid.Column="1">
-
-                                <Border Width="18"
-                                        Height="18"
-                                        CornerRadius="9"
-                                        Background="{DynamicResource BrushWhite}"
-                                        HorizontalAlignment="Right"
-                                        Margin="0,0,3,0"/>
-
-                            </Border>
-                        </Grid>
-
-                        <Border Height="1"
-                                Background="{StaticResource BrushBorder}"
-                                Margin="0,0,0,20"/>
 
                         <TextBlock Text="{x:Static properties:Strings.Settings_DeleteAccount_PasswordLabel}"
                                    FontSize="16"
