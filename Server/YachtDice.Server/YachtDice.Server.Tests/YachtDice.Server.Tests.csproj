@@ -83,6 +83,8 @@
     <Compile Include="Game\TurnDurationTests.cs" />
     <Compile Include="InMemory\FakeCallbackChannel.cs" />
     <Compile Include="InMemory\FakeChannelState.cs" />
+    <Compile Include="InMemory\FakeRoomCallback.cs" />
+    <Compile Include="InMemory\FakeRoomChannelState.cs" />
     <Compile Include="InMemory\InMemoryAvatarLookup.cs" />
     <Compile Include="InMemory\InMemoryBackupCodeRepository.cs" />
     <Compile Include="InMemory\InMemoryDieRoller.cs" />
@@ -140,6 +142,10 @@
     <Compile Include="Rooms\ComputerPlayerRoomTests.cs" />
     <Compile Include="Rooms\KickHistoryServiceTests.cs" />
     <Compile Include="Rooms\RoomManagerTests.cs" />
+    <Compile Include="Rooms\RoomMembershipTests.cs" />
+    <Compile Include="Rooms\RoomModeratorTests.cs" />
+    <Compile Include="Rooms\RoomPreparerTests.cs" />
+    <Compile Include="Rooms\RoomTestContext.cs" />
     <Compile Include="Security\CredentialRulesTests.cs" />
     <Compile Include="Security\PasswordHasherTests.cs" />
     <Compile Include="Security\SecureCodesTests.cs" />

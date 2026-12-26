@@ -77,6 +77,15 @@
     <Compile Include="PlayerLogName.cs" />
     <Compile Include="PresenceService.cs" />
     <Compile Include="RoomService.cs" />
+    <Compile Include="RoomCleaner.cs" />
+    <Compile Include="RoomMembership.cs" />
+    <Compile Include="RoomModerationService.cs" />
+    <Compile Include="RoomModerator.cs" />
+    <Compile Include="RoomNotifier.cs" />
+    <Compile Include="RoomPlayerNames.cs" />
+    <Compile Include="RoomPreparationService.cs" />
+    <Compile Include="RoomPreparer.cs" />
+    <Compile Include="RoomSearchService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ServiceBase.cs" />
     <Compile Include="TurnClock.cs" />

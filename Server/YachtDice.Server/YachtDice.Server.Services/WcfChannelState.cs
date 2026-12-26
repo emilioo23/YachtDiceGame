@@ -6,7 +6,7 @@ namespace YachtDice.Server.Services
     /// Asks WCF whether the channel of a client is open.
     /// </summary>
     /// <typeparam name="TCallback">Callback contract that the client implements.</typeparam>
-    internal sealed class WcfChannelState<TCallback> : IChannelState<TCallback>
+    public sealed class WcfChannelState<TCallback> : IChannelState<TCallback>
         where TCallback : class
     {
         /// <inheritdoc />

@@ -6,6 +6,7 @@ using System.IO;
 using System.Xml;
 using System.Xml.Linq;
 using Microsoft.Extensions.DependencyInjection;
+using YachtDice.Server.Contracts.Rooms;
 using YachtDice.Server.Data.Logging;
 using YachtDice.Server.Data.Repositories;
 using YachtDice.Server.Logic.Authentication;
@@ -59,6 +60,9 @@ namespace YachtDice.Server.Host.Composition
             typeof(AchievementService),
             typeof(AccountService),
             typeof(RoomService),
+            typeof(RoomPreparationService),
+            typeof(RoomModerationService),
+            typeof(RoomSearchService),
             typeof(GameService),
             typeof(ChatService),
             typeof(PresenceService),
@@ -150,6 +154,8 @@ namespace YachtDice.Server.Host.Composition
             services.AddSingleton<IRoomQueries>(GetRoomManager);
             services.AddSingleton<IRoomChatRules>(GetRoomManager);
             services.AddSingleton<IRoomRestorer>(GetRoomManager);
+            services.AddSingleton<IRoomSearch>(GetRoomManager);
+            services.AddSingleton<IRoomCleanup>(GetRoomManager);
             services.AddTransient<KickHistoryService>();
             services.AddTransient<IDieRoller, RandomDieRoller>();
             services.AddTransient<IGameResultRecorder, GameResultRecorder>();
@@ -159,6 +165,12 @@ namespace YachtDice.Server.Host.Composition
             services.AddSingleton<IGameCheckpointReader>(GetCheckpointService);
             services.AddSingleton<GameSaver>();
             services.AddSingleton<GameCoordinator>();
+            services.AddSingleton<IChannelState<IRoomCallback>, WcfChannelState<IRoomCallback>>();
+            services.AddSingleton<RoomNotifier>();
+            services.AddSingleton<RoomMembership>();
+            services.AddSingleton<RoomModerator>();
+            services.AddSingleton<RoomPreparer>();
+            services.AddSingleton<RoomCleaner>();
         }
 
         private static void AddFriendComponents(IServiceCollection services)
@@ -190,6 +202,9 @@ namespace YachtDice.Server.Host.Composition
             services.AddSingleton(CreateWithSessions<AchievementService>);
             services.AddSingleton(CreateWithSessions<AccountService>);
             services.AddSingleton(CreateWithSessions<RoomService>);
+            services.AddSingleton(CreateWithSessions<RoomPreparationService>);
+            services.AddSingleton(CreateWithSessions<RoomModerationService>);
+            services.AddSingleton(CreateWithSessions<RoomSearchService>);
             services.AddSingleton(CreateWithSessions<GameService>);
             services.AddSingleton(CreateWithSessions<ChatService>);
             services.AddSingleton(CreateWithSessions<FriendService>);

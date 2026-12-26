@@ -1,7 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using System.ServiceModel;
 using YachtDice.Server.Data.Logging;
@@ -12,45 +10,22 @@ namespace YachtDice.Server.Services
     using LogicRooms = YachtDice.Server.Logic.Rooms;
 
     /// <summary>
-    /// Lets the players create rooms, enter them and set them up, and tells every player of a room when
-    /// something changes in it.
+    /// Lets the players create rooms, enter them and leave them, and notices when one loses the connection.
     /// </summary>
     [ServiceBehavior(InstanceContextMode = InstanceContextMode.Single, ConcurrencyMode = ConcurrencyMode.Reentrant)]
     public class RoomService : ServiceBase, Contracts.IRoomService
     {
-        private const int ExpiredRoomsCheckSeconds = 60;
-
-        private readonly LogicRooms.IRoomOperations _rooms;
-        private readonly GameCoordinator _gameCoordinator;
-        private readonly LogicRooms.KickHistoryService _kickHistoryService;
-
-        private readonly CallbackRegistry<Contracts.IRoomCallback> _callbacks =
-            new CallbackRegistry<Contracts.IRoomCallback>(new WcfChannelState<Contracts.IRoomCallback>());
-
-        private TurnClock _expiredRoomsCheck;
+        private readonly RoomMembership _membership;
 
         /// <summary>
         /// Initializes a new instance of the RoomService class.
         /// </summary>
-        /// <param name="rooms">The rules and the state of the rooms. It is shared with the chat.</param>
-        /// <param name="gameCoordinator">The games of the rooms. It is shared with the game service.</param>
-        /// <param name="kickHistoryService">The history where the expulsions are saved.</param>
-        public RoomService(
-            LogicRooms.IRoomOperations rooms,
-            GameCoordinator gameCoordinator,
-            LogicRooms.KickHistoryService kickHistoryService)
+        /// <param name="membership">Puts the players inside the rooms and takes them out.</param>
+        /// <exception cref="ArgumentNullException">The parameter is null.</exception>
+        public RoomService(RoomMembership membership)
         {
-            _rooms = rooms
-                ?? throw new ArgumentNullException(nameof(rooms), LogMessages.RoomServiceNullDependencyMessage);
-            _gameCoordinator = gameCoordinator
-                ?? throw new ArgumentNullException(nameof(gameCoordinator),
-                    LogMessages.RoomServiceNullDependencyMessage);
-            _kickHistoryService = kickHistoryService
-                ?? throw new ArgumentNullException(nameof(kickHistoryService),
-                    LogMessages.RoomServiceNullDependencyMessage);
-            _gameCoordinator.ReconnectTimeExpired += ForgetPlayerWhoDidNotReturn;
-            _gameCoordinator.GameAnnulled += CloseAnnulledGame;
-            _expiredRoomsCheck = StartExpiredRoomsCheck();
+            _membership = membership
+                ?? throw new ArgumentNullException(nameof(membership), LogMessages.RoomServiceNullDependencyMessage);
         }
 
         /// <summary>
@@ -79,34 +54,9 @@ namespace YachtDice.Server.Services
         {
             Contracts.JoinRoomResult result = Execute(
                 displayName,
-                () => FinishJoin(_rooms.Join(roomCode, ClaimPlayerName(sessionToken, displayName))));
+                () => FinishJoin(_membership.Join(roomCode, ClaimPlayerName(sessionToken, displayName))));
 
             return result;
-        }
-
-        /// <summary>
-        /// Gets the latest expulsions where the player was the host or the expelled player.
-        /// </summary>
-        /// <param name="sessionToken">Token of the session of the player.</param>
-        /// <returns>The expulsions from the newest to the oldest, or an empty list if there is none.</returns>
-        public List<Contracts.KickHistoryEntry> GetKickHistory(string sessionToken)
-        {
-            List<Contracts.KickHistoryEntry> history =
-                ExecuteForPlayer(sessionToken, playerName => ProcessKickHistory(playerName));
-
-            return history;
-        }
-
-        /// <summary>
-        /// Gets the rooms that wait for players, public and private. The codes of the rooms are not sent.
-        /// </summary>
-        /// <returns>A short description of each room that waits for players.</returns>
-        public List<Contracts.RoomSummary> GetRoomList()
-        {
-            List<Contracts.RoomSummary> rooms =
-                Execute(() => Mapping.RoomMapper.ToSummaries(_rooms.GetOpenRooms()));
-
-            return rooms;
         }
 
         /// <summary>
@@ -129,104 +79,6 @@ namespace YachtDice.Server.Services
         }
 
         /// <summary>
-        /// Changes the options of the room. Only the host can do it, and only before the game starts.
-        /// </summary>
-        /// <param name="host">Room and identifier of the player who asks for the change.</param>
-        /// <param name="settings">New options of the room.</param>
-        /// <returns>Outcome of the change.</returns>
-        public Contracts.RoomResultCode UpdateRoomSettings(Contracts.RoomMember host, Contracts.RoomSettings settings)
-        {
-            LogicRooms.RoomMember member = Mapping.RoomMapper.ToLogic(host);
-            Contracts.RoomResultCode result = Execute(settings, () => ProcessSettings(member, settings));
-
-            return result;
-        }
-
-        /// <summary>
-        /// Starts the game of the room and tells every player. Only the host can do it.
-        /// </summary>
-        /// <param name="host">Room and identifier of the player who starts the game.</param>
-        /// <returns>Outcome of the start.</returns>
-        public Contracts.RoomResultCode StartGame(Contracts.RoomMember host)
-        {
-            LogicRooms.RoomMember member = Mapping.RoomMapper.ToLogic(host);
-            Contracts.RoomResultCode result = Execute(host, () => ProcessStart(member));
-
-            return result;
-        }
-
-        /// <summary>
-        /// Saves whether the player is ready to start and tells every player of the room.
-        /// </summary>
-        /// <param name="player">Room and identifier of the player.</param>
-        /// <param name="isReady">True if the player is ready.</param>
-        /// <returns>Outcome of the change.</returns>
-        public Contracts.RoomResultCode SetReady(Contracts.RoomMember player, bool isReady)
-        {
-            LogicRooms.RoomMember member = Mapping.RoomMapper.ToLogic(player);
-            Contracts.RoomResultCode result = Execute(player, () => ProcessReady(member, isReady));
-
-            return result;
-        }
-
-        /// <summary>
-        /// Takes another player out of the room and tells everyone. Only the host can do it, also during the
-        /// game. The expelled player cannot come back. The expulsion is written in the log of the server.
-        /// </summary>
-        /// <param name="host">Room and identifier of the host who expels the player.</param>
-        /// <param name="targetPlayerId">Identifier of the player to expel.</param>
-        /// <returns>Outcome of the expulsion.</returns>
-        public Contracts.RoomResultCode KickPlayer(Contracts.RoomMember host, string targetPlayerId)
-        {
-            LogicRooms.RoomMember member = Mapping.RoomMapper.ToLogic(host);
-            Contracts.RoomResultCode result = Execute(host, () => ProcessKick(member, targetPlayerId));
-
-            return result;
-        }
-
-        /// <summary>
-        /// Makes another player of the room the host and tells everyone. Only the current host can do it.
-        /// </summary>
-        /// <param name="host">Room and identifier of the current host.</param>
-        /// <param name="newHostId">Identifier of the player who becomes the host.</param>
-        /// <returns>Outcome of the change.</returns>
-        public Contracts.RoomResultCode TransferHost(Contracts.RoomMember host, string newHostId)
-        {
-            LogicRooms.RoomMember member = Mapping.RoomMapper.ToLogic(host);
-            Contracts.RoomResultCode result = Execute(host, () => ProcessHostTransfer(member, newHostId));
-
-            return result;
-        }
-
-        /// <summary>
-        /// Adds a computer player to the room and tells everyone. Only the host can do it, before the game.
-        /// </summary>
-        /// <param name="host">Room and identifier of the host.</param>
-        /// <param name="difficulty">How well the computer player plays.</param>
-        /// <returns>Outcome of the change.</returns>
-        public Contracts.RoomResultCode AddComputer(Contracts.RoomMember host, Contracts.ComputerDifficulty difficulty)
-        {
-            LogicRooms.RoomMember member = Mapping.RoomMapper.ToLogic(host);
-            LogicRooms.ComputerDifficulty logicDifficulty =
-                Mapping.EnumMapper.Map<Contracts.ComputerDifficulty, LogicRooms.ComputerDifficulty>(difficulty);
-            Contracts.RoomResultCode result = Execute(host, () => ProcessAddComputer(member, logicDifficulty));
-
-            return result;
-        }
-
-        /// <summary>
-        /// Looks for a game in progress that the player of the session left and can still join again.
-        /// </summary>
-        /// <param name="sessionToken">Token of the session of the player.</param>
-        /// <returns>The code of the room, or an empty string if the player has no pending game.</returns>
-        public string FindPendingRoom(string sessionToken)
-        {
-            string roomCode = ExecuteForPlayer(sessionToken, _rooms.FindPendingRoomCode);
-
-            return roomCode;
-        }
-
-        /// <summary>
         /// Takes the player out of the room. If the player was the host, the next player becomes the host. If
         /// the game already started, the player can come back later. If the room stays empty it disappears.
         /// </summary>
@@ -243,37 +95,9 @@ namespace YachtDice.Server.Services
             return string.Format(CultureInfo.InvariantCulture, logFormat, values);
         }
 
-        private static Contracts.RoomEventType GetJoinEventType(LogicRooms.RoomResult result)
-        {
-            Contracts.RoomEventType eventType = Contracts.RoomEventType.PlayerJoined;
-
-            if (result.HasReturned)
-            {
-                eventType = Contracts.RoomEventType.PlayerReturned;
-            }
-
-            return eventType;
-        }
-
-        private static Contracts.RoomEventType GetLeaveEventType(LogicRooms.RoomResult result)
-        {
-            Contracts.RoomEventType eventType = Contracts.RoomEventType.PlayerLeft;
-
-            if (result.Room.IsStarted)
-            {
-                eventType = Contracts.RoomEventType.PlayerDisconnected;
-            }
-            else if (result.HasHostChanged)
-            {
-                eventType = Contracts.RoomEventType.HostChanged;
-            }
-
-            return eventType;
-        }
-
         private Contracts.CreateRoomResult ProcessCreation(string displayName)
         {
-            LogicRooms.RoomResult result = _rooms.CreateRoom(displayName);
+            LogicRooms.RoomResult result = _membership.Create(displayName);
 
             Subscribe(new LogicRooms.RoomMember(result.Room.Code, result.PlayerId));
             LogInfo(Describe(LogMessages.CreatedLogFormat, DescribePlayer(displayName), result.Room.Id));
@@ -288,9 +112,8 @@ namespace YachtDice.Server.Services
                 var member = new LogicRooms.RoomMember(result.Room.Code, result.PlayerId);
 
                 Subscribe(member);
-                ResumeGameIfReturned(result);
                 LogInfo(Describe(LogMessages.JoinedLogFormat, DescribeMember(member), result.Room.Id));
-                Broadcast(result.Room, GetJoinEventType(result));
+                _membership.AnnounceEntry(result);
             }
 
             return Mapping.RoomMapper.ToJoinResult(result);
@@ -298,178 +121,9 @@ namespace YachtDice.Server.Services
 
         private Contracts.JoinRoomResult ProcessJoinListed(string displayName, Contracts.RoomAccess roomAccess)
         {
-            LogicRooms.RoomResult result = _rooms.JoinListed(displayName, Mapping.RoomMapper.ToLogic(roomAccess));
+            LogicRooms.RoomResult result = _membership.JoinListed(displayName, Mapping.RoomMapper.ToLogic(roomAccess));
 
             return FinishJoin(result);
-        }
-
-        private Contracts.RoomResultCode ProcessSettings(LogicRooms.RoomMember member, Contracts.RoomSettings settings)
-        {
-            LogicRooms.RoomResult result = _rooms.UpdateSettings(member, Mapping.RoomMapper.ToLogic(settings));
-
-            if (result.Status == LogicRooms.RoomStatus.Success)
-            {
-                Broadcast(result.Room, Contracts.RoomEventType.SettingsChanged);
-            }
-
-            return Mapping.RoomMapper.ToResultCode(result.Status);
-        }
-
-        private Contracts.RoomResultCode ProcessStart(LogicRooms.RoomMember member)
-        {
-            LogicRooms.RoomResult result = _rooms.StartGame(member);
-
-            if (result.Status == LogicRooms.RoomStatus.Success)
-            {
-                TellLeftOutPlayers(result);
-                _gameCoordinator.StartGame(result.Room);
-                Broadcast(result.Room, Contracts.RoomEventType.GameStarted);
-            }
-
-            return Mapping.RoomMapper.ToResultCode(result.Status);
-        }
-
-        private Contracts.RoomResultCode ProcessAddComputer(
-            LogicRooms.RoomMember member,
-            LogicRooms.ComputerDifficulty difficulty)
-        {
-            LogicRooms.RoomResult result = _rooms.AddComputer(member, difficulty);
-
-            if (result.Status == LogicRooms.RoomStatus.Success)
-            {
-                Broadcast(result.Room, Contracts.RoomEventType.PlayerJoined);
-            }
-
-            return Mapping.RoomMapper.ToResultCode(result.Status);
-        }
-
-        private Contracts.RoomResultCode ProcessReady(LogicRooms.RoomMember member, bool isReady)
-        {
-            LogicRooms.RoomResult result = _rooms.SetReady(member, isReady);
-
-            if (result.Status == LogicRooms.RoomStatus.Success)
-            {
-                Broadcast(result.Room, Contracts.RoomEventType.ReadyChanged);
-            }
-
-            return Mapping.RoomMapper.ToResultCode(result.Status);
-        }
-
-        private void TellLeftOutPlayers(LogicRooms.RoomResult result)
-        {
-            foreach (string playerId in result.LeftOutPlayerIds)
-            {
-                TellRemovedPlayer(
-                    result.Room,
-                    new LogicRooms.RoomMember(result.Room.Code, playerId),
-                    Contracts.RoomEventType.LeftOutOfGame);
-            }
-        }
-
-        private List<Contracts.KickHistoryEntry> ProcessKickHistory(string displayName)
-        {
-            Func<LogicRooms.KickHistoryEntry, Contracts.KickHistoryEntry> toContract = entry =>
-                new Contracts.KickHistoryEntry
-                {
-                    HostName = entry.HostName,
-                    TargetName = entry.TargetName,
-                    RoomCode = entry.RoomCode,
-                    Date = entry.Date
-                };
-
-            return _kickHistoryService.GetHistory(displayName).Select(toContract).ToList();
-        }
-
-        private string ReadDisplayName(LogicRooms.RoomMember member)
-        {
-            string displayName = string.Empty;
-
-            if (_rooms.TryGetPlayer(member, out LogicRooms.RoomPlayer player))
-            {
-                displayName = player.DisplayName;
-            }
-
-            return displayName;
-        }
-
-        private Contracts.RoomResultCode ProcessKick(LogicRooms.RoomMember member, string targetPlayerId)
-        {
-            var expelled = new LogicRooms.RoomMember(member.RoomCode, targetPlayerId);
-            bool isComputer = IsComputerPlayer(expelled);
-            string hostName = ReadDisplayName(member);
-            string targetName = ReadDisplayName(expelled);
-            LogicRooms.RoomResult result = _rooms.KickPlayer(member, targetPlayerId);
-
-            if (result.Status == LogicRooms.RoomStatus.Success && isComputer)
-            {
-                Broadcast(result.Room, Contracts.RoomEventType.SettingsChanged);
-            }
-            else if (result.Status == LogicRooms.RoomStatus.Success)
-            {
-                AnnounceExpulsion(result.Room, expelled);
-                _kickHistoryService.Record(member.RoomCode, hostName, targetName);
-            }
-
-            return Mapping.RoomMapper.ToResultCode(result.Status);
-        }
-
-        private bool IsComputerPlayer(LogicRooms.RoomMember member)
-        {
-            return _rooms.TryGetPlayer(member, out LogicRooms.RoomPlayer player) && player.IsComputer;
-        }
-
-        private void AnnounceExpulsion(LogicRooms.RoomDetails room, LogicRooms.RoomMember expelled)
-        {
-            LogInfo(Describe(LogMessages.KickLogFormat, room.Id));
-            TellRemovedPlayer(room, expelled, Contracts.RoomEventType.PlayerKicked);
-            _gameCoordinator.PlayerRemoved(expelled);
-            Broadcast(room, Contracts.RoomEventType.PlayerKicked);
-        }
-
-        private Contracts.RoomResultCode ProcessHostTransfer(LogicRooms.RoomMember member, string newHostId)
-        {
-            LogicRooms.RoomResult result = _rooms.TransferHost(member, newHostId);
-
-            if (result.Status == LogicRooms.RoomStatus.Success)
-            {
-                LogInfo(Describe(LogMessages.NewHostLogFormat, result.Room.Id));
-                Broadcast(result.Room, Contracts.RoomEventType.HostChanged);
-            }
-
-            return Mapping.RoomMapper.ToResultCode(result.Status);
-        }
-
-        private void ForgetPlayerWhoDidNotReturn(LogicRooms.RoomMember member)
-        {
-            LogicRooms.RoomResult result = _rooms.ForgetAbsentPlayer(member);
-
-            if (result.Status == LogicRooms.RoomStatus.Success
-                && result.Room.IsEmpty
-                && !result.Room.AbsentPlayers.Any())
-            {
-                _gameCoordinator.EndGame(member.RoomCode);
-            }
-        }
-
-        private void CloseAnnulledGame(LogicRooms.RoomMember member)
-        {
-            LogicRooms.RoomResult result = _rooms.ForgetAbsentPlayers(member.RoomCode);
-
-            if (result.Status == LogicRooms.RoomStatus.Success && result.Room.IsEmpty)
-            {
-                _gameCoordinator.EndGame(member.RoomCode);
-            }
-        }
-
-        private void TellRemovedPlayer(
-            LogicRooms.RoomDetails room,
-            LogicRooms.RoomMember removed,
-            Contracts.RoomEventType eventType)
-        {
-            Contracts.RoomState roomState = Mapping.RoomMapper.ToContract(room);
-
-            _callbacks.NotifyPlayer(removed, callback => callback.RoomChanged(roomState, eventType));
-            _callbacks.Remove(removed);
         }
 
         private string ClaimPlayerName(
@@ -481,7 +135,7 @@ namespace YachtDice.Server.Services
 
             if (!string.IsNullOrEmpty(sessionToken))
             {
-                foreach (LogicRooms.RoomMember staleSeat in _rooms.FindWaitingSeats(playerName))
+                foreach (LogicRooms.RoomMember staleSeat in _membership.FindWaitingSeats(playerName))
                 {
                     ProcessLeave(staleSeat);
                 }
@@ -492,8 +146,13 @@ namespace YachtDice.Server.Services
 
         private void ProcessLeave(LogicRooms.RoomMember member)
         {
-            _callbacks.Remove(member);
-            ApplyLeave(member);
+            string playerDescription = DescribeMember(member);
+            LogicRooms.RoomResult result = _membership.Leave(member);
+
+            if (result.Status == LogicRooms.RoomStatus.Success)
+            {
+                LogInfo(Describe(LogMessages.LeftLogFormat, playerDescription, result.Room.Id));
+            }
         }
 
         private void Subscribe(LogicRooms.RoomMember member)
@@ -501,123 +160,25 @@ namespace YachtDice.Server.Services
             Contracts.IRoomCallback callback = OperationContext.Current.GetCallbackChannel<Contracts.IRoomCallback>();
             ICommunicationObject channel = OperationContext.Current.Channel;
 
-            _callbacks.Register(member, callback);
+            _membership.Subscribe(member, callback);
             channel.Closed += (sender, e) => HandleChannelEnded(member, callback);
             channel.Faulted += (sender, e) => HandleChannelEnded(member, callback);
         }
 
         private void HandleChannelEnded(LogicRooms.RoomMember member, Contracts.IRoomCallback callback)
         {
-            if (_callbacks.RemoveIfCurrent(member, callback))
-            {
-                ApplyDisconnect(member);
-            }
-        }
-
-        private void ApplyDisconnect(LogicRooms.RoomMember member)
-        {
             string playerDescription = DescribeMember(member);
-            LogicRooms.RoomResult result = _rooms.Disconnect(member);
+            LogicRooms.RoomResult result = _membership.Disconnect(member, callback);
 
             if (result.Status == LogicRooms.RoomStatus.Success)
             {
                 LogInfo(Describe(LogMessages.LostConnectionLogFormat, playerDescription, result.Room.Id));
-                UpdateGameAfterDisconnect(result, member);
-            }
-
-            if (result.Status == LogicRooms.RoomStatus.Success && !result.Room.IsEmpty)
-            {
-                Broadcast(result.Room, GetLeaveEventType(result));
             }
         }
 
         private string DescribeMember(LogicRooms.RoomMember member)
         {
-            return DescribePlayer(ReadDisplayName(member));
-        }
-
-        private void UpdateGameAfterDisconnect(LogicRooms.RoomResult result, LogicRooms.RoomMember member)
-        {
-            if (result.Room.IsStarted)
-            {
-                _gameCoordinator.PlayerDisconnected(member);
-            }
-            else if (result.Room.IsEmpty)
-            {
-                _gameCoordinator.EndGame(result.Room.Code);
-            }
-        }
-
-        private void ApplyLeave(LogicRooms.RoomMember member)
-        {
-            string playerDescription = DescribeMember(member);
-            LogicRooms.RoomResult result = _rooms.Leave(member);
-
-            if (result.Status == LogicRooms.RoomStatus.Success)
-            {
-                LogInfo(Describe(LogMessages.LeftLogFormat, playerDescription, result.Room.Id));
-                UpdateGameAfterLeave(result, member);
-            }
-
-            if (result.Status == LogicRooms.RoomStatus.Success && !result.Room.IsEmpty)
-            {
-                Broadcast(result.Room, GetLeaveEventType(result));
-            }
-        }
-
-        private void UpdateGameAfterLeave(LogicRooms.RoomResult result, LogicRooms.RoomMember member)
-        {
-            if (result.Room.IsEmpty)
-            {
-                _gameCoordinator.EndGame(result.Room.Code);
-            }
-            else if (result.Room.IsStarted)
-            {
-                _gameCoordinator.PlayerLeft(member);
-            }
-        }
-
-        private void ResumeGameIfReturned(LogicRooms.RoomResult result)
-        {
-            if (result.HasReturned)
-            {
-                _gameCoordinator.PlayerReturned(new LogicRooms.RoomMember(result.Room.Code, result.PlayerId));
-            }
-        }
-
-        private TurnClock StartExpiredRoomsCheck()
-        {
-            return new TurnClock(TurnClock.NoTurnNumber, ExpiredRoomsCheckSeconds, CloseExpiredRooms);
-        }
-
-        private void CloseExpiredRooms()
-        {
-            try
-            {
-                foreach (LogicRooms.RoomDetails room in _rooms.CloseExpiredRooms(DateTime.UtcNow))
-                {
-                    Broadcast(room, Contracts.RoomEventType.RoomClosed);
-
-                    foreach (LogicRooms.RoomPlayer player in room.Players)
-                    {
-                        _callbacks.Remove(new LogicRooms.RoomMember(room.Code, player.Id));
-                    }
-
-                    LogInfo(string.Format(CultureInfo.InvariantCulture, LogMessages.ClosedRoomLogFormat, room.Id));
-                }
-            }
-            finally
-            {
-                _expiredRoomsCheck.Dispose();
-                _expiredRoomsCheck = StartExpiredRoomsCheck();
-            }
-        }
-
-        private void Broadcast(LogicRooms.RoomDetails room, Contracts.RoomEventType eventType)
-        {
-            Contracts.RoomState roomState = Mapping.RoomMapper.ToContract(room);
-
-            _callbacks.Notify(room.Code, callback => callback.RoomChanged(roomState, eventType));
+            return DescribePlayer(_membership.ReadDisplayName(member));
         }
     }
 }

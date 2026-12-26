@@ -568,6 +568,48 @@
         public const string RoomNullDependencyMessage = "A dependency of the room manager cannot be null.";
 
         /// <summary>
+        /// Exception message: A dependency of the room cleaner cannot be null.
+        /// </summary>
+        public const string RoomCleanerNullDependencyMessage = "A dependency of the room cleaner cannot be null.";
+
+        /// <summary>
+        /// Exception message: A dependency of the room membership cannot be null.
+        /// </summary>
+        public const string RoomMembershipNullDependencyMessage = "A dependency of the room membership cannot be null.";
+
+        /// <summary>
+        /// Exception message: A dependency of the room moderation service cannot be null.
+        /// </summary>
+        public const string RoomModerationNullDependencyMessage =
+            "A dependency of the room moderation service cannot be null.";
+
+        /// <summary>
+        /// Exception message: A dependency of the room moderator cannot be null.
+        /// </summary>
+        public const string RoomModeratorNullDependencyMessage = "A dependency of the room moderator cannot be null.";
+
+        /// <summary>
+        /// Exception message: A dependency of the room notifier cannot be null.
+        /// </summary>
+        public const string RoomNotifierNullDependencyMessage = "A dependency of the room notifier cannot be null.";
+
+        /// <summary>
+        /// Exception message: A dependency of the room preparation service cannot be null.
+        /// </summary>
+        public const string RoomPreparationNullDependencyMessage =
+            "A dependency of the room preparation service cannot be null.";
+
+        /// <summary>
+        /// Exception message: A dependency of the room preparer cannot be null.
+        /// </summary>
+        public const string RoomPreparerNullDependencyMessage = "A dependency of the room preparer cannot be null.";
+
+        /// <summary>
+        /// Exception message: A dependency of the room search service cannot be null.
+        /// </summary>
+        public const string RoomSearchNullDependencyMessage = "A dependency of the room search service cannot be null.";
+
+        /// <summary>
         /// Exception message: A dependency of the room service cannot be null.
         /// </summary>
         public const string RoomServiceNullDependencyMessage = "A dependency of the room service cannot be null.";
