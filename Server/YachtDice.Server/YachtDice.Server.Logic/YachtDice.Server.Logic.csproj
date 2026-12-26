@@ -196,6 +196,10 @@
     <Compile Include="Rooms\RoomApplicant.cs" />
     <Compile Include="Rooms\RoomDetails.cs" />
     <Compile Include="Rooms\RoomManager.cs" />
+    <Compile Include="Rooms\RoomCodeGenerator.cs" />
+    <Compile Include="Rooms\RoomEntryRules.cs" />
+    <Compile Include="Rooms\RoomHostRules.cs" />
+    <Compile Include="Rooms\RoomPreparationRules.cs" />
     <Compile Include="Rooms\RoomMember.cs" />
     <Compile Include="Rooms\RoomPlayer.cs" />
     <Compile Include="Rooms\RoomResult.cs" />

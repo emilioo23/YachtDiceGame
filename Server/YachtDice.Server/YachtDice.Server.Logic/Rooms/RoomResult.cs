@@ -56,6 +56,28 @@ namespace YachtDice.Server.Logic.Rooms
         }
 
         /// <summary>
+        /// Creates the result of a change: the state of the room if it was made or only why it was not made.
+        /// </summary>
+        /// <param name="status">Outcome of the change.</param>
+        /// <param name="room">Room where the change happened.</param>
+        /// <returns>The result.</returns>
+        internal static RoomResult Create(RoomStatus status, GameRoom room)
+        {
+            RoomResult result;
+
+            if (status == RoomStatus.Success)
+            {
+                result = CreateSucceeded(room.ToDetails());
+            }
+            else
+            {
+                result = CreateFailed(status);
+            }
+
+            return result;
+        }
+
+        /// <summary>
         /// Creates the result of an operation that was done and did not put a player inside a room.
         /// </summary>
         /// <param name="room">State of the room after the operation.</param>

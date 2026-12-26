@@ -5,7 +5,6 @@ using YachtDice.Server.Data.Logging;
 using YachtDice.Server.Logic.Avatars;
 using YachtDice.Server.Logic.Game;
 using YachtDice.Server.Logic.Moderation;
-using YachtDice.Server.Logic.Security;
 
 namespace YachtDice.Server.Logic.Rooms
 {
@@ -14,8 +13,7 @@ namespace YachtDice.Server.Logic.Rooms
     /// channels use it at the same time. WCF only serializes the calls of each service, not those of different
     /// services, so every operation takes the lock before it reads or changes a room. A concurrent dictionary
     /// would only protect the list of rooms, not a step such as checking for space and adding the player.
-    /// The private steps that receive a room only run while the lock is held. The codes of the rooms come from a
-    /// secure generator, so a private room cannot be entered by guessing its code.
+    /// The private steps that receive a room only run while the lock is held.
     /// </summary>
     public class RoomManager : IRoomOperations, IRoomChatRules, IRoomRestorer
     {
@@ -24,17 +22,7 @@ namespace YachtDice.Server.Logic.Rooms
         /// </summary>
         public const int DefaultWaitingMinutes = 15;
 
-        private const int CodeLength = 6;
-        private const int FirstAlphabetIndex = 0;
-        private const string CodeAlphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-        private const int MinCapacity = 2;
-        private const int MaxCapacity = 4;
-        private const int MinPlayersToStart = 2;
-        private const int ReadyWaitMinutes = 2;
-        private const int MaxRoomNameLength = 30;
         private const int NoInfractions = 0;
-        private const int ComputerLevel = 0;
-        private const string ComputerName = "CPU";
 
         private readonly IAvatarLookup _avatarLookup;
         private readonly OffensiveWordFilter _wordFilter;
@@ -86,7 +74,7 @@ namespace YachtDice.Server.Logic.Rooms
             RejectBlankName(playerName);
             RoomApplicant applicant = CreateApplicant(playerName);
 
-            RoomResult result = ExecuteInRoom(roomCode, room => AddPlayer(room, applicant));
+            RoomResult result = ExecuteInRoom(roomCode, room => RoomEntryRules.AddPlayer(room, applicant));
 
             return result;
         }
@@ -102,7 +90,9 @@ namespace YachtDice.Server.Logic.Rooms
             {
                 if (TryGetRoomById(roomAccess.RoomId, out GameRoom gameRoom))
                 {
-                    result = JoinWithAccessCode(gameRoom, applicant, NormalizeCode(roomAccess.AccessCode));
+                    string accessCode = NormalizeCode(roomAccess.AccessCode);
+
+                    result = RoomEntryRules.JoinWithAccessCode(gameRoom, applicant, accessCode);
                 }
             }
 
@@ -254,7 +244,9 @@ namespace YachtDice.Server.Logic.Rooms
 
             if (!hasOffensiveName)
             {
-                result = ExecuteInRoom(member.RoomCode, room => ChangeSettings(room, member.PlayerId, settings));
+                result = ExecuteInRoom(
+                    member.RoomCode,
+                    room => RoomPreparationRules.ChangeSettings(room, member.PlayerId, settings));
             }
 
             return result;
@@ -264,7 +256,7 @@ namespace YachtDice.Server.Logic.Rooms
         public RoomResult StartGame(RoomMember member)
         {
             RoomResult result =
-                ExecuteInRoom(member.RoomCode, room => StartRoomGame(room, member.PlayerId));
+                ExecuteInRoom(member.RoomCode, room => RoomPreparationRules.StartRoomGame(room, member.PlayerId));
 
             return result;
         }
@@ -272,7 +264,9 @@ namespace YachtDice.Server.Logic.Rooms
         /// <inheritdoc />
         public RoomResult SetReady(RoomMember member, bool isReady)
         {
-            RoomResult result = ExecuteInRoom(member.RoomCode, room => ChangeReady(room, member.PlayerId, isReady));
+            RoomResult result = ExecuteInRoom(
+                member.RoomCode,
+                room => RoomPreparationRules.ChangeReady(room, member.PlayerId, isReady));
 
             return result;
         }
@@ -340,7 +334,7 @@ namespace YachtDice.Server.Logic.Rooms
         {
             RoomResult result = ExecuteInRoom(
                 member.RoomCode,
-                room => ExpelPlayer(room, member.PlayerId, targetPlayerId));
+                room => RoomHostRules.ExpelPlayer(room, member.PlayerId, targetPlayerId));
 
             return result;
         }
@@ -349,7 +343,7 @@ namespace YachtDice.Server.Logic.Rooms
         public RoomResult TransferHost(RoomMember member, string newHostId)
         {
             RoomResult result =
-                ExecuteInRoom(member.RoomCode, room => ChangeHost(room, member.PlayerId, newHostId));
+                ExecuteInRoom(member.RoomCode, room => RoomHostRules.ChangeHost(room, member.PlayerId, newHostId));
 
             return result;
         }
@@ -358,7 +352,7 @@ namespace YachtDice.Server.Logic.Rooms
         public RoomResult AddComputer(RoomMember member, ComputerDifficulty difficulty)
         {
             RoomResult result =
-                ExecuteInRoom(member.RoomCode, room => EnterComputer(room, member.PlayerId, difficulty));
+                ExecuteInRoom(member.RoomCode, room => RoomEntryRules.EnterComputer(room, member.PlayerId, difficulty));
 
             return result;
         }
@@ -398,7 +392,7 @@ namespace YachtDice.Server.Logic.Rooms
         {
             var settings = new RoomSettings
             {
-                MaxPlayers = MaxCapacity,
+                MaxPlayers = RoomPreparationRules.MaxCapacity,
                 IsPrivate = true,
                 Speed = GameSpeed.Normal
             };
@@ -406,315 +400,12 @@ namespace YachtDice.Server.Logic.Rooms
             return settings;
         }
 
-        private static RoomResult CreateResult(RoomStatus status, GameRoom room)
-        {
-            RoomResult result;
-
-            if (status == RoomStatus.Success)
-            {
-                result = RoomResult.CreateSucceeded(room.ToDetails());
-            }
-            else
-            {
-                result = RoomResult.CreateFailed(status);
-            }
-
-            return result;
-        }
-
-        private static RoomResult AddPlayer(GameRoom room, RoomApplicant applicant)
-        {
-            RoomResult result;
-
-            if (room.IsExpelled(applicant.Name))
-            {
-                result = RoomResult.CreateFailed(RoomStatus.PlayerExpelled);
-            }
-            else if (room.TryReturnPlayer(applicant.Name, out RoomPlayer returned))
-            {
-                result = RoomResult.CreateReturned(room.ToDetails(), returned.Id);
-            }
-            else if (room.IsStarted && room.TryFindPerson(applicant.Name, out RoomPlayer present))
-            {
-                result = RoomResult.CreateReturned(room.ToDetails(), present.Id);
-            }
-            else
-            {
-                result = EnterNewPlayer(room, applicant);
-            }
-
-            return result;
-        }
-
-        private static RoomResult EnterNewPlayer(GameRoom room, RoomApplicant applicant)
-        {
-            RoomStatus status = GetJoinStatus(room);
-            RoomResult result;
-
-            if (status == RoomStatus.Success)
-            {
-                RoomPlayer player = room.AddPlayer(applicant);
-
-                result = RoomResult.CreateEntered(room.ToDetails(), player.Id);
-            }
-            else
-            {
-                result = RoomResult.CreateFailed(status);
-            }
-
-            return result;
-        }
-
-        private static RoomResult EnterComputer(GameRoom room, string playerId, ComputerDifficulty difficulty)
-        {
-            RoomStatus status = RoomStatus.NotHost;
-
-            if (room.IsHost(playerId))
-            {
-                status = GetJoinStatus(room);
-            }
-
-            if (status == RoomStatus.Success)
-            {
-                RoomPlayer computer =
-                    room.AddPlayer(new RoomApplicant(ComputerName, AvatarService.DefaultAvatarId, ComputerLevel));
-
-                computer.IsComputer = true;
-                computer.IsReady = true;
-                computer.Difficulty = difficulty;
-            }
-
-            return CreateResult(status, room);
-        }
-
-        private static RoomResult JoinWithAccessCode(GameRoom room, RoomApplicant applicant, string accessCode)
-        {
-            RoomResult result;
-
-            if (room.Settings.IsPrivate && !room.HasCode(accessCode))
-            {
-                result = RoomResult.CreateFailed(RoomStatus.InvalidAccessCode);
-            }
-            else
-            {
-                result = AddPlayer(room, applicant);
-            }
-
-            return result;
-        }
-
-        private static RoomStatus GetJoinStatus(GameRoom room)
-        {
-            RoomStatus status = RoomStatus.Success;
-
-            if (room.IsStarted)
-            {
-                status = RoomStatus.GameAlreadyStarted;
-            }
-            else if (room.Players.Count >= room.Settings.MaxPlayers)
-            {
-                status = RoomStatus.RoomFull;
-            }
-
-            return status;
-        }
-
-        private static RoomResult ChangeSettings(GameRoom room, string playerId, RoomSettings settings)
-        {
-            RoomStatus status = GetSettingsStatus(room, playerId, settings);
-
-            if (status == RoomStatus.Success)
-            {
-                room.Settings = new RoomSettings
-                {
-                    MaxPlayers = settings.MaxPlayers,
-                    IsPrivate = settings.IsPrivate,
-                    Speed = settings.Speed,
-                    Name = TextSpacing.Collapse(settings.Name ?? string.Empty)
-                };
-            }
-
-            return CreateResult(status, room);
-        }
-
-        private static RoomStatus GetSettingsStatus(GameRoom room, string playerId, RoomSettings settings)
-        {
-            RoomStatus status = RoomStatus.Success;
-
-            if (!room.IsHost(playerId))
-            {
-                status = RoomStatus.NotHost;
-            }
-            else if (room.IsStarted)
-            {
-                status = RoomStatus.GameAlreadyStarted;
-            }
-            else if (!AreValidSettings(room, settings))
-            {
-                status = RoomStatus.InvalidSettings;
-            }
-
-            return status;
-        }
-
-        private static bool AreValidSettings(GameRoom room, RoomSettings settings)
-        {
-            bool isWithinCapacity = settings != null
-                && settings.MaxPlayers >= MinCapacity
-                && settings.MaxPlayers <= MaxCapacity;
-            bool hasPlaceForPlayers = isWithinCapacity && settings.MaxPlayers >= room.Players.Count;
-            bool hasValidName = settings?.Name == null
-                || TextSpacing.Collapse(settings.Name).Length <= MaxRoomNameLength;
-
-            return hasPlaceForPlayers && hasValidName && Enum.IsDefined(typeof(GameSpeed), settings.Speed);
-        }
-
-        private static RoomResult ChangeReady(GameRoom room, string playerId, bool isReady)
-        {
-            RoomStatus status = RoomStatus.Success;
-
-            if (room.IsStarted)
-            {
-                status = RoomStatus.GameAlreadyStarted;
-            }
-            else if (!room.HasPlayer(playerId))
-            {
-                status = RoomStatus.PlayerNotFound;
-            }
-            else
-            {
-                room.SetReady(playerId, isReady);
-            }
-
-            return CreateResult(status, room);
-        }
-
-        private static RoomResult StartRoomGame(GameRoom room, string playerId)
-        {
-            DateTime waitedEnough = DateTime.UtcNow.AddMinutes(-ReadyWaitMinutes);
-            Func<RoomPlayer, bool> isNotReady = player => !player.IsReady && !room.IsHost(player.Id);
-            Func<RoomPlayer, bool> canStillConfirm = player => player.JoinedAt > waitedEnough;
-            List<RoomPlayer> notReady = room.Players.Where(isNotReady).ToList();
-            Func<RoomPlayer, bool> hasWaitedTooLong = player => !canStillConfirm(player);
-            int waitedTooLong = notReady.Count(hasWaitedTooLong);
-            RoomStatus status = GetStartStatus(room, playerId, waitedTooLong);
-            RoomResult result = RoomResult.CreateFailed(status);
-            bool isWaitingForSomeone = notReady.Any(canStillConfirm);
-
-            if (status == RoomStatus.Success && isWaitingForSomeone)
-            {
-                result = RoomResult.CreateFailed(RoomStatus.PlayersNotReady);
-            }
-            else if (status == RoomStatus.Success)
-            {
-                result = StartWithoutPlayers(room, notReady);
-            }
-
-            return result;
-        }
-
-        private static RoomResult StartWithoutPlayers(GameRoom room, List<RoomPlayer> leftOutPlayers)
-        {
-            List<string> leftOutIds = leftOutPlayers.Select(player => player.Id).ToList();
-
-            foreach (string leftOutId in leftOutIds)
-            {
-                room.RemovePlayer(leftOutId);
-            }
-
-            room.IsStarted = true;
-
-            return RoomResult.CreateStarted(room.ToDetails(), leftOutIds);
-        }
-
-        private static RoomStatus GetStartStatus(GameRoom room, string playerId, int leftOutCount)
-        {
-            RoomStatus status = RoomStatus.Success;
-
-            if (!room.IsHost(playerId))
-            {
-                status = RoomStatus.NotHost;
-            }
-            else if (room.IsStarted)
-            {
-                status = RoomStatus.GameAlreadyStarted;
-            }
-            else if (room.Players.Count - leftOutCount < MinPlayersToStart)
-            {
-                status = RoomStatus.NotEnoughPlayers;
-            }
-
-            return status;
-        }
-
-        private static RoomStatus GetHostActionStatus(GameRoom room, string playerId, string targetPlayerId)
-        {
-            RoomStatus status = RoomStatus.Success;
-
-            if (!room.IsHost(playerId))
-            {
-                status = RoomStatus.NotHost;
-            }
-            else if (string.Equals(playerId, targetPlayerId, StringComparison.Ordinal))
-            {
-                status = RoomStatus.InvalidTarget;
-            }
-            else if (!room.HasPlayer(targetPlayerId))
-            {
-                status = RoomStatus.PlayerNotFound;
-            }
-
-            return status;
-        }
-
-        private static RoomResult ExpelPlayer(GameRoom room, string playerId, string targetPlayerId)
-        {
-            RoomStatus status = GetHostActionStatus(room, playerId, targetPlayerId);
-
-            if (status == RoomStatus.Success && IsComputerInStartedGame(room, targetPlayerId))
-            {
-                status = RoomStatus.GameAlreadyStarted;
-            }
-            else if (status == RoomStatus.Success)
-            {
-                room.Expel(targetPlayerId);
-            }
-
-            return CreateResult(status, room);
-        }
-
-        private static bool IsComputerInStartedGame(GameRoom room, string playerId)
-        {
-            return room.IsStarted && IsComputer(room, playerId);
-        }
-
-        private static bool IsComputer(GameRoom room, string playerId)
-        {
-            return room.TryGetPlayer(playerId, out RoomPlayer player) && player.IsComputer;
-        }
-
-        private static RoomResult ChangeHost(GameRoom room, string playerId, string newHostId)
-        {
-            RoomStatus status = GetHostActionStatus(room, playerId, newHostId);
-
-            if (status == RoomStatus.Success && IsComputer(room, newHostId))
-            {
-                status = RoomStatus.InvalidTarget;
-            }
-            else if (status == RoomStatus.Success)
-            {
-                room.SetHost(newHostId);
-            }
-
-            return CreateResult(status, room);
-        }
-
         private RoomResult ForgetEveryAbsent(GameRoom room)
         {
             room.ForgetAbsentPlayers();
             DeleteIfEmpty(room, true);
 
-            return CreateResult(RoomStatus.Success, room);
+            return RoomResult.CreateSucceeded(room.ToDetails());
         }
 
         private RoomResult ForgetAbsent(GameRoom room, string playerId)
@@ -722,7 +413,7 @@ namespace YachtDice.Server.Logic.Rooms
             room.ForgetAbsentPlayer(playerId);
             DeleteIfEmpty(room, true);
 
-            return CreateResult(RoomStatus.Success, room);
+            return RoomResult.CreateSucceeded(room.ToDetails());
         }
 
         private static void RemoveOrMarkAbsent(GameRoom room, string playerId)
@@ -825,25 +516,11 @@ namespace YachtDice.Server.Logic.Rooms
 
             do
             {
-                code = CreateRandomCode();
+                code = RoomCodeGenerator.Create();
             }
             while (_rooms.ContainsKey(code));
 
             return code;
-        }
-
-        private string CreateRandomCode()
-        {
-            var characters = new char[CodeLength];
-
-            for (int characterIndex = 0; characterIndex < CodeLength; characterIndex++)
-            {
-                int alphabetIndex = SecureCodes.Next(FirstAlphabetIndex, CodeAlphabet.Length);
-
-                characters[characterIndex] = CodeAlphabet[alphabetIndex];
-            }
-
-            return new string(characters);
         }
     }
 }
