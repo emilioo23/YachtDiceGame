@@ -88,7 +88,7 @@ namespace YachtDice.Server.Services
             }
             catch (DataExceptions.DataAccessException ex)
             {
-                _logger.Error(ex, LogMessages.CheckpointNotSavedLogMessage);
+                _logger.Error(ex, LogMessages.CheckpointNotRemovedLogMessage);
             }
         }
 

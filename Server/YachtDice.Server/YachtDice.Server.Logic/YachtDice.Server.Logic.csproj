@@ -101,6 +101,7 @@
     <Compile Include="Game\GameManager.cs" />
     <Compile Include="Game\IGameCheckpointCleaner.cs" />
     <Compile Include="Game\IGameCheckpointService.cs" />
+    <Compile Include="Game\IGameCheckpointReader.cs" />
     <Compile Include="Game\GameParticipant.cs" />
     <Compile Include="Game\GameResultRecorder.cs" />
     <Compile Include="Game\GamePlayer.cs" />
@@ -108,6 +109,10 @@
     <Compile Include="Game\GameTurn.cs" />
     <Compile Include="Game\IDieRoller.cs" />
     <Compile Include="Game\IGameManager.cs" />
+    <Compile Include="Game\IGameLifecycle.cs" />
+    <Compile Include="Game\IGamePlay.cs" />
+    <Compile Include="Game\IAutomaticPlay.cs" />
+    <Compile Include="Game\IGameAttendance.cs" />
     <Compile Include="Game\IGameResultRecorder.cs" />
     <Compile Include="Game\PlayerSnapshot.cs" />
     <Compile Include="Game\RandomDieRoller.cs" />

@@ -138,7 +138,10 @@ namespace YachtDice.Server.Host.Composition
             services.AddTransient<IDieRoller, RandomDieRoller>();
             services.AddTransient<IGameResultRecorder, GameResultRecorder>();
             services.AddSingleton<IGameManager, GameManager>();
-            services.AddSingleton<IGameCheckpointService, GameCheckpointService>();
+            services.AddSingleton<GameCheckpointService>();
+            services.AddSingleton<IGameCheckpointService>(GetCheckpointService);
+            services.AddSingleton<IGameCheckpointReader>(GetCheckpointService);
+            services.AddSingleton<GameSaver>();
             services.AddSingleton<GameCoordinator>();
         }
 
@@ -219,6 +222,11 @@ namespace YachtDice.Server.Host.Composition
         private static RoomManager GetRoomManager(IServiceProvider provider)
         {
             return provider.GetRequiredService<RoomManager>();
+        }
+
+        private static GameCheckpointService GetCheckpointService(IServiceProvider provider)
+        {
+            return provider.GetRequiredService<GameCheckpointService>();
         }
 
         private static IFriendshipService CreateFriendshipService(IServiceProvider provider)

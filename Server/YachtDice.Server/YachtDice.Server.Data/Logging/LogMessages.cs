@@ -977,6 +977,12 @@
         public const string ChangedLogMessage = "Password changed with a recovery code.";
 
         /// <summary>
+        /// Log entry: The saved copy of a game that ended could not be removed.
+        /// </summary>
+        public const string CheckpointNotRemovedLogMessage =
+            "The saved copy of a game that ended could not be removed.";
+
+        /// <summary>
         /// Log entry: A game in progress could not be saved for a restart.
         /// </summary>
         public const string CheckpointNotSavedLogMessage = "A game in progress could not be saved for a restart.";
@@ -1234,6 +1240,11 @@
         /// Log entry: A password recovery code was requested for an account.
         /// </summary>
         public const string RequestedLogMessage = "A password recovery code was requested for an account.";
+
+        /// <summary>
+        /// Exception message: A dependency of the game saver cannot be null.
+        /// </summary>
+        public const string GameSaverNullDependencyMessage = "A dependency of the game saver cannot be null.";
 
         /// <summary>
         /// Exception message: The checkpoint service of the game progress saver cannot be null.

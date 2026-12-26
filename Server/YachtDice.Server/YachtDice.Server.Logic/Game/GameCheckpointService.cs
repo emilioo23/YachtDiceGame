@@ -11,7 +11,7 @@ namespace YachtDice.Server.Logic.Game
     /// Saves the games in progress of registered players after every move, so they can go on after a restart of
     /// the server. A state is saved only when it is newer than the last one that was sent to the database.
     /// </summary>
-    public sealed class GameCheckpointService : IGameCheckpointService
+    public sealed class GameCheckpointService : IGameCheckpointService, IGameCheckpointReader
     {
         private const int FirstDiePosition = 1;
         private const int NoPoints = 0;

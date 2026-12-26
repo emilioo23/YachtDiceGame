@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
@@ -15,7 +14,7 @@ namespace YachtDice.Server.Services
 
     /// <summary>
     /// Connects the games with the rest of the server: it applies the actions of the players, tells every
-    /// subscribed player what changed, counts the time of each turn and plays the turn of a player who runs
+    /// subscribed player what changed and plays the turn of a player who runs
     /// out of time. The room service and the game service share one coordinator. The turn that runs out of
     /// time is played in a thread of the timer, so any error there only goes to the log, because an unhandled
     /// error in that thread would close the whole server. A player who leaves a game in progress has
@@ -36,48 +35,36 @@ namespace YachtDice.Server.Services
         /// </summary>
         public const int RestartReconnectSeconds = 300;
 
-        private const int ComputerMoveSeconds = 2;
-
         private readonly LogicGame.IGameManager _gameManager;
-        private readonly GameResultSaver _resultSaver;
-        private readonly GameProgressSaver _progressSaver;
-        private readonly LogicGame.IGameCheckpointService _checkpoints;
-
-        private readonly ConcurrentDictionary<string, LogicRooms.RoomDetails> _startedRooms =
-            new ConcurrentDictionary<string, LogicRooms.RoomDetails>();
-
-        private readonly ConcurrentDictionary<string, bool> _savedGames = new ConcurrentDictionary<string, bool>();
+        private readonly GameSaver _saver;
+        private readonly LogicGame.IGameCheckpointReader _savedGames;
 
         private readonly CallbackRegistry<Contracts.IGameCallback> _callbacks =
             new CallbackRegistry<Contracts.IGameCallback>(new WcfChannelState<Contracts.IGameCallback>());
 
-        private readonly TurnTimer _timer;
-        private readonly TurnTimer _computerTimer;
-        private readonly ReconnectTimer _reconnectTimer = new ReconnectTimer();
+        private readonly GameTimers _timers;
         private readonly LogicLogging.AppLogger _logger;
-        private volatile bool _isStopping;
 
         /// <summary>
         /// Initializes a coordinator without games.
         /// </summary>
         /// <param name="gameManager">The rules and the state of the games.</param>
-        /// <param name="resultRecorder">Saves the result of each game that finishes.</param>
-        /// <param name="checkpoints">Saves the games in progress for a restart of the server.</param>
+        /// <param name="saver">Saves the progress and the result of each game.</param>
+        /// <param name="savedGames">Reads the games that were in progress when the server stopped.</param>
         public GameCoordinator(
             LogicGame.IGameManager gameManager,
-            LogicGame.IGameResultRecorder resultRecorder,
-            LogicGame.IGameCheckpointService checkpoints)
+            GameSaver saver,
+            LogicGame.IGameCheckpointReader savedGames)
         {
             _gameManager = gameManager
                 ?? throw new ArgumentNullException(nameof(gameManager),
                     LogMessages.GameCoordinatorNullDependencyMessage);
-            _checkpoints = checkpoints
-                ?? throw new ArgumentNullException(nameof(checkpoints),
+            _saver = saver
+                ?? throw new ArgumentNullException(nameof(saver), LogMessages.GameCoordinatorNullDependencyMessage);
+            _savedGames = savedGames
+                ?? throw new ArgumentNullException(nameof(savedGames),
                     LogMessages.GameCoordinatorNullDependencyMessage);
-            _resultSaver = new GameResultSaver(resultRecorder, checkpoints, GameResultSaver.DefaultRetrySeconds);
-            _progressSaver = new GameProgressSaver(checkpoints);
-            _timer = new TurnTimer(HandleTurnExpired);
-            _computerTimer = new TurnTimer(HandleComputerMove);
+            _timers = new GameTimers(HandleTurnExpired, HandleComputerMove);
             _logger = new LogicLogging.AppLogger(GetType());
         }
 
@@ -108,10 +95,8 @@ namespace YachtDice.Server.Services
                 .ToList();
             LogicGame.GameSnapshot snapshot = _gameManager.Start(room.Code, participants, room.Settings.Speed);
 
-            _startedRooms[room.Code] = room;
-            _savedGames.TryRemove(room.Code, out _);
-            _progressSaver.Start(room, snapshot);
-            SyncTimer(room.Code, snapshot);
+            _saver.Start(room, snapshot);
+            _timers.Sync(room.Code, snapshot);
             _logger.Info(string.Format(CultureInfo.InvariantCulture, LogMessages.StartedLogFormat, room.Id));
         }
 
@@ -134,7 +119,7 @@ namespace YachtDice.Server.Services
             {
                 _callbacks.Register(member, callback);
                 joinResult.State =
-                    Mapping.GameMapper.ToContract(result.Snapshot, _timer.GetSecondsLeft(member.RoomCode));
+                    Mapping.GameMapper.ToContract(result.Snapshot, _timers.GetSecondsLeft(member.RoomCode));
             }
 
             return joinResult;
@@ -203,7 +188,7 @@ namespace YachtDice.Server.Services
         /// <param name="member">Room and identifier of the player who returned.</param>
         public void PlayerReturned(LogicRooms.RoomMember member)
         {
-            _reconnectTimer.Cancel(member);
+            _timers.CancelReconnect(member);
             Complete(member.RoomCode, _gameManager.MarkPresent(member), Contracts.GameEventType.PlayerReturned);
         }
 
@@ -213,7 +198,7 @@ namespace YachtDice.Server.Services
         /// <param name="member">Room and identifier of the player to remove.</param>
         public void PlayerRemoved(LogicRooms.RoomMember member)
         {
-            _reconnectTimer.Cancel(member);
+            _timers.CancelReconnect(member);
             _callbacks.Remove(member);
             CompleteTurn(member.RoomCode, _gameManager.Remove(member), Contracts.GameEventType.PlayerRemoved);
         }
@@ -224,17 +209,9 @@ namespace YachtDice.Server.Services
         /// <param name="roomCode">Code of the room.</param>
         public void EndGame(string roomCode)
         {
-            _timer.Stop(roomCode);
-            _computerTimer.Stop(roomCode);
-            _reconnectTimer.CancelRoom(roomCode);
+            _timers.StopRoom(roomCode);
             _gameManager.End(roomCode);
-            _startedRooms.TryRemove(roomCode, out _);
-            _savedGames.TryRemove(roomCode, out _);
-
-            if (!_isStopping)
-            {
-                _progressSaver.Forget(roomCode);
-            }
+            _saver.End(roomCode);
         }
 
         /// <summary>
@@ -243,7 +220,7 @@ namespace YachtDice.Server.Services
         /// </summary>
         public void KeepGamesForRestart()
         {
-            _isStopping = true;
+            _saver.KeepForRestart();
         }
 
         /// <summary>
@@ -265,11 +242,11 @@ namespace YachtDice.Server.Services
 
             try
             {
-                foreach (LogicGame.GameSnapshot saved in _checkpoints.LoadAll())
+                foreach (LogicGame.GameSnapshot saved in _savedGames.LoadAll())
                 {
                     if (roomRestorer.TryRestoreRoom(saved, out LogicRooms.RoomDetails room))
                     {
-                        _startedRooms[room.Code] = room;
+                        _saver.Resume(room);
                         ResumeSavedGame(saved);
                         restoredCount++;
                     }
@@ -315,7 +292,7 @@ namespace YachtDice.Server.Services
             if (result.Status == LogicGame.GameActionStatus.Success
                 && !result.Snapshot.IsFinished)
             {
-                _reconnectTimer.Start(member, ReconnectSeconds, () => onExpired(member));
+                _timers.StartReconnect(member, ReconnectSeconds, () => onExpired(member));
             }
         }
 
@@ -349,47 +326,22 @@ namespace YachtDice.Server.Services
 
             if (isOver)
             {
-                _reconnectTimer.CancelRoom(roomCode);
-                SaveResult(roomCode, result.Snapshot);
+                _timers.CancelReconnects(roomCode);
+                _saver.SaveResult(roomCode, result.Snapshot);
             }
 
             return Complete(roomCode, result, chosen);
         }
 
-        private void SaveResult(string roomCode, LogicGame.GameSnapshot snapshot)
-        {
-            bool isFirstTime = _savedGames.TryAdd(roomCode, true);
-
-            if (isFirstTime && _startedRooms.TryGetValue(roomCode, out LogicRooms.RoomDetails room))
-            {
-                string logFormat = snapshot.IsAnnulled ? LogMessages.AnnulledLogFormat : LogMessages.FinishedLogFormat;
-
-                _logger.Info(string.Format(CultureInfo.InvariantCulture, logFormat, room.Id));
-                _resultSaver.Save(new FinishedGame(roomCode, room.Settings, snapshot));
-            }
-        }
-
         private void Publish(string roomCode, LogicGame.GameSnapshot snapshot, Contracts.GameEventType eventType)
         {
-            SyncTimer(roomCode, snapshot);
+            _timers.Sync(roomCode, snapshot);
 
-            Contracts.GameState state = Mapping.GameMapper.ToContract(snapshot, _timer.GetSecondsLeft(roomCode));
+            Contracts.GameState state = Mapping.GameMapper.ToContract(snapshot, _timers.GetSecondsLeft(roomCode));
 
             _callbacks.Notify(roomCode, callback => callback.GameChanged(state, eventType));
 
-            if (!_isStopping)
-            {
-                UpdateProgress(roomCode, snapshot, state);
-            }
-        }
-
-        private void UpdateProgress(string roomCode, LogicGame.GameSnapshot snapshot, Contracts.GameState state)
-        {
-            if (snapshot.IsFinished)
-            {
-                _progressSaver.Forget(roomCode);
-            }
-            else if (_progressSaver.Save(roomCode, snapshot))
+            if (_saver.SaveProgress(roomCode, snapshot))
             {
                 _callbacks.Notify(roomCode,
                     callback => callback.GameChanged(state, Contracts.GameEventType.ProgressNotSaved));
@@ -401,49 +353,18 @@ namespace YachtDice.Server.Services
             Func<LogicGame.PlayerSnapshot, bool> isStillPlaying = player => !player.HasForfeited;
 
             _gameManager.Restore(saved);
-            _savedGames.TryRemove(saved.RoomCode, out _);
 
             foreach (LogicGame.PlayerSnapshot player in saved.Players.Where(isStillPlaying))
             {
                 var member = new LogicRooms.RoomMember(saved.RoomCode, player.PlayerId);
 
-                _reconnectTimer.Start(member, RestartReconnectSeconds, () => HandleDisconnectExpired(member));
-            }
-        }
-
-        private void SyncTimer(string roomCode, LogicGame.GameSnapshot snapshot)
-        {
-            bool hasTurn = !snapshot.IsFinished
-                && !string.IsNullOrEmpty(snapshot.CurrentPlayerId);
-            var turn = new LogicGame.GameTurn(roomCode, snapshot.TurnNumber);
-
-            if (!hasTurn)
-            {
-                _timer.Stop(roomCode);
-            }
-            else if (!_timer.IsCounting(turn))
-            {
-                _timer.Start(turn, snapshot.TurnSeconds);
-            }
-
-            SyncComputerTimer(turn, hasTurn && snapshot.IsComputerTurn);
-        }
-
-        private void SyncComputerTimer(LogicGame.GameTurn turn, bool isComputerTurn)
-        {
-            if (isComputerTurn)
-            {
-                _computerTimer.Start(turn, ComputerMoveSeconds);
-            }
-            else
-            {
-                _computerTimer.Stop(turn.RoomCode);
+                _timers.StartReconnect(member, RestartReconnectSeconds, () => HandleDisconnectExpired(member));
             }
         }
 
         private void HandleReconnectExpired(LogicRooms.RoomMember member)
         {
-            _reconnectTimer.Cancel(member);
+            _timers.CancelReconnect(member);
 
             LogicGame.GameActionResult result = _gameManager.Forfeit(member);
 
@@ -457,7 +378,7 @@ namespace YachtDice.Server.Services
 
         private void HandleDisconnectExpired(LogicRooms.RoomMember member)
         {
-            _reconnectTimer.Cancel(member);
+            _timers.CancelReconnect(member);
 
             if (IsAnyoneElsePresent(member))
             {

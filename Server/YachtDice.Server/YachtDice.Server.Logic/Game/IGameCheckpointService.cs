@@ -1,5 +1,4 @@
-﻿using System.Collections.Generic;
-using YachtDice.Server.Logic.Rooms;
+﻿using YachtDice.Server.Logic.Rooms;
 
 namespace YachtDice.Server.Logic.Game
 {
@@ -33,12 +32,5 @@ namespace YachtDice.Server.Logic.Game
         /// <param name="roomCode">Code of the room.</param>
         /// <exception cref="Data.Exceptions.DataAccessException">The saved game could not be removed.</exception>
         void Forget(string roomCode);
-
-        /// <summary>
-        /// Reads every saved game so the server can restore it, and keeps saving those games.
-        /// </summary>
-        /// <returns>The saved games, or an empty list if there is none.</returns>
-        /// <exception cref="Data.Exceptions.DataAccessException">The saved games could not be read.</exception>
-        List<GameSnapshot> LoadAll();
     }
 }
