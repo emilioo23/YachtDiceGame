@@ -9,7 +9,7 @@ namespace YachtDice.Server.Tests.InMemory
     /// <summary>
     /// Keeps the saved results of the games in memory so the tests do not need the database.
     /// </summary>
-    internal sealed class InMemoryGameHistoryRepository : IGameHistoryRepository
+    internal sealed class InMemoryGameHistoryRepository : IGameHistoryRepository, IGameResultRepository
     {
         private readonly List<GameResultRecord> _savedResults = new List<GameResultRecord>();
         private readonly List<GameHistoryPlayer> _entries = new List<GameHistoryPlayer>();

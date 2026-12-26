@@ -1,12 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
 namespace YachtDice.Server.Data.Repositories
 {
     /// <summary>
-    /// Data access operations for the password recovery codes and the search of players.
+    /// Data access operations for the password recovery codes, besides the history of the passwords.
     /// </summary>
-    public interface IPasswordResetRepository : IPlayerLookup
+    public interface IPasswordResetRepository : IPasswordHistoryRepository
     {
         /// <summary>
         /// Looks for the recovery code saved for the player.
@@ -33,20 +32,5 @@ namespace YachtDice.Server.Data.Repositories
         /// <param name="playerId">Identifier of the player.</param>
         /// <param name="newPasswordHash">Hash of the new password.</param>
         void CompleteReset(int playerId, string newPasswordHash);
-
-        /// <summary>
-        /// Gets the hashes of the last passwords of the player: the current one and the ones before it that are
-        /// still remembered.
-        /// </summary>
-        /// <param name="playerId">Identifier of the player.</param>
-        /// <returns>The hashes, from the newest to the oldest.</returns>
-        List<string> FindRecentPasswordHashes(int playerId);
-
-        /// <summary>
-        /// Gets the moments when the player changed the password, from the newest to the oldest.
-        /// </summary>
-        /// <param name="playerId">Identifier of the player.</param>
-        /// <returns>The moments in universal time, or an empty list if the password never changed.</returns>
-        List<DateTime> FindPasswordChangeDates(int playerId);
     }
 }

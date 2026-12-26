@@ -1,11 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using YachtDice.Server.Data.Exceptions;
 
 namespace YachtDice.Server.Data.Repositories
 {
     /// <summary>
-    /// Data access for the results of the games already played.
+    /// Finds the results of the games already played.
     /// </summary>
     public interface IGameHistoryRepository
     {
@@ -29,15 +28,6 @@ namespace YachtDice.Server.Data.Repositories
         /// </summary>
         /// <returns>The totals of the players, or an empty list if there are no games played.</returns>
         List<PlayerRankingRecord> GetRanking();
-
-        /// <summary>
-        /// Saves the result of a game that just finished, with the players who took part in it, and updates
-        /// the experience and the level of each player.
-        /// </summary>
-        /// <param name="result">Result of the game.</param>
-        /// <exception cref="ArgumentNullException">The result is null.</exception>
-        /// <exception cref="DataAccessException">The database could not be updated.</exception>
-        void Save(GameResultRecord result);
 
         /// <summary>
         /// Gets the most recent games of a player, with the score of every player who took part in them.

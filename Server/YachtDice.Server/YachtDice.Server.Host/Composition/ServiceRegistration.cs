@@ -86,6 +86,7 @@ namespace YachtDice.Server.Host.Composition
             services.AddTransient<IPasskeyRepository, PasskeyRepository>();
             services.AddTransient<IPasswordResetRepository, PasswordResetRepository>();
             services.AddTransient<IGameHistoryRepository, GameHistoryRepository>();
+            services.AddTransient<IGameResultRepository, GameHistoryRepository>();
             services.AddTransient<IGameCheckpointRepository, GameCheckpointRepository>();
             services.AddTransient<IKickLogRepository, KickLogRepository>();
             services.AddTransient<IFriendRepository, FriendRepository>();

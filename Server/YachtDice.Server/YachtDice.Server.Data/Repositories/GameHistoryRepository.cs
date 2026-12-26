@@ -11,7 +11,7 @@ namespace YachtDice.Server.Data.Repositories
     /// <summary>
     /// Entity Framework implementation of the game history data access.
     /// </summary>
-    public class GameHistoryRepository : IGameHistoryRepository
+    public class GameHistoryRepository : IGameHistoryRepository, IGameResultRepository
     {
         private const int NoExperience = 0;
         private const string ArchivedRoomName = "Partida";

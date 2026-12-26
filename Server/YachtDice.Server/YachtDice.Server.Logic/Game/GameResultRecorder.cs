@@ -22,19 +22,19 @@ namespace YachtDice.Server.Logic.Game
         private const int NoBonusPoints = 0;
 
         private readonly IPlayerLookup _playerLookup;
-        private readonly IGameHistoryRepository _gameHistoryRepository;
+        private readonly IGameResultRepository _resultRepository;
 
         /// <summary>
         /// Initializes the recorder with the data access it needs.
         /// </summary>
         /// <param name="playerLookup">Data access used to find the accounts by their name.</param>
-        /// <param name="gameHistoryRepository">Data access where the results are saved.</param>
-        public GameResultRecorder(IPlayerLookup playerLookup, IGameHistoryRepository gameHistoryRepository)
+        /// <param name="resultRepository">Data access where the results are saved.</param>
+        public GameResultRecorder(IPlayerLookup playerLookup, IGameResultRepository resultRepository)
         {
             _playerLookup = playerLookup
                 ?? throw new ArgumentNullException(nameof(playerLookup), LogMessages.NullPlayerRepositoryMessage);
-            _gameHistoryRepository = gameHistoryRepository
-                ?? throw new ArgumentNullException(nameof(gameHistoryRepository),
+            _resultRepository = resultRepository
+                ?? throw new ArgumentNullException(nameof(resultRepository),
                     LogMessages.NullGameHistoryRepositoryMessage);
         }
 
@@ -77,7 +77,7 @@ namespace YachtDice.Server.Logic.Game
             if (result.Players.Count > 0)
             {
                 result.HostPlayerId = result.Players.First().PlayerId;
-                _gameHistoryRepository.Save(result);
+                _resultRepository.Save(result);
             }
         }
 

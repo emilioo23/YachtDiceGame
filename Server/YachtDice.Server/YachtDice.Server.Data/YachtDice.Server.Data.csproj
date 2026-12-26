@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
@@ -115,8 +115,12 @@
     <Compile Include="Repositories\RoomPlayerRecordStatus.cs" />
     <Compile Include="Repositories\IBackupCodeRepository.cs" />
     <Compile Include="Repositories\IFriendRepository.cs" />
+    <Compile Include="Repositories\IFriendListRepository.cs" />
+    <Compile Include="Repositories\IFriendRequestRepository.cs" />
     <Compile Include="Repositories\IGameHistoryRepository.cs" />
+    <Compile Include="Repositories\IGameResultRepository.cs" />
     <Compile Include="Repositories\IPasswordResetRepository.cs" />
+    <Compile Include="Repositories\IPasswordHistoryRepository.cs" />
     <Compile Include="Repositories\IKickLogRepository.cs" />
     <Compile Include="Repositories\IPlayerReportRepository.cs" />
     <Compile Include="Repositories\IRoomInviteRepository.cs" />
@@ -132,6 +136,7 @@
     <Compile Include="Repositories\IPlayerLockRepository.cs" />
     <Compile Include="Repositories\PlayerReportRepository.cs" />
     <Compile Include="Repositories\IPasskeyRepository.cs" />
+    <Compile Include="Repositories\IPasskeyLoginRepository.cs" />
     <Compile Include="Repositories\PasskeyRecord.cs" />
     <Compile Include="Repositories\PasskeyRepository.cs" />
     <Compile Include="Repositories\PasswordResetRepository.cs" />
