@@ -1,10 +1,9 @@
 ﻿using System.Collections.Generic;
-using YachtDice.Server.Logic.Authentication;
 
 namespace YachtDice.Server.Logic.Passkeys
 {
     /// <summary>
-    /// Defines the business logic of the passkeys: registering them and using them to log in.
+    /// Defines how a player who is logged in registers, sees and removes passkeys.
     /// </summary>
     public interface IPasskeyService
     {
@@ -38,18 +37,5 @@ namespace YachtDice.Server.Logic.Passkeys
         /// <param name="password">Current password of the player.</param>
         /// <returns>Outcome of the removal.</returns>
         PasskeyRemovalStatus RemovePasskey(string displayName, int passkeyId, string password);
-
-        /// <summary>
-        /// Issues the challenge to log in with a passkey. The player is not known yet.
-        /// </summary>
-        /// <returns>The challenge.</returns>
-        PasskeyChallenge BeginLogin();
-
-        /// <summary>
-        /// Checks the answer of the authenticator and, if it is valid, completes the login.
-        /// </summary>
-        /// <param name="assertion">Answer of the authenticator.</param>
-        /// <returns>Result of the login attempt.</returns>
-        LoginResult CompleteLogin(PasskeyAssertion assertion);
     }
 }

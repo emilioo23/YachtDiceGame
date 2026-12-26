@@ -133,6 +133,7 @@
     <Compile Include="Passkeys\Base64Url.cs" />
     <Compile Include="Passkeys\CborReader.cs" />
     <Compile Include="Passkeys\IPasskeyService.cs" />
+    <Compile Include="Passkeys\IPasskeyLoginService.cs" />
     <Compile Include="Passkeys\PasskeyAssertion.cs" />
     <Compile Include="Passkeys\PasskeyAttestation.cs" />
     <Compile Include="Passkeys\PasskeyChallenge.cs" />
@@ -207,6 +208,7 @@
     <Compile Include="TwoFactor\BackupCodeCreation.cs" />
     <Compile Include="TwoFactor\BackupCodeCreationStatus.cs" />
     <Compile Include="TwoFactor\ITwoFactorSettingsService.cs" />
+    <Compile Include="TwoFactor\ITwoFactorActivationService.cs" />
     <Compile Include="TwoFactor\CodeDelivery.cs" />
     <Compile Include="TwoFactor\ResendCodeStatus.cs" />
     <Compile Include="TwoFactor\TwoFactorActivationResult.cs" />

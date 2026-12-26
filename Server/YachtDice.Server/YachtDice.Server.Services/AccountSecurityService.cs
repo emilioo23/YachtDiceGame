@@ -1,0 +1,83 @@
+﻿using System;
+using System.ServiceModel;
+using YachtDice.Server.Data.Logging;
+
+namespace YachtDice.Server.Services
+{
+    using Contracts = YachtDice.Server.Contracts.TwoFactor;
+    using LogicAuthentication = YachtDice.Server.Logic.Authentication;
+
+    /// <summary>
+    /// Changes the password of a player who is logged in and shows the last changes of security.
+    /// </summary>
+    [ServiceBehavior(InstanceContextMode = InstanceContextMode.Single, ConcurrencyMode = ConcurrencyMode.Single)]
+    public class AccountSecurityService : ServiceBase, Contracts.IAccountSecurityService
+    {
+        private readonly LogicAuthentication.PasswordService _passwordService;
+
+        /// <summary>
+        /// Initializes a new instance of the AccountSecurityService class.
+        /// </summary>
+        /// <param name="passwordService">The service that changes the password of a player who is logged in.</param>
+        /// <exception cref="ArgumentNullException">The parameter is null.</exception>
+        public AccountSecurityService(LogicAuthentication.PasswordService passwordService)
+        {
+            _passwordService = passwordService
+                ?? throw new ArgumentNullException(nameof(passwordService),
+                    LogMessages.AccountSecurityNullDependencyMessage);
+        }
+
+        /// <summary>
+        /// Changes the password of the player who is logged in.
+        /// </summary>
+        /// <param name="sessionToken">Token of the session of the player.</param>
+        /// <param name="change">Current password and new password.</param>
+        /// <returns>The result of the change.</returns>
+        public Contracts.PasswordChangeResultCode ChangePassword(string sessionToken, Contracts.PasswordChange change)
+        {
+            Contracts.PasswordChangeResultCode result =
+                ExecuteForPlayer(sessionToken, playerName => ProcessPasswordChange(playerName, change));
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets the last change of password of the player and the last lock of the account, if it was recent.
+        /// </summary>
+        /// <param name="sessionToken">Token of the session of the player.</param>
+        /// <returns>The summary of the security of the account.</returns>
+        public Contracts.SecuritySummary GetSecuritySummary(string sessionToken)
+        {
+            Contracts.SecuritySummary summary =
+                ExecuteForPlayer(sessionToken, playerName => ProcessSecuritySummary(playerName));
+
+            return summary;
+        }
+
+        private Contracts.SecuritySummary ProcessSecuritySummary(string displayName)
+        {
+            LogicAuthentication.SecuritySummary summary = _passwordService.GetSecuritySummary(displayName);
+
+            return new Contracts.SecuritySummary
+            {
+                HasPasswordChange = summary.HasPasswordChange,
+                LastPasswordChange = summary.LastPasswordChange,
+                HasRecentLock = summary.HasRecentLock,
+                LockedUntil = summary.LockedUntil,
+                LockReason = summary.LockReason
+            };
+        }
+
+        private Contracts.PasswordChangeResultCode ProcessPasswordChange(
+            string displayName,
+            Contracts.PasswordChange change)
+        {
+            LogicAuthentication.PasswordChangeStatus status =
+                _passwordService.ChangePassword(displayName, change?.CurrentPassword, change?.NewPassword);
+
+            return Mapping.EnumMapper.Map<
+                LogicAuthentication.PasswordChangeStatus,
+                Contracts.PasswordChangeResultCode>(status);
+        }
+    }
+}

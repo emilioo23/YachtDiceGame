@@ -44,6 +44,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AuthenticationService.cs" />
+    <Compile Include="PasswordRecoveryService.cs" />
     <Compile Include="CallbackDelivery.cs" />
     <Compile Include="IChannelState.cs" />
     <Compile Include="WcfChannelState.cs" />
@@ -66,6 +67,7 @@
     <Compile Include="Mapping\EnumMapper.cs" />
     <Compile Include="Mapping\GameMapper.cs" />
     <Compile Include="Mapping\RoomMapper.cs" />
+    <Compile Include="Mapping\PasskeyMapper.cs" />
     <Compile Include="PlayerRegistrationService.cs" />
     <Compile Include="PlayerService.cs" />
     <Compile Include="AccountService.cs" />
@@ -81,6 +83,10 @@
     <Compile Include="ReconnectTimer.cs" />
     <Compile Include="TurnTimer.cs" />
     <Compile Include="TwoFactorManagementService.cs" />
+    <Compile Include="TwoFactorActivationService.cs" />
+    <Compile Include="AccountSecurityService.cs" />
+    <Compile Include="PasskeyManagementService.cs" />
+    <Compile Include="PasskeyLoginService.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\YachtDice.Server.Contracts\YachtDice.Server.Contracts.csproj">

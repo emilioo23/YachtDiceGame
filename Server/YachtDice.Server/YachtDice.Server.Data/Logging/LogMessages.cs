@@ -436,6 +436,36 @@
         public const string PasskeyNullDataMessage = "The bytes to encode cannot be null.";
 
         /// <summary>
+        /// Exception message: A dependency of the passkey login service cannot be null.
+        /// </summary>
+        public const string PasskeyLoginNullDependencyMessage =
+            "A dependency of the passkey login service cannot be null.";
+
+        /// <summary>
+        /// Exception message: A dependency of the passkey management service cannot be null.
+        /// </summary>
+        public const string PasskeyManagementNullDependencyMessage =
+            "A dependency of the passkey management service cannot be null.";
+
+        /// <summary>
+        /// Exception message: A dependency of the password recovery service cannot be null.
+        /// </summary>
+        public const string PasswordRecoveryNullDependencyMessage =
+            "A dependency of the password recovery service cannot be null.";
+
+        /// <summary>
+        /// Exception message: A dependency of the account security service cannot be null.
+        /// </summary>
+        public const string AccountSecurityNullDependencyMessage =
+            "A dependency of the account security service cannot be null.";
+
+        /// <summary>
+        /// Exception message: A dependency of the two-factor activation service cannot be null.
+        /// </summary>
+        public const string TwoFactorActivationNullDependencyMessage =
+            "A dependency of the two-factor activation service cannot be null.";
+
+        /// <summary>
         /// Exception message: A dependency of the passkey service cannot be null.
         /// </summary>
         public const string PasskeyNullDependencyMessage = "A dependency of the passkey service cannot be null.";

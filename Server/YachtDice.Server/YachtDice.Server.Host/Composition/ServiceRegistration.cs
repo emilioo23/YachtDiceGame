@@ -47,7 +47,12 @@ namespace YachtDice.Server.Host.Composition
         public static IReadOnlyList<Type> HostedServiceTypes { get; } = new[]
         {
             typeof(AuthenticationService),
+            typeof(PasswordRecoveryService),
             typeof(TwoFactorManagementService),
+            typeof(TwoFactorActivationService),
+            typeof(AccountSecurityService),
+            typeof(PasskeyManagementService),
+            typeof(PasskeyLoginService),
             typeof(PlayerRegistrationService),
             typeof(PlayerService),
             typeof(StatisticsService),
@@ -126,7 +131,9 @@ namespace YachtDice.Server.Host.Composition
             services.AddTransient(CreateLoginService);
             services.AddTransient(CreatePasswordService);
             services.AddTransient<IPasskeyService, PasskeyService>();
+            services.AddTransient<IPasskeyLoginService, PasskeyService>();
             services.AddTransient<ITwoFactorSettingsService, TwoFactorSettingsService>();
+            services.AddTransient<ITwoFactorActivationService, TwoFactorSettingsService>();
             services.AddTransient<IRegistrationService, RegistrationService>();
             services.AddTransient<AvatarService>();
             services.AddTransient<IAvatarLookup, AvatarService>();
@@ -171,7 +178,12 @@ namespace YachtDice.Server.Host.Composition
         private static void AddHostedServices(IServiceCollection services)
         {
             services.AddSingleton(CreateWithSessions<AuthenticationService>);
+            services.AddSingleton(CreateWithSessions<PasswordRecoveryService>);
             services.AddSingleton(CreateWithSessions<TwoFactorManagementService>);
+            services.AddSingleton(CreateWithSessions<TwoFactorActivationService>);
+            services.AddSingleton(CreateWithSessions<AccountSecurityService>);
+            services.AddSingleton(CreateWithSessions<PasskeyManagementService>);
+            services.AddSingleton(CreateWithSessions<PasskeyLoginService>);
             services.AddSingleton(CreateWithSessions<PlayerRegistrationService>);
             services.AddSingleton(CreateWithSessions<PlayerService>);
             services.AddSingleton(CreateWithSessions<StatisticsService>);
