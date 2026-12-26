@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="urn:yachtdice:contracts" elementFormDefault="qualified" targetNamespace="urn:yachtdice:contracts" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="KickPlayer">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="host" nillable="true" type="tns:RoomMember" />
+        <xs:element minOccurs="0" name="targetPlayerId" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="RoomMember">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="PlayerId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RoomCode" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RoomMember" nillable="true" type="tns:RoomMember" />
+  <xs:element name="KickPlayerResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="KickPlayerResult" type="tns:RoomResultCode" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:simpleType name="RoomResultCode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Success" />
+      <xs:enumeration value="RoomNotFound" />
+      <xs:enumeration value="RoomFull" />
+      <xs:enumeration value="GameAlreadyStarted" />
+      <xs:enumeration value="NotHost" />
+      <xs:enumeration value="NotEnoughPlayers" />
+      <xs:enumeration value="InvalidSettings" />
+      <xs:enumeration value="InvalidAccessCode" />
+      <xs:enumeration value="PlayerNotFound" />
+      <xs:enumeration value="InvalidTarget" />
+      <xs:enumeration value="PlayerExpelled" />
+      <xs:enumeration value="PlayersNotReady" />
+      <xs:enumeration value="OffensiveRoomName" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="RoomResultCode" nillable="true" type="tns:RoomResultCode" />
+  <xs:complexType name="ServiceFault">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Code" type="tns:ServiceErrorCode" />
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ServiceFault" nillable="true" type="tns:ServiceFault" />
+  <xs:simpleType name="ServiceErrorCode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="UnexpectedError" />
+      <xs:enumeration value="DatabaseUnavailable" />
+      <xs:enumeration value="ValidationFailed" />
+      <xs:enumeration value="SessionExpired" />
+      <xs:enumeration value="SessionReplaced" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ServiceErrorCode" nillable="true" type="tns:ServiceErrorCode" />
+  <xs:element name="TransferHost">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="host" nillable="true" type="tns:RoomMember" />
+        <xs:element minOccurs="0" name="newHostId" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TransferHostResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="TransferHostResult" type="tns:RoomResultCode" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetKickHistory">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="sessionToken" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetKickHistoryResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="GetKickHistoryResult" nillable="true" type="tns:ArrayOfKickHistoryEntry" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="ArrayOfKickHistoryEntry">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="KickHistoryEntry" nillable="true" type="tns:KickHistoryEntry" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfKickHistoryEntry" nillable="true" type="tns:ArrayOfKickHistoryEntry" />
+  <xs:complexType name="KickHistoryEntry">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Date" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="HostName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RoomCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="TargetName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="KickHistoryEntry" nillable="true" type="tns:KickHistoryEntry" />
+</xs:schema>

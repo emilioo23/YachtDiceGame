@@ -4,7 +4,6 @@ using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Threading;
@@ -32,7 +31,6 @@ namespace YachtDice.Views
         private const int MaxRolls = 3;
         private const int NoRolls = 0;
         private const int NoText = 0;
-        private const int NoCandidates = 0;
         private const int NoWaitingPlayers = 0;
         private const string NameSeparator = ", ";
         private const int ClockIntervalSeconds = 1;
@@ -45,6 +43,7 @@ namespace YachtDice.Views
         private readonly ChatSession _chatSession;
         private readonly ClientServices _services;
         private readonly GameGateway _gameGateway;
+        private readonly MatchPlayersPanel _playersPanel;
         private readonly DiceBoard _diceBoard;
         private readonly ScorecardGrid _scorecard;
         private readonly YachtCelebration _celebration;
@@ -98,8 +97,10 @@ namespace YachtDice.Views
             _celebration = new YachtCelebration(CelebrationCanvas, this);
             _diceBoard.DieClicked += HandleDieClick;
 
+            _playersPanel = _services.Windows.CreatePanel<MatchPlayersPanel>(_roomGateway.Session);
+            PlayersHost.Content = _playersPanel;
+
             ShowRoom(roomGateway.CurrentRoom);
-            ApplyReportControls();
             ConnectGame();
             StartChat();
             _roomGateway.RoomChanged += HandleRoomChanged;
@@ -129,6 +130,7 @@ namespace YachtDice.Views
         {
             _gamePlayers = GamePlayerFactory.CreateForRoom(room, _playerId);
             GamePlayersItemsControl.ItemsSource = _gamePlayers;
+            _playersPanel.ShowPlayers(_gamePlayers);
             _presentPlayers = ToParticipants(room);
             _hostId = room.HostId;
             RoomCodeTextBlock.Text = string.Format(Strings.Lobby_RoomCodeFormat, room.Code);
@@ -819,18 +821,14 @@ namespace YachtDice.Views
 
         private void ApplyHostControls(RoomState room)
         {
-            KickPlayerButton.Visibility = room.HostId == _playerId ? Visibility.Visible : Visibility.Collapsed;
-        }
-
-        private void ApplyReportControls()
-        {
-            ReportPlayerButton.Visibility = _roomGateway.Session.IsGuest ? Visibility.Collapsed : Visibility.Visible;
+            _playersPanel.ShowHostControls(_roomGateway.CreateMember(), room.HostId == _playerId);
         }
 
         private void ShowRoomPlayers(RoomState room)
         {
             _gamePlayers = GamePlayerFactory.UpdatePresence(_gamePlayers, room.Players);
             GamePlayersItemsControl.ItemsSource = _gamePlayers;
+            _playersPanel.ShowPlayers(_gamePlayers);
         }
 
         private void HandleWindowClosing(object sender, CancelEventArgs e)
@@ -950,103 +948,6 @@ namespace YachtDice.Views
         private void HowToPlayButton_Click(object sender, RoutedEventArgs e)
         {
             new HowToPlayWindow(this).ShowDialog();
-        }
-
-        private void KickPlayerButton_Click(object sender, RoutedEventArgs e)
-        {
-            Func<GamePlayer, bool> isActiveOpponent =
-                player => !player.IsLocalPlayer && !player.HasLeft && !player.IsComputer;
-            List<GamePlayer> candidates = _gamePlayers
-                .Where(isActiveOpponent)
-                .ToList();
-
-            if (candidates.Count == NoText)
-            {
-                CustomDialogWindow.ShowMessage(this, Strings.Game_KickNoPlayers);
-            }
-            else
-            {
-                ShowPlayerMenu(KickPlayerButton, candidates, KickMenuItem_Click);
-            }
-        }
-
-        private static void ShowPlayerMenu(
-            FrameworkElement anchor,
-            IEnumerable<GamePlayer> candidates,
-            RoutedEventHandler onChosen)
-        {
-            var menu = new ContextMenu { PlacementTarget = anchor, Placement = PlacementMode.Top };
-
-            foreach (GamePlayer candidate in candidates)
-            {
-                var item = new MenuItem { Header = candidate.Name, Tag = candidate.Id };
-                item.Click += onChosen;
-                menu.Items.Add(item);
-            }
-
-            menu.IsOpen = true;
-        }
-
-        private void ReportPlayerButton_Click(object sender, RoutedEventArgs e)
-        {
-            Func<GamePlayer, bool> canBeReported =
-                player => !player.IsLocalPlayer && player.IsRegistered && !player.IsComputer;
-            List<GamePlayer> candidates = _gamePlayers
-                .Where(canBeReported)
-                .ToList();
-
-            if (candidates.Count == NoCandidates)
-            {
-                CustomDialogWindow.ShowMessage(this, Strings.Game_ReportNoPlayers);
-            }
-            else
-            {
-                ShowPlayerMenu(ReportPlayerButton, candidates, ReportMenuItem_Click);
-            }
-        }
-
-        private void ReportMenuItem_Click(object sender, RoutedEventArgs e)
-        {
-            var item = (MenuItem)sender;
-            ReportPlayerWindow reportWindow =
-                _roomGateway.Session.Services.Windows.Create<ReportPlayerWindow, PlayerSession, string>(
-                    _roomGateway.Session,
-                    (string)item.Header);
-
-            reportWindow.Owner = this;
-            reportWindow.ShowDialog();
-        }
-
-        private async void KickMenuItem_Click(object sender, RoutedEventArgs e)
-        {
-            var item = (MenuItem)sender;
-            string question = string.Format(Strings.Lobby_ConfirmKick, item.Header);
-
-            if (CustomDialogWindow.Confirm(this, question))
-            {
-                await KickAsync((string)item.Tag);
-            }
-        }
-
-        private async Task KickAsync(string targetPlayerId)
-        {
-            string errorMessage = string.Empty;
-
-            try
-            {
-                RoomResultCode result = await _roomGateway.KickPlayerAsync(targetPlayerId);
-
-                if (result != RoomResultCode.Success)
-                {
-                    errorMessage = RoomResultMessages.GetMessage(result);
-                }
-            }
-            catch (GatewayException ex)
-            {
-                errorMessage = GatewayErrorMessages.GetMessage(ex.ErrorCode);
-            }
-
-            ShowActionError(errorMessage);
         }
     }
 }

@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="urn:yachtdice:contracts" elementFormDefault="qualified" targetNamespace="urn:yachtdice:contracts" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="UpdateRoomSettings">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="host" nillable="true" type="tns:RoomMember" />
+        <xs:element minOccurs="0" name="settings" nillable="true" type="tns:RoomSettings" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="RoomMember">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="PlayerId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RoomCode" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RoomMember" nillable="true" type="tns:RoomMember" />
+  <xs:complexType name="RoomSettings">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IsPrivate" type="xs:boolean" />
+      <xs:element minOccurs="0" name="MaxPlayers" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Speed" type="tns:GameSpeed" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RoomSettings" nillable="true" type="tns:RoomSettings" />
+  <xs:simpleType name="GameSpeed">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Normal" />
+      <xs:enumeration value="Fast" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="GameSpeed" nillable="true" type="tns:GameSpeed" />
+  <xs:element name="UpdateRoomSettingsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="UpdateRoomSettingsResult" type="tns:RoomResultCode" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:simpleType name="RoomResultCode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Success" />
+      <xs:enumeration value="RoomNotFound" />
+      <xs:enumeration value="RoomFull" />
+      <xs:enumeration value="GameAlreadyStarted" />
+      <xs:enumeration value="NotHost" />
+      <xs:enumeration value="NotEnoughPlayers" />
+      <xs:enumeration value="InvalidSettings" />
+      <xs:enumeration value="InvalidAccessCode" />
+      <xs:enumeration value="PlayerNotFound" />
+      <xs:enumeration value="InvalidTarget" />
+      <xs:enumeration value="PlayerExpelled" />
+      <xs:enumeration value="PlayersNotReady" />
+      <xs:enumeration value="OffensiveRoomName" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="RoomResultCode" nillable="true" type="tns:RoomResultCode" />
+  <xs:complexType name="ServiceFault">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Code" type="tns:ServiceErrorCode" />
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ServiceFault" nillable="true" type="tns:ServiceFault" />
+  <xs:simpleType name="ServiceErrorCode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="UnexpectedError" />
+      <xs:enumeration value="DatabaseUnavailable" />
+      <xs:enumeration value="ValidationFailed" />
+      <xs:enumeration value="SessionExpired" />
+      <xs:enumeration value="SessionReplaced" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ServiceErrorCode" nillable="true" type="tns:ServiceErrorCode" />
+  <xs:element name="SetReady">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="player" nillable="true" type="tns:RoomMember" />
+        <xs:element minOccurs="0" name="isReady" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SetReadyResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="SetReadyResult" type="tns:RoomResultCode" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="AddComputer">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="host" nillable="true" type="tns:RoomMember" />
+        <xs:element minOccurs="0" name="difficulty" type="tns:ComputerDifficulty" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:simpleType name="ComputerDifficulty">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Easy" />
+      <xs:enumeration value="Normal" />
+      <xs:enumeration value="Hard" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ComputerDifficulty" nillable="true" type="tns:ComputerDifficulty" />
+  <xs:element name="AddComputerResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="AddComputerResult" type="tns:RoomResultCode" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="StartGame">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="host" nillable="true" type="tns:RoomMember" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="StartGameResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="StartGameResult" type="tns:RoomResultCode" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

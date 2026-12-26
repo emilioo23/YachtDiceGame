@@ -33,12 +33,12 @@ namespace YachtDice.Views
 
         private readonly RoomGateway _roomGateway;
         private readonly ChatGateway _chat;
+        private readonly RoomActions _actions;
         private readonly ChatSession _chatSession;
-        private readonly FriendInviter _friendInviter;
+        private readonly InviteFriendsPanel _friendsPanel;
         private readonly InvitationListener _invitationListener;
         private readonly AppLogger _logger = new AppLogger(typeof(LobbyWindow));
 
-        private Dictionary<string, int> _friends = new Dictionary<string, int>();
         private bool _isShowingRoom = true;
         private bool _isLocalPlayerReady;
         private bool _isLeavingOnClose = true;
@@ -50,8 +50,8 @@ namespace YachtDice.Views
         /// </summary>
         /// <param name="roomGateway">Connection of the player to the room, already inside it.</param>
         /// <param name="chat">Connection of the player to the chat of the room and whether it is available.</param>
-        /// <param name="friendInviter">Connection to the service of the friends.</param>
-        public LobbyWindow(RoomGateway roomGateway, ChatGateway chat, FriendInviter friendInviter)
+        /// <param name="actions">What the player can ask the server to do in the room.</param>
+        public LobbyWindow(RoomGateway roomGateway, ChatGateway chat, RoomActions actions)
         {
             InitializeComponent();
             RoomNameTextBox.MaxLength = MaxRoomNameLength;
@@ -60,14 +60,20 @@ namespace YachtDice.Views
             _roomGateway = roomGateway ?? throw new ArgumentNullException(nameof(roomGateway),
                 LogMessages.NullRoomGatewayMessage);
             _chat = chat ?? throw new ArgumentNullException(nameof(chat), LogMessages.NullChatMessage);
-            _friendInviter = friendInviter ?? throw new ArgumentNullException(nameof(friendInviter),
-                LogMessages.NullDependencyMessage);
+            _actions = actions ?? throw new ArgumentNullException(nameof(actions), LogMessages.NullDependencyMessage);
             LanguageSwitcherControl.ReopenWindowFunc = ReopenWindow;
             _roomGateway.RoomChanged += HandleRoomChanged;
             Closed += HandleWindowClosed;
 
             _chatSession = new ChatSession(_chat, _roomGateway.PlayerId);
-            StartFriends();
+            _friendsPanel = _roomGateway.Session.Services.Windows.CreatePanel<InviteFriendsPanel>(_roomGateway.Session);
+            _friendsPanel.Start(new FriendContracts.RoomMember
+            {
+                PlayerId = _roomGateway.PlayerId,
+                RoomCode = _roomGateway.CurrentRoom.Code
+            });
+            FriendsHost.Content = _friendsPanel;
+
             _invitationListener = new InvitationListener(this, _roomGateway.Session)
             {
                 CurrentRoomCode = _roomGateway.CurrentRoom.Code
@@ -157,27 +163,6 @@ namespace YachtDice.Views
             return (string)((FrameworkElement)sender).Tag;
         }
 
-        private static async Task<string> TryRunAsync(Func<Task<RoomResultCode>> operation)
-        {
-            string errorMessage = string.Empty;
-
-            try
-            {
-                RoomResultCode result = await operation();
-
-                if (result != RoomResultCode.Success)
-                {
-                    errorMessage = RoomResultMessages.GetMessage(result);
-                }
-            }
-            catch (GatewayException ex)
-            {
-                errorMessage = GatewayErrorMessages.GetMessage(ex.ErrorCode);
-            }
-
-            return errorMessage;
-        }
-
         private static int ParseMaxPlayers(ComboBoxItem item)
         {
             return int.Parse((string)item.Content, CultureInfo.InvariantCulture);
@@ -196,67 +181,6 @@ namespace YachtDice.Views
         {
             ChatPanelControl.ShowNotice(Strings.Lobby_Chat_WelcomeMessage);
             _chatSession.Attach(ChatPanelControl);
-        }
-
-        private void StartFriends()
-        {
-            FriendsPanel.FriendInvited += HandleFriendInvited;
-
-            if (_roomGateway.Session.IsGuest)
-            {
-                FriendsPanel.ShowNotice(Strings.Lobby_Friends_GuestNotice);
-            }
-            else
-            {
-                _roomGateway.Session.Presence.PlayersChanged += HandlePresenceChanged;
-                _roomGateway.Session.Presence.FriendsChanged += HandlePresenceChanged;
-                _ = LoadFriendsAsync();
-            }
-        }
-
-        private void StopWatchingFriends()
-        {
-            FriendsPanel.FriendInvited -= HandleFriendInvited;
-            _roomGateway.Session.Presence.PlayersChanged -= HandlePresenceChanged;
-            _roomGateway.Session.Presence.FriendsChanged -= HandlePresenceChanged;
-        }
-
-        private void HandlePresenceChanged()
-        {
-            Dispatcher.BeginInvoke(new Func<Task>(LoadFriendsAsync));
-        }
-
-        private async Task LoadFriendsAsync()
-        {
-            try
-            {
-                _friends = await _friendInviter.GetFriendsAsync(_roomGateway.Session);
-                ShowFriends();
-            }
-            catch (GatewayException ex)
-            {
-                FriendsPanel.ShowNotice(GatewayErrorMessages.GetMessage(ex.ErrorCode));
-            }
-        }
-
-        private void ShowFriends()
-        {
-            List<string> onlineNames = _roomGateway.Session.Presence.OnlinePlayers;
-
-            FriendsPanel.ShowFriends(FriendItemFactory.CreateOnline(_friends, onlineNames)
-                .Concat(FriendItemFactory.CreateOffline(_friends, onlineNames))
-                .ToList());
-        }
-
-        private async void HandleFriendInvited(string friendName)
-        {
-            var sender = new FriendContracts.RoomMember
-            {
-                PlayerId = _roomGateway.PlayerId,
-                RoomCode = _roomGateway.CurrentRoom.Code
-            };
-
-            CustomDialogWindow.ShowMessage(this, await _friendInviter.InviteAsync(sender, friendName));
         }
 
         private void ShowRoom(RoomState room)
@@ -363,7 +287,7 @@ namespace YachtDice.Views
 
         private async Task SendSettingsAsync(RoomSettings settings)
         {
-            string errorMessage = await TryRunAsync(() => _roomGateway.UpdateSettingsAsync(settings));
+            string errorMessage = await _actions.UpdateSettingsAsync(_roomGateway.CreateMember(), settings);
 
             if (errorMessage.Length > EmptyLength)
             {
@@ -372,9 +296,9 @@ namespace YachtDice.Views
             }
         }
 
-        private async Task RunHostActionAsync(Func<Task<RoomResultCode>> action)
+        private async Task RunHostActionAsync(Task<string> action)
         {
-            string errorMessage = await TryRunAsync(action);
+            string errorMessage = await action;
 
             if (errorMessage.Length > EmptyLength)
             {
@@ -416,9 +340,12 @@ namespace YachtDice.Views
             OpenMenu();
         }
 
-        private Task<RoomResultCode> ToggleReadyAsync()
+        private Task<string> StartOrConfirmAsync()
         {
-            return _roomGateway.SetReadyAsync(!_isLocalPlayerReady);
+            RoomMember player = _roomGateway.CreateMember();
+            bool isHost = _roomGateway.CurrentRoom.HostId == _roomGateway.PlayerId;
+
+            return isHost ? _actions.StartGameAsync(player) : _actions.SetReadyAsync(player, !_isLocalPlayerReady);
         }
 
         private void LeaveBecauseClosed()
@@ -488,7 +415,7 @@ namespace YachtDice.Views
             _isClosed = true;
             _roomGateway.RoomChanged -= HandleRoomChanged;
             _chatSession.Detach();
-            StopWatchingFriends();
+            _friendsPanel.Stop();
             _invitationListener.Stop();
 
             if (_isLeavingOnClose)
@@ -512,7 +439,7 @@ namespace YachtDice.Views
 
             if (CustomDialogWindow.Confirm(this, question))
             {
-                await RunHostActionAsync(() => _roomGateway.KickPlayerAsync(targetPlayerId));
+                await RunHostActionAsync(_actions.KickPlayerAsync(_roomGateway.CreateMember(), targetPlayerId));
             }
         }
 
@@ -520,21 +447,21 @@ namespace YachtDice.Views
         {
             string computerId = ReadTag(sender);
 
-            await RunHostActionAsync(() => _roomGateway.RemoveComputerAsync(computerId));
+            await RunHostActionAsync(_actions.KickPlayerAsync(_roomGateway.CreateMember(), computerId));
         }
 
         private async void TransferButton_Click(object sender, RoutedEventArgs e)
         {
             string newHostId = ReadTag(sender);
 
-            await RunHostActionAsync(() => _roomGateway.TransferHostAsync(newHostId));
+            await RunHostActionAsync(_actions.TransferHostAsync(_roomGateway.CreateMember(), newHostId));
         }
 
         private async void AddComputerButton_Click(object sender, RoutedEventArgs e)
         {
             var difficulty = (ComputerDifficulty)((ComboBoxItem)ComputerDifficultyComboBox.SelectedItem).Tag;
 
-            await RunHostActionAsync(() => _roomGateway.AddComputerAsync(difficulty));
+            await RunHostActionAsync(_actions.AddComputerAsync(_roomGateway.CreateMember(), difficulty));
         }
 
         private async void NormalMode_Click(object sender, MouseButtonEventArgs e)
@@ -589,14 +516,9 @@ namespace YachtDice.Views
 
         private async void StartGameButton_Click(object sender, RoutedEventArgs e)
         {
-            bool isHost = _roomGateway.CurrentRoom.HostId == _roomGateway.PlayerId;
-            Func<Task<RoomResultCode>> startOrConfirm = isHost
-                ? (Func<Task<RoomResultCode>>)_roomGateway.StartGameAsync
-                : ToggleReadyAsync;
-
             StartGameButton.IsEnabled = false;
 
-            string errorMessage = await TryRunAsync(startOrConfirm);
+            string errorMessage = await StartOrConfirmAsync();
 
             if (errorMessage.Length > EmptyLength)
             {

@@ -62,9 +62,10 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
 
-                <views:InviteFriendsPanel x:Name="FriendsPanel"
-                                          Grid.Row="0"
-                                          Margin="0,0,0,14"/>
+                <ContentControl x:Name="FriendsHost"
+                                Grid.Row="0"
+                                Focusable="False"
+                                Margin="0,0,0,14"/>
 
                 <views:ChatPanel x:Name="ChatPanelControl"
                                  Grid.Row="1"

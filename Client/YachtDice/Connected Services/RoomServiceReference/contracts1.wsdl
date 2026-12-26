@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tns="urn:yachtdice:contracts" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" targetNamespace="urn:yachtdice:contracts" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="urn:yachtdice:contracts/Imports">
+      <xsd:import namespace="urn:yachtdice:contracts" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IRoomPreparationService_UpdateRoomSettings_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateRoomSettings" />
+  </wsdl:message>
+  <wsdl:message name="IRoomPreparationService_UpdateRoomSettings_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateRoomSettingsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IRoomPreparationService_UpdateRoomSettings_ServiceFaultFault_FaultMessage">
+    <wsdl:part name="detail" element="tns:ServiceFault" />
+  </wsdl:message>
+  <wsdl:message name="IRoomPreparationService_SetReady_InputMessage">
+    <wsdl:part name="parameters" element="tns:SetReady" />
+  </wsdl:message>
+  <wsdl:message name="IRoomPreparationService_SetReady_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SetReadyResponse" />
+  </wsdl:message>
+  <wsdl:message name="IRoomPreparationService_SetReady_ServiceFaultFault_FaultMessage">
+    <wsdl:part name="detail" element="tns:ServiceFault" />
+  </wsdl:message>
+  <wsdl:message name="IRoomPreparationService_AddComputer_InputMessage">
+    <wsdl:part name="parameters" element="tns:AddComputer" />
+  </wsdl:message>
+  <wsdl:message name="IRoomPreparationService_AddComputer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AddComputerResponse" />
+  </wsdl:message>
+  <wsdl:message name="IRoomPreparationService_AddComputer_ServiceFaultFault_FaultMessage">
+    <wsdl:part name="detail" element="tns:ServiceFault" />
+  </wsdl:message>
+  <wsdl:message name="IRoomPreparationService_StartGame_InputMessage">
+    <wsdl:part name="parameters" element="tns:StartGame" />
+  </wsdl:message>
+  <wsdl:message name="IRoomPreparationService_StartGame_OutputMessage">
+    <wsdl:part name="parameters" element="tns:StartGameResponse" />
+  </wsdl:message>
+  <wsdl:message name="IRoomPreparationService_StartGame_ServiceFaultFault_FaultMessage">
+    <wsdl:part name="detail" element="tns:ServiceFault" />
+  </wsdl:message>
+  <wsdl:portType name="IRoomPreparationService">
+    <wsdl:operation name="UpdateRoomSettings">
+      <wsdl:input wsaw:Action="urn:yachtdice:contracts/IRoomPreparationService/UpdateRoomSettings" message="tns:IRoomPreparationService_UpdateRoomSettings_InputMessage" />
+      <wsdl:output wsaw:Action="urn:yachtdice:contracts/IRoomPreparationService/UpdateRoomSettingsResponse" message="tns:IRoomPreparationService_UpdateRoomSettings_OutputMessage" />
+      <wsdl:fault wsaw:Action="urn:yachtdice:contracts/IRoomPreparationService/UpdateRoomSettingsServiceFaultFault" name="ServiceFaultFault" message="tns:IRoomPreparationService_UpdateRoomSettings_ServiceFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SetReady">
+      <wsdl:input wsaw:Action="urn:yachtdice:contracts/IRoomPreparationService/SetReady" message="tns:IRoomPreparationService_SetReady_InputMessage" />
+      <wsdl:output wsaw:Action="urn:yachtdice:contracts/IRoomPreparationService/SetReadyResponse" message="tns:IRoomPreparationService_SetReady_OutputMessage" />
+      <wsdl:fault wsaw:Action="urn:yachtdice:contracts/IRoomPreparationService/SetReadyServiceFaultFault" name="ServiceFaultFault" message="tns:IRoomPreparationService_SetReady_ServiceFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AddComputer">
+      <wsdl:input wsaw:Action="urn:yachtdice:contracts/IRoomPreparationService/AddComputer" message="tns:IRoomPreparationService_AddComputer_InputMessage" />
+      <wsdl:output wsaw:Action="urn:yachtdice:contracts/IRoomPreparationService/AddComputerResponse" message="tns:IRoomPreparationService_AddComputer_OutputMessage" />
+      <wsdl:fault wsaw:Action="urn:yachtdice:contracts/IRoomPreparationService/AddComputerServiceFaultFault" name="ServiceFaultFault" message="tns:IRoomPreparationService_AddComputer_ServiceFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="StartGame">
+      <wsdl:input wsaw:Action="urn:yachtdice:contracts/IRoomPreparationService/StartGame" message="tns:IRoomPreparationService_StartGame_InputMessage" />
+      <wsdl:output wsaw:Action="urn:yachtdice:contracts/IRoomPreparationService/StartGameResponse" message="tns:IRoomPreparationService_StartGame_OutputMessage" />
+      <wsdl:fault wsaw:Action="urn:yachtdice:contracts/IRoomPreparationService/StartGameServiceFaultFault" name="ServiceFaultFault" message="tns:IRoomPreparationService_StartGame_ServiceFaultFault_FaultMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

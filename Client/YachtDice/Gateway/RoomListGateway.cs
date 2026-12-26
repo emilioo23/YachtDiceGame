@@ -1,18 +1,14 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using System.ServiceModel;
 using System.Threading.Tasks;
-using YachtDice.Callbacks;
 using YachtDice.RoomServiceReference;
-using RoomFault = YachtDice.RoomServiceReference.ServiceFault;
 
 namespace YachtDice.Gateway
 {
     /// <summary>
-    /// Asks the server for the rooms that wait for players. It opens a connection only while it asks, so the
-    /// player is not inside any room when the list arrives.
+    /// Single entry point of the client to the rooms that wait for players and to the pending game of a player.
     /// </summary>
-    public class RoomListGateway : DuplexGatewayBase<RoomServiceClient>
+    public class RoomListGateway : RoomGatewayBase<RoomSearchServiceClient, IRoomSearchService>
     {
         /// <summary>
         /// Gets the rooms whose game did not start, public and private.
@@ -21,26 +17,9 @@ namespace YachtDice.Gateway
         /// <exception cref="GatewayException">The server reported an error or could not be reached.</exception>
         public async Task<List<RoomSummary>> GetRoomsAsync()
         {
-            RoomSummary[] rooms = await ConnectAndExecuteAsync(client => client.GetRoomList());
-
-            await CloseAsync();
+            RoomSummary[] rooms = await ExecuteAsync(client => client.GetRoomList());
 
             return rooms.ToList();
-        }
-
-        /// <summary>
-        /// Gets the latest expulsions where the player was the host or the expelled player.
-        /// </summary>
-        /// <param name="sessionToken">Token of the session of the player.</param>
-        /// <returns>The expulsions from the newest to the oldest.</returns>
-        /// <exception cref="GatewayException">The server reported an error or could not be reached.</exception>
-        public async Task<List<KickHistoryEntry>> GetKickHistoryAsync(string sessionToken)
-        {
-            KickHistoryEntry[] history = await ConnectAndExecuteAsync(client => client.GetKickHistory(sessionToken));
-
-            await CloseAsync();
-
-            return history.ToList();
         }
 
         /// <summary>
@@ -51,28 +30,9 @@ namespace YachtDice.Gateway
         /// <exception cref="GatewayException">The server reported an error or could not be reached.</exception>
         public async Task<string> FindPendingRoomAsync(string sessionToken)
         {
-            string roomCode = await ConnectAndExecuteAsync(client => client.FindPendingRoom(sessionToken));
-
-            await CloseAsync();
+            string roomCode = await ExecuteAsync(client => client.FindPendingRoom(sessionToken));
 
             return roomCode;
-        }
-
-        /// <inheritdoc />
-        protected override RoomServiceClient CreateClient()
-        {
-            var client = new RoomServiceClient(new InstanceContext(new RoomCallbackHandler()));
-            ServerAddress.Apply(client.Endpoint);
-
-            return client;
-        }
-
-        /// <inheritdoc />
-        protected override GatewayErrorCode GetErrorCode(FaultException fault)
-        {
-            var typedFault = fault as FaultException<RoomFault>;
-
-            return GatewayErrorCodeParser.Parse(typedFault?.Detail.Code);
         }
     }
 }

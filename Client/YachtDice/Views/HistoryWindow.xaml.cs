@@ -22,7 +22,7 @@ namespace YachtDice.Views
     {
         private readonly PlayerSession _session;
         private readonly StatisticsGateway _gateway;
-        private readonly RoomListGateway _roomListGateway;
+        private readonly RoomModerationGateway _moderationGateway;
         private readonly AppLogger _logger = new AppLogger(typeof(HistoryWindow));
 
         /// <summary>
@@ -30,14 +30,14 @@ namespace YachtDice.Views
         /// </summary>
         /// <param name="session">Session of the player who opens the history.</param>
         /// <param name="gateway">Connection to the service of the players.</param>
-        /// <param name="roomListGateway">Connection to the list of rooms.</param>
-        public HistoryWindow(PlayerSession session, StatisticsGateway gateway, RoomListGateway roomListGateway)
+        /// <param name="moderationGateway">Connection to the history of the expulsions.</param>
+        public HistoryWindow(PlayerSession session, StatisticsGateway gateway, RoomModerationGateway moderationGateway)
         {
             InitializeComponent();
             _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);
             _gateway = gateway ?? throw new ArgumentNullException(nameof(gateway),
                 LogMessages.NullDependencyMessage);
-            _roomListGateway = roomListGateway ?? throw new ArgumentNullException(nameof(roomListGateway),
+            _moderationGateway = moderationGateway ?? throw new ArgumentNullException(nameof(moderationGateway),
                 LogMessages.NullDependencyMessage);
             LanguageSwitcherControl.ReopenWindowFunc =
                 () => session.Services.Windows.Create<HistoryWindow, PlayerSession>(session);
@@ -62,7 +62,7 @@ namespace YachtDice.Views
 
         private async Task LoadKicksAsync()
         {
-            List<KickHistoryEntry> kicks = await _roomListGateway.GetKickHistoryAsync(_session.SessionToken);
+            List<KickHistoryEntry> kicks = await _moderationGateway.GetKickHistoryAsync(_session.SessionToken);
             Func<KickHistoryEntry, KickRow> createRow = CreateKickRow;
 
             KicksItemsControl.ItemsSource = kicks.Select(createRow).ToList();

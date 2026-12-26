@@ -19,12 +19,27 @@
   </ClientOptions>
   <MetadataSources>
     <MetadataSource Address="net.tcp://localhost:8736/YachtDice/Room/mex" Protocol="mex" SourceId="1" />
+    <MetadataSource Address="net.tcp://localhost:8736/YachtDice/RoomPreparation/mex" Protocol="mex" SourceId="2" />
+    <MetadataSource Address="net.tcp://localhost:8736/YachtDice/RoomModeration/mex" Protocol="mex" SourceId="3" />
+    <MetadataSource Address="net.tcp://localhost:8736/YachtDice/RoomSearch/mex" Protocol="mex" SourceId="4" />
   </MetadataSources>
   <Metadata>
     <MetadataFile FileName="contracts.wsdl" MetadataType="Wsdl" ID="ec3a289b-36a3-4388-aac6-aae99bfba3e8" SourceId="1" SourceUrl="net.tcp://localhost:8736/YachtDice/Room/mex" />
     <MetadataFile FileName="service.wsdl" MetadataType="Wsdl" ID="cb2b61b3-3e1c-417f-84c2-62eec10f207c" SourceId="1" SourceUrl="net.tcp://localhost:8736/YachtDice/Room/mex" />
     <MetadataFile FileName="contracts.xsd" MetadataType="Schema" ID="f02a1a32-20fa-4b03-998e-bb56cbe5c9ca" SourceId="1" SourceUrl="net.tcp://localhost:8736/YachtDice/Room/mex" />
     <MetadataFile FileName="service.xsd" MetadataType="Schema" ID="9348fa6a-2a33-446b-bdfd-88250e27c364" SourceId="1" SourceUrl="net.tcp://localhost:8736/YachtDice/Room/mex" />
+    <MetadataFile FileName="contracts1.wsdl" MetadataType="Wsdl" ID="073e5756-e6ad-432e-b8cc-e41bcfe4b26c" SourceId="2" SourceUrl="net.tcp://localhost:8736/YachtDice/RoomPreparation/mex" />
+    <MetadataFile FileName="service1.wsdl" MetadataType="Wsdl" ID="e0a2ede9-041a-4340-a744-fe0fb631c99f" SourceId="2" SourceUrl="net.tcp://localhost:8736/YachtDice/RoomPreparation/mex" />
+    <MetadataFile FileName="contracts1.xsd" MetadataType="Schema" ID="16c94c3b-5092-4e09-a524-b8c9d703f674" SourceId="2" SourceUrl="net.tcp://localhost:8736/YachtDice/RoomPreparation/mex" />
+    <MetadataFile FileName="service1.xsd" MetadataType="Schema" ID="72c854cf-b8c7-4a7f-822b-79b0cf57e13c" SourceId="2" SourceUrl="net.tcp://localhost:8736/YachtDice/RoomPreparation/mex" />
+    <MetadataFile FileName="contracts11.wsdl" MetadataType="Wsdl" ID="b87cc1ee-6df9-4cd9-b6b9-1774804681b8" SourceId="3" SourceUrl="net.tcp://localhost:8736/YachtDice/RoomModeration/mex" />
+    <MetadataFile FileName="service11.wsdl" MetadataType="Wsdl" ID="feefcd0e-b1d4-4f64-921e-652f01991e73" SourceId="3" SourceUrl="net.tcp://localhost:8736/YachtDice/RoomModeration/mex" />
+    <MetadataFile FileName="contracts11.xsd" MetadataType="Schema" ID="065d016c-cc25-488c-b901-ec42208abbcc" SourceId="3" SourceUrl="net.tcp://localhost:8736/YachtDice/RoomModeration/mex" />
+    <MetadataFile FileName="service11.xsd" MetadataType="Schema" ID="4c0c909c-4ef1-4c85-b1f3-58ea09bc69c2" SourceId="3" SourceUrl="net.tcp://localhost:8736/YachtDice/RoomModeration/mex" />
+    <MetadataFile FileName="contracts12.wsdl" MetadataType="Wsdl" ID="69d259a7-2516-4d82-aea7-3f48148280b2" SourceId="4" SourceUrl="net.tcp://localhost:8736/YachtDice/RoomSearch/mex" />
+    <MetadataFile FileName="service12.wsdl" MetadataType="Wsdl" ID="5364dbad-8bad-4e36-8835-a701ed0ac86f" SourceId="4" SourceUrl="net.tcp://localhost:8736/YachtDice/RoomSearch/mex" />
+    <MetadataFile FileName="contracts12.xsd" MetadataType="Schema" ID="a2dae07f-7e19-497e-9f77-02ecb03e302c" SourceId="4" SourceUrl="net.tcp://localhost:8736/YachtDice/RoomSearch/mex" />
+    <MetadataFile FileName="service12.xsd" MetadataType="Schema" ID="ebd18870-3ed8-4dfd-b2d7-fcf18f42d186" SourceId="4" SourceUrl="net.tcp://localhost:8736/YachtDice/RoomSearch/mex" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

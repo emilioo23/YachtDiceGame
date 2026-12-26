@@ -239,7 +239,6 @@
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
 
                         <Button
@@ -252,29 +251,12 @@
                             Padding="12,6"
                             Click="HowToPlayButton_Click"/>
 
-                        <Button
-                            x:Name="ReportPlayerButton"
-                            Grid.Column="1"
-                            Content="{x:Static properties:Strings.Report_ButtonReport}"
-                            Style="{StaticResource BtnOutline}"
-                            FontSize="14"
-                            Padding="8,6"
-                            Margin="0,0,6,0"
-                            Click="ReportPlayerButton_Click"/>
+                        <ContentControl x:Name="PlayersHost"
+                                        Grid.Column="1"
+                                        Focusable="False"/>
 
                         <Button
-                            x:Name="KickPlayerButton"
                             Grid.Column="2"
-                            Content="{x:Static properties:Strings.Game_Sidebar_ButtonKick}"
-                            Style="{StaticResource BtnOutline}"
-                            FontSize="14"
-                            Padding="8,6"
-                            Margin="0,0,6,0"
-                            Visibility="Collapsed"
-                            Click="KickPlayerButton_Click"/>
-
-                        <Button
-                            Grid.Column="3"
                             Content="{x:Static properties:Strings.Game_Sidebar_ButtonLeave}"
                             utils:ButtonIcon.Key="Logout"
                             Style="{StaticResource BtnOutline}"

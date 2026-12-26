@@ -89,107 +89,6 @@ namespace YachtDice.Gateway
         }
 
         /// <summary>
-        /// Asks the server to change the options of the room. Only the host can do it.
-        /// </summary>
-        /// <param name="settings">New options of the room.</param>
-        /// <returns>Outcome of the change.</returns>
-        /// <exception cref="GatewayException">The server reported an error or could not be reached.</exception>
-        public async Task<RoomResultCode> UpdateSettingsAsync(RoomSettings settings)
-        {
-            RoomMember host = CreateMember();
-            RoomResultCode result = await ExecuteAsync(client => client.UpdateRoomSettings(host, settings));
-
-            return result;
-        }
-
-        /// <summary>
-        /// Asks the server to start the game. Only the host can do it. When it is done, the server tells every
-        /// player of the room.
-        /// </summary>
-        /// <returns>Outcome of the start.</returns>
-        /// <exception cref="GatewayException">The server reported an error or could not be reached.</exception>
-        public async Task<RoomResultCode> StartGameAsync()
-        {
-            RoomMember host = CreateMember();
-            RoomResultCode result = await ExecuteAsync(client => client.StartGame(host));
-
-            return result;
-        }
-
-        /// <summary>
-        /// Tells the server whether the player is ready to start. The server tells every player of the room.
-        /// </summary>
-        /// <param name="isReady">True if the player is ready.</param>
-        /// <returns>Outcome of the change.</returns>
-        /// <exception cref="GatewayException">The server reported an error or could not be reached.</exception>
-        public async Task<RoomResultCode> SetReadyAsync(bool isReady)
-        {
-            RoomMember player = CreateMember();
-            RoomResultCode result = await ExecuteAsync(client => client.SetReady(player, isReady));
-
-            return result;
-        }
-
-        /// <summary>
-        /// Asks the server to expel another player from the room. Only the host can do it, and only before the
-        /// game starts. When it is done, the server tells every player of the room.
-        /// </summary>
-        /// <param name="targetPlayerId">Identifier of the player to expel.</param>
-        /// <returns>Outcome of the expulsion.</returns>
-        /// <exception cref="GatewayException">The server reported an error or could not be reached.</exception>
-        public async Task<RoomResultCode> KickPlayerAsync(string targetPlayerId)
-        {
-            RoomMember host = CreateMember();
-            RoomResultCode result = await ExecuteAsync(client => client.KickPlayer(host, targetPlayerId));
-
-            return result;
-        }
-
-        /// <summary>
-        /// Asks the server to remove a computer player from the room. Only the host can do it. The server uses
-        /// the same operation that expels a player, but a computer leaves without being recorded as an expulsion.
-        /// </summary>
-        /// <param name="computerId">Identifier of the computer player to remove.</param>
-        /// <returns>Outcome of the removal.</returns>
-        /// <exception cref="GatewayException">The server reported an error or could not be reached.</exception>
-        public async Task<RoomResultCode> RemoveComputerAsync(string computerId)
-        {
-            RoomResultCode result = await KickPlayerAsync(computerId);
-
-            return result;
-        }
-
-        /// <summary>
-        /// Asks the server to make another player the host of the room. Only the current host can do it. When
-        /// it is done, the server tells every player of the room.
-        /// </summary>
-        /// <param name="newHostId">Identifier of the player who becomes the host.</param>
-        /// <returns>Outcome of the change.</returns>
-        /// <exception cref="GatewayException">The server reported an error or could not be reached.</exception>
-        public async Task<RoomResultCode> TransferHostAsync(string newHostId)
-        {
-            RoomMember host = CreateMember();
-            RoomResultCode result = await ExecuteAsync(client => client.TransferHost(host, newHostId));
-
-            return result;
-        }
-
-        /// <summary>
-        /// Asks the server to add a computer player to the room. Only the host can do it, before the game
-        /// starts. When it is done, the server tells every player of the room.
-        /// </summary>
-        /// <param name="difficulty">How well the computer player plays.</param>
-        /// <returns>Outcome of the change.</returns>
-        /// <exception cref="GatewayException">The server reported an error or could not be reached.</exception>
-        public async Task<RoomResultCode> AddComputerAsync(ComputerDifficulty difficulty)
-        {
-            RoomMember host = CreateMember();
-            RoomResultCode result = await ExecuteAsync(client => client.AddComputer(host, difficulty));
-
-            return result;
-        }
-
-        /// <summary>
         /// Takes the player out of the room and closes the connection. If the connection was already lost, the
         /// server took the player out when it noticed, so there is nothing to do.
         /// </summary>
@@ -213,6 +112,21 @@ namespace YachtDice.Gateway
                     await CloseAsync();
                 }
             }
+        }
+
+        /// <summary>
+        /// Tells the server which player of which room asks for something.
+        /// </summary>
+        /// <returns>Room and identifier of the player.</returns>
+        public RoomMember CreateMember()
+        {
+            var member = new RoomMember
+            {
+                PlayerId = PlayerId,
+                RoomCode = CurrentRoom.Code
+            };
+
+            return member;
         }
 
         /// <inheritdoc />
@@ -268,17 +182,6 @@ namespace YachtDice.Gateway
         {
             CurrentRoom = room;
             RoomChanged?.Invoke(room, eventType);
-        }
-
-        private RoomMember CreateMember()
-        {
-            var member = new RoomMember
-            {
-                PlayerId = PlayerId,
-                RoomCode = CurrentRoom.Code
-            };
-
-            return member;
         }
     }
 }
