@@ -468,6 +468,28 @@
         public const string ReportNullDependencyMessage = "A dependency of the report service cannot be null.";
 
         /// <summary>
+        /// Exception message: A dependency of the leaderboard service cannot be null.
+        /// </summary>
+        public const string LeaderboardNullDependencyMessage =
+            "A dependency of the leaderboard service cannot be null.";
+
+        /// <summary>
+        /// Exception message: A dependency of the account service cannot be null.
+        /// </summary>
+        public const string AccountNullDependencyMessage = "A dependency of the account service cannot be null.";
+
+        /// <summary>
+        /// Exception message: A dependency of the achievement service cannot be null.
+        /// </summary>
+        public const string AchievementNullDependencyMessage =
+            "A dependency of the achievement service cannot be null.";
+
+        /// <summary>
+        /// Exception message: A dependency of the statistics service cannot be null.
+        /// </summary>
+        public const string StatisticsNullDependencyMessage = "A dependency of the statistics service cannot be null.";
+
+        /// <summary>
         /// Exception message: A dependency of the player service cannot be null.
         /// </summary>
         public const string PlayerNullDependencyMessage = "A dependency of the player service cannot be null.";

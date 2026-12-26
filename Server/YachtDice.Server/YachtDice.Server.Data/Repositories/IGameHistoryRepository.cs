@@ -24,12 +24,6 @@ namespace YachtDice.Server.Data.Repositories
         List<GameHistoryPlayer> FindComputerGames(int playerId);
 
         /// <summary>
-        /// Gets the totals of every player who finished at least one game, so each player has a position.
-        /// </summary>
-        /// <returns>The totals of the players, or an empty list if there are no games played.</returns>
-        List<PlayerRankingRecord> GetRanking();
-
-        /// <summary>
         /// Gets the most recent games of a player, with the score of every player who took part in them.
         /// </summary>
         /// <param name="playerId">Identifier of the player.</param>

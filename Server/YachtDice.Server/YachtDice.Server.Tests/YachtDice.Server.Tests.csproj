@@ -96,6 +96,7 @@
     <Compile Include="InMemory\InMemoryGameCheckpointRepository.cs" />
     <Compile Include="InMemory\InMemoryGameCheckpointCleaner.cs" />
     <Compile Include="InMemory\InMemoryGameHistoryRepository.cs" />
+    <Compile Include="InMemory\InMemoryRankingRepository.cs" />
     <Compile Include="InMemory\InMemoryGameResultRecorder.cs" />
     <Compile Include="InMemory\InMemoryKickLogRepository.cs" />
     <Compile Include="InMemory\InMemoryPasskeyRepository.cs" />
@@ -132,6 +133,7 @@
     <Compile Include="Players\AchievementRulesTests.cs" />
     <Compile Include="Players\LevelTableTests.cs" />
     <Compile Include="Players\PlayerStatisticsServiceTests.cs" />
+    <Compile Include="Players\LeaderboardServiceTests.cs" />
     <Compile Include="Players\ProfileServiceTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Rooms\CallbackRegistryTests.cs" />

@@ -118,6 +118,8 @@
     <Compile Include="Repositories\IFriendListRepository.cs" />
     <Compile Include="Repositories\IFriendRequestRepository.cs" />
     <Compile Include="Repositories\IGameHistoryRepository.cs" />
+    <Compile Include="Repositories\IRankingRepository.cs" />
+    <Compile Include="Repositories\RankingRepository.cs" />
     <Compile Include="Repositories\IGameResultRepository.cs" />
     <Compile Include="Repositories\IPasswordResetRepository.cs" />
     <Compile Include="Repositories\IPasswordHistoryRepository.cs" />

@@ -1,7 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
 using Xunit;
 using YachtDice.Server.Data;
 using YachtDice.Server.Data.Repositories;
@@ -31,24 +29,12 @@ namespace YachtDice.Server.Tests.Players
         private const int PlayerExperience = 740;
         private const int ThreeDaysAgo = -3;
         private const int OneDayAgo = -1;
-        private const int RankingPoints = 500;
-        private const int LowerRankingPoints = 120;
-        private const int ManyWins = 4;
-        private const int FewWins = 1;
         private const int TwoGames = 2;
         private const int OneWin = 1;
-        private const int FirstPlace = 1;
-        private const int ThirdPlace = 3;
-        private const int TopSize = 100;
-        private const int TwoEntries = 2;
-        private const int RankingGames = 9;
-        private const int RankingLevel = 4;
-        private const int RankingExperience = 350;
         private const int NoExperience = 0;
         private const int SecondLevelExperience = 100;
         private const int ThirdLevelExperience = 200;
         private const int FourthLevelExperience = 300;
-        private const string RankedPlayerNameFormat = "jugador_{0}";
 
         private static readonly DateTime _endDate = DateTime.UtcNow;
 
@@ -248,88 +234,6 @@ namespace YachtDice.Server.Tests.Players
             Assert.Equal(_endDate.AddDays(OneDayAgo), games[0].PlayedAt);
         }
 
-        [Fact]
-        public void GetTopPlayers_SamePointsDifferentWins_PutsTheOneWithMoreWinsFirst()
-        {
-            AddRanking(FirstOpponentName, RankingPoints, FewWins);
-            AddRanking(SecondOpponentName, RankingPoints, ManyWins);
-            var namesExpected = new List<string> { SecondOpponentName, FirstOpponentName };
-
-            List<LeaderboardEntry> entries = _service.GetTopPlayers(PlayerName);
-
-            List<string> namesResult = entries.Select(leaderboardEntry => leaderboardEntry.DisplayName).ToList();
-
-            Assert.Equal(namesExpected, namesResult);
-        }
-
-        [Fact]
-        public void GetTopPlayers_SamePointsAndWins_SharesThePosition()
-        {
-            AddRanking(PlayerName, RankingPoints, ManyWins);
-            AddRanking(FirstOpponentName, RankingPoints, ManyWins);
-            AddRanking(SecondOpponentName, LowerRankingPoints, ManyWins);
-            var positionsExpected = new List<int> { FirstPlace, FirstPlace, ThirdPlace };
-
-            List<LeaderboardEntry> entries = _service.GetTopPlayers(PlayerName);
-
-            List<int> positionsResult = entries.Select(leaderboardEntry => leaderboardEntry.Position).ToList();
-
-            Assert.Equal(positionsExpected, positionsResult);
-        }
-
-        [Fact]
-        public void GetTopPlayers_ViewerOutsideTheTop_AddsTheViewerAtTheEnd()
-        {
-            AddPlayersAbove(TopSize);
-            AddRanking(PlayerName, LowerRankingPoints, FewWins);
-            var lastEntryExpected = new { DisplayName = PlayerName, Position = TopSize + 1 };
-
-            List<LeaderboardEntry> entries = _service.GetTopPlayers(PlayerName);
-
-            LeaderboardEntry lastEntryResult = entries.Last();
-
-            Assert.Equivalent(lastEntryExpected, lastEntryResult);
-        }
-
-        [Fact]
-        public void GetTopPlayers_ViewerInsideTheTop_DoesNotRepeatTheViewer()
-        {
-            AddRanking(PlayerName, RankingPoints, ManyWins);
-            AddRanking(FirstOpponentName, LowerRankingPoints, FewWins);
-
-            List<LeaderboardEntry> entries = _service.GetTopPlayers(PlayerName);
-
-            Assert.Equal(TwoEntries, entries.Count);
-        }
-
-        [Fact]
-        public void GetTopPlayers_MoreThanTheTop_ShowsOnlyTheTop()
-        {
-            AddPlayersAbove(TopSize + 1);
-
-            List<LeaderboardEntry> entries = _service.GetTopPlayers(PlayerName);
-
-            Assert.Equal(TopSize, entries.Count);
-        }
-
-        [Fact]
-        public void GetTopPlayers_AnyPlayer_CalculatesTheLevelAndKeepsTheGamesPlayed()
-        {
-            _history.AddRankingRecord(new PlayerRankingRecord
-            {
-                DisplayName = PlayerName,
-                TotalPoints = RankingPoints,
-                Wins = ManyWins,
-                GamesPlayed = RankingGames,
-                Experience = RankingExperience
-            });
-            var leaderboardEntryExpected = new { GamesPlayed = RankingGames, Level = RankingLevel };
-
-            LeaderboardEntry leaderboardEntryResult = _service.GetTopPlayers(PlayerName).Single();
-
-            Assert.Equivalent(leaderboardEntryExpected, leaderboardEntryResult);
-        }
-
         private void AddGame(int gameId, DateTime endDate, bool isWinner)
         {
             AddRecord(gameId, endDate, new PlayedGameRecord
@@ -397,23 +301,6 @@ namespace YachtDice.Server.Tests.Players
                 ThirdLevelExperience,
                 FourthLevelExperience
             });
-        }
-
-        private void AddRanking(string name, int totalPoints, int wins)
-        {
-            var record = new PlayerRankingRecord { DisplayName = name, TotalPoints = totalPoints, Wins = wins };
-
-            _history.AddRankingRecord(record);
-        }
-
-        private void AddPlayersAbove(int count)
-        {
-            for (int number = 0; number < count; number++)
-            {
-                string name = string.Format(CultureInfo.InvariantCulture, RankedPlayerNameFormat, number);
-
-                AddRanking(name, RankingPoints + number, ManyWins);
-            }
         }
     }
 }

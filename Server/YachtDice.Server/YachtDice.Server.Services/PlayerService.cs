@@ -11,54 +11,26 @@ namespace YachtDice.Server.Services
     using LogicPlayers = YachtDice.Server.Logic.Players;
 
     /// <summary>
-    /// Implements the players' data operations on top of the logic layer.
+    /// Shows and changes what the other players see of a player: avatar, level and flag.
     /// </summary>
     [ServiceBehavior(InstanceContextMode = InstanceContextMode.Single, ConcurrencyMode = ConcurrencyMode.Single)]
     public class PlayerService : ServiceBase, Contracts.IPlayerService
     {
-        private readonly LogicPlayers.PlayerStatisticsService _statisticsService;
         private readonly LogicAvatars.AvatarService _avatarService;
         private readonly LogicPlayers.ProfileService _profileService;
 
         /// <summary>
-        /// Initializes the service with the logic it uses.
+        /// Initializes a new instance of the PlayerService class.
         /// </summary>
-        /// <param name="statisticsService">Logic that calculates the statistics of the players.</param>
         /// <param name="avatarService">Logic that tells which avatars a player has unlocked.</param>
         /// <param name="profileService">Logic that builds and changes the profile of the players.</param>
-        public PlayerService(
-            LogicPlayers.PlayerStatisticsService statisticsService,
-            LogicAvatars.AvatarService avatarService,
-            LogicPlayers.ProfileService profileService)
+        /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
+        public PlayerService(LogicAvatars.AvatarService avatarService, LogicPlayers.ProfileService profileService)
         {
-            _statisticsService = statisticsService
-                ?? throw new ArgumentNullException(nameof(statisticsService), LogMessages.PlayerNullDependencyMessage);
             _avatarService = avatarService
                 ?? throw new ArgumentNullException(nameof(avatarService), LogMessages.PlayerNullDependencyMessage);
             _profileService = profileService
                 ?? throw new ArgumentNullException(nameof(profileService), LogMessages.PlayerNullDependencyMessage);
-        }
-
-        /// <summary>
-        /// Gets the statistics of a player.
-        /// </summary>
-        /// <param name="player">Player whose statistics are requested. Only the username is used.</param>
-        /// <returns>The statistics of the player.</returns>
-        public Contracts.PlayerStatistics GetPlayerStatistics(Contracts.Player player)
-        {
-            Contracts.PlayerStatistics statistics = Execute(player, () => ProcessPlayerStatistics(player));
-
-            return statistics;
-        }
-
-        /// <summary>
-        /// Gets the ranking of the best players and, when it is not among them, the position of the player who asks.
-        /// </summary>
-        /// <param name="displayName">Name of the player who looks at the ranking.</param>
-        /// <returns>The ranking, from the player with most points to the one with least.</returns>
-        public List<Contracts.LeaderboardEntry> GetLeaderboard(string displayName)
-        {
-            return Execute(displayName, () => ProcessLeaderboard(displayName));
         }
 
         /// <summary>
@@ -99,52 +71,6 @@ namespace YachtDice.Server.Services
         }
 
         /// <inheritdoc />
-        public Contracts.UsernameChangeResultCode ChangeUsername(string sessionToken, string newUsername)
-        {
-            Contracts.UsernameChangeResultCode result =
-                ExecuteForPlayer(sessionToken, playerName => ProcessUsernameChange(playerName, newUsername));
-
-            return result;
-        }
-
-        /// <inheritdoc />
-        public List<Contracts.Achievement> GetAchievements(string sessionToken, string playerName)
-        {
-            List<Contracts.Achievement> achievements =
-                Execute(playerName, () => ProcessAchievements(ResolvePlayerName(sessionToken, playerName)));
-
-            return achievements;
-        }
-
-        /// <inheritdoc />
-        public Contracts.TitleChangeResultCode ChangeTitle(string sessionToken, int titleId)
-        {
-            Contracts.TitleChangeResultCode result =
-                ExecuteForPlayer(sessionToken, playerName => ProcessTitleChange(playerName, titleId));
-
-            return result;
-        }
-
-        /// <inheritdoc />
-        public List<Contracts.GameHistoryEntry> GetGameHistory(string sessionToken, string playerName)
-        {
-            List<Contracts.GameHistoryEntry> history =
-                Execute(playerName, () => ProcessGameHistory(ResolvePlayerName(sessionToken, playerName)));
-
-            return history;
-        }
-
-        /// <inheritdoc />
-        public List<Contracts.SavedScorecard> GetGameScorecards(string sessionToken, int gameId)
-        {
-            List<Contracts.SavedScorecard> scorecards = ExecuteForPlayer(
-                sessionToken,
-                playerName => ToScorecardContracts(_statisticsService.GetScorecards(playerName, gameId)));
-
-            return scorecards;
-        }
-
-        /// <inheritdoc />
         public Contracts.FlagChangeResultCode ChangeFlag(string sessionToken, string flagCode)
         {
             Contracts.FlagChangeResultCode result =
@@ -153,30 +79,9 @@ namespace YachtDice.Server.Services
             return result;
         }
 
-        /// <summary>
-        /// Deletes the account of a player with all its data.
-        /// </summary>
-        /// <param name="sessionToken">Token of the session of the player.</param>
-        /// <param name="password">Password that the player typed to confirm the deletion.</param>
-        /// <returns>The result of the deletion.</returns>
-        public Contracts.AccountDeletionResultCode DeleteAccount(string sessionToken, string password)
-        {
-            Contracts.AccountDeletionResultCode result =
-                ExecuteForPlayer(sessionToken, playerName => ProcessAccountDeletion(playerName, password));
-
-            return result;
-        }
-
         private static List<Contracts.UnlockableAvatar> ProcessCatalog()
         {
             return ToContracts(LogicAvatars.AvatarService.GetAll());
-        }
-
-        private Contracts.PlayerStatistics ProcessPlayerStatistics(Contracts.Player player)
-        {
-            LogicPlayers.PlayerStatistics statistics = _statisticsService.GetStatistics(player.Username);
-
-            return ToContract(statistics);
         }
 
         private Contracts.PlayerProfile ProcessProfile(string displayName)
@@ -193,93 +98,11 @@ namespace YachtDice.Server.Services
             return ToResultCode(status);
         }
 
-        private Contracts.UsernameChangeResultCode ProcessUsernameChange(string currentName, string newUsername)
-        {
-            LogicPlayers.UsernameChangeStatus status = _profileService.ChangeUsername(currentName, newUsername);
-
-            if (status == LogicPlayers.UsernameChangeStatus.Success)
-            {
-                Sessions.Rename(currentName, newUsername.Trim());
-            }
-
-            return Mapping.EnumMapper
-                .Map<LogicPlayers.UsernameChangeStatus, Contracts.UsernameChangeResultCode>(status);
-        }
-
         private Contracts.FlagChangeResultCode ProcessFlagChange(string playerName, string flagCode)
         {
             LogicPlayers.FlagChangeStatus status = _profileService.ChangeFlag(playerName, flagCode);
 
             return Mapping.EnumMapper.Map<LogicPlayers.FlagChangeStatus, Contracts.FlagChangeResultCode>(status);
-        }
-
-        private Contracts.AccountDeletionResultCode ProcessAccountDeletion(string playerName, string password)
-        {
-            LogicPlayers.AccountDeletionStatus status = _profileService.DeleteAccount(playerName, password);
-
-            if (status == LogicPlayers.AccountDeletionStatus.Success)
-            {
-                Sessions.EndFor(playerName);
-            }
-
-            return Mapping.EnumMapper.Map<LogicPlayers.AccountDeletionStatus, Contracts.AccountDeletionResultCode>(
-                status);
-        }
-
-        private List<Contracts.GameHistoryEntry> ProcessGameHistory(string playerName)
-        {
-            List<LogicPlayers.PlayedGameSummary> games = _statisticsService.GetRecentGames(playerName);
-
-            return ToHistoryContracts(games);
-        }
-
-        private List<Contracts.Achievement> ProcessAchievements(string playerName)
-        {
-            List<LogicPlayers.AchievementStatus> achievements = _profileService.GetAchievements(playerName);
-
-            return achievements.Select(ToAchievementContract).ToList();
-        }
-
-        private Contracts.TitleChangeResultCode ProcessTitleChange(string playerName, int titleId)
-        {
-            LogicPlayers.TitleChangeStatus status = _profileService.ChangeTitle(playerName, titleId);
-
-            return Mapping.EnumMapper.Map<LogicPlayers.TitleChangeStatus, Contracts.TitleChangeResultCode>(status);
-        }
-
-        private List<Contracts.LeaderboardEntry> ProcessLeaderboard(string displayName)
-        {
-            List<LogicPlayers.LeaderboardEntry> entries = _statisticsService.GetTopPlayers(displayName);
-
-            return entries.Select(ToLeaderboardContract).ToList();
-        }
-
-        private static Contracts.Achievement ToAchievementContract(LogicPlayers.AchievementStatus achievement)
-        {
-            var contract = new Contracts.Achievement
-            {
-                Id = achievement.Id,
-                IsUnlocked = achievement.IsUnlocked,
-                HasTitle = achievement.HasTitle
-            };
-
-            return contract;
-        }
-
-        private static Contracts.LeaderboardEntry ToLeaderboardContract(LogicPlayers.LeaderboardEntry entry)
-        {
-            var contract = new Contracts.LeaderboardEntry
-            {
-                Position = entry.Position,
-                DisplayName = entry.DisplayName,
-                AvatarId = entry.AvatarId,
-                TotalPoints = entry.TotalPoints,
-                Wins = entry.Wins,
-                GamesPlayed = entry.GamesPlayed,
-                Level = entry.Level
-            };
-
-            return contract;
         }
 
         private static Contracts.PlayerProfile ToContract(LogicAvatars.PlayerProfile profile)
@@ -319,73 +142,6 @@ namespace YachtDice.Server.Services
             {
                 Id = avatar.Id,
                 RequiredLevel = avatar.RequiredLevel
-            };
-
-            return contract;
-        }
-
-        private static Contracts.PlayerStatistics ToContract(LogicPlayers.PlayerStatistics statistics)
-        {
-            var contract = new Contracts.PlayerStatistics
-            {
-                GamesPlayed = statistics.GamesPlayed,
-                Wins = statistics.Wins,
-                BestScore = statistics.BestScore,
-                WinRatePercentage = statistics.WinRatePercentage,
-                Level = statistics.Level,
-                Experience = statistics.Experience,
-                GamesAgainstComputer = statistics.GamesAgainstComputer,
-                WinsAgainstComputer = statistics.WinsAgainstComputer
-            };
-
-            return contract;
-        }
-
-        private static List<Contracts.GameHistoryEntry> ToHistoryContracts(List<LogicPlayers.PlayedGameSummary> games)
-        {
-            Func<LogicPlayers.PlayedGameSummary, Contracts.GameHistoryEntry> createEntry = ToHistoryContract;
-
-            return games.Select(createEntry).ToList();
-        }
-
-        private static List<Contracts.SavedScorecard> ToScorecardContracts(List<LogicPlayers.SavedScorecard> scorecards)
-        {
-            Func<LogicPlayers.SavedScorecard, Contracts.SavedScorecard> createScorecard = ToScorecardContract;
-
-            return scorecards.Select(createScorecard).ToList();
-        }
-
-        private static Contracts.SavedScorecard ToScorecardContract(LogicPlayers.SavedScorecard scorecard)
-        {
-            Func<LogicPlayers.SavedScore, Contracts.SavedScore> createScore = score => new Contracts.SavedScore
-            {
-                Category = score.Category,
-                Points = score.Points,
-                IsUsed = score.IsUsed
-            };
-
-            return new Contracts.SavedScorecard
-            {
-                PlayerName = scorecard.PlayerName,
-                Total = scorecard.Total,
-                HasUpperBonus = scorecard.HasUpperBonus,
-                YachtBonusCount = scorecard.YachtBonusCount,
-                Scores = scorecard.Scores.Select(createScore).ToList()
-            };
-        }
-
-        private static Contracts.GameHistoryEntry ToHistoryContract(LogicPlayers.PlayedGameSummary game)
-        {
-            var contract = new Contracts.GameHistoryEntry
-            {
-                PlayedAt = game.PlayedAt,
-                GameId = game.GameId,
-                IsWin = game.IsWin,
-                IsAnnulled = game.IsAnnulled,
-                OwnScore = game.OwnScore,
-                BestOpponentScore = game.BestOpponentScore,
-                Opponents = game.Opponents,
-                IsAgainstComputer = game.IsAgainstComputer
             };
 
             return contract;

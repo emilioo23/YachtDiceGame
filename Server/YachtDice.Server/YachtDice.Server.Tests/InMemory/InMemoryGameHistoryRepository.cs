@@ -15,7 +15,6 @@ namespace YachtDice.Server.Tests.InMemory
         private readonly List<GameHistoryPlayer> _entries = new List<GameHistoryPlayer>();
         private readonly List<GameHistoryPlayer> _computerGames = new List<GameHistoryPlayer>();
         private readonly List<PlayedGameRecord> _playedGames = new List<PlayedGameRecord>();
-        private readonly List<PlayerRankingRecord> _rankingRecords = new List<PlayerRankingRecord>();
 
         private readonly Dictionary<int, List<ScorecardRecord>> _scorecardsByGame =
             new Dictionary<int, List<ScorecardRecord>>();
@@ -96,21 +95,6 @@ namespace YachtDice.Server.Tests.InMemory
         public void AddPlayedGameRecord(PlayedGameRecord record)
         {
             _playedGames.Add(record);
-        }
-
-        /// <inheritdoc />
-        public List<PlayerRankingRecord> GetRanking()
-        {
-            return _rankingRecords.ToList();
-        }
-
-        /// <summary>
-        /// Adds the totals of a player, so the player appears in the ranking.
-        /// </summary>
-        /// <param name="record">Totals of the player.</param>
-        public void AddRankingRecord(PlayerRankingRecord record)
-        {
-            _rankingRecords.Add(record);
         }
 
         /// <inheritdoc />

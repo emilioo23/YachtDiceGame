@@ -68,6 +68,9 @@
     <Compile Include="Mapping\RoomMapper.cs" />
     <Compile Include="PlayerRegistrationService.cs" />
     <Compile Include="PlayerService.cs" />
+    <Compile Include="AccountService.cs" />
+    <Compile Include="AchievementService.cs" />
+    <Compile Include="StatisticsService.cs" />
     <Compile Include="OnlinePlayer.cs" />
     <Compile Include="PlayerLogName.cs" />
     <Compile Include="PresenceService.cs" />

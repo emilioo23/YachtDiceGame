@@ -50,6 +50,9 @@ namespace YachtDice.Server.Host.Composition
             typeof(TwoFactorManagementService),
             typeof(PlayerRegistrationService),
             typeof(PlayerService),
+            typeof(StatisticsService),
+            typeof(AchievementService),
+            typeof(AccountService),
             typeof(RoomService),
             typeof(GameService),
             typeof(ChatService),
@@ -91,6 +94,7 @@ namespace YachtDice.Server.Host.Composition
             services.AddTransient<IPasswordResetRepository, PasswordResetRepository>();
             services.AddTransient<IGameHistoryRepository, GameHistoryRepository>();
             services.AddTransient<IGameResultRepository, GameHistoryRepository>();
+            services.AddTransient<IRankingRepository, RankingRepository>();
             services.AddTransient<IGameCheckpointRepository, GameCheckpointRepository>();
             services.AddTransient<IKickLogRepository, KickLogRepository>();
             services.AddTransient<IFriendRepository, FriendRepository>();
@@ -127,6 +131,7 @@ namespace YachtDice.Server.Host.Composition
             services.AddTransient<AvatarService>();
             services.AddTransient<IAvatarLookup, AvatarService>();
             services.AddTransient<PlayerStatisticsService>();
+            services.AddTransient<LeaderboardService>();
             services.AddTransient<PlayerAchievements>();
             services.AddTransient<ProfileService>();
         }
@@ -169,6 +174,9 @@ namespace YachtDice.Server.Host.Composition
             services.AddSingleton(CreateWithSessions<TwoFactorManagementService>);
             services.AddSingleton(CreateWithSessions<PlayerRegistrationService>);
             services.AddSingleton(CreateWithSessions<PlayerService>);
+            services.AddSingleton(CreateWithSessions<StatisticsService>);
+            services.AddSingleton(CreateWithSessions<AchievementService>);
+            services.AddSingleton(CreateWithSessions<AccountService>);
             services.AddSingleton(CreateWithSessions<RoomService>);
             services.AddSingleton(CreateWithSessions<GameService>);
             services.AddSingleton(CreateWithSessions<ChatService>);
