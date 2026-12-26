@@ -7,10 +7,8 @@ using System.Windows;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Threading;
-using YachtDice.Client.Logic.Audio;
 using YachtDice.Client.Logic.Game;
 using YachtDice.Client.Logic.Logging;
-using YachtDice.Client.Logic.Rooms;
 using YachtDice.Composition;
 using YachtDice.GameServiceReference;
 using YachtDice.Gateway;
@@ -28,11 +26,8 @@ namespace YachtDice.Views
     /// </summary>
     public partial class GameWindow : Window
     {
-        private const int MaxRolls = 3;
         private const int NoRolls = 0;
         private const int NoText = 0;
-        private const int NoWaitingPlayers = 0;
-        private const string NameSeparator = ", ";
         private const int ClockIntervalSeconds = 1;
         private const double TurnPulseScale = 1.15;
         private const int TurnPulseMilliseconds = 400;
@@ -46,16 +41,17 @@ namespace YachtDice.Views
         private readonly MatchPlayersPanel _playersPanel;
         private readonly DiceBoard _diceBoard;
         private readonly ScorecardGrid _scorecard;
-        private readonly YachtCelebration _celebration;
+        private readonly GameActions _actions;
+        private readonly MatchAnnouncer _announcer;
+        private readonly RoomPresenceAnnouncer _presence;
+        private readonly ReconnectionPanel _reconnectionPanel;
         private readonly HeldDiceSelection _heldDice = new HeldDiceSelection();
         private readonly StateVersionGate _versionGate = new StateVersionGate();
         private readonly TurnCountdown _countdown = new TurnCountdown();
-        private readonly ReconnectWaitTracker _reconnectWait = new ReconnectWaitTracker();
         private readonly SoundEffectPlayer _sounds;
         private readonly ElementAnimator _animator = new ElementAnimator();
         private readonly DispatcherTimer _clock = new DispatcherTimer();
         private readonly GameConnectionRecovery _connectionRecovery;
-        private readonly Func<Task<bool>> _recoverConnection;
         private readonly AppLogger _logger = new AppLogger(typeof(GameWindow));
 
         private bool _isLeavingOnClose = true;
@@ -63,9 +59,6 @@ namespace YachtDice.Views
         private bool _isCloseAllowed;
         private bool _isAskingToClose;
         private bool _isBusy;
-        private bool _isReconnecting;
-        private string _hostId;
-        private List<GameParticipant> _presentPlayers;
         private List<GamePlayer> _gamePlayers;
         private GameState _state;
 
@@ -85,25 +78,21 @@ namespace YachtDice.Views
             _services = _roomGateway.Session.Services;
             _sounds = new SoundEffectPlayer(_services.Audio);
             InitializeComponent();
-            MusicVolumeSlider.Minimum = AudioSettings.MinVolume;
-            MusicVolumeSlider.Maximum = AudioSettings.MaxVolume;
-
             _playerId = roomGateway.PlayerId;
             _chatSession = new ChatSession(chat, _playerId);
             _connectionRecovery = new GameConnectionRecovery(roomGateway, chat, _gameGateway);
-            _recoverConnection = RecoverConnectionAsync;
+            _reconnectionPanel = new ReconnectionPanel(_connectionRecovery, _services.ConnectionLoss);
+            _actions = new GameActions(_gameGateway);
             _diceBoard = new DiceBoard(DiceCanvas, this);
             _scorecard = new ScorecardGrid(CategoriesPanel, this, _services.Gameplay);
-            _celebration = new YachtCelebration(CelebrationCanvas, this);
-            _diceBoard.DieClicked += HandleDieClick;
-
+            _announcer = new MatchAnnouncer(ChatPanelControl, _sounds, new YachtCelebration(CelebrationCanvas, this));
+            _presence = new RoomPresenceAnnouncer(ChatPanelControl, roomGateway.CurrentRoom);
             _playersPanel = _services.Windows.CreatePanel<MatchPlayersPanel>(_roomGateway.Session);
-            PlayersHost.Content = _playersPanel;
 
+            ShowPanels();
             ShowRoom(roomGateway.CurrentRoom);
             ConnectGame();
             StartChat();
-            _roomGateway.RoomChanged += HandleRoomChanged;
             Closing += HandleWindowClosing;
             Closed += HandleWindowClosed;
         }
@@ -115,15 +104,19 @@ namespace YachtDice.Views
 
         private bool IsLocalTurn => _state != null && CurrentPhase == TurnPhase.LocalTurn;
 
-        private bool CanAct => IsLocalTurn && !_isBusy && !_isReconnecting;
+        private bool CanAct => IsLocalTurn && !_isBusy && !_reconnectionPanel.IsReconnecting;
 
         private bool CanRoll => CanAct && _state.RollsLeft > NoRolls;
 
-        private bool CanHold => CanRoll && _state.RollsLeft < MaxRolls;
+        private bool CanHold => CanRoll && _state.RollsLeft < TurnTexts.MaxRolls;
 
-        private static List<GameParticipant> ToParticipants(RoomState room)
+        private void ShowPanels()
         {
-            return room.Players.Select(player => new GameParticipant(player.Id, player.DisplayName)).ToList();
+            ReconnectionHost.Content = _reconnectionPanel;
+            PlayersHost.Content = _playersPanel;
+            SettingsPanel.Show(_services.Audio, _services.Gameplay);
+            SettingsPanel.PotentialPointsChanged += HandlePotentialPointsChanged;
+            _diceBoard.DieClicked += HandleDieClick;
         }
 
         private void ShowRoom(RoomState room)
@@ -131,8 +124,6 @@ namespace YachtDice.Views
             _gamePlayers = GamePlayerFactory.CreateForRoom(room, _playerId);
             GamePlayersItemsControl.ItemsSource = _gamePlayers;
             _playersPanel.ShowPlayers(_gamePlayers);
-            _presentPlayers = ToParticipants(room);
-            _hostId = room.HostId;
             RoomCodeTextBlock.Text = string.Format(Strings.Lobby_RoomCodeFormat, room.Code);
             ApplyHostControls(room);
             LanguageSwitcherControl.ReopenWindowFunc = ReopenWindow;
@@ -140,19 +131,15 @@ namespace YachtDice.Views
 
         private void ConnectGame()
         {
+            _roomGateway.RoomChanged += HandleRoomChanged;
             _gameGateway.GameChanged += HandleGameChanged;
             _services.ConnectionLoss.Watch(_gameGateway);
-            _connectionRecovery.AttemptStarted += HandleRecoveryAttempt;
             _connectionRecovery.Restored += HandleConnectionRestored;
-            _services.ConnectionLoss.UseRecovery(_recoverConnection);
+            _reconnectionPanel.ReconnectingChanged += HandleReconnectingChanged;
             _services.ConnectionLoss.ReturningToLogin += HandleReturnToLogin;
             _clock.Interval = TimeSpan.FromSeconds(ClockIntervalSeconds);
             _clock.Tick += HandleClockTick;
             RollButton.IsEnabled = false;
-            MusicVolumeSlider.Value = _services.Audio.MusicVolume;
-            SoundEffectsCheckBox.IsChecked = _services.Audio.AreEffectsEnabled;
-            PotentialPointsCheckBox.IsChecked = _services.Gameplay.ShowsPotentialPoints;
-            RenderMuteMusicButton();
             _services.Music.Play(MusicTrack.GameTheme);
             Loaded += HandleWindowLoaded;
         }
@@ -293,7 +280,7 @@ namespace YachtDice.Views
             }
 
             _countdown.Reset(state.TurnSecondsLeft);
-            _reconnectWait.Update(FindAbsentPlayerIds(state));
+            _reconnectionPanel.UpdateAbsentPlayers(state);
             RenderState();
 
             if (isNewRoll)
@@ -321,66 +308,18 @@ namespace YachtDice.Views
 
         private void RenderState()
         {
-            TurnTextBlock.Text = GetTurnText();
-            HintTextBlock.Text = GetHintText();
+            TurnTextBlock.Text = TurnTexts.GetTurnText(_state, CurrentPhase);
+            HintTextBlock.Text = TurnTexts.GetHintText(_state, CurrentPhase);
             RoundInfoTextBlock.Text = string.Format(
                 Strings.Game_Topbar_RoundInfo,
                 _state.Round,
                 Enum.GetValues(typeof(ScoreCategory)).Length);
 
             RenderTimer();
-            RenderReconnectBanner();
+            _reconnectionPanel.ShowWaitingPlayers(_state, CurrentPhase == TurnPhase.Finished);
             RenderDice();
             _scorecard.Render(_state, _gamePlayers, HandleCategoryClickAsync);
             RenderRollButton();
-        }
-
-        private string GetTurnText()
-        {
-            string name = FindPlayerName(_state.CurrentPlayerId);
-            var texts = new Dictionary<TurnPhase, string>
-            {
-                { TurnPhase.Finished, Strings.Game_Topbar_GameOver },
-                { TurnPhase.Paused, Strings.Game_Topbar_Paused },
-                { TurnPhase.LocalTurn, Strings.Game_Topbar_YourTurn },
-                { TurnPhase.OpponentTurn, string.Format(Strings.Game_Topbar_TurnOf, name) }
-            };
-
-            return texts[CurrentPhase];
-        }
-
-        private string GetHintText()
-        {
-            string name = FindPlayerName(_state.CurrentPlayerId);
-            TurnHint hint = TurnPhaseResolver.ResolveHint(
-                CurrentPhase,
-                _state.RollsLeft,
-                MaxRolls);
-            var texts = new Dictionary<TurnHint, string>
-            {
-                { TurnHint.None, string.Empty },
-                { TurnHint.PressRoll, Strings.Game_Dice_HintPress },
-                { TurnHint.ChooseOrRoll, Strings.Game_Dice_HintChoose },
-                { TurnHint.PickBox, Strings.Game_Dice_HintPickBox },
-                { TurnHint.WaitOpponent, string.Format(Strings.Game_Dice_HintOpponent, name) }
-            };
-
-            return texts[hint];
-        }
-
-        private string FindPlayerName(string playerId)
-        {
-            Func<PlayerScorecard, bool> isSamePlayerId = player => player.PlayerId == playerId;
-            PlayerScorecard card = _state.Players.FirstOrDefault(isSamePlayerId);
-
-            string name = string.Empty;
-
-            if (card != null)
-            {
-                name = card.Name;
-            }
-
-            return name;
         }
 
         private void RenderTimer()
@@ -402,46 +341,9 @@ namespace YachtDice.Views
             if (_state != null)
             {
                 _countdown.Tick();
-                _reconnectWait.Tick();
+                _reconnectionPanel.Tick();
                 RenderTimer();
-                RenderReconnectBanner();
-            }
-        }
-
-        private static IEnumerable<string> FindAbsentPlayerIds(GameState state)
-        {
-            Func<PlayerScorecard, bool> isAbsent = player => !player.IsPresent;
-            Func<PlayerScorecard, string> getId = player => player.PlayerId;
-
-            return state.Players.Where(isAbsent).Select(getId).ToList();
-        }
-
-        private async Task<bool> RecoverConnectionAsync()
-        {
-            _isReconnecting = true;
-            RollButton.IsEnabled = false;
-            LanguageSwitcherControl.IsEnabled = false;
-
-            bool isRecovered = await _connectionRecovery.RecoverAsync();
-
-            _isReconnecting = false;
-
-            if (!_isClosed)
-            {
-                LanguageSwitcherControl.IsEnabled = true;
-                LinkBanner.Visibility = Visibility.Collapsed;
-                RenderRollButtonIfStateKnown();
-            }
-
-            return isRecovered;
-        }
-
-        private void HandleRecoveryAttempt(int attempt)
-        {
-            if (!_isClosed)
-            {
-                LinkTextBlock.Text = string.Format(Strings.Game_Link_ReconnectingFormat, attempt);
-                LinkBanner.Visibility = Visibility.Visible;
+                _reconnectionPanel.ShowWaitingPlayers(_state, CurrentPhase == TurnPhase.Finished);
             }
         }
 
@@ -451,27 +353,6 @@ namespace YachtDice.Views
             {
                 AcceptState(state);
                 ChatPanelControl.ShowNotice(Strings.Game_Chat_ConnectionRestored);
-            }
-        }
-
-        private void RenderReconnectBanner()
-        {
-            IReadOnlyList<string> waiting = _reconnectWait.GetWaitingPlayerIds();
-
-            if (waiting.Count > NoWaitingPlayers && CurrentPhase != TurnPhase.Finished)
-            {
-                Func<string, string> findName = FindPlayerName;
-                Func<string, int> findSeconds = _reconnectWait.GetSecondsLeft;
-
-                ReconnectTextBlock.Text = string.Format(
-                    Strings.Game_Reconnect_WaitingFormat,
-                    string.Join(NameSeparator, waiting.Select(findName)),
-                    waiting.Min(findSeconds));
-                ReconnectBanner.Visibility = Visibility.Visible;
-            }
-            else
-            {
-                ReconnectBanner.Visibility = Visibility.Collapsed;
             }
         }
 
@@ -492,17 +373,9 @@ namespace YachtDice.Views
             return isHeld;
         }
 
-        private void RenderRollButtonIfStateKnown()
-        {
-            if (_state != null)
-            {
-                RenderRollButton();
-            }
-        }
-
         private void RenderRollButton()
         {
-            RollButton.Content = string.Format(Strings.Game_Dice_ButtonRoll, MaxRolls - _state.RollsLeft);
+            RollButton.Content = string.Format(Strings.Game_Dice_ButtonRoll, TurnTexts.MaxRolls - _state.RollsLeft);
             RollButton.IsEnabled = CanRoll;
         }
 
@@ -540,57 +413,36 @@ namespace YachtDice.Views
 
         private async void RollButton_Click(object sender, RoutedEventArgs e)
         {
-            await RunActionAsync(() => _gameGateway.RollDiceAsync(_heldDice.ToArray()));
+            await RunActionAsync(() => _actions.RollDiceAsync(_heldDice.ToArray()));
         }
 
         private async Task HandleCategoryClickAsync(ScoreCategory category)
         {
             if (IsLocalTurn)
             {
-                await RunActionAsync(() => _gameGateway.SelectCategoryAsync(category));
+                await RunActionAsync(() => _actions.SelectCategoryAsync(category));
             }
         }
 
-        private async Task RunActionAsync(Func<Task<GameResultCode>> action)
+        private async Task RunActionAsync(Func<Task<string>> action)
         {
-            if (!_isBusy && !_isReconnecting)
+            if (!_isBusy && !_reconnectionPanel.IsReconnecting)
             {
                 _isBusy = true;
                 RollButton.IsEnabled = false;
                 LanguageSwitcherControl.IsEnabled = false;
 
-                string errorMessage = await TryExecuteAsync(action);
+                string errorMessage = await action();
 
                 _isBusy = false;
 
                 if (!_isClosed)
                 {
-                    LanguageSwitcherControl.IsEnabled = !_isReconnecting;
+                    LanguageSwitcherControl.IsEnabled = !_reconnectionPanel.IsReconnecting;
                     RenderRollButton();
                     ShowActionError(errorMessage);
                 }
             }
-        }
-
-        private async Task<string> TryExecuteAsync(Func<Task<GameResultCode>> action)
-        {
-            string errorMessage = string.Empty;
-
-            try
-            {
-                GameResultCode result = await action();
-
-                if (result != GameResultCode.Success)
-                {
-                    errorMessage = GameResultMessages.GetMessage(result);
-                }
-            }
-            catch (GatewayException ex)
-            {
-                errorMessage = GatewayErrorMessages.GetMessage(ex.ErrorCode);
-            }
-
-            return errorMessage;
         }
 
         private void ShowActionError(string errorMessage)
@@ -603,100 +455,20 @@ namespace YachtDice.Views
 
         private void AnnounceEvent(GameState state, GameEventType eventType)
         {
-            bool hasPreviousState = _state != null;
-            bool isTurnTimedOut = hasPreviousState && eventType == GameEventType.TurnTimedOut;
-            bool isCategoryScored = hasPreviousState && eventType == GameEventType.CategoryScored;
-
-            if (hasPreviousState && eventType == GameEventType.DiceRolled)
+            if (_state != null)
             {
-                _sounds.Play(SoundEffect.DiceRoll);
+                _announcer.Announce(_state, state, eventType);
             }
 
-            if (isTurnTimedOut)
+            if (_state != null && eventType == GameEventType.PlayerForfeited)
             {
-                ChatPanelControl.ShowNotice(string.Format(
-                    Strings.Game_Chat_TurnTimedOut,
-                    FindPlayerName(_state.CurrentPlayerId)));
+                _announcer.AnnounceForfeits(_state, _reconnectionPanel.TakeExpiredPlayerIds());
             }
-
-            if (isCategoryScored)
-            {
-                AnnounceYachtBonus(state);
-                CelebrateYacht(state);
-            }
-
-            if (hasPreviousState && eventType == GameEventType.PlayerForfeited)
-            {
-                AnnounceForfeits();
-            }
-        }
-
-        private void AnnounceForfeits()
-        {
-            foreach (string playerId in _reconnectWait.TakeExpiredPlayerIds())
-            {
-                ChatPanelControl.ShowNotice(string.Format(Strings.Game_Chat_PlayerForfeited, FindPlayerName(playerId)));
-            }
-        }
-
-        private void AnnounceYachtBonus(GameState state)
-        {
-            bool hasNewBonus = HasNewYachtBonus(state);
-
-            if (hasNewBonus)
-            {
-                ChatPanelControl.ShowNotice(string.Format(
-                    Strings.Game_Chat_YachtBonus,
-                    FindPlayerName(_state.CurrentPlayerId)));
-            }
-        }
-
-        private void CelebrateYacht(GameState state)
-        {
-            string scorerId = _state.CurrentPlayerId;
-            CategoryScore before = FindYachtScore(_state, scorerId);
-            CategoryScore after = FindYachtScore(state, scorerId);
-            bool isFilledBefore = before != null && before.IsFilled;
-            bool isCelebrationDue = after != null
-                && YachtCelebrationRule.IsCelebrationDue(isFilledBefore, after.IsFilled, after.Points);
-
-            if (isCelebrationDue)
-            {
-                _celebration.Play(FindPlayerName(scorerId), after.Points);
-                _sounds.Play(SoundEffect.Yacht);
-            }
-            else
-            {
-                _sounds.Play(SoundEffect.Score);
-            }
-        }
-
-        private static CategoryScore FindYachtScore(GameState state, string playerId)
-        {
-            Func<PlayerScorecard, bool> isSamePlayerId = player => player.PlayerId == playerId;
-            PlayerScorecard card = state.Players.FirstOrDefault(isSamePlayerId);
-            Func<CategoryScore, bool> isSameCategory = score => score.Category == ScoreCategory.Yacht;
-
-            return card?.Scores.FirstOrDefault(isSameCategory);
-        }
-
-        private bool HasNewYachtBonus(GameState state)
-        {
-            string scorerId = _state.CurrentPlayerId;
-            Func<PlayerScorecard, bool> isScorer = player => player.PlayerId == scorerId;
-            PlayerScorecard before = _state.Players.FirstOrDefault(isScorer);
-            PlayerScorecard after = state.Players.FirstOrDefault(isScorer);
-
-            bool hasBothScorecards = before != null && after != null;
-
-            return hasBothScorecards && after.YachtBonus > before.YachtBonus;
         }
 
         private void GoToResultsWindow()
         {
-            Func<PlayerScorecard, FinalPlace> createFinalPlace =
-                card => CreateFinalPlace(card, IsRegisteredPlayer(card.PlayerId));
-            IEnumerable<FinalPlace> entries = _state.Players.Select(createFinalPlace);
+            List<FinalPlace> entries = FinalPlaceFactory.Create(_state, _gamePlayers);
 
             if (!_roomGateway.Session.IsGuest)
             {
@@ -723,25 +495,6 @@ namespace YachtDice.Views
             }
         }
 
-        private bool IsRegisteredPlayer(string playerId)
-        {
-            Func<GamePlayer, bool> isRegisteredPlayer = player => player.Id == playerId && player.IsRegistered;
-
-            return _gamePlayers.Any(isRegisteredPlayer);
-        }
-
-        private static FinalPlace CreateFinalPlace(PlayerScorecard card, bool isRegistered)
-        {
-            return new FinalPlace(card.PlayerId, card.Name, card.Total)
-            {
-                IsRegistered = isRegistered,
-                ExperienceGained = card.ExperienceGained,
-                UpperSubtotal = card.UpperSubtotal,
-                UpperBonus = card.UpperBonus,
-                YachtBonus = card.YachtBonus
-            };
-        }
-
         private void HandleRoomChanged(RoomState room, RoomEventType eventType)
         {
             Dispatcher.BeginInvoke(new Action(() => ApplyRoomChange(room, eventType)));
@@ -763,7 +516,7 @@ namespace YachtDice.Views
             }
             else
             {
-                AnnouncePresence(room, eventType);
+                _presence.Announce(room, eventType);
                 ShowRoomPlayers(room);
                 ApplyHostControls(room);
             }
@@ -786,37 +539,6 @@ namespace YachtDice.Views
         {
             CustomDialogWindow.ShowMessage(this, Strings.Lobby_KickedMessage);
             SwitchTo(_services.Windows.CreateMenu(_roomGateway.Session));
-        }
-
-        private void AnnouncePresence(RoomState room, RoomEventType eventType)
-        {
-            List<GameParticipant> currentPlayers = ToParticipants(room);
-
-            foreach (GameParticipant departed in PresenceComparer.FindDeparted(_presentPlayers, currentPlayers))
-            {
-                ChatPanelControl.ShowNotice(PresenceMessages.GetDepartureMessage(eventType, departed.Name));
-            }
-
-            foreach (GameParticipant arrived in PresenceComparer.FindArrived(_presentPlayers, currentPlayers))
-            {
-                ChatPanelControl.ShowNotice(PresenceMessages.GetReturnMessage(arrived.Name));
-            }
-
-            _presentPlayers = currentPlayers;
-            AnnounceNewHost(room);
-        }
-
-        private void AnnounceNewHost(RoomState room)
-        {
-            Func<RoomPlayer, bool> isSameId = player => player.Id == room.HostId;
-            RoomPlayer host = room.Players.FirstOrDefault(isSameId);
-
-            if (host != null && room.HostId != _hostId)
-            {
-                ChatPanelControl.ShowNotice(string.Format(Strings.Lobby_Chat_NewHost, host.DisplayName));
-            }
-
-            _hostId = room.HostId;
         }
 
         private void ApplyHostControls(RoomState room)
@@ -871,7 +593,7 @@ namespace YachtDice.Views
                 _services.Music.Play(MusicTrack.MenuTheme);
             }
 
-            _services.ConnectionLoss.ReleaseRecovery(_recoverConnection);
+            _reconnectionPanel.Stop();
             _services.ConnectionLoss.ReturningToLogin -= HandleReturnToLogin;
             _chatSession.Detach();
             _roomGateway.RoomChanged -= HandleRoomChanged;
@@ -912,37 +634,21 @@ namespace YachtDice.Views
             RoomCodeCopier.Copy(this, _logger, _roomGateway.CurrentRoom.Code);
         }
 
-        private void MuteMusicButton_Click(object sender, RoutedEventArgs e)
+        private void HandlePotentialPointsChanged(object sender, EventArgs e)
         {
-            _services.Audio.SetMusicMuted(!_services.Audio.IsMusicMuted);
-            RenderMuteMusicButton();
-        }
-
-        private void MusicVolumeSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
-        {
-            _services.Audio.SetMusicVolume((int)e.NewValue);
-        }
-
-        private void SoundEffectsCheckBox_Click(object sender, RoutedEventArgs e)
-        {
-            _services.Audio.SetEffectsEnabled(SoundEffectsCheckBox.IsChecked == true);
-        }
-
-        private void PotentialPointsCheckBox_Click(object sender, RoutedEventArgs e)
-        {
-            _services.Gameplay.SetShowPotentialPoints(PotentialPointsCheckBox.IsChecked == true);
-
             if (_state != null)
             {
                 RenderState();
             }
         }
 
-        private void RenderMuteMusicButton()
+        private void HandleReconnectingChanged(object sender, EventArgs e)
         {
-            MuteMusicButton.Content = _services.Audio.IsMusicMuted
-                ? Strings.Game_Sidebar_ButtonUnmuteMusic
-                : Strings.Game_Sidebar_ButtonMuteMusic;
+            if (!_isClosed)
+            {
+                LanguageSwitcherControl.IsEnabled = !_reconnectionPanel.IsReconnecting;
+                RollButton.IsEnabled = _state != null && CanRoll;
+            }
         }
 
         private void HowToPlayButton_Click(object sender, RoutedEventArgs e)

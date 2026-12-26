@@ -270,7 +270,8 @@
                             <DataTemplate>
                                 <Grid Margin="3,0">
 
-                                    <Border Visibility="{Binding IsOccupied, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                    <Border Visibility="{Binding IsOccupied,
+                                            Converter={StaticResource BooleanToVisibilityConverter}}"
                                             Background="{StaticResource BrushCream2}"
                                             CornerRadius="8"
                                             Padding="10">
@@ -294,17 +295,20 @@
                                                                Foreground="{StaticResource BrushText}"/>
 
                                                     <TextBlock Text="{x:Static properties:Strings.Lobby_Host}"
-                                                               Visibility="{Binding IsHost, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                                               Visibility="{Binding IsHost,
+                                                               Converter={StaticResource BooleanToVisibilityConverter}}"
                                                                FontSize="12"
                                                                Foreground="{StaticResource BrushFeltLight}"/>
 
                                                     <TextBlock Text="{Binding ComputerLabel}"
-                                                               Visibility="{Binding IsComputer, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                                               Visibility="{Binding IsComputer,
+                                                               Converter={StaticResource BooleanToVisibilityConverter}}"
                                                                FontSize="12"
                                                                Foreground="{StaticResource BrushTextMuted}"/>
 
                                                     <TextBlock Text="{x:Static properties:Strings.Lobby_PlayerReady}"
-                                                               Visibility="{Binding IsReady, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                                               Visibility="{Binding IsReady,
+                                                               Converter={StaticResource BooleanToVisibilityConverter}}"
                                                                FontSize="12"
                                                                Foreground="{StaticResource BrushFeltLight}"/>
                                                 </StackPanel>
@@ -338,7 +342,8 @@
                                         </StackPanel>
                                     </Border>
 
-                                    <Border Visibility="{Binding IsEmpty, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                    <Border Visibility="{Binding IsEmpty,
+                                            Converter={StaticResource BooleanToVisibilityConverter}}"
                                             Background="Transparent"
                                             CornerRadius="8"
                                             BorderBrush="{StaticResource BrushBorder}"

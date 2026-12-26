@@ -99,31 +99,8 @@
                         </Grid>
                     </Border>
 
-                    <Border x:Name="LinkBanner"
-                            Visibility="Collapsed"
-                            Background="{StaticResource BrushWood}"
-                            CornerRadius="8"
-                            Padding="12,6"
-                            Margin="0,0,0,10">
-                        <TextBlock x:Name="LinkTextBlock"
-                                   Foreground="{StaticResource BrushGold}"
-                                   FontWeight="Bold"
-                                   FontSize="14"
-                                   TextWrapping="Wrap"/>
-                    </Border>
-
-                    <Border x:Name="ReconnectBanner"
-                            Visibility="Collapsed"
-                            Background="{StaticResource BrushWood}"
-                            CornerRadius="8"
-                            Padding="12,6"
-                            Margin="0,0,0,10">
-                        <TextBlock x:Name="ReconnectTextBlock"
-                                   Foreground="{StaticResource BrushGold}"
-                                   FontWeight="Bold"
-                                   FontSize="14"
-                                   TextWrapping="Wrap"/>
-                    </Border>
+                    <ContentControl x:Name="ReconnectionHost"
+                                    Focusable="False"/>
                     </StackPanel>
 
                     <Grid Grid.Row="1"
@@ -266,123 +243,9 @@
                             Click="LeaveMatchButton_Click"/>
                     </Grid>
 
-                    <Grid Grid.Row="4"
-                          Margin="0,10,0,0">
-                        <ToggleButton x:Name="GameSettingsToggleButton"
-                                      Content="{x:Static properties:Strings.MainMenu_Nav_Settings}"
-                                      utils:ButtonIcon.Key="Settings"
-                                      HorizontalAlignment="Left"
-                                      Background="{StaticResource BrushWhite}"
-                                      Foreground="{StaticResource BrushWoodDark}"
-                                      BorderBrush="{StaticResource BrushBorder}"
-                                      FontFamily="{StaticResource FontBodySemibold}"
-                                      FontWeight="SemiBold"
-                                      FontSize="14"
-                                      Padding="12,6"
-                                      Cursor="Hand">
-                            <ToggleButton.Style>
-                                <Style TargetType="ToggleButton">
-                                    <Setter Property="Template">
-                                        <Setter.Value>
-                                            <ControlTemplate TargetType="ToggleButton">
-                                                <Border x:Name="bd"
-                                                        Background="{TemplateBinding Background}"
-                                                        BorderBrush="{TemplateBinding BorderBrush}"
-                                                        BorderThickness="1.5"
-                                                        CornerRadius="10"
-                                                        Padding="{TemplateBinding Padding}">
-                                                    <StackPanel Orientation="Horizontal"
-                                                                HorizontalAlignment="Center"
-                                                                VerticalAlignment="Center">
-                                                        <Path Data="{Binding Path=(utils:ButtonIcon.Geometry),
-                                                                     RelativeSource={RelativeSource TemplatedParent}}"
-                                                              Fill="{TemplateBinding Foreground}"
-                                                              Width="{TemplateBinding FontSize}"
-                                                              Height="{TemplateBinding FontSize}"
-                                                              Stretch="Uniform"
-                                                              Margin="0,0,8,0"
-                                                              VerticalAlignment="Center"/>
-                                                        <ContentPresenter VerticalAlignment="Center"/>
-                                                    </StackPanel>
-                                                </Border>
-                                                <ControlTemplate.Triggers>
-                                                    <Trigger Property="IsMouseOver" Value="True">
-                                                        <Setter TargetName="bd" Property="Background" Value="{StaticResource BrushCream2}"/>
-                                                        <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource BrushWood}"/>
-                                                    </Trigger>
-                                                    <Trigger Property="IsChecked" Value="True">
-                                                        <Setter TargetName="bd" Property="Background" Value="{StaticResource BrushCream2}"/>
-                                                        <Setter TargetName="bd" Property="BorderBrush" Value="{StaticResource BrushWood}"/>
-                                                    </Trigger>
-                                                </ControlTemplate.Triggers>
-                                            </ControlTemplate>
-                                        </Setter.Value>
-                                    </Setter>
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding IsOpen, ElementName=GameSettingsPopup}" Value="True">
-                                            <Setter Property="IsHitTestVisible" Value="False"/>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </ToggleButton.Style>
-                        </ToggleButton>
-
-                        <Popup x:Name="GameSettingsPopup"
-                               PlacementTarget="{Binding ElementName=GameSettingsToggleButton}"
-                               Placement="Top"
-                               StaysOpen="False"
-                               AllowsTransparency="True"
-                               VerticalOffset="-6"
-                               IsOpen="{Binding IsChecked, ElementName=GameSettingsToggleButton}">
-                            <Border Style="{StaticResource CardPanel}"
-                                    Padding="16"
-                                    Width="300">
-                                <StackPanel>
-                                    <TextBlock Text="{x:Static properties:Strings.MainMenu_Nav_Settings}"
-                                               FontWeight="Bold"
-                                               FontSize="16"
-                                               Foreground="{StaticResource BrushText}"
-                                               Margin="0,0,0,10"/>
-
-                                    <Grid Margin="0,0,0,10">
-                                        <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="Auto"/>
-                                            <ColumnDefinition Width="*"/>
-                                        </Grid.ColumnDefinitions>
-
-                                        <Button
-                                            x:Name="MuteMusicButton"
-                                            Grid.Column="0"
-                                            Style="{StaticResource BtnOutline}"
-                                            FontSize="14"
-                                            Padding="12,6"
-                                            Margin="0,0,10,0"
-                                            Click="MuteMusicButton_Click"/>
-
-                                        <Slider
-                                            x:Name="MusicVolumeSlider"
-                                            Grid.Column="1"
-                                            VerticalAlignment="Center"
-                                            ToolTip="{x:Static properties:Strings.Game_Sidebar_MusicVolume}"
-                                            ValueChanged="MusicVolumeSlider_ValueChanged"/>
-                                    </Grid>
-
-                                    <CheckBox x:Name="SoundEffectsCheckBox"
-                                              Content="{x:Static properties:Strings.Settings_Notifications_SoundsGame}"
-                                              Foreground="{StaticResource BrushText}"
-                                              FontSize="14"
-                                              Margin="0,0,0,8"
-                                              Click="SoundEffectsCheckBox_Click"/>
-
-                                    <CheckBox x:Name="PotentialPointsCheckBox"
-                                              Content="{x:Static properties:Strings.Settings_Preferences_ShowPotentialPoints}"
-                                              Foreground="{StaticResource BrushText}"
-                                              FontSize="14"
-                                              Click="PotentialPointsCheckBox_Click"/>
-                                </StackPanel>
-                            </Border>
-                        </Popup>
-                    </Grid>
+                    <views:GameSettingsPanel x:Name="SettingsPanel"
+                                             Grid.Row="4"
+                                             Margin="0,10,0,0"/>
                 </Grid>
             </Border>
 

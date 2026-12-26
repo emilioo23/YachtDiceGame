@@ -1,0 +1,73 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using YachtDice.GameServiceReference;
+
+namespace YachtDice.Utils
+{
+    /// <summary>
+    /// Finds what a state of the game says about one of its players.
+    /// </summary>
+    public static class GameStateReader
+    {
+        /// <summary>
+        /// Finds the name of a player.
+        /// </summary>
+        /// <param name="state">State of the game.</param>
+        /// <param name="playerId">Identifier of the player.</param>
+        /// <returns>Name of the player, or an empty text if the player is not in the game.</returns>
+        public static string FindPlayerName(GameState state, string playerId)
+        {
+            Func<PlayerScorecard, bool> isSamePlayerId = player => player.PlayerId == playerId;
+            PlayerScorecard card = state.Players.FirstOrDefault(isSamePlayerId);
+
+            return card == null ? string.Empty : card.Name;
+        }
+
+        /// <summary>
+        /// Finds the players who lost the connection.
+        /// </summary>
+        /// <param name="state">State of the game.</param>
+        /// <returns>Identifiers of the players who are not present.</returns>
+        public static IEnumerable<string> FindAbsentPlayerIds(GameState state)
+        {
+            Func<PlayerScorecard, bool> isAbsent = player => !player.IsPresent;
+            Func<PlayerScorecard, string> getId = player => player.PlayerId;
+
+            return state.Players.Where(isAbsent).Select(getId).ToList();
+        }
+
+        /// <summary>
+        /// Finds the Yacht box of a player.
+        /// </summary>
+        /// <param name="state">State of the game.</param>
+        /// <param name="playerId">Identifier of the player.</param>
+        /// <returns>Yacht box, or null if the player is not in the game.</returns>
+        public static CategoryScore FindYachtScore(GameState state, string playerId)
+        {
+            Func<PlayerScorecard, bool> isSamePlayerId = player => player.PlayerId == playerId;
+            PlayerScorecard card = state.Players.FirstOrDefault(isSamePlayerId);
+            Func<CategoryScore, bool> isSameCategory = score => score.Category == ScoreCategory.Yacht;
+
+            return card?.Scores.FirstOrDefault(isSameCategory);
+        }
+
+        /// <summary>
+        /// Tells whether the player of the previous turn won a new bonus for another Yacht.
+        /// </summary>
+        /// <param name="previous">State before the change.</param>
+        /// <param name="state">State after the change.</param>
+        /// <returns>True if the bonus of that player grew.</returns>
+        public static bool HasNewYachtBonus(GameState previous, GameState state)
+        {
+            string scorerId = previous.CurrentPlayerId;
+            Func<PlayerScorecard, bool> isScorer = player => player.PlayerId == scorerId;
+            PlayerScorecard before = previous.Players.FirstOrDefault(isScorer);
+            PlayerScorecard after = state.Players.FirstOrDefault(isScorer);
+
+            bool hasBothScorecards = before != null && after != null;
+
+            return hasBothScorecards && after.YachtBonus > before.YachtBonus;
+        }
+    }
+}

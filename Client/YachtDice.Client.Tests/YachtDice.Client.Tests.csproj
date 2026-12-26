@@ -111,6 +111,9 @@
     <Compile Include="Utils\PasskeyMessagesTests.cs" />
     <Compile Include="Utils\LoginResultMessagesTests.cs" />
     <Compile Include="Utils\GamePlayerFactoryTests.cs" />
+    <Compile Include="Utils\GameStateReaderTests.cs" />
+    <Compile Include="Utils\TurnTextsTests.cs" />
+    <Compile Include="Utils\FinalPlaceFactoryTests.cs" />
     <Compile Include="Utils\PresenceMessagesTests.cs" />
     <Compile Include="Utils\RoomListItemFactoryTests.cs" />
     <Compile Include="Utils\RoomResultMessagesTests.cs" />

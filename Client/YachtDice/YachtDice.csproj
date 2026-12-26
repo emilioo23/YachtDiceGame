@@ -339,6 +339,10 @@
     <Compile Include="Utils\ThemeResourceKeys.cs" />
     <Compile Include="Utils\FriendItemFactory.cs" />
     <Compile Include="Utils\FriendInviter.cs" />
+    <Compile Include="Utils\FinalPlaceFactory.cs" />
+    <Compile Include="Utils\GameActions.cs" />
+    <Compile Include="Utils\GameStateReader.cs" />
+    <Compile Include="Utils\TurnTexts.cs" />
     <Compile Include="Utils\FriendRequestMessages.cs" />
     <Compile Include="Utils\InvitationResultMessages.cs" />
     <Compile Include="Passkeys\NativeScope.cs" />
@@ -405,6 +409,8 @@
     <Compile Include="Views\ElementAnimator.cs" />
     <Compile Include="Views\GameKeyboard.cs" />
     <Compile Include="Views\YachtCelebration.cs" />
+    <Compile Include="Views\MatchAnnouncer.cs" />
+    <Compile Include="Views\RoomPresenceAnnouncer.cs" />
     <Compile Include="Views\ScorecardGrid.cs" />
     <Compile Include="Views\BlockedPlayersPanel.xaml.cs">
       <DependentUpon>BlockedPlayersPanel.xaml</DependentUpon>
@@ -441,6 +447,12 @@
     </Compile>
     <Compile Include="Views\MatchPlayersPanel.xaml.cs">
       <DependentUpon>MatchPlayersPanel.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\GameSettingsPanel.xaml.cs">
+      <DependentUpon>GameSettingsPanel.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ReconnectionPanel.xaml.cs">
+      <DependentUpon>ReconnectionPanel.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\InviteFriendsPanel.xaml.cs">
       <DependentUpon>InviteFriendsPanel.xaml</DependentUpon>
@@ -590,6 +602,14 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\MatchPlayersPanel.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\GameSettingsPanel.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ReconnectionPanel.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

@@ -1,0 +1,35 @@
+﻿<UserControl x:Class="YachtDice.Views.ReconnectionPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d">
+
+    <StackPanel>
+        <Border x:Name="LinkBanner"
+                Visibility="Collapsed"
+                Background="{StaticResource BrushWood}"
+                CornerRadius="8"
+                Padding="12,6"
+                Margin="0,0,0,10">
+            <TextBlock x:Name="LinkTextBlock"
+                       Foreground="{StaticResource BrushGold}"
+                       FontWeight="Bold"
+                       FontSize="14"
+                       TextWrapping="Wrap"/>
+        </Border>
+
+        <Border x:Name="ReconnectBanner"
+                Visibility="Collapsed"
+                Background="{StaticResource BrushWood}"
+                CornerRadius="8"
+                Padding="12,6"
+                Margin="0,0,0,10">
+            <TextBlock x:Name="ReconnectTextBlock"
+                       Foreground="{StaticResource BrushGold}"
+                       FontWeight="Bold"
+                       FontSize="14"
+                       TextWrapping="Wrap"/>
+        </Border>
+    </StackPanel>
+</UserControl>
