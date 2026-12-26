@@ -43,6 +43,16 @@
         public const string EmailNullMessageMessage = "The email to send cannot be null.";
 
         /// <summary>
+        /// Exception message: A dependency of the block service cannot be null.
+        /// </summary>
+        public const string BlockNullDependencyMessage = "A dependency of the block service cannot be null.";
+
+        /// <summary>
+        /// Exception message: A dependency of the friend list service cannot be null.
+        /// </summary>
+        public const string FriendListNullDependencyMessage = "A dependency of the friend list service cannot be null.";
+
+        /// <summary>
         /// Exception message: A dependency of the friend service cannot be null.
         /// </summary>
         public const string FriendNullDependencyMessage = "A dependency of the friend service cannot be null.";
@@ -440,6 +450,22 @@
         /// </summary>
         public const string PlayerAchievementsNullDependencyMessage =
             "A dependency of the achievements of the players cannot be null.";
+
+        /// <summary>
+        /// Exception message: A dependency of the player report service cannot be null.
+        /// </summary>
+        public const string PlayerReportNullDependencyMessage =
+            "A dependency of the player report service cannot be null.";
+
+        /// <summary>
+        /// Exception message: A dependency of the invitation service cannot be null.
+        /// </summary>
+        public const string InvitationNullDependencyMessage = "A dependency of the invitation service cannot be null.";
+
+        /// <summary>
+        /// Exception message: A dependency of the report service cannot be null.
+        /// </summary>
+        public const string ReportNullDependencyMessage = "A dependency of the report service cannot be null.";
 
         /// <summary>
         /// Exception message: A dependency of the player service cannot be null.

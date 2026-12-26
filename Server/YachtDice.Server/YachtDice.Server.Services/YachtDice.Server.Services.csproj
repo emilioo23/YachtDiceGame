@@ -49,6 +49,10 @@
     <Compile Include="WcfChannelState.cs" />
     <Compile Include="CallbackRegistry.cs" />
     <Compile Include="FriendService.cs" />
+    <Compile Include="BlockService.cs" />
+    <Compile Include="FriendListService.cs" />
+    <Compile Include="InvitationService.cs" />
+    <Compile Include="ReportService.cs" />
     <Compile Include="IPlayerNotifier.cs" />
     <Compile Include="ChatService.cs" />
     <Compile Include="FinishedGame.cs" />

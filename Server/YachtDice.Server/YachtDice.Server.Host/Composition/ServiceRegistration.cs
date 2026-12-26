@@ -54,7 +54,11 @@ namespace YachtDice.Server.Host.Composition
             typeof(GameService),
             typeof(ChatService),
             typeof(PresenceService),
-            typeof(FriendService)
+            typeof(FriendService),
+            typeof(FriendListService),
+            typeof(BlockService),
+            typeof(InvitationService),
+            typeof(ReportService)
         };
 
         /// <summary>
@@ -148,8 +152,12 @@ namespace YachtDice.Server.Host.Composition
         private static void AddFriendComponents(IServiceCollection services)
         {
             services.AddTransient(CreateFriendshipService);
-            services.AddTransient<IPlayerIdFinder>(provider => provider.GetRequiredService<IFriendshipService>());
-            services.AddTransient<IFriendLookup>(provider => provider.GetRequiredService<IFriendshipService>());
+            services.AddTransient<IPlayerIdFinder>(GetFriendshipService);
+            services.AddTransient<IFriendLookup>(GetFriendshipService);
+            services.AddTransient<IFriendQueries>(GetFriendshipService);
+            services.AddTransient<IFriendRequestService>(GetFriendshipService);
+            services.AddTransient<IPlayerBlockService>(GetFriendshipService);
+            services.AddTransient<IPlayerReportService, PlayerReportService>();
             services.AddTransient<IRoomInvitationService, RoomInvitationService>();
             services.AddSingleton<PresenceService>();
             services.AddSingleton<IPlayerNotifier>(GetPresenceService);
@@ -165,6 +173,10 @@ namespace YachtDice.Server.Host.Composition
             services.AddSingleton(CreateWithSessions<GameService>);
             services.AddSingleton(CreateWithSessions<ChatService>);
             services.AddSingleton(CreateWithSessions<FriendService>);
+            services.AddSingleton(CreateWithSessions<FriendListService>);
+            services.AddSingleton(CreateWithSessions<BlockService>);
+            services.AddSingleton(CreateWithSessions<InvitationService>);
+            services.AddSingleton(CreateWithSessions<ReportService>);
         }
 
         private static TService CreateWithSessions<TService>(IServiceProvider provider)
@@ -173,7 +185,7 @@ namespace YachtDice.Server.Host.Composition
             TService service = ActivatorUtilities.CreateInstance<TService>(provider);
 
             service.Sessions = provider.GetRequiredService<SessionRegistry>();
-            service.PlayerIds = provider.GetRequiredService<IFriendshipService>();
+            service.PlayerIds = provider.GetRequiredService<IPlayerIdFinder>();
 
             return service;
         }
@@ -229,7 +241,7 @@ namespace YachtDice.Server.Host.Composition
             return provider.GetRequiredService<GameCheckpointService>();
         }
 
-        private static IFriendshipService CreateFriendshipService(IServiceProvider provider)
+        private static FriendshipService CreateFriendshipService(IServiceProvider provider)
         {
             FriendshipService friendshipService = ActivatorUtilities.CreateInstance<FriendshipService>(provider);
 
@@ -237,6 +249,11 @@ namespace YachtDice.Server.Host.Composition
             friendshipService.MaxPendingRequests = ReadPositiveNumber(MaxPendingRequestsKey);
 
             return friendshipService;
+        }
+
+        private static FriendshipService GetFriendshipService(IServiceProvider provider)
+        {
+            return provider.GetRequiredService<FriendshipService>();
         }
 
         private static IPlayerNotifier GetPresenceService(IServiceProvider provider)

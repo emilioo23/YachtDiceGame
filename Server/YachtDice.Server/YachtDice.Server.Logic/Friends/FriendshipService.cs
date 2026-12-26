@@ -1,22 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using YachtDice.Server.Data;
 using YachtDice.Server.Data.Logging;
 using YachtDice.Server.Data.Repositories;
-using YachtDice.Server.Logic.Authentication;
-using YachtDice.Server.Logic.Logging;
-using YachtDice.Server.Logic.Moderation;
 
 namespace YachtDice.Server.Logic.Friends
 {
     /// <summary>
-    /// Rules of the relations between players: add friends, answer friend requests, list the friends of a player,
-    /// block and unblock a player and report a player who behaved badly in a game. A player reported by three
-    /// different players in one day cannot log in for a day.
+    /// Rules of the relations between players: add friends, answer friend requests, list the friends of a player
+    /// and block and unblock a player.
     /// </summary>
-    public class FriendshipService : IFriendshipService
+    public class FriendshipService : IFriendRequestService, IFriendQueries, IPlayerBlockService
     {
         /// <summary>
         /// Most friends that a player can have when the server does not configure another limit.
@@ -34,36 +29,22 @@ namespace YachtDice.Server.Logic.Friends
         public const int NoPlayerId = 0;
 
         private const int RequestLifetimeDays = 7;
-        private const int ReportWindowHours = 24;
-        private const int MaxReportCommentLength = 300;
-        private const int NoGameId = 0;
-        private const int ReportersForSuspension = 3;
-        private const int SuspensionHours = 24;
 
-        private readonly AppLogger _logger = new AppLogger(typeof(FriendshipService));
-        private readonly IPlayerLockRepository _playerRepository;
+        private readonly IPlayerLookup _playerRepository;
         private readonly IFriendRepository _friendRepository;
-        private readonly IPlayerReportRepository _reportRepository;
 
         /// <summary>
         /// Initializes the service with the repositories it needs.
         /// </summary>
         /// <param name="playerRepository">Repository used to find the players.</param>
         /// <param name="friendRepository">Repository used to read and save the friendships.</param>
-        /// <param name="reportRepository">Repository used to save the reports between players.</param>
-        public FriendshipService(
-            IPlayerLockRepository playerRepository,
-            IFriendRepository friendRepository,
-            IPlayerReportRepository reportRepository)
+        public FriendshipService(IPlayerLookup playerRepository, IFriendRepository friendRepository)
         {
             _playerRepository = playerRepository
                 ?? throw new ArgumentNullException(nameof(playerRepository),
                     LogMessages.FriendshipNullDependencyMessage);
             _friendRepository = friendRepository
                 ?? throw new ArgumentNullException(nameof(friendRepository),
-                    LogMessages.FriendshipNullDependencyMessage);
-            _reportRepository = reportRepository
-                ?? throw new ArgumentNullException(nameof(reportRepository),
                     LogMessages.FriendshipNullDependencyMessage);
         }
 
@@ -185,31 +166,6 @@ namespace YachtDice.Server.Logic.Friends
             if (player != null && blocked != null)
             {
                 status = DeleteFriendship(FindBlockMadeBy(player, blocked));
-            }
-
-            return status;
-        }
-
-        /// <inheritdoc />
-        public ReportStatus ReportPlayer(string displayName, ReportDetails details)
-        {
-            if (details == null)
-            {
-                throw new ArgumentNullException(nameof(details), LogMessages.FriendshipNullReportMessage);
-            }
-
-            Player reporter = _playerRepository.FindByName(displayName).FirstOrDefault();
-            Player reported = null;
-            ReportStatus status = ReportStatus.PlayerNotFound;
-
-            if (!string.IsNullOrWhiteSpace(details.ReportedName))
-            {
-                reported = _playerRepository.FindByName(details.ReportedName.Trim()).FirstOrDefault();
-            }
-
-            if (reporter != null && reported != null)
-            {
-                status = SaveReportIfAllowed(reporter, reported, details);
             }
 
             return status;
@@ -450,98 +406,6 @@ namespace YachtDice.Server.Logic.Friends
             }
 
             return status;
-        }
-
-        private ReportStatus SaveReportIfAllowed(Player reporter, Player reported, ReportDetails details)
-        {
-            string comment = TextSpacing.Collapse(details.Comment ?? string.Empty);
-            ReportStatus status;
-
-            if (reporter.Id == reported.Id)
-            {
-                status = ReportStatus.CannotReportSelf;
-            }
-            else if (comment.Length > MaxReportCommentLength)
-            {
-                status = ReportStatus.InvalidComment;
-            }
-            else if (_reportRepository.HasReportSince(reporter.Id, reported.Id, FindReportWindowStart()))
-            {
-                status = ReportStatus.AlreadyReported;
-            }
-            else
-            {
-                status = SaveSharedGameReport(reporter, reported, details);
-            }
-
-            return status;
-        }
-
-        private ReportStatus SaveSharedGameReport(Player reporter, Player reported, ReportDetails details)
-        {
-            DateTime since = FindReportWindowStart();
-            int gameId = _reportRepository.FindLastSharedGameId(reporter.Id, reported.Id, since);
-            ReportStatus status = ReportStatus.NoRecentGame;
-
-            if (gameId != NoGameId || details.IsDuringGame)
-            {
-                PlayerReport report = CreateReport(reporter, reported, details);
-
-                if (gameId != NoGameId)
-                {
-                    report.GameId = gameId;
-                }
-
-                _reportRepository.Add(report);
-                _logger.Info(string.Format(
-                    CultureInfo.InvariantCulture,
-                    LogMessages.ReportSentLogFormat,
-                    reporter.Id,
-                    reported.Id));
-                status = ReportStatus.Sent;
-
-                if (SuspendIfReportedByMany(reported.Id, since))
-                {
-                    status = ReportStatus.SentAndSuspended;
-                }
-            }
-
-            return status;
-        }
-
-        private static DateTime FindReportWindowStart()
-        {
-            return DateTime.UtcNow.AddHours(-ReportWindowHours);
-        }
-
-        private bool SuspendIfReportedByMany(int reportedId, DateTime since)
-        {
-            bool isSuspended = _reportRepository.CountReportersSince(reportedId, since) >= ReportersForSuspension;
-
-            if (isSuspended)
-            {
-                DateTime suspendedUntil = DateTime.UtcNow.AddHours(SuspensionHours);
-                _playerRepository.SaveLock(reportedId, LoginLock.Reported.ToString(), suspendedUntil);
-                _logger.Warning(string.Format(CultureInfo.InvariantCulture, LogMessages.SuspendedLogFormat,
-                    reportedId));
-            }
-
-            return isSuspended;
-        }
-
-        private static PlayerReport CreateReport(Player reporter, Player reported, ReportDetails details)
-        {
-            string comment = TextSpacing.Collapse(details.Comment ?? string.Empty);
-            var report = new PlayerReport
-            {
-                ReporterId = reporter.Id,
-                ReportedId = reported.Id,
-                Reason = details.Reason.ToString(),
-                Comment = string.IsNullOrEmpty(comment) ? null : comment,
-                ReportDate = DateTime.UtcNow
-            };
-
-            return report;
         }
 
         private void ForgetExpiredRequests()

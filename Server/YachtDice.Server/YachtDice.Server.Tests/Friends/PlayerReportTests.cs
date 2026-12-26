@@ -35,7 +35,7 @@ namespace YachtDice.Server.Tests.Friends
 
         private readonly InMemoryPlayerRepository _players = new InMemoryPlayerRepository();
         private readonly InMemoryPlayerReportRepository _reports = new InMemoryPlayerReportRepository();
-        private readonly FriendshipService _service;
+        private readonly PlayerReportService _service;
 
         /// <summary>
         /// Prepares three registered players; the first two finished a game together just now.
@@ -46,14 +46,13 @@ namespace YachtDice.Server.Tests.Friends
             _players.Add(new Player { Id = ReportedId, Username = ReportedName, DisplayName = ReportedName });
             _players.Add(new Player { Id = StrangerId, Username = StrangerName, DisplayName = StrangerName });
             _reports.AddGame(CreateGame(DateTime.UtcNow));
-            _service = new FriendshipService(_players, new InMemoryFriendRepository(), _reports);
+            _service = new PlayerReportService(_players, _reports);
         }
 
         [Fact]
         public void Constructor_NullReportRepository_ThrowsArgumentNullException()
         {
-            Assert.Throws<ArgumentNullException>(
-                () => new FriendshipService(_players, new InMemoryFriendRepository(), null));
+            Assert.Throws<ArgumentNullException>(() => new PlayerReportService(_players, null));
         }
 
         [Fact]
@@ -134,7 +133,7 @@ namespace YachtDice.Server.Tests.Friends
         {
             var oldGameReports = new InMemoryPlayerReportRepository();
             oldGameReports.AddGame(CreateGame(DateTime.UtcNow.AddDays(TwoDaysAgo)));
-            var service = new FriendshipService(_players, new InMemoryFriendRepository(), oldGameReports);
+            var service = new PlayerReportService(_players, oldGameReports);
 
             ReportStatus status = service.ReportPlayer(ReporterName, CreateDetails(ReportedName));
 

@@ -40,7 +40,7 @@ namespace YachtDice.Server.Tests.Friends
             _players.Add(new Player { Id = RequesterId, Username = RequesterName, DisplayName = RequesterName });
             _players.Add(new Player { Id = TargetId, Username = TargetUsername, DisplayName = TargetDisplayName });
             _friends = new InMemoryFriendRepository(_players);
-            _service = new FriendshipService(_players, _friends, new InMemoryPlayerReportRepository());
+            _service = new FriendshipService(_players, _friends);
         }
 
         [Fact]
