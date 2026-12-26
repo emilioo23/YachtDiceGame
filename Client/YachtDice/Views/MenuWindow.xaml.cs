@@ -1,12 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
-using YachtDice.Client.Logic.Authentication;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Client.Logic.Players;
 using YachtDice.Client.Logic.Rooms;
@@ -16,10 +13,6 @@ using YachtDice.Navigation;
 using YachtDice.PlayerServiceReference;
 using YachtDice.Resources;
 using YachtDice.Utils;
-using FriendActionResultCode = YachtDice.FriendServiceReference.FriendActionResultCode;
-using FriendRequestAnswer = YachtDice.FriendServiceReference.FriendRequestAnswer;
-using FriendRequestResultCode = YachtDice.FriendServiceReference.FriendRequestResultCode;
-using ReceivedInvitation = YachtDice.FriendServiceReference.ReceivedInvitation;
 
 namespace YachtDice.Views
 {
@@ -33,29 +26,23 @@ namespace YachtDice.Views
 
         private readonly AppLogger _logger;
         private readonly PlayerOverview _overview;
-        private readonly FriendGateway _friendGateway;
         private readonly PlayerSession _session;
+        private readonly MenuFriendsPanel _friendsPanel;
         private readonly InvitationListener _invitationListener;
-        private Dictionary<string, int> _friends = new Dictionary<string, int>();
 
         /// <summary>
         /// Initializes the main menu for the given player.
         /// </summary>
         /// <param name="session">Session of the player who enters the menu.</param>
         /// <param name="overview">What the menu shows about the player.</param>
-        /// <param name="friendGateway">Connection to the service of the friends.</param>
-        public MenuWindow(PlayerSession session, PlayerOverview overview, FriendGateway friendGateway)
+        public MenuWindow(PlayerSession session, PlayerOverview overview)
         {
             InitializeComponent();
             JoinRoomCodeTextBox.MaxLength = RoomListItem.AccessCodeLength;
-            OwnUsernameTextBox.MaxLength = RegistrationLimits.UsernameMaxLength;
-            FriendUsernameTextBox.MaxLength = RegistrationLimits.UsernameMaxLength;
 
             _logger = new AppLogger(GetType());
             _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);
             _overview = overview ?? throw new ArgumentNullException(nameof(overview),
-                LogMessages.NullDependencyMessage);
-            _friendGateway = friendGateway ?? throw new ArgumentNullException(nameof(friendGateway),
                 LogMessages.NullDependencyMessage);
             PlayerNameTextBlock.Text = session.DisplayName;
             EditProfileButton.IsEnabled = !session.IsGuest;
@@ -68,9 +55,9 @@ namespace YachtDice.Views
             _invitationListener = new InvitationListener(this, session);
             _invitationListener.Start();
 
-            ShowOnlinePlayers();
-            _session.Presence.PlayersChanged += HandlePlayersChanged;
-            _session.Presence.FriendsChanged += HandleFriendsChanged;
+            _friendsPanel = session.Services.Windows.CreatePanel<MenuFriendsPanel>(session);
+            _friendsPanel.Start();
+            FriendsHost.Content = _friendsPanel;
             Closed += HandleWindowClosed;
 
             _ = GatewayCallRunner.RunAsync(this, _logger, () => LoadPlayerDataAsync(session.DisplayName));
@@ -82,7 +69,7 @@ namespace YachtDice.Views
             await ShowPlayerStatisticsAsync(playerName);
             await LoadAvatarAsync(playerName);
             await _overview.ShowNewAchievementsAsync(_session);
-            await LoadFriendsAsync();
+            await _friendsPanel.LoadAsync();
             await OfferPendingMatchAsync();
         }
 
@@ -116,11 +103,6 @@ namespace YachtDice.Views
             }
         }
 
-        private static string ReadTag(object sender)
-        {
-            return (string)((FrameworkElement)sender).Tag;
-        }
-
         private async Task ConnectPresenceAsync(string playerName)
         {
             if (!_session.IsGuest)
@@ -132,89 +114,10 @@ namespace YachtDice.Views
             }
         }
 
-        private void HandlePlayersChanged()
-        {
-            Dispatcher.BeginInvoke(new Action(ShowOnlinePlayers));
-        }
-
-        private void HandleFriendsChanged()
-        {
-            Dispatcher.BeginInvoke(new Action(RefreshFriends));
-        }
-
         private void HandleWindowClosed(object sender, EventArgs e)
         {
-            _session.Presence.PlayersChanged -= HandlePlayersChanged;
-            _session.Presence.FriendsChanged -= HandleFriendsChanged;
+            _friendsPanel.Stop();
             _invitationListener.Stop();
-        }
-
-        private void RefreshFriends()
-        {
-            _ = GatewayCallRunner.RunAsync(this, _logger, LoadFriendsAsync);
-        }
-
-        private async Task LoadFriendsAsync()
-        {
-            if (!_session.IsGuest)
-            {
-                _friends = await _friendGateway.GetFriendsAsync(_session.SessionToken, _session.DisplayName);
-                List<string> requesterNames = await _friendGateway.GetRequestsAsync(_session.SessionToken);
-                OwnUsernameTextBox.Text = await _friendGateway.GetUsernameAsync(_session.SessionToken);
-
-                var requestPresence = new FriendPresence(Strings.Friends_Status_WantsFriend, false);
-
-                RequestsList.ItemsSource = FriendItemFactory.Create(requesterNames, requestPresence);
-                ShowOnlinePlayers();
-                await LoadReceivedInvitationsAsync();
-                await LoadBlockedPlayersAsync();
-            }
-        }
-
-        private async Task LoadReceivedInvitationsAsync()
-        {
-            List<ReceivedInvitation> invitations =
-                await _friendGateway.GetReceivedInvitationsAsync(_session.SessionToken);
-            List<ReceivedInvitationRow> rows = invitations.Select(ToInvitationRow).ToList();
-
-            ReceivedInvitationsList.ItemsSource = rows;
-            InvitationsHeaderTextBlock.Visibility = rows.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
-        }
-
-        private async Task LoadBlockedPlayersAsync()
-        {
-            List<string> blockedNames = await _friendGateway.GetBlockedPlayersAsync(_session.SessionToken);
-            var blockedPresence = new FriendPresence(Strings.Friends_Status_Blocked, false);
-            Visibility headerVisibility = Visibility.Visible;
-
-            if (blockedNames.Count == 0)
-            {
-                headerVisibility = Visibility.Collapsed;
-            }
-
-            BlockedPlayersList.ItemsSource = FriendItemFactory.Create(blockedNames, blockedPresence);
-            BlockedHeaderTextBlock.Visibility = headerVisibility;
-        }
-
-        private static ReceivedInvitationRow ToInvitationRow(ReceivedInvitation invitation)
-        {
-            return new ReceivedInvitationRow
-            {
-                SenderName = invitation.SenderName,
-                Initial = InitialLetter.From(invitation.SenderName, Strings.Global_UnknownInitial),
-                DetailText = ReceivedInvitationTexts.Describe(invitation),
-                RoomCode = invitation.RoomCode,
-                CanJoin = invitation.IsRoomOpen
-            };
-        }
-
-        private async void JoinInvitationButton_Click(object sender, RoutedEventArgs e)
-        {
-            var button = (Button)sender;
-
-            button.IsEnabled = false;
-            await LobbyNavigator.JoinRoomAndOpenAsync(this, _session, ReadTag(sender));
-            button.IsEnabled = true;
         }
 
         private async Task ShowPlayerStatisticsAsync(string playerName)
@@ -283,158 +186,6 @@ namespace YachtDice.Views
                     Strings.MainMenu_Play_StatComputer,
                     statistics.GamesAgainstComputer,
                     statistics.WinsAgainstComputer);
-            }
-        }
-
-        private void ShowOnlinePlayers()
-        {
-            List<string> onlineNames = _session.Presence.OnlinePlayers;
-            List<FriendItem> onlineFriends = FriendItemFactory.CreateOnline(_friends, onlineNames);
-            List<FriendItem> offlineFriends = FriendItemFactory.CreateOffline(_friends, onlineNames);
-
-            InMatchFriendsList.ItemsSource = new List<FriendItem>();
-            OnlineFriendsList.ItemsSource = onlineFriends;
-            OfflineFriendsList.ItemsSource = offlineFriends;
-            string onlineCountText = string.Format(Strings.MainMenu_Friends_OnlineCount, onlineFriends.Count);
-            OnlineCountBadgeTextBlock.Text = onlineCountText;
-            OnlineHeaderTextBlock.Text = onlineCountText;
-        }
-
-        private async void AddFriendButton_Click(object sender, RoutedEventArgs e)
-        {
-            var button = (Button)sender;
-
-            button.IsEnabled = false;
-            await SendFriendRequestAsync();
-            button.IsEnabled = true;
-        }
-
-        private async void AcceptRequestButton_Click(object sender, RoutedEventArgs e)
-        {
-            var button = (Button)sender;
-
-            button.IsEnabled = false;
-            await RespondToRequestAsync(ReadTag(sender), true);
-            button.IsEnabled = true;
-        }
-
-        private async void RejectRequestButton_Click(object sender, RoutedEventArgs e)
-        {
-            var button = (Button)sender;
-
-            button.IsEnabled = false;
-            await RespondToRequestAsync(ReadTag(sender), false);
-            button.IsEnabled = true;
-        }
-
-        private async void RemoveFriendButton_Click(object sender, RoutedEventArgs e)
-        {
-            string friendName = ReadTag(sender);
-
-            if (CustomDialogWindow.Confirm(this, Strings.Dialogs_DeleteFriend))
-            {
-                await RemoveFriendAsync(friendName);
-            }
-        }
-
-        private async void BlockFriendButton_Click(object sender, RoutedEventArgs e)
-        {
-            string friendName = ReadTag(sender);
-
-            if (CustomDialogWindow.Confirm(this, string.Format(Strings.Dialogs_BlockPlayer, friendName)))
-            {
-                await BlockPlayerAsync(friendName);
-            }
-        }
-
-        private async void UnblockPlayerButton_Click(object sender, RoutedEventArgs e)
-        {
-            string playerName = ReadTag(sender);
-
-            if (CustomDialogWindow.Confirm(this, string.Format(Strings.Dialogs_UnblockPlayer, playerName)))
-            {
-                await UnblockPlayerAsync(playerName);
-            }
-        }
-
-        private async Task UnblockPlayerAsync(string playerName)
-        {
-            try
-            {
-                await _friendGateway.UnblockPlayerAsync(_session.SessionToken, playerName);
-                await LoadFriendsAsync();
-            }
-            catch (GatewayException ex)
-            {
-                CustomDialogWindow.ShowMessage(this, GatewayErrorMessages.GetMessage(ex.ErrorCode));
-            }
-        }
-
-        private async Task BlockPlayerAsync(string playerName)
-        {
-            try
-            {
-                await _friendGateway.BlockPlayerAsync(_session.SessionToken, playerName);
-                await LoadFriendsAsync();
-            }
-            catch (GatewayException ex)
-            {
-                CustomDialogWindow.ShowMessage(this, GatewayErrorMessages.GetMessage(ex.ErrorCode));
-            }
-        }
-
-        private async Task SendFriendRequestAsync()
-        {
-            try
-            {
-                FriendRequestResultCode result =
-                    await _friendGateway.SendRequestAsync(_session.SessionToken, FriendUsernameTextBox.Text);
-
-                CustomDialogWindow.ShowMessage(this, FriendRequestMessages.GetMessage(result));
-
-                if (result == FriendRequestResultCode.RequestSent)
-                {
-                    FriendUsernameTextBox.Clear();
-                    await LoadFriendsAsync();
-                }
-            }
-            catch (GatewayException ex)
-            {
-                CustomDialogWindow.ShowMessage(this, GatewayErrorMessages.GetMessage(ex.ErrorCode));
-            }
-        }
-
-        private async Task RespondToRequestAsync(string requesterName, bool isAccepted)
-        {
-            try
-            {
-                var answer = new FriendRequestAnswer { RequesterName = requesterName, IsAccepted = isAccepted };
-
-                FriendActionResultCode result = await _friendGateway.RespondAsync(_session.SessionToken, answer);
-
-                if (result == FriendActionResultCode.FriendLimitReached)
-                {
-                    CustomDialogWindow.ShowMessage(this, Strings.Friends_Result_FriendLimitReached);
-                }
-
-                await LoadFriendsAsync();
-            }
-            catch (GatewayException ex)
-            {
-                CustomDialogWindow.ShowMessage(this, GatewayErrorMessages.GetMessage(ex.ErrorCode));
-            }
-        }
-
-        private async Task RemoveFriendAsync(string friendName)
-        {
-            try
-            {
-                await _friendGateway.RemoveFriendAsync(_session.SessionToken, friendName);
-                await LoadFriendsAsync();
-            }
-            catch (GatewayException ex)
-            {
-                CustomDialogWindow.ShowMessage(this, GatewayErrorMessages.GetMessage(ex.ErrorCode));
             }
         }
 

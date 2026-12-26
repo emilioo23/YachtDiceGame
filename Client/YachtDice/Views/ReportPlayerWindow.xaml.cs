@@ -22,20 +22,20 @@ namespace YachtDice.Views
 
         private readonly PlayerSession _session;
         private readonly string _reportedName;
-        private readonly FriendGateway _friendGateway;
+        private readonly ReportGateway _reportGateway;
 
         /// <summary>
         /// Initializes the dialog to report a player.
         /// </summary>
         /// <param name="session">Session of the player who reports.</param>
         /// <param name="reportedName">Name of the player who is reported.</param>
-        /// <param name="friendGateway">Connection to the service of the friends.</param>
+        /// <param name="reportGateway">Connection to the service of the friends.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
-        public ReportPlayerWindow(PlayerSession session, string reportedName, FriendGateway friendGateway)
+        public ReportPlayerWindow(PlayerSession session, string reportedName, ReportGateway reportGateway)
         {
             InitializeComponent();
             _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);
-            _friendGateway = friendGateway ?? throw new ArgumentNullException(nameof(friendGateway),
+            _reportGateway = reportGateway ?? throw new ArgumentNullException(nameof(reportGateway),
                 LogMessages.NullDependencyMessage);
             _reportedName = reportedName
                 ?? throw new ArgumentNullException(nameof(reportedName), LogMessages.NullReportedNameMessage);
@@ -72,7 +72,7 @@ namespace YachtDice.Views
 
             try
             {
-                ReportResultCode result = await _friendGateway.ReportPlayerAsync(_session.SessionToken, report);
+                ReportResultCode result = await _reportGateway.ReportPlayerAsync(_session.SessionToken, report);
                 CustomDialogWindow.ShowMessage(this, ReportResultMessages.GetMessage(result));
                 CloseIfFinished(result);
             }

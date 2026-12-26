@@ -253,6 +253,11 @@
     <Compile Include="Gateway\ConnectionFailureHandler.cs" />
     <Compile Include="Gateway\DuplexGatewayBase.cs" />
     <Compile Include="Gateway\FriendGateway.cs" />
+    <Compile Include="Gateway\BlockGateway.cs" />
+    <Compile Include="Gateway\FriendGatewayBase.cs" />
+    <Compile Include="Gateway\FriendListGateway.cs" />
+    <Compile Include="Gateway\InvitationGateway.cs" />
+    <Compile Include="Gateway\ReportGateway.cs" />
     <Compile Include="Gateway\GatewayBase.cs" />
     <Compile Include="Gateway\PinnedServerCertificateValidator.cs" />
     <Compile Include="Gateway\GatewayErrorCodeParser.cs" />
@@ -317,6 +322,7 @@
     <Compile Include="Utils\DialogContent.cs" />
     <Compile Include="Utils\ThemeResourceKeys.cs" />
     <Compile Include="Utils\FriendItemFactory.cs" />
+    <Compile Include="Utils\FriendInviter.cs" />
     <Compile Include="Utils\FriendRequestMessages.cs" />
     <Compile Include="Utils\InvitationResultMessages.cs" />
     <Compile Include="Passkeys\NativeScope.cs" />
@@ -384,6 +390,15 @@
     <Compile Include="Views\GameKeyboard.cs" />
     <Compile Include="Views\YachtCelebration.cs" />
     <Compile Include="Views\ScorecardGrid.cs" />
+    <Compile Include="Views\BlockedPlayersPanel.xaml.cs">
+      <DependentUpon>BlockedPlayersPanel.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ReceivedInvitationsPanel.xaml.cs">
+      <DependentUpon>ReceivedInvitationsPanel.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\MenuFriendsPanel.xaml.cs">
+      <DependentUpon>MenuFriendsPanel.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\InviteFriendsPanel.xaml.cs">
       <DependentUpon>InviteFriendsPanel.xaml</DependentUpon>
     </Compile>
@@ -484,6 +499,18 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\HowToPlayWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\BlockedPlayersPanel.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ReceivedInvitationsPanel.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\MenuFriendsPanel.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -614,12 +641,50 @@
     <None Include="Connected Services\FriendServiceReference\Arrays.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Connected Services\FriendServiceReference\Arrays1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FriendServiceReference\Arrays11.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\FriendServiceReference\contracts.wsdl" />
     <None Include="Connected Services\FriendServiceReference\contracts.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Connected Services\FriendServiceReference\contracts1.wsdl" />
+    <None Include="Connected Services\FriendServiceReference\contracts1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FriendServiceReference\contracts11.wsdl" />
+    <None Include="Connected Services\FriendServiceReference\contracts11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FriendServiceReference\contracts12.wsdl" />
+    <None Include="Connected Services\FriendServiceReference\contracts12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FriendServiceReference\contracts13.wsdl" />
+    <None Include="Connected Services\FriendServiceReference\contracts13.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\FriendServiceReference\service.wsdl" />
     <None Include="Connected Services\FriendServiceReference\service.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FriendServiceReference\service1.wsdl" />
+    <None Include="Connected Services\FriendServiceReference\service1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FriendServiceReference\service11.wsdl" />
+    <None Include="Connected Services\FriendServiceReference\service11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FriendServiceReference\service12.wsdl" />
+    <None Include="Connected Services\FriendServiceReference\service12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\FriendServiceReference\service13.wsdl" />
+    <None Include="Connected Services\FriendServiceReference\service13.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Connected Services\FriendServiceReference\YachtDice.FriendServiceReference.FriendActionResultCode.datasource">
@@ -629,6 +694,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Connected Services\FriendServiceReference\YachtDice.FriendServiceReference.InvitationResultCode.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\FriendServiceReference\YachtDice.FriendServiceReference.ReceivedInvitation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\FriendServiceReference\YachtDice.FriendServiceReference.ReportResultCode.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Connected Services\GameServiceReference\Arrays.xsd">

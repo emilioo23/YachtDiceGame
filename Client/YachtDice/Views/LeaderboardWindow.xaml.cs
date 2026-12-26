@@ -53,7 +53,7 @@ namespace YachtDice.Views
         };
 
         private readonly PlayerSession _session;
-        private readonly FriendGateway _friendGateway;
+        private readonly FriendListGateway _friendListGateway;
         private readonly PlayerGateway _playerGateway;
         private readonly AppLogger _logger = new AppLogger(typeof(LeaderboardWindow));
         private List<LeaderboardEntry> _ranking = new List<LeaderboardEntry>();
@@ -62,13 +62,16 @@ namespace YachtDice.Views
         /// Initializes the leaderboard window and starts loading the ranking.
         /// </summary>
         /// <param name="session">Session of the player who opens the leaderboard.</param>
-        /// <param name="friendGateway">Connection to the service of the friends.</param>
+        /// <param name="friendListGateway">Connection to the service of the friends.</param>
         /// <param name="playerGateway">Connection to the service of the players.</param>
-        public LeaderboardWindow(PlayerSession session, FriendGateway friendGateway, PlayerGateway playerGateway)
+        public LeaderboardWindow(
+            PlayerSession session,
+            FriendListGateway friendListGateway,
+            PlayerGateway playerGateway)
         {
             InitializeComponent();
             _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);
-            _friendGateway = friendGateway ?? throw new ArgumentNullException(nameof(friendGateway),
+            _friendListGateway = friendListGateway ?? throw new ArgumentNullException(nameof(friendListGateway),
                 LogMessages.NullDependencyMessage);
             _playerGateway = playerGateway ?? throw new ArgumentNullException(nameof(playerGateway),
                 LogMessages.NullDependencyMessage);
@@ -165,7 +168,7 @@ namespace YachtDice.Views
 
         private async Task ShowFriendsRankingAsync()
         {
-            Dictionary<string, int> friends = await _friendGateway.GetFriendsAsync(
+            Dictionary<string, int> friends = await _friendListGateway.GetFriendsAsync(
                 _session.SessionToken,
                 _session.DisplayName);
             var allowedNames = new HashSet<string>(friends.Keys, StringComparer.OrdinalIgnoreCase)

@@ -34,7 +34,7 @@ namespace YachtDice.Views
         private readonly RoomGateway _roomGateway;
         private readonly ChatGateway _chat;
         private readonly ChatSession _chatSession;
-        private readonly FriendGateway _friendGateway;
+        private readonly FriendInviter _friendInviter;
         private readonly InvitationListener _invitationListener;
         private readonly AppLogger _logger = new AppLogger(typeof(LobbyWindow));
 
@@ -50,8 +50,8 @@ namespace YachtDice.Views
         /// </summary>
         /// <param name="roomGateway">Connection of the player to the room, already inside it.</param>
         /// <param name="chat">Connection of the player to the chat of the room and whether it is available.</param>
-        /// <param name="friendGateway">Connection to the service of the friends.</param>
-        public LobbyWindow(RoomGateway roomGateway, ChatGateway chat, FriendGateway friendGateway)
+        /// <param name="friendInviter">Connection to the service of the friends.</param>
+        public LobbyWindow(RoomGateway roomGateway, ChatGateway chat, FriendInviter friendInviter)
         {
             InitializeComponent();
             RoomNameTextBox.MaxLength = MaxRoomNameLength;
@@ -60,7 +60,7 @@ namespace YachtDice.Views
             _roomGateway = roomGateway ?? throw new ArgumentNullException(nameof(roomGateway),
                 LogMessages.NullRoomGatewayMessage);
             _chat = chat ?? throw new ArgumentNullException(nameof(chat), LogMessages.NullChatMessage);
-            _friendGateway = friendGateway ?? throw new ArgumentNullException(nameof(friendGateway),
+            _friendInviter = friendInviter ?? throw new ArgumentNullException(nameof(friendInviter),
                 LogMessages.NullDependencyMessage);
             LanguageSwitcherControl.ReopenWindowFunc = ReopenWindow;
             _roomGateway.RoomChanged += HandleRoomChanged;
@@ -230,9 +230,7 @@ namespace YachtDice.Views
         {
             try
             {
-                _friends = await _friendGateway.GetFriendsAsync(
-                    _roomGateway.Session.SessionToken,
-                    _roomGateway.Session.DisplayName);
+                _friends = await _friendInviter.GetFriendsAsync(_roomGateway.Session);
                 ShowFriends();
             }
             catch (GatewayException ex)
@@ -252,31 +250,13 @@ namespace YachtDice.Views
 
         private async void HandleFriendInvited(string friendName)
         {
-            CustomDialogWindow.ShowMessage(this, await InviteAsync(friendName));
-        }
-
-        private async Task<string> InviteAsync(string friendName)
-        {
-            string message;
-
-            try
+            var sender = new FriendContracts.RoomMember
             {
-                var sender = new FriendContracts.RoomMember
-                {
-                    PlayerId = _roomGateway.PlayerId,
-                    RoomCode = _roomGateway.CurrentRoom.Code
-                };
-                FriendContracts.InvitationResultCode result =
-                    await _friendGateway.InviteToRoomAsync(sender, friendName);
+                PlayerId = _roomGateway.PlayerId,
+                RoomCode = _roomGateway.CurrentRoom.Code
+            };
 
-                message = InvitationResultMessages.GetMessage(result, friendName);
-            }
-            catch (GatewayException ex)
-            {
-                message = GatewayErrorMessages.GetMessage(ex.ErrorCode);
-            }
-
-            return message;
+            CustomDialogWindow.ShowMessage(this, await _friendInviter.InviteAsync(sender, friendName));
         }
 
         private void ShowRoom(RoomState room)

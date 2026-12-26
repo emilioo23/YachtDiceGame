@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Windows;
+using System.Windows.Controls;
 using Microsoft.Extensions.DependencyInjection;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Models;
@@ -63,6 +64,18 @@ namespace YachtDice.Composition
             where TWindow : Window
         {
             return ActivatorUtilities.CreateInstance<TWindow>(_provider, first, second);
+        }
+
+        /// <summary>
+        /// Creates a panel that a window shows inside.
+        /// </summary>
+        /// <typeparam name="TPanel">Type of the panel.</typeparam>
+        /// <param name="session">Session of the player who sees the panel.</param>
+        /// <returns>The panel with its dependencies.</returns>
+        public TPanel CreatePanel<TPanel>(PlayerSession session)
+            where TPanel : UserControl
+        {
+            return ActivatorUtilities.CreateInstance<TPanel>(_provider, session);
         }
 
         /// <summary>

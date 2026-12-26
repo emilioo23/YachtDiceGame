@@ -96,81 +96,6 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="BlockPlayer">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="sessionToken" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="blockedName" nillable="true" type="xs:string" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="BlockPlayerResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="BlockPlayerResult" type="tns:FriendActionResultCode" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="InviteToRoom">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="sender" nillable="true" type="tns:RoomMember" />
-        <xs:element minOccurs="0" name="friendName" nillable="true" type="xs:string" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:complexType name="RoomMember">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="PlayerId" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="RoomCode" nillable="true" type="xs:string" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="RoomMember" nillable="true" type="tns:RoomMember" />
-  <xs:element name="InviteToRoomResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="InviteToRoomResult" type="tns:InvitationResultCode" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:simpleType name="InvitationResultCode">
-    <xs:restriction base="xs:string">
-      <xs:enumeration value="Sent" />
-      <xs:enumeration value="NotInRoom" />
-      <xs:enumeration value="NotFriends" />
-      <xs:enumeration value="FriendOffline" />
-    </xs:restriction>
-  </xs:simpleType>
-  <xs:element name="InvitationResultCode" nillable="true" type="tns:InvitationResultCode" />
-  <xs:element name="GetUsername">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="sessionToken" nillable="true" type="xs:string" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetUsernameResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="GetUsernameResult" nillable="true" type="xs:string" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetFriends">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="sessionToken" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="displayName" nillable="true" type="xs:string" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetFriendsResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="GetFriendsResult" nillable="true" type="q1:ArrayOfKeyValueOfstringint" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
   <xs:element name="GetFriendRequests">
     <xs:complexType>
       <xs:sequence>
@@ -181,7 +106,7 @@
   <xs:element name="GetFriendRequestsResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="GetFriendRequestsResult" nillable="true" type="q2:ArrayOfstring" />
+        <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="GetFriendRequestsResult" nillable="true" type="q1:ArrayOfstring" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
