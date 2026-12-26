@@ -31,7 +31,7 @@ namespace YachtDice.Views
         private const double ExperienceFillSeconds = 1.4;
 
         private readonly PlayerSession _session;
-        private readonly PlayerGateway _playerGateway;
+        private readonly PlayerOverview _overview;
         private readonly AppLogger _logger = new AppLogger(typeof(ResultsWindow));
         private readonly int _experienceGained;
 
@@ -40,8 +40,8 @@ namespace YachtDice.Views
         /// </summary>
         /// <param name="session">Session of the player who played the game.</param>
         /// <param name="outcome">Final places and who the local player is.</param>
-        /// <param name="playerGateway">Connection to the service of the players.</param>
-        public ResultsWindow(PlayerSession session, MatchOutcome outcome, PlayerGateway playerGateway)
+        /// <param name="overview">What the window shows about the player.</param>
+        public ResultsWindow(PlayerSession session, MatchOutcome outcome, PlayerOverview overview)
         {
             if (outcome == null)
             {
@@ -50,7 +50,7 @@ namespace YachtDice.Views
 
             InitializeComponent();
             _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);
-            _playerGateway = playerGateway ?? throw new ArgumentNullException(nameof(playerGateway),
+            _overview = overview ?? throw new ArgumentNullException(nameof(overview),
                 LogMessages.NullDependencyMessage);
             _experienceGained = FindExperienceGained(outcome.Standings, outcome.PlayerId);
             LanguageSwitcherControl.ReopenWindowFunc =
@@ -132,7 +132,7 @@ namespace YachtDice.Views
 
         private async Task ShowExperienceAsync()
         {
-            PlayerProfile profile = await _playerGateway.GetProfileAsync(_session.DisplayName);
+            PlayerProfile profile = await _overview.GetProfileAsync(_session.DisplayName);
             int levelStart = profile.LevelStartExperience;
             int nextLevelStart = profile.NextLevelExperience;
             int experienceBefore = profile.Experience - _experienceGained;
@@ -149,7 +149,7 @@ namespace YachtDice.Views
             ExperiencePanel.Visibility = Visibility.Visible;
 
             AnimateExperienceBar(startFraction, endFraction);
-            await new AchievementNotifier(_session, _playerGateway).CheckAsync();
+            await _overview.ShowNewAchievementsAsync(_session);
         }
 
         private void AnimateExperienceBar(double startFraction, double endFraction)

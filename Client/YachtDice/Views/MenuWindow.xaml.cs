@@ -2,10 +2,7 @@
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
-using System.Windows.Media.Animation;
 using YachtDice.Client.Logic.Logging;
-using YachtDice.Client.Logic.Players;
 using YachtDice.Client.Logic.Rooms;
 using YachtDice.Gateway;
 using YachtDice.Models;
@@ -21,11 +18,9 @@ namespace YachtDice.Views
     /// </summary>
     public partial class MenuWindow : Window
     {
-        private const int DefaultPlayerLevel = 1;
-        private const double LevelBarAnimationSeconds = 0.8;
-
         private readonly AppLogger _logger;
         private readonly PlayerOverview _overview;
+        private readonly RoomListGateway _roomListGateway;
         private readonly PlayerSession _session;
         private readonly MenuFriendsPanel _friendsPanel;
         private readonly InvitationListener _invitationListener;
@@ -35,7 +30,8 @@ namespace YachtDice.Views
         /// </summary>
         /// <param name="session">Session of the player who enters the menu.</param>
         /// <param name="overview">What the menu shows about the player.</param>
-        public MenuWindow(PlayerSession session, PlayerOverview overview)
+        /// <param name="roomListGateway">Connection that finds the match that the player left.</param>
+        public MenuWindow(PlayerSession session, PlayerOverview overview, RoomListGateway roomListGateway)
         {
             InitializeComponent();
             JoinRoomCodeTextBox.MaxLength = RoomListItem.AccessCodeLength;
@@ -44,11 +40,11 @@ namespace YachtDice.Views
             _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);
             _overview = overview ?? throw new ArgumentNullException(nameof(overview),
                 LogMessages.NullDependencyMessage);
-            PlayerNameTextBlock.Text = session.DisplayName;
-            EditProfileButton.IsEnabled = !session.IsGuest;
+            _roomListGateway = roomListGateway ?? throw new ArgumentNullException(nameof(roomListGateway),
+                LogMessages.NullDependencyMessage);
+            PlayerCardControl.ShowPlayer(session);
+            PlayerCardControl.EditRequested += OpenProfile;
             PlayerNameHeadingTextBlock.Text = GetGreetingName(session);
-            PlayerInitialTextBlock.Text = InitialLetter.From(session.DisplayName, Strings.Global_UnknownInitial);
-            PlayerLevelTextBlock.Text = string.Format(Strings.MainMenu_PlayerLevel, DefaultPlayerLevel);
             LanguageSwitcherControl.ReopenWindowFunc =
                 () => session.Services.Windows.CreateMenu(session);
 
@@ -67,7 +63,7 @@ namespace YachtDice.Views
         {
             await ConnectPresenceAsync(playerName);
             await ShowPlayerStatisticsAsync(playerName);
-            await LoadAvatarAsync(playerName);
+            await ShowProfileAsync(playerName);
             await _overview.ShowNewAchievementsAsync(_session);
             await _friendsPanel.LoadAsync();
             await OfferPendingMatchAsync();
@@ -82,7 +78,7 @@ namespace YachtDice.Views
         {
             if (!_session.IsGuest)
             {
-                string roomCode = await _overview.FindPendingRoomAsync(_session.SessionToken);
+                string roomCode = await _roomListGateway.FindPendingRoomAsync(_session.SessionToken);
 
                 await AskToReturnAsync(roomCode);
             }
@@ -123,69 +119,19 @@ namespace YachtDice.Views
         private async Task ShowPlayerStatisticsAsync(string playerName)
         {
             PlayerStatistics statistics = await _overview.GetStatisticsAsync(playerName);
-            ShowStatistics(statistics);
+
+            if (statistics != null)
+            {
+                StatisticsPanelControl.Show(statistics);
+                PlayerCardControl.ShowLevel(statistics.Level);
+            }
         }
 
-        private async Task LoadAvatarAsync(string playerName)
+        private async Task ShowProfileAsync(string playerName)
         {
             if (!_session.IsGuest)
             {
-                PlayerProfile profile = await _overview.GetProfileAsync(playerName);
-
-                AnimateLevelBar(LevelProgress.GetFraction(
-                    profile.Experience,
-                    profile.LevelStartExperience,
-                    profile.NextLevelExperience));
-                PlayerTitleTextBlock.Text = ProgressTexts.GetTitleName(profile.TitleId);
-                ShowFlag(profile.FlagCode);
-                PlayerAvatarImage.Source = AvatarImages.Get(profile.AvatarId);
-                PlayerAvatarImage.Visibility = Visibility.Visible;
-                PlayerInitialTextBlock.Visibility = Visibility.Collapsed;
-            }
-        }
-
-        private void AnimateLevelBar(double fraction)
-        {
-            var growth = new DoubleAnimation(
-                LevelProgress.EmptyFraction,
-                fraction,
-                TimeSpan.FromSeconds(LevelBarAnimationSeconds))
-            {
-                EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
-            };
-
-            LevelBarScale.BeginAnimation(ScaleTransform.ScaleXProperty, growth);
-        }
-
-        private void ShowFlag(string flagCode)
-        {
-            bool hasFlag = FlagCodes.IsKnown(flagCode);
-
-            PlayerFlagImage.Source = null;
-            PlayerFlagImage.Visibility = Visibility.Collapsed;
-
-            if (hasFlag)
-            {
-                PlayerFlagImage.Source = FlagImages.Get(flagCode);
-                PlayerFlagImage.Visibility = Visibility.Visible;
-            }
-        }
-
-        private void ShowStatistics(PlayerStatistics statistics)
-        {
-            if (statistics != null)
-            {
-                StatGamesTextBlock.Text = statistics.GamesPlayed.ToString();
-                StatWinsTextBlock.Text = statistics.Wins.ToString();
-                StatBestScoreTextBlock.Text = statistics.BestScore.ToString();
-                StatWinRateTextBlock.Text = string.Format(
-                    Strings.Global_FormatPercentage,
-                    statistics.WinRatePercentage);
-                PlayerLevelTextBlock.Text = string.Format(Strings.MainMenu_PlayerLevel, statistics.Level);
-                StatComputerTextBlock.Text = string.Format(
-                    Strings.MainMenu_Play_StatComputer,
-                    statistics.GamesAgainstComputer,
-                    statistics.WinsAgainstComputer);
+                PlayerCardControl.ShowProfile(await _overview.GetProfileAsync(playerName));
             }
         }
 
@@ -225,7 +171,7 @@ namespace YachtDice.Views
             WindowNavigator.SwitchTo(this, _session.Services.Windows.Create<SettingsWindow, PlayerSession>(_session));
         }
 
-        private void EditProfileButton_Click(object sender, RoutedEventArgs e)
+        private void OpenProfile()
         {
             WindowNavigator.SwitchTo(this, _session.Services.Windows.Create<ProfileWindow, PlayerSession>(_session));
         }

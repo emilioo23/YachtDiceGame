@@ -1,91 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="urn:yachtdice:contracts" elementFormDefault="qualified" targetNamespace="urn:yachtdice:contracts" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:element name="GetPlayerStatistics">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="player" nillable="true" type="tns:Player" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:complexType name="Player">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="FirstName" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="LastName" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="Username" nillable="true" type="xs:string" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="Player" nillable="true" type="tns:Player" />
-  <xs:element name="GetPlayerStatisticsResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="GetPlayerStatisticsResult" nillable="true" type="tns:PlayerStatistics" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:complexType name="PlayerStatistics">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="BestScore" type="xs:int" />
-      <xs:element minOccurs="0" name="Experience" type="xs:int" />
-      <xs:element minOccurs="0" name="GamesAgainstComputer" type="xs:int" />
-      <xs:element minOccurs="0" name="GamesPlayed" type="xs:int" />
-      <xs:element minOccurs="0" name="Level" type="xs:int" />
-      <xs:element minOccurs="0" name="WinRatePercentage" type="xs:int" />
-      <xs:element minOccurs="0" name="Wins" type="xs:int" />
-      <xs:element minOccurs="0" name="WinsAgainstComputer" type="xs:int" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="PlayerStatistics" nillable="true" type="tns:PlayerStatistics" />
-  <xs:complexType name="ServiceFault">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="Code" type="tns:ServiceErrorCode" />
-      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="ServiceFault" nillable="true" type="tns:ServiceFault" />
-  <xs:simpleType name="ServiceErrorCode">
-    <xs:restriction base="xs:string">
-      <xs:enumeration value="UnexpectedError" />
-      <xs:enumeration value="DatabaseUnavailable" />
-      <xs:enumeration value="ValidationFailed" />
-      <xs:enumeration value="SessionExpired" />
-      <xs:enumeration value="SessionReplaced" />
-    </xs:restriction>
-  </xs:simpleType>
-  <xs:element name="ServiceErrorCode" nillable="true" type="tns:ServiceErrorCode" />
-  <xs:element name="GetLeaderboard">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="displayName" nillable="true" type="xs:string" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetLeaderboardResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="GetLeaderboardResult" nillable="true" type="tns:ArrayOfLeaderboardEntry" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:complexType name="ArrayOfLeaderboardEntry">
-    <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="LeaderboardEntry" nillable="true" type="tns:LeaderboardEntry" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="ArrayOfLeaderboardEntry" nillable="true" type="tns:ArrayOfLeaderboardEntry" />
-  <xs:complexType name="LeaderboardEntry">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="AvatarId" type="xs:int" />
-      <xs:element minOccurs="0" name="DisplayName" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="GamesPlayed" type="xs:int" />
-      <xs:element minOccurs="0" name="Level" type="xs:int" />
-      <xs:element minOccurs="0" name="Position" type="xs:int" />
-      <xs:element minOccurs="0" name="TotalPoints" type="xs:int" />
-      <xs:element minOccurs="0" name="Wins" type="xs:int" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="LeaderboardEntry" nillable="true" type="tns:LeaderboardEntry" />
   <xs:element name="GetProfile">
     <xs:complexType>
       <xs:sequence>
@@ -112,6 +26,23 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PlayerProfile" nillable="true" type="tns:PlayerProfile" />
+  <xs:complexType name="ServiceFault">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Code" type="tns:ServiceErrorCode" />
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ServiceFault" nillable="true" type="tns:ServiceFault" />
+  <xs:simpleType name="ServiceErrorCode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="UnexpectedError" />
+      <xs:enumeration value="DatabaseUnavailable" />
+      <xs:enumeration value="ValidationFailed" />
+      <xs:enumeration value="SessionExpired" />
+      <xs:enumeration value="SessionReplaced" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ServiceErrorCode" nillable="true" type="tns:ServiceErrorCode" />
   <xs:element name="GetAvatarCatalog">
     <xs:complexType>
       <xs:sequence />
@@ -161,117 +92,6 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="AvatarChangeResultCode" nillable="true" type="tns:AvatarChangeResultCode" />
-  <xs:element name="ChangeUsername">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="sessionToken" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="newUsername" nillable="true" type="xs:string" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="ChangeUsernameResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="ChangeUsernameResult" type="tns:UsernameChangeResultCode" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:simpleType name="UsernameChangeResultCode">
-    <xs:restriction base="xs:string">
-      <xs:enumeration value="Success" />
-      <xs:enumeration value="PlayerNotFound" />
-      <xs:enumeration value="InvalidUsername" />
-      <xs:enumeration value="OffensiveUsername" />
-      <xs:enumeration value="UsernameAlreadyTaken" />
-      <xs:enumeration value="ChangedRecently" />
-    </xs:restriction>
-  </xs:simpleType>
-  <xs:element name="UsernameChangeResultCode" nillable="true" type="tns:UsernameChangeResultCode" />
-  <xs:element name="GetAchievements">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="sessionToken" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="playerName" nillable="true" type="xs:string" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetAchievementsResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="GetAchievementsResult" nillable="true" type="tns:ArrayOfAchievement" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:complexType name="ArrayOfAchievement">
-    <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="Achievement" nillable="true" type="tns:Achievement" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="ArrayOfAchievement" nillable="true" type="tns:ArrayOfAchievement" />
-  <xs:complexType name="Achievement">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="HasTitle" type="xs:boolean" />
-      <xs:element minOccurs="0" name="Id" type="xs:int" />
-      <xs:element minOccurs="0" name="IsUnlocked" type="xs:boolean" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="Achievement" nillable="true" type="tns:Achievement" />
-  <xs:element name="ChangeTitle">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="sessionToken" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="titleId" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="ChangeTitleResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="ChangeTitleResult" type="tns:TitleChangeResultCode" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:simpleType name="TitleChangeResultCode">
-    <xs:restriction base="xs:string">
-      <xs:enumeration value="Success" />
-      <xs:enumeration value="PlayerNotFound" />
-      <xs:enumeration value="TitleNotFound" />
-      <xs:enumeration value="TitleLocked" />
-    </xs:restriction>
-  </xs:simpleType>
-  <xs:element name="TitleChangeResultCode" nillable="true" type="tns:TitleChangeResultCode" />
-  <xs:element name="GetGameHistory">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="sessionToken" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="playerName" nillable="true" type="xs:string" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetGameHistoryResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="GetGameHistoryResult" nillable="true" type="tns:ArrayOfGameHistoryEntry" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:complexType name="ArrayOfGameHistoryEntry">
-    <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="GameHistoryEntry" nillable="true" type="tns:GameHistoryEntry" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="ArrayOfGameHistoryEntry" nillable="true" type="tns:ArrayOfGameHistoryEntry" />
-  <xs:complexType name="GameHistoryEntry">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="BestOpponentScore" type="xs:int" />
-      <xs:element minOccurs="0" name="IsAnnulled" type="xs:boolean" />
-      <xs:element minOccurs="0" name="IsWin" type="xs:boolean" />
-      <xs:element minOccurs="0" name="Opponents" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="OwnScore" type="xs:int" />
-      <xs:element minOccurs="0" name="PlayedAt" type="xs:dateTime" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="GameHistoryEntry" nillable="true" type="tns:GameHistoryEntry" />
   <xs:element name="ChangeFlag">
     <xs:complexType>
       <xs:sequence>
@@ -295,27 +115,4 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="FlagChangeResultCode" nillable="true" type="tns:FlagChangeResultCode" />
-  <xs:element name="DeleteAccount">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="sessionToken" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="password" nillable="true" type="xs:string" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="DeleteAccountResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="DeleteAccountResult" type="tns:AccountDeletionResultCode" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:simpleType name="AccountDeletionResultCode">
-    <xs:restriction base="xs:string">
-      <xs:enumeration value="Success" />
-      <xs:enumeration value="PlayerNotFound" />
-      <xs:enumeration value="WrongPassword" />
-    </xs:restriction>
-  </xs:simpleType>
-  <xs:element name="AccountDeletionResultCode" nillable="true" type="tns:AccountDeletionResultCode" />
 </xs:schema>

@@ -19,12 +19,27 @@
   </ClientOptions>
   <MetadataSources>
     <MetadataSource Address="net.tcp://localhost:8734/YachtDice/Player/mex" Protocol="mex" SourceId="1" />
+    <MetadataSource Address="net.tcp://localhost:8734/YachtDice/Statistics/mex" Protocol="mex" SourceId="2" />
+    <MetadataSource Address="net.tcp://localhost:8734/YachtDice/Achievement/mex" Protocol="mex" SourceId="3" />
+    <MetadataSource Address="net.tcp://localhost:8734/YachtDice/Account/mex" Protocol="mex" SourceId="4" />
   </MetadataSources>
   <Metadata>
     <MetadataFile FileName="contracts.wsdl" MetadataType="Wsdl" ID="cac323ec-60b9-445d-899a-94a99f124a7a" SourceId="1" SourceUrl="net.tcp://localhost:8734/YachtDice/Player/mex" />
     <MetadataFile FileName="service.wsdl" MetadataType="Wsdl" ID="893de87e-996f-45fc-8168-991bceb61a30" SourceId="1" SourceUrl="net.tcp://localhost:8734/YachtDice/Player/mex" />
     <MetadataFile FileName="contracts.xsd" MetadataType="Schema" ID="bd4e3ea6-a5f5-4d90-b306-d63ce37f18ad" SourceId="1" SourceUrl="net.tcp://localhost:8734/YachtDice/Player/mex" />
     <MetadataFile FileName="service.xsd" MetadataType="Schema" ID="a0863d95-6c05-4a60-8ff7-990cce8f7ade" SourceId="1" SourceUrl="net.tcp://localhost:8734/YachtDice/Player/mex" />
+    <MetadataFile FileName="contracts1.wsdl" MetadataType="Wsdl" ID="2153d566-45a9-47e1-b862-88de1c79621a" SourceId="2" SourceUrl="net.tcp://localhost:8734/YachtDice/Statistics/mex" />
+    <MetadataFile FileName="service1.wsdl" MetadataType="Wsdl" ID="9c50cb52-6333-4fce-bad3-9756d752d880" SourceId="2" SourceUrl="net.tcp://localhost:8734/YachtDice/Statistics/mex" />
+    <MetadataFile FileName="contracts1.xsd" MetadataType="Schema" ID="24191ef4-5ced-4825-bc56-c57779dbe16d" SourceId="2" SourceUrl="net.tcp://localhost:8734/YachtDice/Statistics/mex" />
+    <MetadataFile FileName="service1.xsd" MetadataType="Schema" ID="f0ad771f-5be3-4a99-8d2a-f5b433421b80" SourceId="2" SourceUrl="net.tcp://localhost:8734/YachtDice/Statistics/mex" />
+    <MetadataFile FileName="contracts11.wsdl" MetadataType="Wsdl" ID="f8a17693-b995-41aa-a8c8-9d3e3f7e2a79" SourceId="3" SourceUrl="net.tcp://localhost:8734/YachtDice/Achievement/mex" />
+    <MetadataFile FileName="service11.wsdl" MetadataType="Wsdl" ID="86261f85-02ad-42c3-8a17-44c0f110d088" SourceId="3" SourceUrl="net.tcp://localhost:8734/YachtDice/Achievement/mex" />
+    <MetadataFile FileName="contracts11.xsd" MetadataType="Schema" ID="c961af17-f077-413e-9b5b-de578b35d801" SourceId="3" SourceUrl="net.tcp://localhost:8734/YachtDice/Achievement/mex" />
+    <MetadataFile FileName="service11.xsd" MetadataType="Schema" ID="f6548e73-b69f-4ace-b80f-bc47d09a66d8" SourceId="3" SourceUrl="net.tcp://localhost:8734/YachtDice/Achievement/mex" />
+    <MetadataFile FileName="contracts12.wsdl" MetadataType="Wsdl" ID="9b7b8a20-af4a-478d-8d5f-3d521d130670" SourceId="4" SourceUrl="net.tcp://localhost:8734/YachtDice/Account/mex" />
+    <MetadataFile FileName="service12.wsdl" MetadataType="Wsdl" ID="9898d3c1-4397-4cc4-95c4-bf993feccf5b" SourceId="4" SourceUrl="net.tcp://localhost:8734/YachtDice/Account/mex" />
+    <MetadataFile FileName="contracts12.xsd" MetadataType="Schema" ID="fe930d30-2bb7-4a40-a807-f7ce7f4da8ac" SourceId="4" SourceUrl="net.tcp://localhost:8734/YachtDice/Account/mex" />
+    <MetadataFile FileName="service12.xsd" MetadataType="Schema" ID="2a48d23e-9955-409f-804c-98039a0e4b2a" SourceId="4" SourceUrl="net.tcp://localhost:8734/YachtDice/Account/mex" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

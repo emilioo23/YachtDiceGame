@@ -1,0 +1,104 @@
+﻿<UserControl x:Class="YachtDice.Views.PlayerStatisticsPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:properties="clr-namespace:YachtDice.Resources"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d">
+
+    <Border Background="{StaticResource BrushCream2}"
+            CornerRadius="12"
+            BorderBrush="{StaticResource BrushBorder}"
+            BorderThickness="1"
+            Padding="0"
+            Margin="0,20,0,0">
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Column="0"
+                        HorizontalAlignment="Center"
+                        Margin="0,16">
+
+                <TextBlock x:Name="StatGamesTextBlock"
+                           Text="0"
+                           FontFamily="{StaticResource FontDisplay}"
+                           FontSize="32"
+                           Foreground="{StaticResource BrushFeltLight}"
+                           HorizontalAlignment="Center"/>
+
+                <TextBlock Text="{x:Static properties:Strings.MainMenu_Play_StatGames}"
+                           FontSize="16"
+                           Foreground="{StaticResource BrushTextMuted}"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1"
+                        HorizontalAlignment="Center"
+                        Margin="0,16">
+
+                <TextBlock x:Name="StatWinsTextBlock"
+                           Text="0"
+                           FontFamily="{StaticResource FontDisplay}"
+                           FontSize="32"
+                           Foreground="{StaticResource BrushFeltLight}"
+                           HorizontalAlignment="Center"/>
+
+                <TextBlock Text="{x:Static properties:Strings.MainMenu_Play_StatWins}"
+                           FontSize="16"
+                           Foreground="{StaticResource BrushTextMuted}"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2"
+                        HorizontalAlignment="Center"
+                        Margin="0,16">
+
+                <TextBlock x:Name="StatBestScoreTextBlock"
+                           Text="0"
+                           FontFamily="{StaticResource FontDisplay}"
+                           FontSize="32"
+                           Foreground="{StaticResource BrushFeltLight}"
+                           HorizontalAlignment="Center"/>
+
+                <TextBlock Text="{x:Static properties:Strings.MainMenu_Play_StatBestScore}"
+                           FontSize="16"
+                           Foreground="{StaticResource BrushTextMuted}"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="3"
+                        HorizontalAlignment="Center"
+                        Margin="0,16">
+
+                <TextBlock x:Name="StatWinRateTextBlock"
+                           FontFamily="{StaticResource FontDisplay}"
+                           FontSize="32"
+                           Foreground="{StaticResource BrushFeltLight}"
+                           HorizontalAlignment="Center"/>
+
+                <TextBlock Text="{x:Static properties:Strings.MainMenu_Play_StatWinRate}"
+                           FontSize="16"
+                           Foreground="{StaticResource BrushTextMuted}"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <TextBlock x:Name="StatComputerTextBlock"
+                       Grid.Row="1"
+                       Grid.ColumnSpan="4"
+                       FontSize="15"
+                       Margin="0,0,0,12"
+                       Foreground="{StaticResource BrushTextMuted}"
+                       HorizontalAlignment="Center"/>
+        </Grid>
+    </Border>
+</UserControl>

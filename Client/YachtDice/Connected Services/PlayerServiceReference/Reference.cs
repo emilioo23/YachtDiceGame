@@ -15,12 +15,329 @@ namespace YachtDice.PlayerServiceReference {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerProfile", Namespace="urn:yachtdice:contracts")]
+    [System.SerializableAttribute()]
+    public partial class PlayerProfile : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int AvatarIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ExperienceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string FlagCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int LevelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int LevelStartExperienceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int NextLevelExperienceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int TitleIdField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int AvatarId {
+            get {
+                return this.AvatarIdField;
+            }
+            set {
+                if ((this.AvatarIdField.Equals(value) != true)) {
+                    this.AvatarIdField = value;
+                    this.RaisePropertyChanged("AvatarId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Experience {
+            get {
+                return this.ExperienceField;
+            }
+            set {
+                if ((this.ExperienceField.Equals(value) != true)) {
+                    this.ExperienceField = value;
+                    this.RaisePropertyChanged("Experience");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string FlagCode {
+            get {
+                return this.FlagCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.FlagCodeField, value) != true)) {
+                    this.FlagCodeField = value;
+                    this.RaisePropertyChanged("FlagCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Level {
+            get {
+                return this.LevelField;
+            }
+            set {
+                if ((this.LevelField.Equals(value) != true)) {
+                    this.LevelField = value;
+                    this.RaisePropertyChanged("Level");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int LevelStartExperience {
+            get {
+                return this.LevelStartExperienceField;
+            }
+            set {
+                if ((this.LevelStartExperienceField.Equals(value) != true)) {
+                    this.LevelStartExperienceField = value;
+                    this.RaisePropertyChanged("LevelStartExperience");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int NextLevelExperience {
+            get {
+                return this.NextLevelExperienceField;
+            }
+            set {
+                if ((this.NextLevelExperienceField.Equals(value) != true)) {
+                    this.NextLevelExperienceField = value;
+                    this.RaisePropertyChanged("NextLevelExperience");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int TitleId {
+            get {
+                return this.TitleIdField;
+            }
+            set {
+                if ((this.TitleIdField.Equals(value) != true)) {
+                    this.TitleIdField = value;
+                    this.RaisePropertyChanged("TitleId");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ServiceFault", Namespace="urn:yachtdice:contracts")]
+    [System.SerializableAttribute()]
+    public partial class ServiceFault : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private YachtDice.PlayerServiceReference.ServiceErrorCode CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MessageField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public YachtDice.PlayerServiceReference.ServiceErrorCode Code {
+            get {
+                return this.CodeField;
+            }
+            set {
+                if ((this.CodeField.Equals(value) != true)) {
+                    this.CodeField = value;
+                    this.RaisePropertyChanged("Code");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Message {
+            get {
+                return this.MessageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MessageField, value) != true)) {
+                    this.MessageField = value;
+                    this.RaisePropertyChanged("Message");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ServiceErrorCode", Namespace="urn:yachtdice:contracts")]
+    public enum ServiceErrorCode : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UnexpectedError = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DatabaseUnavailable = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ValidationFailed = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SessionExpired = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SessionReplaced = 4,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="UnlockableAvatar", Namespace="urn:yachtdice:contracts")]
+    [System.SerializableAttribute()]
+    public partial class UnlockableAvatar : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int RequiredLevelField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Id {
+            get {
+                return this.IdField;
+            }
+            set {
+                if ((this.IdField.Equals(value) != true)) {
+                    this.IdField = value;
+                    this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int RequiredLevel {
+            get {
+                return this.RequiredLevelField;
+            }
+            set {
+                if ((this.RequiredLevelField.Equals(value) != true)) {
+                    this.RequiredLevelField = value;
+                    this.RaisePropertyChanged("RequiredLevel");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="AvatarChangeResultCode", Namespace="urn:yachtdice:contracts")]
+    public enum AvatarChangeResultCode : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Success = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PlayerNotFound = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        AvatarNotFound = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        AvatarLocked = 3,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="FlagChangeResultCode", Namespace="urn:yachtdice:contracts")]
+    public enum FlagChangeResultCode : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Success = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PlayerNotFound = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InvalidFlag = 2,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="Player", Namespace="urn:yachtdice:contracts")]
     [System.SerializableAttribute()]
     public partial class Player : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CultureNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string EmailField;
@@ -44,6 +361,19 @@ namespace YachtDice.PlayerServiceReference {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CultureName {
+            get {
+                return this.CultureNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CultureNameField, value) != true)) {
+                    this.CultureNameField = value;
+                    this.RaisePropertyChanged("CultureName");
+                }
             }
         }
         
@@ -138,6 +468,9 @@ namespace YachtDice.PlayerServiceReference {
         private int ExperienceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int GamesAgainstComputerField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int GamesPlayedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -148,9 +481,6 @@ namespace YachtDice.PlayerServiceReference {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int WinsField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int GamesAgainstComputerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int WinsAgainstComputerField;
@@ -187,6 +517,19 @@ namespace YachtDice.PlayerServiceReference {
                 if ((this.ExperienceField.Equals(value) != true)) {
                     this.ExperienceField = value;
                     this.RaisePropertyChanged("Experience");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int GamesAgainstComputer {
+            get {
+                return this.GamesAgainstComputerField;
+            }
+            set {
+                if ((this.GamesAgainstComputerField.Equals(value) != true)) {
+                    this.GamesAgainstComputerField = value;
+                    this.RaisePropertyChanged("GamesAgainstComputer");
                 }
             }
         }
@@ -231,14 +574,14 @@ namespace YachtDice.PlayerServiceReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int GamesAgainstComputer {
+        public int Wins {
             get {
-                return this.GamesAgainstComputerField;
+                return this.WinsField;
             }
             set {
-                if ((this.GamesAgainstComputerField.Equals(value) != true)) {
-                    this.GamesAgainstComputerField = value;
-                    this.RaisePropertyChanged("GamesAgainstComputer");
+                if ((this.WinsField.Equals(value) != true)) {
+                    this.WinsField = value;
+                    this.RaisePropertyChanged("Wins");
                 }
             }
         }
@@ -256,19 +599,6 @@ namespace YachtDice.PlayerServiceReference {
             }
         }
         
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int Wins {
-            get {
-                return this.WinsField;
-            }
-            set {
-                if ((this.WinsField.Equals(value) != true)) {
-                    this.WinsField = value;
-                    this.RaisePropertyChanged("Wins");
-                }
-            }
-        }
-        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
         protected void RaisePropertyChanged(string propertyName) {
@@ -277,87 +607,6 @@ namespace YachtDice.PlayerServiceReference {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ServiceFault", Namespace="urn:yachtdice:contracts")]
-    [System.SerializableAttribute()]
-    public partial class ServiceFault : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private YachtDice.PlayerServiceReference.ServiceErrorCode CodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string MessageField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public YachtDice.PlayerServiceReference.ServiceErrorCode Code {
-            get {
-                return this.CodeField;
-            }
-            set {
-                if ((this.CodeField.Equals(value) != true)) {
-                    this.CodeField = value;
-                    this.RaisePropertyChanged("Code");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Message {
-            get {
-                return this.MessageField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.MessageField, value) != true)) {
-                    this.MessageField = value;
-                    this.RaisePropertyChanged("Message");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ServiceErrorCode", Namespace="urn:yachtdice:contracts")]
-    public enum ServiceErrorCode : int {
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UnexpectedError = 0,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        DatabaseUnavailable = 1,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        ValidationFailed = 2,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        SessionExpired = 3,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        SessionReplaced = 4,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -503,33 +752,36 @@ namespace YachtDice.PlayerServiceReference {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PlayerProfile", Namespace="urn:yachtdice:contracts")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GameHistoryEntry", Namespace="urn:yachtdice:contracts")]
     [System.SerializableAttribute()]
-    public partial class PlayerProfile : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class GameHistoryEntry : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int AvatarIdField;
+        private int BestOpponentScoreField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int ExperienceField;
+        private int GameIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string FlagCodeField;
+        private bool IsAgainstComputerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int LevelField;
+        private bool IsAnnulledField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int LevelStartExperienceField;
+        private bool IsWinField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int NextLevelExperienceField;
+        private string OpponentsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int TitleIdField;
+        private int OwnScoreField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime PlayedAtField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -542,92 +794,105 @@ namespace YachtDice.PlayerServiceReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int AvatarId {
+        public int BestOpponentScore {
             get {
-                return this.AvatarIdField;
+                return this.BestOpponentScoreField;
             }
             set {
-                if ((this.AvatarIdField.Equals(value) != true)) {
-                    this.AvatarIdField = value;
-                    this.RaisePropertyChanged("AvatarId");
+                if ((this.BestOpponentScoreField.Equals(value) != true)) {
+                    this.BestOpponentScoreField = value;
+                    this.RaisePropertyChanged("BestOpponentScore");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int Experience {
+        public int GameId {
             get {
-                return this.ExperienceField;
+                return this.GameIdField;
             }
             set {
-                if ((this.ExperienceField.Equals(value) != true)) {
-                    this.ExperienceField = value;
-                    this.RaisePropertyChanged("Experience");
+                if ((this.GameIdField.Equals(value) != true)) {
+                    this.GameIdField = value;
+                    this.RaisePropertyChanged("GameId");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string FlagCode {
+        public bool IsAgainstComputer {
             get {
-                return this.FlagCodeField;
+                return this.IsAgainstComputerField;
             }
             set {
-                if ((object.ReferenceEquals(this.FlagCodeField, value) != true)) {
-                    this.FlagCodeField = value;
-                    this.RaisePropertyChanged("FlagCode");
+                if ((this.IsAgainstComputerField.Equals(value) != true)) {
+                    this.IsAgainstComputerField = value;
+                    this.RaisePropertyChanged("IsAgainstComputer");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int Level {
+        public bool IsAnnulled {
             get {
-                return this.LevelField;
+                return this.IsAnnulledField;
             }
             set {
-                if ((this.LevelField.Equals(value) != true)) {
-                    this.LevelField = value;
-                    this.RaisePropertyChanged("Level");
+                if ((this.IsAnnulledField.Equals(value) != true)) {
+                    this.IsAnnulledField = value;
+                    this.RaisePropertyChanged("IsAnnulled");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int LevelStartExperience {
+        public bool IsWin {
             get {
-                return this.LevelStartExperienceField;
+                return this.IsWinField;
             }
             set {
-                if ((this.LevelStartExperienceField.Equals(value) != true)) {
-                    this.LevelStartExperienceField = value;
-                    this.RaisePropertyChanged("LevelStartExperience");
+                if ((this.IsWinField.Equals(value) != true)) {
+                    this.IsWinField = value;
+                    this.RaisePropertyChanged("IsWin");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int NextLevelExperience {
+        public string Opponents {
             get {
-                return this.NextLevelExperienceField;
+                return this.OpponentsField;
             }
             set {
-                if ((this.NextLevelExperienceField.Equals(value) != true)) {
-                    this.NextLevelExperienceField = value;
-                    this.RaisePropertyChanged("NextLevelExperience");
+                if ((object.ReferenceEquals(this.OpponentsField, value) != true)) {
+                    this.OpponentsField = value;
+                    this.RaisePropertyChanged("Opponents");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int TitleId {
+        public int OwnScore {
             get {
-                return this.TitleIdField;
+                return this.OwnScoreField;
             }
             set {
-                if ((this.TitleIdField.Equals(value) != true)) {
-                    this.TitleIdField = value;
-                    this.RaisePropertyChanged("TitleId");
+                if ((this.OwnScoreField.Equals(value) != true)) {
+                    this.OwnScoreField = value;
+                    this.RaisePropertyChanged("OwnScore");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime PlayedAt {
+            get {
+                return this.PlayedAtField;
+            }
+            set {
+                if ((this.PlayedAtField.Equals(value) != true)) {
+                    this.PlayedAtField = value;
+                    this.RaisePropertyChanged("PlayedAt");
                 }
             }
         }
@@ -644,18 +909,27 @@ namespace YachtDice.PlayerServiceReference {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="UnlockableAvatar", Namespace="urn:yachtdice:contracts")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SavedScorecard", Namespace="urn:yachtdice:contracts")]
     [System.SerializableAttribute()]
-    public partial class UnlockableAvatar : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class SavedScorecard : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int IdField;
+        private bool HasUpperBonusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int RequiredLevelField;
+        private string PlayerNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private YachtDice.PlayerServiceReference.SavedScore[] ScoresField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int TotalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int YachtBonusCountField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -668,27 +942,66 @@ namespace YachtDice.PlayerServiceReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int Id {
+        public bool HasUpperBonus {
             get {
-                return this.IdField;
+                return this.HasUpperBonusField;
             }
             set {
-                if ((this.IdField.Equals(value) != true)) {
-                    this.IdField = value;
-                    this.RaisePropertyChanged("Id");
+                if ((this.HasUpperBonusField.Equals(value) != true)) {
+                    this.HasUpperBonusField = value;
+                    this.RaisePropertyChanged("HasUpperBonus");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int RequiredLevel {
+        public string PlayerName {
             get {
-                return this.RequiredLevelField;
+                return this.PlayerNameField;
             }
             set {
-                if ((this.RequiredLevelField.Equals(value) != true)) {
-                    this.RequiredLevelField = value;
-                    this.RaisePropertyChanged("RequiredLevel");
+                if ((object.ReferenceEquals(this.PlayerNameField, value) != true)) {
+                    this.PlayerNameField = value;
+                    this.RaisePropertyChanged("PlayerName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public YachtDice.PlayerServiceReference.SavedScore[] Scores {
+            get {
+                return this.ScoresField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ScoresField, value) != true)) {
+                    this.ScoresField = value;
+                    this.RaisePropertyChanged("Scores");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Total {
+            get {
+                return this.TotalField;
+            }
+            set {
+                if ((this.TotalField.Equals(value) != true)) {
+                    this.TotalField = value;
+                    this.RaisePropertyChanged("Total");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int YachtBonusCount {
+            get {
+                return this.YachtBonusCountField;
+            }
+            set {
+                if ((this.YachtBonusCountField.Equals(value) != true)) {
+                    this.YachtBonusCountField = value;
+                    this.RaisePropertyChanged("YachtBonusCount");
                 }
             }
         }
@@ -703,44 +1016,81 @@ namespace YachtDice.PlayerServiceReference {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="AvatarChangeResultCode", Namespace="urn:yachtdice:contracts")]
-    public enum AvatarChangeResultCode : int {
+    [System.Runtime.Serialization.DataContractAttribute(Name="SavedScore", Namespace="urn:yachtdice:contracts")]
+    [System.SerializableAttribute()]
+    public partial class SavedScore : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Success = 0,
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        PlayerNotFound = 1,
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CategoryField;
         
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        AvatarNotFound = 2,
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsUsedField;
         
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        AvatarLocked = 3,
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="UsernameChangeResultCode", Namespace="urn:yachtdice:contracts")]
-    public enum UsernameChangeResultCode : int {
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PointsField;
         
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Success = 0,
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
         
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        PlayerNotFound = 1,
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Category {
+            get {
+                return this.CategoryField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CategoryField, value) != true)) {
+                    this.CategoryField = value;
+                    this.RaisePropertyChanged("Category");
+                }
+            }
+        }
         
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        InvalidUsername = 2,
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsUsed {
+            get {
+                return this.IsUsedField;
+            }
+            set {
+                if ((this.IsUsedField.Equals(value) != true)) {
+                    this.IsUsedField = value;
+                    this.RaisePropertyChanged("IsUsed");
+                }
+            }
+        }
         
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        OffensiveUsername = 3,
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Points {
+            get {
+                return this.PointsField;
+            }
+            set {
+                if ((this.PointsField.Equals(value) != true)) {
+                    this.PointsField = value;
+                    this.RaisePropertyChanged("Points");
+                }
+            }
+        }
         
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        UsernameAlreadyTaken = 4,
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        ChangedRecently = 5,
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -837,166 +1187,9 @@ namespace YachtDice.PlayerServiceReference {
         TitleLocked = 3,
     }
     
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="GameHistoryEntry", Namespace="urn:yachtdice:contracts")]
-    [System.SerializableAttribute()]
-    public partial class GameHistoryEntry : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int BestOpponentScoreField;
-
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int GameIdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool IsAgainstComputerField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool IsAnnulledField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool IsWinField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string OpponentsField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int OwnScoreField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime PlayedAtField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int GameId {
-            get {
-                return this.GameIdField;
-            }
-            set {
-                if ((this.GameIdField.Equals(value) != true)) {
-                    this.GameIdField = value;
-                    this.RaisePropertyChanged("GameId");
-                }
-            }
-        }
-
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int BestOpponentScore {
-            get {
-                return this.BestOpponentScoreField;
-            }
-            set {
-                if ((this.BestOpponentScoreField.Equals(value) != true)) {
-                    this.BestOpponentScoreField = value;
-                    this.RaisePropertyChanged("BestOpponentScore");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool IsAgainstComputer {
-            get {
-                return this.IsAgainstComputerField;
-            }
-            set {
-                if ((this.IsAgainstComputerField.Equals(value) != true)) {
-                    this.IsAgainstComputerField = value;
-                    this.RaisePropertyChanged("IsAgainstComputer");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool IsAnnulled {
-            get {
-                return this.IsAnnulledField;
-            }
-            set {
-                if ((this.IsAnnulledField.Equals(value) != true)) {
-                    this.IsAnnulledField = value;
-                    this.RaisePropertyChanged("IsAnnulled");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool IsWin {
-            get {
-                return this.IsWinField;
-            }
-            set {
-                if ((this.IsWinField.Equals(value) != true)) {
-                    this.IsWinField = value;
-                    this.RaisePropertyChanged("IsWin");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Opponents {
-            get {
-                return this.OpponentsField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.OpponentsField, value) != true)) {
-                    this.OpponentsField = value;
-                    this.RaisePropertyChanged("Opponents");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int OwnScore {
-            get {
-                return this.OwnScoreField;
-            }
-            set {
-                if ((this.OwnScoreField.Equals(value) != true)) {
-                    this.OwnScoreField = value;
-                    this.RaisePropertyChanged("OwnScore");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime PlayedAt {
-            get {
-                return this.PlayedAtField;
-            }
-            set {
-                if ((this.PlayedAtField.Equals(value) != true)) {
-                    this.PlayedAtField = value;
-                    this.RaisePropertyChanged("PlayedAt");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="FlagChangeResultCode", Namespace="urn:yachtdice:contracts")]
-    public enum FlagChangeResultCode : int {
+    [System.Runtime.Serialization.DataContractAttribute(Name="UsernameChangeResultCode", Namespace="urn:yachtdice:contracts")]
+    public enum UsernameChangeResultCode : int {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Success = 0,
@@ -1005,7 +1198,16 @@ namespace YachtDice.PlayerServiceReference {
         PlayerNotFound = 1,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        InvalidFlag = 2,
+        InvalidUsername = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        OffensiveUsername = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UsernameAlreadyTaken = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ChangedRecently = 5,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -1022,203 +1224,9 @@ namespace YachtDice.PlayerServiceReference {
         WrongPassword = 2,
     }
     
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SavedScorecard", Namespace="urn:yachtdice:contracts")]
-    [System.SerializableAttribute()]
-    public partial class SavedScorecard : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool HasUpperBonusField;
-
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string PlayerNameField;
-
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private YachtDice.PlayerServiceReference.SavedScore[] ScoresField;
-
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int TotalField;
-
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int YachtBonusCountField;
-
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool HasUpperBonus {
-            get {
-                return this.HasUpperBonusField;
-            }
-            set {
-                if ((this.HasUpperBonusField.Equals(value) != true)) {
-                    this.HasUpperBonusField = value;
-                    this.RaisePropertyChanged("HasUpperBonus");
-                }
-            }
-        }
-
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string PlayerName {
-            get {
-                return this.PlayerNameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.PlayerNameField, value) != true)) {
-                    this.PlayerNameField = value;
-                    this.RaisePropertyChanged("PlayerName");
-                }
-            }
-        }
-
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public YachtDice.PlayerServiceReference.SavedScore[] Scores {
-            get {
-                return this.ScoresField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.ScoresField, value) != true)) {
-                    this.ScoresField = value;
-                    this.RaisePropertyChanged("Scores");
-                }
-            }
-        }
-
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int Total {
-            get {
-                return this.TotalField;
-            }
-            set {
-                if ((this.TotalField.Equals(value) != true)) {
-                    this.TotalField = value;
-                    this.RaisePropertyChanged("Total");
-                }
-            }
-        }
-
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int YachtBonusCount {
-            get {
-                return this.YachtBonusCountField;
-            }
-            set {
-                if ((this.YachtBonusCountField.Equals(value) != true)) {
-                    this.YachtBonusCountField = value;
-                    this.RaisePropertyChanged("YachtBonusCount");
-                }
-            }
-        }
-
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SavedScore", Namespace="urn:yachtdice:contracts")]
-    [System.SerializableAttribute()]
-    public partial class SavedScore : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string CategoryField;
-
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool IsUsedField;
-
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int PointsField;
-
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Category {
-            get {
-                return this.CategoryField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.CategoryField, value) != true)) {
-                    this.CategoryField = value;
-                    this.RaisePropertyChanged("Category");
-                }
-            }
-        }
-
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool IsUsed {
-            get {
-                return this.IsUsedField;
-            }
-            set {
-                if ((this.IsUsedField.Equals(value) != true)) {
-                    this.IsUsedField = value;
-                    this.RaisePropertyChanged("IsUsed");
-                }
-            }
-        }
-
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int Points {
-            get {
-                return this.PointsField;
-            }
-            set {
-                if ((this.PointsField.Equals(value) != true)) {
-                    this.PointsField = value;
-                    this.RaisePropertyChanged("Points");
-                }
-            }
-        }
-
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(Namespace="urn:yachtdice:contracts", ConfigurationName="PlayerServiceReference.IPlayerService")]
     public interface IPlayerService {
-        
-        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IPlayerService/GetPlayerStatistics", ReplyAction="urn:yachtdice:contracts/IPlayerService/GetPlayerStatisticsResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.PlayerServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IPlayerService/GetPlayerStatisticsServiceFaultFault", Name="ServiceFault")]
-        YachtDice.PlayerServiceReference.PlayerStatistics GetPlayerStatistics(YachtDice.PlayerServiceReference.Player player);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IPlayerService/GetLeaderboard", ReplyAction="urn:yachtdice:contracts/IPlayerService/GetLeaderboardResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.PlayerServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IPlayerService/GetLeaderboardServiceFaultFault", Name="ServiceFault")]
-        YachtDice.PlayerServiceReference.LeaderboardEntry[] GetLeaderboard(string displayName);
         
         [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IPlayerService/GetProfile", ReplyAction="urn:yachtdice:contracts/IPlayerService/GetProfileResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.PlayerServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IPlayerService/GetProfileServiceFaultFault", Name="ServiceFault")]
@@ -1232,33 +1240,9 @@ namespace YachtDice.PlayerServiceReference {
         [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.PlayerServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IPlayerService/ChangeAvatarServiceFaultFault", Name="ServiceFault")]
         YachtDice.PlayerServiceReference.AvatarChangeResultCode ChangeAvatar(string sessionToken, int avatarId);
         
-        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IPlayerService/ChangeUsername", ReplyAction="urn:yachtdice:contracts/IPlayerService/ChangeUsernameResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.PlayerServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IPlayerService/ChangeUsernameServiceFaultFault", Name="ServiceFault")]
-        YachtDice.PlayerServiceReference.UsernameChangeResultCode ChangeUsername(string sessionToken, string newUsername);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IPlayerService/GetAchievements", ReplyAction="urn:yachtdice:contracts/IPlayerService/GetAchievementsResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.PlayerServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IPlayerService/GetAchievementsServiceFaultFault", Name="ServiceFault")]
-        YachtDice.PlayerServiceReference.Achievement[] GetAchievements(string sessionToken, string playerName);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IPlayerService/ChangeTitle", ReplyAction="urn:yachtdice:contracts/IPlayerService/ChangeTitleResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.PlayerServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IPlayerService/ChangeTitleServiceFaultFault", Name="ServiceFault")]
-        YachtDice.PlayerServiceReference.TitleChangeResultCode ChangeTitle(string sessionToken, int titleId);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IPlayerService/GetGameHistory", ReplyAction="urn:yachtdice:contracts/IPlayerService/GetGameHistoryResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.PlayerServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IPlayerService/GetGameHistoryServiceFaultFault", Name="ServiceFault")]
-        YachtDice.PlayerServiceReference.GameHistoryEntry[] GetGameHistory(string sessionToken, string playerName);
-
-        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IPlayerService/GetGameScorecards", ReplyAction="urn:yachtdice:contracts/IPlayerService/GetGameScorecardsResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.PlayerServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IPlayerService/GetGameScorecardsServiceFaultFault", Name="ServiceFault")]
-        YachtDice.PlayerServiceReference.SavedScorecard[] GetGameScorecards(string sessionToken, int gameId);
-        
         [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IPlayerService/ChangeFlag", ReplyAction="urn:yachtdice:contracts/IPlayerService/ChangeFlagResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.PlayerServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IPlayerService/ChangeFlagServiceFaultFault", Name="ServiceFault")]
         YachtDice.PlayerServiceReference.FlagChangeResultCode ChangeFlag(string sessionToken, string flagCode);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IPlayerService/DeleteAccount", ReplyAction="urn:yachtdice:contracts/IPlayerService/DeleteAccountResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.PlayerServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IPlayerService/DeleteAccountServiceFaultFault", Name="ServiceFault")]
-        YachtDice.PlayerServiceReference.AccountDeletionResultCode DeleteAccount(string sessionToken, string password);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -1288,14 +1272,6 @@ namespace YachtDice.PlayerServiceReference {
                 base(binding, remoteAddress) {
         }
         
-        public YachtDice.PlayerServiceReference.PlayerStatistics GetPlayerStatistics(YachtDice.PlayerServiceReference.Player player) {
-            return base.Channel.GetPlayerStatistics(player);
-        }
-        
-        public YachtDice.PlayerServiceReference.LeaderboardEntry[] GetLeaderboard(string displayName) {
-            return base.Channel.GetLeaderboard(displayName);
-        }
-        
         public YachtDice.PlayerServiceReference.PlayerProfile GetProfile(string displayName) {
             return base.Channel.GetProfile(displayName);
         }
@@ -1308,8 +1284,114 @@ namespace YachtDice.PlayerServiceReference {
             return base.Channel.ChangeAvatar(sessionToken, avatarId);
         }
         
-        public YachtDice.PlayerServiceReference.UsernameChangeResultCode ChangeUsername(string sessionToken, string newUsername) {
-            return base.Channel.ChangeUsername(sessionToken, newUsername);
+        public YachtDice.PlayerServiceReference.FlagChangeResultCode ChangeFlag(string sessionToken, string flagCode) {
+            return base.Channel.ChangeFlag(sessionToken, flagCode);
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.ServiceContractAttribute(Namespace="urn:yachtdice:contracts", ConfigurationName="PlayerServiceReference.IStatisticsService")]
+    public interface IStatisticsService {
+        
+        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IStatisticsService/GetPlayerStatistics", ReplyAction="urn:yachtdice:contracts/IStatisticsService/GetPlayerStatisticsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.PlayerServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IStatisticsService/GetPlayerStatisticsServiceFaultFault", Name="ServiceFault")]
+        YachtDice.PlayerServiceReference.PlayerStatistics GetPlayerStatistics(YachtDice.PlayerServiceReference.Player player);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IStatisticsService/GetLeaderboard", ReplyAction="urn:yachtdice:contracts/IStatisticsService/GetLeaderboardResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.PlayerServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IStatisticsService/GetLeaderboardServiceFaultFault", Name="ServiceFault")]
+        YachtDice.PlayerServiceReference.LeaderboardEntry[] GetLeaderboard(string displayName);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IStatisticsService/GetGameHistory", ReplyAction="urn:yachtdice:contracts/IStatisticsService/GetGameHistoryResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.PlayerServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IStatisticsService/GetGameHistoryServiceFaultFault", Name="ServiceFault")]
+        YachtDice.PlayerServiceReference.GameHistoryEntry[] GetGameHistory(string sessionToken, string playerName);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IStatisticsService/GetGameScorecards", ReplyAction="urn:yachtdice:contracts/IStatisticsService/GetGameScorecardsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.PlayerServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IStatisticsService/GetGameScorecardsServiceFaultFault", Name="ServiceFault")]
+        YachtDice.PlayerServiceReference.SavedScorecard[] GetGameScorecards(string sessionToken, int gameId);
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public interface IStatisticsServiceChannel : YachtDice.PlayerServiceReference.IStatisticsService, System.ServiceModel.IClientChannel {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public partial class StatisticsServiceClient : System.ServiceModel.ClientBase<YachtDice.PlayerServiceReference.IStatisticsService>, YachtDice.PlayerServiceReference.IStatisticsService {
+        
+        public StatisticsServiceClient() {
+        }
+        
+        public StatisticsServiceClient(string endpointConfigurationName) : 
+                base(endpointConfigurationName) {
+        }
+        
+        public StatisticsServiceClient(string endpointConfigurationName, string remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public StatisticsServiceClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public StatisticsServiceClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(binding, remoteAddress) {
+        }
+        
+        public YachtDice.PlayerServiceReference.PlayerStatistics GetPlayerStatistics(YachtDice.PlayerServiceReference.Player player) {
+            return base.Channel.GetPlayerStatistics(player);
+        }
+        
+        public YachtDice.PlayerServiceReference.LeaderboardEntry[] GetLeaderboard(string displayName) {
+            return base.Channel.GetLeaderboard(displayName);
+        }
+        
+        public YachtDice.PlayerServiceReference.GameHistoryEntry[] GetGameHistory(string sessionToken, string playerName) {
+            return base.Channel.GetGameHistory(sessionToken, playerName);
+        }
+        
+        public YachtDice.PlayerServiceReference.SavedScorecard[] GetGameScorecards(string sessionToken, int gameId) {
+            return base.Channel.GetGameScorecards(sessionToken, gameId);
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.ServiceContractAttribute(Namespace="urn:yachtdice:contracts", ConfigurationName="PlayerServiceReference.IAchievementService")]
+    public interface IAchievementService {
+        
+        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IAchievementService/GetAchievements", ReplyAction="urn:yachtdice:contracts/IAchievementService/GetAchievementsResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.PlayerServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IAchievementService/GetAchievementsServiceFaultFault", Name="ServiceFault")]
+        YachtDice.PlayerServiceReference.Achievement[] GetAchievements(string sessionToken, string playerName);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IAchievementService/ChangeTitle", ReplyAction="urn:yachtdice:contracts/IAchievementService/ChangeTitleResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.PlayerServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IAchievementService/ChangeTitleServiceFaultFault", Name="ServiceFault")]
+        YachtDice.PlayerServiceReference.TitleChangeResultCode ChangeTitle(string sessionToken, int titleId);
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public interface IAchievementServiceChannel : YachtDice.PlayerServiceReference.IAchievementService, System.ServiceModel.IClientChannel {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public partial class AchievementServiceClient : System.ServiceModel.ClientBase<YachtDice.PlayerServiceReference.IAchievementService>, YachtDice.PlayerServiceReference.IAchievementService {
+        
+        public AchievementServiceClient() {
+        }
+        
+        public AchievementServiceClient(string endpointConfigurationName) : 
+                base(endpointConfigurationName) {
+        }
+        
+        public AchievementServiceClient(string endpointConfigurationName, string remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public AchievementServiceClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public AchievementServiceClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(binding, remoteAddress) {
         }
         
         public YachtDice.PlayerServiceReference.Achievement[] GetAchievements(string sessionToken, string playerName) {
@@ -1319,17 +1401,50 @@ namespace YachtDice.PlayerServiceReference {
         public YachtDice.PlayerServiceReference.TitleChangeResultCode ChangeTitle(string sessionToken, int titleId) {
             return base.Channel.ChangeTitle(sessionToken, titleId);
         }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.ServiceContractAttribute(Namespace="urn:yachtdice:contracts", ConfigurationName="PlayerServiceReference.IAccountService")]
+    public interface IAccountService {
         
-        public YachtDice.PlayerServiceReference.GameHistoryEntry[] GetGameHistory(string sessionToken, string playerName) {
-            return base.Channel.GetGameHistory(sessionToken, playerName);
-        }
-
-        public YachtDice.PlayerServiceReference.SavedScorecard[] GetGameScorecards(string sessionToken, int gameId) {
-            return base.Channel.GetGameScorecards(sessionToken, gameId);
+        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IAccountService/ChangeUsername", ReplyAction="urn:yachtdice:contracts/IAccountService/ChangeUsernameResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.PlayerServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IAccountService/ChangeUsernameServiceFaultFault", Name="ServiceFault")]
+        YachtDice.PlayerServiceReference.UsernameChangeResultCode ChangeUsername(string sessionToken, string newUsername);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IAccountService/DeleteAccount", ReplyAction="urn:yachtdice:contracts/IAccountService/DeleteAccountResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.PlayerServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IAccountService/DeleteAccountServiceFaultFault", Name="ServiceFault")]
+        YachtDice.PlayerServiceReference.AccountDeletionResultCode DeleteAccount(string sessionToken, string password);
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public interface IAccountServiceChannel : YachtDice.PlayerServiceReference.IAccountService, System.ServiceModel.IClientChannel {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public partial class AccountServiceClient : System.ServiceModel.ClientBase<YachtDice.PlayerServiceReference.IAccountService>, YachtDice.PlayerServiceReference.IAccountService {
+        
+        public AccountServiceClient() {
         }
         
-        public YachtDice.PlayerServiceReference.FlagChangeResultCode ChangeFlag(string sessionToken, string flagCode) {
-            return base.Channel.ChangeFlag(sessionToken, flagCode);
+        public AccountServiceClient(string endpointConfigurationName) : 
+                base(endpointConfigurationName) {
+        }
+        
+        public AccountServiceClient(string endpointConfigurationName, string remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public AccountServiceClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public AccountServiceClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(binding, remoteAddress) {
+        }
+        
+        public YachtDice.PlayerServiceReference.UsernameChangeResultCode ChangeUsername(string sessionToken, string newUsername) {
+            return base.Channel.ChangeUsername(sessionToken, newUsername);
         }
         
         public YachtDice.PlayerServiceReference.AccountDeletionResultCode DeleteAccount(string sessionToken, string password) {

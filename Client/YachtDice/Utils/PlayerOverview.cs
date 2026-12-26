@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Gateway;
@@ -8,25 +9,31 @@ using YachtDice.PlayerServiceReference;
 namespace YachtDice.Utils
 {
     /// <summary>
-    /// What the menu shows about the player when it opens: the statistics, the profile, the new achievements and
-    /// the match that the player left.
+    /// What the windows show about a player: the profile, the statistics and the achievements.
     /// </summary>
     public sealed class PlayerOverview
     {
         private readonly PlayerGateway _playerGateway;
-        private readonly RoomListGateway _roomListGateway;
+        private readonly StatisticsGateway _statisticsGateway;
+        private readonly AchievementGateway _achievementGateway;
 
         /// <summary>
         /// Initializes the overview with the gateways that read the data.
         /// </summary>
-        /// <param name="playerGateway">Connection to the service of the players.</param>
-        /// <param name="roomListGateway">Connection to the list of rooms.</param>
+        /// <param name="playerGateway">Connection to the profiles of the players.</param>
+        /// <param name="statisticsGateway">Connection to the results of the players.</param>
+        /// <param name="achievementGateway">Connection to the achievements of the players.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
-        public PlayerOverview(PlayerGateway playerGateway, RoomListGateway roomListGateway)
+        public PlayerOverview(
+            PlayerGateway playerGateway,
+            StatisticsGateway statisticsGateway,
+            AchievementGateway achievementGateway)
         {
             _playerGateway = playerGateway ?? throw new ArgumentNullException(nameof(playerGateway),
                 LogMessages.NullDependencyMessage);
-            _roomListGateway = roomListGateway ?? throw new ArgumentNullException(nameof(roomListGateway),
+            _statisticsGateway = statisticsGateway ?? throw new ArgumentNullException(nameof(statisticsGateway),
+                LogMessages.NullDependencyMessage);
+            _achievementGateway = achievementGateway ?? throw new ArgumentNullException(nameof(achievementGateway),
                 LogMessages.NullDependencyMessage);
         }
 
@@ -38,7 +45,7 @@ namespace YachtDice.Utils
         /// <exception cref="GatewayException">The server reported an error or could not be reached.</exception>
         public async Task<PlayerStatistics> GetStatisticsAsync(string playerName)
         {
-            return await _playerGateway.GetStatisticsAsync(playerName);
+            return await _statisticsGateway.GetStatisticsAsync(playerName);
         }
 
         /// <summary>
@@ -53,6 +60,17 @@ namespace YachtDice.Utils
         }
 
         /// <summary>
+        /// Gets every achievement of the game and tells which ones the player unlocked.
+        /// </summary>
+        /// <param name="session">Session of the player.</param>
+        /// <returns>The achievements.</returns>
+        /// <exception cref="GatewayException">The server reported an error or could not be reached.</exception>
+        public async Task<List<Achievement>> GetAchievementsAsync(PlayerSession session)
+        {
+            return await _achievementGateway.GetAchievementsAsync(session.SessionToken, session.DisplayName);
+        }
+
+        /// <summary>
         /// Shows a notice for each achievement that the player unlocked since the last time it was checked.
         /// </summary>
         /// <param name="session">Session of the player.</param>
@@ -60,18 +78,7 @@ namespace YachtDice.Utils
         /// <exception cref="GatewayException">The server reported an error or could not be reached.</exception>
         public async Task ShowNewAchievementsAsync(PlayerSession session)
         {
-            await new AchievementNotifier(session, _playerGateway).CheckAsync();
-        }
-
-        /// <summary>
-        /// Looks for a match in progress that the player left and can still join again.
-        /// </summary>
-        /// <param name="sessionToken">Token of the session of the player.</param>
-        /// <returns>The code of the room, or an empty text if there is none.</returns>
-        /// <exception cref="GatewayException">The server reported an error or could not be reached.</exception>
-        public async Task<string> FindPendingRoomAsync(string sessionToken)
-        {
-            return await _roomListGateway.FindPendingRoomAsync(sessionToken);
+            await new AchievementNotifier(session, _achievementGateway).CheckAsync();
         }
     }
 }

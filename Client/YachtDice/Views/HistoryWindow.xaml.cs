@@ -21,7 +21,7 @@ namespace YachtDice.Views
     public partial class HistoryWindow : Window
     {
         private readonly PlayerSession _session;
-        private readonly PlayerGateway _gateway;
+        private readonly StatisticsGateway _gateway;
         private readonly RoomListGateway _roomListGateway;
         private readonly AppLogger _logger = new AppLogger(typeof(HistoryWindow));
 
@@ -31,7 +31,7 @@ namespace YachtDice.Views
         /// <param name="session">Session of the player who opens the history.</param>
         /// <param name="gateway">Connection to the service of the players.</param>
         /// <param name="roomListGateway">Connection to the list of rooms.</param>
-        public HistoryWindow(PlayerSession session, PlayerGateway gateway, RoomListGateway roomListGateway)
+        public HistoryWindow(PlayerSession session, StatisticsGateway gateway, RoomListGateway roomListGateway)
         {
             InitializeComponent();
             _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);

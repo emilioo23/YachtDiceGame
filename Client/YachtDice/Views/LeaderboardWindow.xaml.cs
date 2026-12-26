@@ -54,7 +54,7 @@ namespace YachtDice.Views
 
         private readonly PlayerSession _session;
         private readonly FriendListGateway _friendListGateway;
-        private readonly PlayerGateway _playerGateway;
+        private readonly StatisticsGateway _statisticsGateway;
         private readonly AppLogger _logger = new AppLogger(typeof(LeaderboardWindow));
         private List<LeaderboardEntry> _ranking = new List<LeaderboardEntry>();
 
@@ -63,17 +63,17 @@ namespace YachtDice.Views
         /// </summary>
         /// <param name="session">Session of the player who opens the leaderboard.</param>
         /// <param name="friendListGateway">Connection to the service of the friends.</param>
-        /// <param name="playerGateway">Connection to the service of the players.</param>
+        /// <param name="statisticsGateway">Connection to the service of the players.</param>
         public LeaderboardWindow(
             PlayerSession session,
             FriendListGateway friendListGateway,
-            PlayerGateway playerGateway)
+            StatisticsGateway statisticsGateway)
         {
             InitializeComponent();
             _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);
             _friendListGateway = friendListGateway ?? throw new ArgumentNullException(nameof(friendListGateway),
                 LogMessages.NullDependencyMessage);
-            _playerGateway = playerGateway ?? throw new ArgumentNullException(nameof(playerGateway),
+            _statisticsGateway = statisticsGateway ?? throw new ArgumentNullException(nameof(statisticsGateway),
                 LogMessages.NullDependencyMessage);
             LanguageSwitcherControl.ReopenWindowFunc =
                 () => session.Services.Windows.Create<LeaderboardWindow, PlayerSession>(session);
@@ -160,7 +160,7 @@ namespace YachtDice.Views
         private async Task LoadRankingAsync()
         {
             List<ServerLeaderboardEntry> leaderboardData =
-                await _playerGateway.GetLeaderboardAsync(_session.DisplayName);
+                await _statisticsGateway.GetLeaderboardAsync(_session.DisplayName);
 
             _ranking = leaderboardData.Select(CreateEntry).ToList();
             RenderRanking(_ranking);

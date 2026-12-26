@@ -26,6 +26,9 @@ namespace YachtDice.Composition
                 .AddTransient<TwoFactorManagementGateway>()
                 .AddTransient<RegistrationGateway>()
                 .AddTransient<PlayerGateway>()
+                .AddTransient<StatisticsGateway>()
+                .AddTransient<AchievementGateway>()
+                .AddTransient<AccountGateway>()
                 .AddTransient<FriendGateway>()
                 .AddTransient<FriendListGateway>()
                 .AddTransient<BlockGateway>()
@@ -35,6 +38,7 @@ namespace YachtDice.Composition
                 .AddTransient<RoomListGateway>()
                 .AddTransient<PlayerLogin>()
                 .AddTransient<PlayerOverview>()
+                .AddTransient<ProfileEditor>()
                 .BuildServiceProvider();
         }
     }

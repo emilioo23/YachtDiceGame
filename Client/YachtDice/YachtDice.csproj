@@ -265,6 +265,10 @@
     <Compile Include="Gateway\GatewayException.cs" />
     <Compile Include="Gateway\GameGateway.cs" />
     <Compile Include="Gateway\PlayerGateway.cs" />
+    <Compile Include="Gateway\AccountGateway.cs" />
+    <Compile Include="Gateway\AchievementGateway.cs" />
+    <Compile Include="Gateway\PlayerGatewayBase.cs" />
+    <Compile Include="Gateway\StatisticsGateway.cs" />
     <Compile Include="Gateway\PresenceGateway.cs" />
     <Compile Include="Gateway\RegistrationGateway.cs" />
     <Compile Include="Gateway\RoomGateway.cs" />
@@ -311,6 +315,7 @@
     <Compile Include="Utils\ChatSession.cs" />
     <Compile Include="Utils\PlayerLogin.cs" />
     <Compile Include="Utils\PlayerOverview.cs" />
+    <Compile Include="Utils\ProfileEditor.cs" />
     <Compile Include="Gateway\IConnectionLossSource.cs" />
     <Compile Include="Composition\ClientServices.cs" />
     <Compile Include="Composition\ClientRegistration.cs" />
@@ -398,6 +403,12 @@
     </Compile>
     <Compile Include="Views\MenuFriendsPanel.xaml.cs">
       <DependentUpon>MenuFriendsPanel.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\PlayerCard.xaml.cs">
+      <DependentUpon>PlayerCard.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\PlayerStatisticsPanel.xaml.cs">
+      <DependentUpon>PlayerStatisticsPanel.xaml</DependentUpon>
     </Compile>
     <Compile Include="Views\InviteFriendsPanel.xaml.cs">
       <DependentUpon>InviteFriendsPanel.xaml</DependentUpon>
@@ -511,6 +522,14 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\MenuFriendsPanel.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\PlayerCard.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\PlayerStatisticsPanel.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -723,11 +742,53 @@
     <None Include="Connected Services\PlayerServiceReference\contracts.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Connected Services\PlayerServiceReference\contracts1.wsdl" />
+    <None Include="Connected Services\PlayerServiceReference\contracts1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PlayerServiceReference\contracts11.wsdl" />
+    <None Include="Connected Services\PlayerServiceReference\contracts11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PlayerServiceReference\contracts12.wsdl" />
+    <None Include="Connected Services\PlayerServiceReference\contracts12.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\PlayerServiceReference\service.wsdl" />
     <None Include="Connected Services\PlayerServiceReference\service.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Connected Services\PlayerServiceReference\service1.wsdl" />
+    <None Include="Connected Services\PlayerServiceReference\service1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PlayerServiceReference\service11.wsdl" />
+    <None Include="Connected Services\PlayerServiceReference\service11.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PlayerServiceReference\service12.wsdl" />
+    <None Include="Connected Services\PlayerServiceReference\service12.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\PlayerServiceReference\YachtDice.PlayerServiceReference.AccountDeletionResultCode.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\PlayerServiceReference\YachtDice.PlayerServiceReference.Achievement.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Connected Services\PlayerServiceReference\YachtDice.PlayerServiceReference.AvatarChangeResultCode.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\PlayerServiceReference\YachtDice.PlayerServiceReference.FlagChangeResultCode.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\PlayerServiceReference\YachtDice.PlayerServiceReference.GameHistoryEntry.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\PlayerServiceReference\YachtDice.PlayerServiceReference.SavedScorecard.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\PlayerServiceReference\YachtDice.PlayerServiceReference.TitleChangeResultCode.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Connected Services\PlayerServiceReference\YachtDice.PlayerServiceReference.UnlockableAvatar.datasource">
@@ -740,6 +801,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Connected Services\PlayerServiceReference\YachtDice.PlayerServiceReference.PlayerStatistics.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Connected Services\PlayerServiceReference\YachtDice.PlayerServiceReference.UsernameChangeResultCode.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Connected Services\PresenceServiceReference\Arrays.xsd">

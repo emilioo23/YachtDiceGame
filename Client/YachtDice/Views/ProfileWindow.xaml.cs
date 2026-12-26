@@ -48,7 +48,8 @@ namespace YachtDice.Views
         private const string LockedBackgroundBrushKey = "BrushBorder";
 
         private readonly PlayerSession _session;
-        private readonly PlayerGateway _playerGateway;
+        private readonly PlayerOverview _overview;
+        private readonly ProfileEditor _editor;
         private readonly AppLogger _logger = new AppLogger(typeof(ProfileWindow));
 
         private List<AvatarRequirement> _catalog = new List<AvatarRequirement>();
@@ -63,15 +64,17 @@ namespace YachtDice.Views
         /// Initializes the profile window for the given player and starts loading the avatars.
         /// </summary>
         /// <param name="session">Session of the player whose profile is being edited.</param>
-        /// <param name="playerGateway">Connection to the service of the players.</param>
-        public ProfileWindow(PlayerSession session, PlayerGateway playerGateway)
+        /// <param name="overview">What the window shows about the player.</param>
+        /// <param name="editor">Component that saves the changes of the profile.</param>
+        public ProfileWindow(PlayerSession session, PlayerOverview overview, ProfileEditor editor)
         {
             InitializeComponent();
             UsernameTextBox.MaxLength = RegistrationLimits.UsernameMaxLength;
             FlagSearchTextBox.MaxLength = MaxFlagSearchLength;
             _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);
-            _playerGateway = playerGateway ?? throw new ArgumentNullException(nameof(playerGateway),
+            _overview = overview ?? throw new ArgumentNullException(nameof(overview),
                 LogMessages.NullDependencyMessage);
+            _editor = editor ?? throw new ArgumentNullException(nameof(editor), LogMessages.NullDependencyMessage);
             UsernameTextBox.Text = session.DisplayName;
             LanguageSwitcherControl.ReopenWindowFunc =
                 () => session.Services.Windows.Create<ProfileWindow, PlayerSession>(session);
@@ -101,8 +104,8 @@ namespace YachtDice.Views
 
         private async Task LoadAvatarsAsync()
         {
-            PlayerProfile profile = await _playerGateway.GetProfileAsync(_session.DisplayName);
-            List<UnlockableAvatar> catalog = await _playerGateway.GetAvatarCatalogAsync();
+            PlayerProfile profile = await _overview.GetProfileAsync(_session.DisplayName);
+            List<UnlockableAvatar> catalog = await _editor.GetAvatarCatalogAsync();
 
             _catalog = catalog.Select(ToRequirement).ToList();
             _level = profile.Level;
@@ -120,9 +123,7 @@ namespace YachtDice.Views
 
         private async Task ShowAchievementsAsync()
         {
-            List<Achievement> achievements = await _playerGateway.GetAchievementsAsync(
-                _session.SessionToken,
-                _session.DisplayName);
+            List<Achievement> achievements = await _overview.GetAchievementsAsync(_session);
 
             ShowTitles(achievements);
             ShowAchievementBadges(achievements);
@@ -325,7 +326,7 @@ namespace YachtDice.Views
 
         private async Task ShowStatisticsAsync()
         {
-            PlayerStatistics statistics = await _playerGateway.GetStatisticsAsync(_session.DisplayName);
+            PlayerStatistics statistics = await _overview.GetStatisticsAsync(_session.DisplayName);
 
             StatGamesValueTextBlock.Text = statistics.GamesPlayed.ToString();
             StatWinsValueTextBlock.Text = statistics.Wins.ToString();
@@ -344,7 +345,7 @@ namespace YachtDice.Views
         private async Task SaveAvatarAsync()
         {
             AvatarChangeResultCode result =
-                await _playerGateway.ChangeAvatarAsync(_session.SessionToken, _selectedAvatarId);
+                await _editor.ChangeAvatarAsync(_session.SessionToken, _selectedAvatarId);
 
             if (result == AvatarChangeResultCode.Success)
             {
@@ -435,7 +436,7 @@ namespace YachtDice.Views
         private async Task SaveTitleAsync(bool isSavedMessageShown)
         {
             int titleId = GetSelectedTitleId();
-            TitleChangeResultCode result = await _playerGateway.ChangeTitleAsync(_session.SessionToken, titleId);
+            TitleChangeResultCode result = await _editor.ChangeTitleAsync(_session.SessionToken, titleId);
 
             if (result == TitleChangeResultCode.Success)
             {
@@ -455,7 +456,7 @@ namespace YachtDice.Views
         private async Task SaveFlagAsync(bool isSavedMessageShown)
         {
             string flagCode = GetSelectedFlagCode();
-            FlagChangeResultCode result = await _playerGateway.ChangeFlagAsync(_session.SessionToken, flagCode);
+            FlagChangeResultCode result = await _editor.ChangeFlagAsync(_session.SessionToken, flagCode);
 
             if (result == FlagChangeResultCode.Success)
             {
@@ -475,7 +476,7 @@ namespace YachtDice.Views
         private async Task SaveUsernameAsync(string newUsername, bool isSavedMessageShown)
         {
             UsernameChangeResultCode result =
-                await _playerGateway.ChangeUsernameAsync(_session.SessionToken, newUsername);
+                await _editor.ChangeUsernameAsync(_session.SessionToken, newUsername);
 
             if (result == UsernameChangeResultCode.Success)
             {

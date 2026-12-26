@@ -44,7 +44,7 @@ namespace YachtDice.Views
         private readonly PlayerSession _session;
         private readonly AudioSettings _audio;
         private readonly TwoFactorManagementGateway _twoFactorGateway;
-        private readonly PlayerGateway _playerGateway;
+        private readonly AccountGateway _accountGateway;
         private readonly WindowsPasskeyAuthenticator _passkeys = new WindowsPasskeyAuthenticator();
         private readonly AppLogger _logger = new AppLogger(typeof(SettingsWindow));
         private bool _isInitializing;
@@ -55,11 +55,11 @@ namespace YachtDice.Views
         /// </summary>
         /// <param name="session">Session of the player who opens the settings.</param>
         /// <param name="twoFactorGateway">Connection to the service of the two-factor verification.</param>
-        /// <param name="playerGateway">Connection to the service of the players.</param>
+        /// <param name="accountGateway">Connection to the service of the players.</param>
         public SettingsWindow(
             PlayerSession session,
             TwoFactorManagementGateway twoFactorGateway,
-            PlayerGateway playerGateway)
+            AccountGateway accountGateway)
         {
             InitializeComponent();
             MusicVolumeSlider.Minimum = AudioSettings.MinVolume;
@@ -73,7 +73,7 @@ namespace YachtDice.Views
             _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);
             _twoFactorGateway = twoFactorGateway ?? throw new ArgumentNullException(nameof(twoFactorGateway),
                 LogMessages.NullDependencyMessage);
-            _playerGateway = playerGateway ?? throw new ArgumentNullException(nameof(playerGateway),
+            _accountGateway = accountGateway ?? throw new ArgumentNullException(nameof(accountGateway),
                 LogMessages.NullDependencyMessage);
             _audio = session.Services.Audio;
             _isInitializing = true;
@@ -627,7 +627,7 @@ namespace YachtDice.Views
         private async Task DeleteAccountAsync()
         {
             AccountDeletionResultCode result =
-                await _playerGateway.DeleteAccountAsync(_session.SessionToken, DeleteAccountPasswordBox.Password);
+                await _accountGateway.DeleteAccountAsync(_session.SessionToken, DeleteAccountPasswordBox.Password);
 
             if (result == AccountDeletionResultCode.Success)
             {
