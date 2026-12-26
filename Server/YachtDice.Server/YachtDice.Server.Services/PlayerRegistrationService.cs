@@ -24,7 +24,9 @@ namespace YachtDice.Server.Services
         /// Initializes a new instance of the PlayerRegistrationService class.
         /// </summary>
         /// <param name="registrationLogic">The registration logic service.</param>
-        public PlayerRegistrationService(LogicAuth.IRegistrationService registrationLogic)
+        /// <param name="access">Sessions and accounts that every service shares.</param>
+        public PlayerRegistrationService(LogicAuth.IRegistrationService registrationLogic, SessionAccess access)
+            : base(access)
         {
             _registrationLogic = registrationLogic
                 ?? throw new ArgumentNullException(nameof(registrationLogic),

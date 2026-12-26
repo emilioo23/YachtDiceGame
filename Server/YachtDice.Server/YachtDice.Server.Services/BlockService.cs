@@ -23,8 +23,13 @@ namespace YachtDice.Server.Services
         /// </summary>
         /// <param name="blockService">The service that applies the rules of the blocks.</param>
         /// <param name="notifier">The component that warns the players who are online.</param>
+        /// <param name="access">Sessions and accounts that every service shares.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
-        public BlockService(LogicFriends.IPlayerBlockService blockService, IPlayerNotifier notifier)
+        public BlockService(
+            LogicFriends.IPlayerBlockService blockService,
+            IPlayerNotifier notifier,
+            SessionAccess access)
+            : base(access)
         {
             _blockService = blockService
                 ?? throw new ArgumentNullException(nameof(blockService), LogMessages.BlockNullDependencyMessage);

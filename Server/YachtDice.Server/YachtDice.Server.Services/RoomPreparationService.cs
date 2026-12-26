@@ -20,8 +20,10 @@ namespace YachtDice.Server.Services
         /// Initializes a new instance of the RoomPreparationService class.
         /// </summary>
         /// <param name="preparer">Applies the changes and tells the players of the room.</param>
-        /// <exception cref="ArgumentNullException">The parameter is null.</exception>
-        public RoomPreparationService(RoomPreparer preparer)
+        /// <param name="access">Sessions and accounts that every service shares.</param>
+        /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
+        public RoomPreparationService(RoomPreparer preparer, SessionAccess access)
+            : base(access)
         {
             _preparer = preparer
                 ?? throw new ArgumentNullException(nameof(preparer), LogMessages.RoomPreparationNullDependencyMessage);

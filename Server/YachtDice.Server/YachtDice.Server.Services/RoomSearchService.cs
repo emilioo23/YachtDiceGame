@@ -21,8 +21,10 @@ namespace YachtDice.Server.Services
         /// Initializes a new instance of the RoomSearchService class.
         /// </summary>
         /// <param name="rooms">The rules that look for rooms.</param>
-        /// <exception cref="ArgumentNullException">The parameter is null.</exception>
-        public RoomSearchService(LogicRooms.IRoomSearch rooms)
+        /// <param name="access">Sessions and accounts that every service shares.</param>
+        /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
+        public RoomSearchService(LogicRooms.IRoomSearch rooms, SessionAccess access)
+            : base(access)
         {
             _rooms = rooms
                 ?? throw new ArgumentNullException(nameof(rooms), LogMessages.RoomSearchNullDependencyMessage);

@@ -19,8 +19,10 @@ namespace YachtDice.Server.Services
         /// Initializes a new instance of the AccountSecurityService class.
         /// </summary>
         /// <param name="passwordService">The service that changes the password of a player who is logged in.</param>
-        /// <exception cref="ArgumentNullException">The parameter is null.</exception>
-        public AccountSecurityService(LogicAuthentication.PasswordService passwordService)
+        /// <param name="access">Sessions and accounts that every service shares.</param>
+        /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
+        public AccountSecurityService(LogicAuthentication.PasswordService passwordService, SessionAccess access)
+            : base(access)
         {
             _passwordService = passwordService
                 ?? throw new ArgumentNullException(nameof(passwordService),

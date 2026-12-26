@@ -8,8 +8,8 @@ namespace YachtDice.Server.Services
 {
     using Contracts = YachtDice.Server.Contracts;
     using DataExceptions = YachtDice.Server.Data.Exceptions;
-    using LogicLogging = YachtDice.Server.Logic.Logging;
     using LogicFriends = YachtDice.Server.Logic.Friends;
+    using LogicLogging = YachtDice.Server.Logic.Logging;
     using LogicSecurity = YachtDice.Server.Logic.Security;
 
     /// <summary>
@@ -19,26 +19,24 @@ namespace YachtDice.Server.Services
     public abstract class ServiceBase
     {
         private readonly LogicLogging.AppLogger _logger;
+        private readonly SessionAccess _access;
 
         /// <summary>
-        /// Initializes the logger with the type of the service that inherits from this class.
+        /// Initializes the service with the sessions and its logger with the type that inherits from this class.
         /// </summary>
-        protected ServiceBase()
+        /// <param name="access">Sessions and accounts that every service shares.</param>
+        /// <exception cref="ArgumentNullException">The parameter is null.</exception>
+        protected ServiceBase(SessionAccess access)
         {
+            _access = access
+                ?? throw new ArgumentNullException(nameof(access), LogMessages.ServiceNullSessionsMessage);
             _logger = new LogicLogging.AppLogger(GetType());
         }
 
         /// <summary>
-        /// Gets or sets the sessions of the players. The host gives the same registry to every service, so a token
-        /// that the authentication service created works in all of them.
+        /// Gets the sessions of the players, for the services that start or end them.
         /// </summary>
-        public LogicSecurity.SessionRegistry Sessions { get; set; } = new LogicSecurity.SessionRegistry();
-
-        /// <summary>
-        /// Gets or sets what finds the identifier of the account of a name, to write who did something in the log.
-        /// The host gives it to every service; without it the log writes a generic player.
-        /// </summary>
-        public LogicFriends.IPlayerIdFinder PlayerIds { get; set; } = new UnknownPlayerIds();
+        protected LogicSecurity.SessionRegistry Sessions => _access.Sessions;
 
         /// <summary>
         /// Runs a synchronous operation and converts any failure into a fault for the client.
@@ -124,7 +122,7 @@ namespace YachtDice.Server.Services
             {
                 playerName = FindSessionPlayer(sessionToken, operationName);
             }
-            else if (PlayerIds.FindPlayerId(guestName) != LogicFriends.FriendshipService.NoPlayerId)
+            else if (_access.PlayerIds.FindPlayerId(guestName) != LogicFriends.FriendshipService.NoPlayerId)
             {
                 _logger.Warning(DescribeOperation(LogMessages.AccountNameLogFormat, operationName));
 
@@ -141,7 +139,7 @@ namespace YachtDice.Server.Services
         /// <returns>The text to write in the log.</returns>
         protected string DescribePlayer(string displayName)
         {
-            return PlayerLogName.Describe(_logger, PlayerIds, displayName);
+            return PlayerLogName.Describe(_logger, _access.PlayerIds, displayName);
         }
 
         /// <summary>
@@ -192,14 +190,6 @@ namespace YachtDice.Server.Services
             };
 
             return new FaultException<Contracts.ServiceFault>(fault, new FaultReason(message));
-        }
-
-        private sealed class UnknownPlayerIds : LogicFriends.IPlayerIdFinder
-        {
-            public int FindPlayerId(string displayName)
-            {
-                return LogicFriends.FriendshipService.NoPlayerId;
-            }
         }
 
         private TResult Run<TResult>(Func<TResult> operation, string operationName)

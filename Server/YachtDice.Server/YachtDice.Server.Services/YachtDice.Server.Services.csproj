@@ -88,6 +88,7 @@
     <Compile Include="RoomSearchService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ServiceBase.cs" />
+    <Compile Include="SessionAccess.cs" />
     <Compile Include="TurnClock.cs" />
     <Compile Include="ReconnectTimer.cs" />
     <Compile Include="TurnTimer.cs" />

@@ -520,6 +520,16 @@
         public const string StatisticsNullDependencyMessage = "A dependency of the statistics service cannot be null.";
 
         /// <summary>
+        /// Exception message: A dependency of the session access cannot be null.
+        /// </summary>
+        public const string SessionAccessNullDependencyMessage = "A dependency of the session access cannot be null.";
+
+        /// <summary>
+        /// Exception message: The session access of a service cannot be null.
+        /// </summary>
+        public const string ServiceNullSessionsMessage = "The session access of a service cannot be null.";
+
+        /// <summary>
         /// Exception message: A dependency of the player service cannot be null.
         /// </summary>
         public const string PlayerNullDependencyMessage = "A dependency of the player service cannot be null.";

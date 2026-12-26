@@ -20,8 +20,10 @@ namespace YachtDice.Server.Services
         /// Initializes a new instance of the FriendListService class.
         /// </summary>
         /// <param name="friendQueries">The service that finds the friends of a player.</param>
-        /// <exception cref="ArgumentNullException">The parameter is null.</exception>
-        public FriendListService(LogicFriends.IFriendQueries friendQueries)
+        /// <param name="access">Sessions and accounts that every service shares.</param>
+        /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
+        public FriendListService(LogicFriends.IFriendQueries friendQueries, SessionAccess access)
+            : base(access)
         {
             _friendQueries = friendQueries
                 ?? throw new ArgumentNullException(nameof(friendQueries), LogMessages.FriendListNullDependencyMessage);

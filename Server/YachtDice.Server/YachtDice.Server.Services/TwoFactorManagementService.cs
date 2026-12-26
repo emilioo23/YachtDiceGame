@@ -19,8 +19,12 @@ namespace YachtDice.Server.Services
         /// Initializes a new instance of the TwoFactorManagementService class.
         /// </summary>
         /// <param name="settingsService">The service that manages the two-step verification.</param>
-        /// <exception cref="ArgumentNullException">The parameter is null.</exception>
-        public TwoFactorManagementService(LogicTwoFactor.ITwoFactorSettingsService settingsService)
+        /// <param name="access">Sessions and accounts that every service shares.</param>
+        /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
+        public TwoFactorManagementService(
+            LogicTwoFactor.ITwoFactorSettingsService settingsService,
+            SessionAccess access)
+            : base(access)
         {
             _settingsService = settingsService
                 ?? throw new ArgumentNullException(nameof(settingsService),

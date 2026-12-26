@@ -26,8 +26,13 @@ namespace YachtDice.Server.Services
         /// </summary>
         /// <param name="invitationService">The service that applies the rules of the invitations to a room.</param>
         /// <param name="notifier">The component that warns the players who are online.</param>
+        /// <param name="access">Sessions and accounts that every service shares.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
-        public InvitationService(LogicFriends.IRoomInvitationService invitationService, IPlayerNotifier notifier)
+        public InvitationService(
+            LogicFriends.IRoomInvitationService invitationService,
+            IPlayerNotifier notifier,
+            SessionAccess access)
+            : base(access)
         {
             _invitationService = invitationService
                 ?? throw new ArgumentNullException(nameof(invitationService),

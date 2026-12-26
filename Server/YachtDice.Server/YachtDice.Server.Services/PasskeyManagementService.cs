@@ -20,8 +20,10 @@ namespace YachtDice.Server.Services
         /// Initializes a new instance of the PasskeyManagementService class.
         /// </summary>
         /// <param name="passkeyService">The service that applies the rules of the passkeys.</param>
-        /// <exception cref="ArgumentNullException">The parameter is null.</exception>
-        public PasskeyManagementService(LogicPasskeys.IPasskeyService passkeyService)
+        /// <param name="access">Sessions and accounts that every service shares.</param>
+        /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
+        public PasskeyManagementService(LogicPasskeys.IPasskeyService passkeyService, SessionAccess access)
+            : base(access)
         {
             _passkeyService = passkeyService
                 ?? throw new ArgumentNullException(nameof(passkeyService),

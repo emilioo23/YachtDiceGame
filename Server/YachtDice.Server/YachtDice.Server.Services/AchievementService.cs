@@ -21,8 +21,10 @@ namespace YachtDice.Server.Services
         /// Initializes a new instance of the AchievementService class.
         /// </summary>
         /// <param name="profileService">Logic that builds and changes the profile of the players.</param>
-        /// <exception cref="ArgumentNullException">The parameter is null.</exception>
-        public AchievementService(LogicPlayers.ProfileService profileService)
+        /// <param name="access">Sessions and accounts that every service shares.</param>
+        /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
+        public AchievementService(LogicPlayers.ProfileService profileService, SessionAccess access)
+            : base(access)
         {
             _profileService = profileService
                 ?? throw new ArgumentNullException(nameof(profileService),

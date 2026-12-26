@@ -21,8 +21,10 @@ namespace YachtDice.Server.Services
         /// Initializes a new instance of the RoomService class.
         /// </summary>
         /// <param name="membership">Puts the players inside the rooms and takes them out.</param>
-        /// <exception cref="ArgumentNullException">The parameter is null.</exception>
-        public RoomService(RoomMembership membership)
+        /// <param name="access">Sessions and accounts that every service shares.</param>
+        /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
+        public RoomService(RoomMembership membership, SessionAccess access)
+            : base(access)
         {
             _membership = membership
                 ?? throw new ArgumentNullException(nameof(membership), LogMessages.RoomServiceNullDependencyMessage);

@@ -25,8 +25,13 @@ namespace YachtDice.Server.Services
         /// </summary>
         /// <param name="moderator">Applies the decision of the host and tells the players of the room.</param>
         /// <param name="kickHistoryService">The history where the expulsions are saved.</param>
+        /// <param name="access">Sessions and accounts that every service shares.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
-        public RoomModerationService(RoomModerator moderator, LogicRooms.KickHistoryService kickHistoryService)
+        public RoomModerationService(
+            RoomModerator moderator,
+            LogicRooms.KickHistoryService kickHistoryService,
+            SessionAccess access)
+            : base(access)
         {
             _moderator = moderator
                 ?? throw new ArgumentNullException(nameof(moderator), LogMessages.RoomModerationNullDependencyMessage);

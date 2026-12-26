@@ -152,6 +152,7 @@
     <Compile Include="Security\SessionRegistryTests.cs" />
     <Compile Include="Services\PresenceServiceTests.cs" />
     <Compile Include="Services\ServiceBaseTests.cs" />
+    <Compile Include="Services\SessionAccessTests.cs" />
     <Compile Include="TwoFactor\BackupCodeTests.cs" />
     <Compile Include="TwoFactor\EmailVerificationTests.cs" />
     <Compile Include="TwoFactor\TwoFactorCodeServiceTests.cs" />

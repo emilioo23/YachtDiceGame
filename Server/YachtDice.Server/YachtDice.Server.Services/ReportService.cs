@@ -21,10 +21,13 @@ namespace YachtDice.Server.Services
         /// </summary>
         /// <param name="reportService">The service that applies the rules of the reports.</param>
         /// <param name="invitationService">The service that tells whether two players share a game in progress.</param>
+        /// <param name="access">Sessions and accounts that every service shares.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
         public ReportService(
             LogicFriends.IPlayerReportService reportService,
-            LogicFriends.IRoomInvitationService invitationService)
+            LogicFriends.IRoomInvitationService invitationService,
+            SessionAccess access)
+            : base(access)
         {
             _reportService = reportService
                 ?? throw new ArgumentNullException(nameof(reportService), LogMessages.ReportNullDependencyMessage);

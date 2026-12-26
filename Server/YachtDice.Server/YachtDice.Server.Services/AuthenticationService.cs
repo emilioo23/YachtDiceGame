@@ -23,10 +23,13 @@ namespace YachtDice.Server.Services
         /// </summary>
         /// <param name="loginService">The service that checks the credentials.</param>
         /// <param name="verificationService">The service that checks and resends the verification codes.</param>
+        /// <param name="access">Sessions and accounts that every service shares.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
         public AuthenticationService(
             LogicAuth.ILoginService loginService,
-            LogicAuth.IVerificationService verificationService)
+            LogicAuth.IVerificationService verificationService,
+            SessionAccess access)
+            : base(access)
         {
             _loginService = loginService
                 ?? throw new ArgumentNullException(nameof(loginService),

@@ -23,8 +23,13 @@ namespace YachtDice.Server.Services
         /// </summary>
         /// <param name="requestService">The service that applies the rules of the friend requests.</param>
         /// <param name="notifier">The component that warns the players who are online.</param>
+        /// <param name="access">Sessions and accounts that every service shares.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
-        public FriendService(LogicFriends.IFriendRequestService requestService, IPlayerNotifier notifier)
+        public FriendService(
+            LogicFriends.IFriendRequestService requestService,
+            IPlayerNotifier notifier,
+            SessionAccess access)
+            : base(access)
         {
             _requestService = requestService
                 ?? throw new ArgumentNullException(nameof(requestService), LogMessages.FriendNullDependencyMessage);

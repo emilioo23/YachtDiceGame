@@ -34,7 +34,12 @@ namespace YachtDice.Server.Services
         /// </summary>
         /// <param name="roomRules">The rules and the state of the rooms. It is shared with the room service.</param>
         /// <param name="wordFilter">Filter that finds the offensive words of the messages.</param>
-        public ChatService(LogicRooms.IRoomChatRules roomRules, LogicModeration.OffensiveWordFilter wordFilter)
+        /// <param name="access">Sessions and accounts that every service shares.</param>
+        public ChatService(
+            LogicRooms.IRoomChatRules roomRules,
+            LogicModeration.OffensiveWordFilter wordFilter,
+            SessionAccess access)
+            : base(access)
         {
             _roomRules = roomRules
                 ?? throw new ArgumentNullException(nameof(roomRules), LogMessages.ChatNullDependencyMessage);

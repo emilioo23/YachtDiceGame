@@ -21,7 +21,9 @@ namespace YachtDice.Server.Services
         /// Initializes a new instance of the GameService class.
         /// </summary>
         /// <param name="coordinator">The games and their notifications. It is shared with the room service.</param>
-        public GameService(GameCoordinator coordinator)
+        /// <param name="access">Sessions and accounts that every service shares.</param>
+        public GameService(GameCoordinator coordinator, SessionAccess access)
+            : base(access)
         {
             _coordinator = coordinator
                 ?? throw new ArgumentNullException(nameof(coordinator), LogMessages.GameNullDependencyMessage);

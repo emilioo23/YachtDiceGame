@@ -189,40 +189,30 @@ namespace YachtDice.Server.Host.Composition
 
         private static void AddHostedServices(IServiceCollection services)
         {
-            services.AddSingleton(CreateWithSessions<AuthenticationService>);
-            services.AddSingleton(CreateWithSessions<PasswordRecoveryService>);
-            services.AddSingleton(CreateWithSessions<TwoFactorManagementService>);
-            services.AddSingleton(CreateWithSessions<TwoFactorActivationService>);
-            services.AddSingleton(CreateWithSessions<AccountSecurityService>);
-            services.AddSingleton(CreateWithSessions<PasskeyManagementService>);
-            services.AddSingleton(CreateWithSessions<PasskeyLoginService>);
-            services.AddSingleton(CreateWithSessions<PlayerRegistrationService>);
-            services.AddSingleton(CreateWithSessions<PlayerService>);
-            services.AddSingleton(CreateWithSessions<StatisticsService>);
-            services.AddSingleton(CreateWithSessions<AchievementService>);
-            services.AddSingleton(CreateWithSessions<AccountService>);
-            services.AddSingleton(CreateWithSessions<RoomService>);
-            services.AddSingleton(CreateWithSessions<RoomPreparationService>);
-            services.AddSingleton(CreateWithSessions<RoomModerationService>);
-            services.AddSingleton(CreateWithSessions<RoomSearchService>);
-            services.AddSingleton(CreateWithSessions<GameService>);
-            services.AddSingleton(CreateWithSessions<ChatService>);
-            services.AddSingleton(CreateWithSessions<FriendService>);
-            services.AddSingleton(CreateWithSessions<FriendListService>);
-            services.AddSingleton(CreateWithSessions<BlockService>);
-            services.AddSingleton(CreateWithSessions<InvitationService>);
-            services.AddSingleton(CreateWithSessions<ReportService>);
-        }
-
-        private static TService CreateWithSessions<TService>(IServiceProvider provider)
-            where TService : ServiceBase
-        {
-            TService service = ActivatorUtilities.CreateInstance<TService>(provider);
-
-            service.Sessions = provider.GetRequiredService<SessionRegistry>();
-            service.PlayerIds = provider.GetRequiredService<IPlayerIdFinder>();
-
-            return service;
+            services.AddSingleton<SessionAccess>();
+            services.AddSingleton<AuthenticationService>();
+            services.AddSingleton<PasswordRecoveryService>();
+            services.AddSingleton<TwoFactorManagementService>();
+            services.AddSingleton<TwoFactorActivationService>();
+            services.AddSingleton<AccountSecurityService>();
+            services.AddSingleton<PasskeyManagementService>();
+            services.AddSingleton<PasskeyLoginService>();
+            services.AddSingleton<PlayerRegistrationService>();
+            services.AddSingleton<PlayerService>();
+            services.AddSingleton<StatisticsService>();
+            services.AddSingleton<AchievementService>();
+            services.AddSingleton<AccountService>();
+            services.AddSingleton<RoomService>();
+            services.AddSingleton<RoomPreparationService>();
+            services.AddSingleton<RoomModerationService>();
+            services.AddSingleton<RoomSearchService>();
+            services.AddSingleton<GameService>();
+            services.AddSingleton<ChatService>();
+            services.AddSingleton<FriendService>();
+            services.AddSingleton<FriendListService>();
+            services.AddSingleton<BlockService>();
+            services.AddSingleton<InvitationService>();
+            services.AddSingleton<ReportService>();
         }
 
         private static TwoFactorCodeService CreateTwoFactorCodeService(IServiceProvider provider)

@@ -4,6 +4,7 @@ using Xunit;
 using YachtDice.Server.Contracts;
 using YachtDice.Server.Data.Exceptions;
 using YachtDice.Server.Logic.Security;
+using YachtDice.Server.Services;
 using YachtDice.Server.Tests.InMemory;
 
 namespace YachtDice.Server.Tests.Services
@@ -35,7 +36,7 @@ namespace YachtDice.Server.Tests.Services
         public ServiceBaseTests()
         {
             _playerIds.AddAccount(AccountName, AccountId);
-            _service = new InMemoryService { Sessions = _sessions, PlayerIds = _playerIds };
+            _service = new InMemoryService(new SessionAccess(_sessions, _playerIds));
         }
 
         [Fact]
@@ -125,9 +126,10 @@ namespace YachtDice.Server.Tests.Services
         public void FindCaller_GuestWhileTheDatabaseIsDown_SendsADatabaseFault()
         {
             ServiceErrorCode codeExpected = ServiceErrorCode.DatabaseUnavailable;
-            _service.PlayerIds = new InMemoryPlayerIdFinder { IsBroken = true };
+            var brokenFinder = new InMemoryPlayerIdFinder { IsBroken = true };
+            var service = new InMemoryService(new SessionAccess(_sessions, brokenFinder));
 
-            ServiceErrorCode codeResult = ReadFaultCode(() => _service.FindCaller(NoToken, GuestName));
+            ServiceErrorCode codeResult = ReadFaultCode(() => service.FindCaller(NoToken, GuestName));
 
             Assert.Equal(codeExpected, codeResult);
         }
@@ -181,7 +183,8 @@ namespace YachtDice.Server.Tests.Services
             string token = _sessions.Start(PlayerName);
             _failure = new ArgumentException(FailureMessage);
 
-            ServiceErrorCode codeResult = ReadFaultCode(() => _service.RunForPlayer(token, playerName => FailAsConfigured()));
+            ServiceErrorCode codeResult = ReadFaultCode(
+                () => _service.RunForPlayer(token, playerName => FailAsConfigured()));
 
             Assert.Equal(codeExpected, codeResult);
         }

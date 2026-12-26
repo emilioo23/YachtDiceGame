@@ -10,6 +10,15 @@ namespace YachtDice.Server.Tests.InMemory
     internal sealed class InMemoryService : ServiceBase
     {
         /// <summary>
+        /// Initializes the service with the sessions of a test.
+        /// </summary>
+        /// <param name="access">Sessions and accounts of the test.</param>
+        public InMemoryService(SessionAccess access)
+            : base(access)
+        {
+        }
+
+        /// <summary>
         /// Gets the name of the player who calls, the same way the operations that a guest can use do it.
         /// </summary>
         /// <param name="sessionToken">Token of the session, or an empty text for a guest.</param>

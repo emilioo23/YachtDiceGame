@@ -23,10 +23,13 @@ namespace YachtDice.Server.Services
         /// </summary>
         /// <param name="statisticsService">Logic that calculates the statistics of the players.</param>
         /// <param name="leaderboardService">Logic that puts the players in order.</param>
+        /// <param name="access">Sessions and accounts that every service shares.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
         public StatisticsService(
             LogicPlayers.PlayerStatisticsService statisticsService,
-            LogicPlayers.LeaderboardService leaderboardService)
+            LogicPlayers.LeaderboardService leaderboardService,
+            SessionAccess access)
+            : base(access)
         {
             _statisticsService = statisticsService
                 ?? throw new ArgumentNullException(nameof(statisticsService),

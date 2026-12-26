@@ -24,8 +24,13 @@ namespace YachtDice.Server.Services
         /// </summary>
         /// <param name="avatarService">Logic that tells which avatars a player has unlocked.</param>
         /// <param name="profileService">Logic that builds and changes the profile of the players.</param>
+        /// <param name="access">Sessions and accounts that every service shares.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
-        public PlayerService(LogicAvatars.AvatarService avatarService, LogicPlayers.ProfileService profileService)
+        public PlayerService(
+            LogicAvatars.AvatarService avatarService,
+            LogicPlayers.ProfileService profileService,
+            SessionAccess access)
+            : base(access)
         {
             _avatarService = avatarService
                 ?? throw new ArgumentNullException(nameof(avatarService), LogMessages.PlayerNullDependencyMessage);
