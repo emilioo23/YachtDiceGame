@@ -4,6 +4,7 @@
     <xsd:schema targetNamespace="urn:yachtdice:contracts/Imports">
       <xsd:import namespace="urn:yachtdice:contracts" />
       <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="ITwoFactorManagementService_IsTwoFactorEnabled_InputMessage">
@@ -15,33 +16,6 @@
   <wsdl:message name="ITwoFactorManagementService_IsTwoFactorEnabled_ServiceFaultFault_FaultMessage">
     <wsdl:part name="detail" element="tns:ServiceFault" />
   </wsdl:message>
-  <wsdl:message name="ITwoFactorManagementService_StartTwoFactorActivation_InputMessage">
-    <wsdl:part name="parameters" element="tns:StartTwoFactorActivation" />
-  </wsdl:message>
-  <wsdl:message name="ITwoFactorManagementService_StartTwoFactorActivation_OutputMessage">
-    <wsdl:part name="parameters" element="tns:StartTwoFactorActivationResponse" />
-  </wsdl:message>
-  <wsdl:message name="ITwoFactorManagementService_StartTwoFactorActivation_ServiceFaultFault_FaultMessage">
-    <wsdl:part name="detail" element="tns:ServiceFault" />
-  </wsdl:message>
-  <wsdl:message name="ITwoFactorManagementService_ConfirmTwoFactorActivation_InputMessage">
-    <wsdl:part name="parameters" element="tns:ConfirmTwoFactorActivation" />
-  </wsdl:message>
-  <wsdl:message name="ITwoFactorManagementService_ConfirmTwoFactorActivation_OutputMessage">
-    <wsdl:part name="parameters" element="tns:ConfirmTwoFactorActivationResponse" />
-  </wsdl:message>
-  <wsdl:message name="ITwoFactorManagementService_ConfirmTwoFactorActivation_ServiceFaultFault_FaultMessage">
-    <wsdl:part name="detail" element="tns:ServiceFault" />
-  </wsdl:message>
-  <wsdl:message name="ITwoFactorManagementService_ResendActivationCode_InputMessage">
-    <wsdl:part name="parameters" element="tns:ResendActivationCode" />
-  </wsdl:message>
-  <wsdl:message name="ITwoFactorManagementService_ResendActivationCode_OutputMessage">
-    <wsdl:part name="parameters" element="tns:ResendActivationCodeResponse" />
-  </wsdl:message>
-  <wsdl:message name="ITwoFactorManagementService_ResendActivationCode_ServiceFaultFault_FaultMessage">
-    <wsdl:part name="detail" element="tns:ServiceFault" />
-  </wsdl:message>
   <wsdl:message name="ITwoFactorManagementService_DisableTwoFactor_InputMessage">
     <wsdl:part name="parameters" element="tns:DisableTwoFactor" />
   </wsdl:message>
@@ -51,31 +25,44 @@
   <wsdl:message name="ITwoFactorManagementService_DisableTwoFactor_ServiceFaultFault_FaultMessage">
     <wsdl:part name="detail" element="tns:ServiceFault" />
   </wsdl:message>
+  <wsdl:message name="ITwoFactorManagementService_CreateBackupCodes_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreateBackupCodes" />
+  </wsdl:message>
+  <wsdl:message name="ITwoFactorManagementService_CreateBackupCodes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreateBackupCodesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ITwoFactorManagementService_CreateBackupCodes_ServiceFaultFault_FaultMessage">
+    <wsdl:part name="detail" element="tns:ServiceFault" />
+  </wsdl:message>
+  <wsdl:message name="ITwoFactorManagementService_CountBackupCodes_InputMessage">
+    <wsdl:part name="parameters" element="tns:CountBackupCodes" />
+  </wsdl:message>
+  <wsdl:message name="ITwoFactorManagementService_CountBackupCodes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CountBackupCodesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ITwoFactorManagementService_CountBackupCodes_ServiceFaultFault_FaultMessage">
+    <wsdl:part name="detail" element="tns:ServiceFault" />
+  </wsdl:message>
   <wsdl:portType name="ITwoFactorManagementService">
     <wsdl:operation name="IsTwoFactorEnabled">
       <wsdl:input wsaw:Action="urn:yachtdice:contracts/ITwoFactorManagementService/IsTwoFactorEnabled" message="tns:ITwoFactorManagementService_IsTwoFactorEnabled_InputMessage" />
       <wsdl:output wsaw:Action="urn:yachtdice:contracts/ITwoFactorManagementService/IsTwoFactorEnabledResponse" message="tns:ITwoFactorManagementService_IsTwoFactorEnabled_OutputMessage" />
       <wsdl:fault wsaw:Action="urn:yachtdice:contracts/ITwoFactorManagementService/IsTwoFactorEnabledServiceFaultFault" name="ServiceFaultFault" message="tns:ITwoFactorManagementService_IsTwoFactorEnabled_ServiceFaultFault_FaultMessage" />
     </wsdl:operation>
-    <wsdl:operation name="StartTwoFactorActivation">
-      <wsdl:input wsaw:Action="urn:yachtdice:contracts/ITwoFactorManagementService/StartTwoFactorActivation" message="tns:ITwoFactorManagementService_StartTwoFactorActivation_InputMessage" />
-      <wsdl:output wsaw:Action="urn:yachtdice:contracts/ITwoFactorManagementService/StartTwoFactorActivationResponse" message="tns:ITwoFactorManagementService_StartTwoFactorActivation_OutputMessage" />
-      <wsdl:fault wsaw:Action="urn:yachtdice:contracts/ITwoFactorManagementService/StartTwoFactorActivationServiceFaultFault" name="ServiceFaultFault" message="tns:ITwoFactorManagementService_StartTwoFactorActivation_ServiceFaultFault_FaultMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="ConfirmTwoFactorActivation">
-      <wsdl:input wsaw:Action="urn:yachtdice:contracts/ITwoFactorManagementService/ConfirmTwoFactorActivation" message="tns:ITwoFactorManagementService_ConfirmTwoFactorActivation_InputMessage" />
-      <wsdl:output wsaw:Action="urn:yachtdice:contracts/ITwoFactorManagementService/ConfirmTwoFactorActivationResponse" message="tns:ITwoFactorManagementService_ConfirmTwoFactorActivation_OutputMessage" />
-      <wsdl:fault wsaw:Action="urn:yachtdice:contracts/ITwoFactorManagementService/ConfirmTwoFactorActivationServiceFaultFault" name="ServiceFaultFault" message="tns:ITwoFactorManagementService_ConfirmTwoFactorActivation_ServiceFaultFault_FaultMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="ResendActivationCode">
-      <wsdl:input wsaw:Action="urn:yachtdice:contracts/ITwoFactorManagementService/ResendActivationCode" message="tns:ITwoFactorManagementService_ResendActivationCode_InputMessage" />
-      <wsdl:output wsaw:Action="urn:yachtdice:contracts/ITwoFactorManagementService/ResendActivationCodeResponse" message="tns:ITwoFactorManagementService_ResendActivationCode_OutputMessage" />
-      <wsdl:fault wsaw:Action="urn:yachtdice:contracts/ITwoFactorManagementService/ResendActivationCodeServiceFaultFault" name="ServiceFaultFault" message="tns:ITwoFactorManagementService_ResendActivationCode_ServiceFaultFault_FaultMessage" />
-    </wsdl:operation>
     <wsdl:operation name="DisableTwoFactor">
       <wsdl:input wsaw:Action="urn:yachtdice:contracts/ITwoFactorManagementService/DisableTwoFactor" message="tns:ITwoFactorManagementService_DisableTwoFactor_InputMessage" />
       <wsdl:output wsaw:Action="urn:yachtdice:contracts/ITwoFactorManagementService/DisableTwoFactorResponse" message="tns:ITwoFactorManagementService_DisableTwoFactor_OutputMessage" />
       <wsdl:fault wsaw:Action="urn:yachtdice:contracts/ITwoFactorManagementService/DisableTwoFactorServiceFaultFault" name="ServiceFaultFault" message="tns:ITwoFactorManagementService_DisableTwoFactor_ServiceFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateBackupCodes">
+      <wsdl:input wsaw:Action="urn:yachtdice:contracts/ITwoFactorManagementService/CreateBackupCodes" message="tns:ITwoFactorManagementService_CreateBackupCodes_InputMessage" />
+      <wsdl:output wsaw:Action="urn:yachtdice:contracts/ITwoFactorManagementService/CreateBackupCodesResponse" message="tns:ITwoFactorManagementService_CreateBackupCodes_OutputMessage" />
+      <wsdl:fault wsaw:Action="urn:yachtdice:contracts/ITwoFactorManagementService/CreateBackupCodesServiceFaultFault" name="ServiceFaultFault" message="tns:ITwoFactorManagementService_CreateBackupCodes_ServiceFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CountBackupCodes">
+      <wsdl:input wsaw:Action="urn:yachtdice:contracts/ITwoFactorManagementService/CountBackupCodes" message="tns:ITwoFactorManagementService_CountBackupCodes_InputMessage" />
+      <wsdl:output wsaw:Action="urn:yachtdice:contracts/ITwoFactorManagementService/CountBackupCodesResponse" message="tns:ITwoFactorManagementService_CountBackupCodes_OutputMessage" />
+      <wsdl:fault wsaw:Action="urn:yachtdice:contracts/ITwoFactorManagementService/CountBackupCodesServiceFaultFault" name="ServiceFaultFault" message="tns:ITwoFactorManagementService_CountBackupCodes_ServiceFaultFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
 </wsdl:definitions>

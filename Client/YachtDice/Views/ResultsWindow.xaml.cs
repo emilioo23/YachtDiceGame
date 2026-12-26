@@ -9,7 +9,6 @@ using System.Windows.Media.Animation;
 using YachtDice.Client.Logic.Game;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Client.Logic.Players;
-using YachtDice.Gateway;
 using YachtDice.Models;
 using YachtDice.Navigation;
 using YachtDice.PlayerServiceReference;

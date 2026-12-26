@@ -1,14 +1,12 @@
-﻿using System.ServiceModel;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using YachtDice.AuthenticationServiceReference;
-using AuthFault = YachtDice.AuthenticationServiceReference.ServiceFault;
 
 namespace YachtDice.Gateway
 {
     /// <summary>
-    /// Single entry point of the client to the authentication operations of the server.
+    /// Single entry point of the client to the login with a password and a verification code.
     /// </summary>
-    public class AuthenticationGateway : GatewayBase<AuthenticationServiceClient, IAuthenticationService>
+    public class AuthenticationGateway : AuthenticationGatewayBase<AuthenticationServiceClient, IAuthenticationService>
     {
         /// <summary>
         /// Opens and closes a connection to the server so the first real call does not pay for the start-up.
@@ -62,44 +60,6 @@ namespace YachtDice.Gateway
             ResendResultCode result = await ExecuteAsync(client => client.ResendPlayerCode(email, delivery));
 
             return result;
-        }
-
-        /// <summary>
-        /// Asks the server to send a password recovery code to the email of the account.
-        /// </summary>
-        /// <param name="email">Email of the account to recover.</param>
-        /// <param name="culture">Culture or language code preferred by the player.</param>
-        /// <returns>Outcome of the request.</returns>
-        public async Task<PasswordResetRequestResultCode> RequestPasswordResetAsync(string email, string culture)
-        {
-            PasswordResetRequestResultCode result =
-                await ExecuteAsync(client => client.RequestPasswordReset(email, culture));
-
-            return result;
-        }
-
-        /// <summary>
-        /// Sends the recovery code and the new password so the server changes the password of the account.
-        /// </summary>
-        /// <param name="data">Email, code and new password written by the player.</param>
-        /// <returns>Outcome of the confirmation.</returns>
-        public async Task<PasswordResetResultCode> ConfirmPasswordResetAsync(PasswordResetData data)
-        {
-            PasswordResetResultCode result = await ExecuteAsync(client => client.ConfirmPasswordReset(data));
-
-            return result;
-        }
-
-        /// <summary>
-        /// Translates the WCF fault exception into a specific gateway error code.
-        /// </summary>
-        /// <param name="fault">The exception thrown by the service.</param>
-        /// <returns>The translated gateway error code.</returns>
-        protected override GatewayErrorCode GetErrorCode(FaultException fault)
-        {
-            var typedFault = fault as FaultException<AuthFault>;
-
-            return GatewayErrorCodeParser.Parse(typedFault?.Detail.Code);
         }
 
         private static bool OpenConnection(AuthenticationServiceClient client)

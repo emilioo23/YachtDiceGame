@@ -22,15 +22,15 @@ namespace YachtDice.Views
         private readonly string _email;
         private readonly AppLogger _logger;
         private readonly ClientServices _services;
-        private readonly AuthenticationGateway _gateway;
+        private readonly PasswordRecoveryGateway _gateway;
 
         /// <summary>
         /// Initializes the window for the account that asked for the recovery code.
         /// </summary>
         /// <param name="email">Email of the account to recover.</param>
         /// <param name="services">Components that the windows share while the application is open.</param>
-        /// <param name="gateway">Connection to the service of the accounts.</param>
-        public ResetPasswordWindow(string email, ClientServices services, AuthenticationGateway gateway)
+        /// <param name="gateway">Connection to the service that recovers the passwords.</param>
+        public ResetPasswordWindow(string email, ClientServices services, PasswordRecoveryGateway gateway)
         {
             InitializeComponent();
             _email = email ?? throw new ArgumentNullException(nameof(email), LogMessages.NullEmailMessage);

@@ -19,12 +19,17 @@
   </ClientOptions>
   <MetadataSources>
     <MetadataSource Address="net.tcp://localhost:8733/YachtDice/Authentication/mex" Protocol="mex" SourceId="1" />
+    <MetadataSource Address="net.tcp://localhost:8733/YachtDice/PasswordRecovery/mex" Protocol="mex" SourceId="2" />
   </MetadataSources>
   <Metadata>
     <MetadataFile FileName="contracts.wsdl" MetadataType="Wsdl" ID="32141153-db6c-4c71-81dc-b0d8b26b137f" SourceId="1" SourceUrl="net.tcp://localhost:8733/YachtDice/Authentication/mex" />
     <MetadataFile FileName="service.wsdl" MetadataType="Wsdl" ID="73e0c437-550a-40e7-a000-f6dcaab7513b" SourceId="1" SourceUrl="net.tcp://localhost:8733/YachtDice/Authentication/mex" />
     <MetadataFile FileName="contracts.xsd" MetadataType="Schema" ID="95be495e-72d0-4238-99cb-d31d5e95d76e" SourceId="1" SourceUrl="net.tcp://localhost:8733/YachtDice/Authentication/mex" />
     <MetadataFile FileName="service.xsd" MetadataType="Schema" ID="70cc6962-8b40-489f-a905-cf91e0d6fee8" SourceId="1" SourceUrl="net.tcp://localhost:8733/YachtDice/Authentication/mex" />
+    <MetadataFile FileName="contracts1.wsdl" MetadataType="Wsdl" ID="81ede1ea-3a0d-42be-b6d0-620b587b81d8" SourceId="2" SourceUrl="net.tcp://localhost:8733/YachtDice/PasswordRecovery/mex" />
+    <MetadataFile FileName="service1.wsdl" MetadataType="Wsdl" ID="49430144-db54-417a-9178-4d7417d4c4f1" SourceId="2" SourceUrl="net.tcp://localhost:8733/YachtDice/PasswordRecovery/mex" />
+    <MetadataFile FileName="contracts1.xsd" MetadataType="Schema" ID="4b755faa-a02f-4476-be87-093c916d322b" SourceId="2" SourceUrl="net.tcp://localhost:8733/YachtDice/PasswordRecovery/mex" />
+    <MetadataFile FileName="service1.xsd" MetadataType="Schema" ID="cba067b3-4347-4a3f-9443-fc698a7d54bd" SourceId="2" SourceUrl="net.tcp://localhost:8733/YachtDice/PasswordRecovery/mex" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

@@ -1,0 +1,80 @@
+﻿<UserControl x:Class="YachtDice.Views.PasskeysPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:properties="clr-namespace:YachtDice.Resources"
+             xmlns:utils="clr-namespace:YachtDice.Utils"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d">
+
+    <StackPanel>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0"
+                        Margin="0,0,12,0">
+
+                <TextBlock Foreground="{StaticResource BrushText}"
+                           Text="{x:Static properties:Strings.Settings_Security_Passkeys}"
+                           FontWeight="Bold"
+                           FontSize="22"/>
+
+                <TextBlock x:Name="PasskeysStatusTextBlock"
+                           FontSize="18"
+                           TextWrapping="Wrap"
+                           Foreground="{StaticResource BrushTextMuted}"/>
+
+            </StackPanel>
+
+            <Button x:Name="AddPasskeyButton"
+                    Grid.Column="1"
+                    Content="{x:Static properties:Strings.Settings_Security_ButtonAddPasskey}"
+                    Style="{StaticResource BtnOutline}"
+                    Padding="22,10"
+                    FontSize="18"
+                    VerticalAlignment="Center"
+                    IsEnabled="False"
+                    Click="AddPasskeyButton_Click"/>
+        </Grid>
+
+        <TextBlock x:Name="PasskeyRemoveHintTextBlock"
+                   Text="{x:Static properties:Strings.Settings_Security_RemovePasskeyHint}"
+                   FontSize="16"
+                   TextWrapping="Wrap"
+                   Margin="0,12,0,0"
+                   Foreground="{StaticResource BrushTextMuted}"/>
+
+        <StackPanel Orientation="Horizontal"
+                    Margin="0,6,0,0">
+
+            <ComboBox x:Name="PasskeysComboBox"
+                      Width="240"
+                      FontSize="18"
+                      Padding="12,9"
+                      Margin="0,0,12,0"
+                      DisplayMemberPath="Name"
+                      SelectedValuePath="Id"/>
+
+            <PasswordBox x:Name="PasskeyPasswordBox"
+                         utils:EnterKeySubmit.Button="{Binding ElementName=RemovePasskeyButton}"
+                         Style="{StaticResource PasswordBoxRounded}"
+                         Width="240"
+                         FontSize="18"
+                         Margin="0,0,12,0"
+                         Padding="12,9"/>
+
+            <Button x:Name="RemovePasskeyButton"
+                    Content="{x:Static properties:Strings.Settings_Security_ButtonRemovePasskey}"
+                    Style="{StaticResource BtnOutline}"
+                    Padding="22,10"
+                    FontSize="18"
+                    IsEnabled="False"
+                    Click="RemovePasskeyButton_Click"/>
+        </StackPanel>
+
+    </StackPanel>
+</UserControl>

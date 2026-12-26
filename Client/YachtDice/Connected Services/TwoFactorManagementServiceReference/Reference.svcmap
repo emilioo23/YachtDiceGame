@@ -19,12 +19,35 @@
   </ClientOptions>
   <MetadataSources>
     <MetadataSource Address="net.tcp://localhost:8741/YachtDice/TwoFactorManagement/mex" Protocol="mex" SourceId="1" />
+    <MetadataSource Address="net.tcp://localhost:8741/YachtDice/TwoFactorActivation/mex" Protocol="mex" SourceId="2" />
+    <MetadataSource Address="net.tcp://localhost:8741/YachtDice/AccountSecurity/mex" Protocol="mex" SourceId="3" />
+    <MetadataSource Address="net.tcp://localhost:8741/YachtDice/PasskeyManagement/mex" Protocol="mex" SourceId="4" />
+    <MetadataSource Address="net.tcp://localhost:8741/YachtDice/PasskeyLogin/mex" Protocol="mex" SourceId="5" />
   </MetadataSources>
   <Metadata>
     <MetadataFile FileName="contracts.wsdl" MetadataType="Wsdl" ID="ce8f1467-6ecf-4d4a-8f03-54a9ddac66e7" SourceId="1" SourceUrl="net.tcp://localhost:8741/YachtDice/TwoFactorManagement/mex" />
     <MetadataFile FileName="service.wsdl" MetadataType="Wsdl" ID="737e2624-9c83-4d1d-a0ab-a5cfd67dc4de" SourceId="1" SourceUrl="net.tcp://localhost:8741/YachtDice/TwoFactorManagement/mex" />
     <MetadataFile FileName="contracts.xsd" MetadataType="Schema" ID="6377f79e-19f1-485c-9560-c2270682086f" SourceId="1" SourceUrl="net.tcp://localhost:8741/YachtDice/TwoFactorManagement/mex" />
     <MetadataFile FileName="service.xsd" MetadataType="Schema" ID="52f6e380-1387-4418-99bb-afcee8c4eaa6" SourceId="1" SourceUrl="net.tcp://localhost:8741/YachtDice/TwoFactorManagement/mex" />
+    <MetadataFile FileName="Arrays.xsd" MetadataType="Schema" ID="6419e9d0-dc36-4ce6-b99d-3735a9be79d6" SourceId="1" SourceUrl="net.tcp://localhost:8741/YachtDice/TwoFactorManagement/mex" />
+    <MetadataFile FileName="contracts1.wsdl" MetadataType="Wsdl" ID="c161e01b-dc1a-4cef-a67e-1be8e039ee32" SourceId="2" SourceUrl="net.tcp://localhost:8741/YachtDice/TwoFactorActivation/mex" />
+    <MetadataFile FileName="service1.wsdl" MetadataType="Wsdl" ID="d95482ac-7e55-45f4-988b-7efd2d11aad9" SourceId="2" SourceUrl="net.tcp://localhost:8741/YachtDice/TwoFactorActivation/mex" />
+    <MetadataFile FileName="contracts1.xsd" MetadataType="Schema" ID="a7f28b31-4f3a-4d39-9b20-8a2857599524" SourceId="2" SourceUrl="net.tcp://localhost:8741/YachtDice/TwoFactorActivation/mex" />
+    <MetadataFile FileName="service1.xsd" MetadataType="Schema" ID="0dc2e37d-da88-446b-9f38-e525b2553438" SourceId="2" SourceUrl="net.tcp://localhost:8741/YachtDice/TwoFactorActivation/mex" />
+    <MetadataFile FileName="contracts11.wsdl" MetadataType="Wsdl" ID="0e201fed-7648-4eb4-b05e-5675cedcc51d" SourceId="3" SourceUrl="net.tcp://localhost:8741/YachtDice/AccountSecurity/mex" />
+    <MetadataFile FileName="service11.wsdl" MetadataType="Wsdl" ID="f4688907-ee37-4a3f-bac7-eee052d6539a" SourceId="3" SourceUrl="net.tcp://localhost:8741/YachtDice/AccountSecurity/mex" />
+    <MetadataFile FileName="contracts11.xsd" MetadataType="Schema" ID="81c4852c-5e71-4242-955e-3241f36a891b" SourceId="3" SourceUrl="net.tcp://localhost:8741/YachtDice/AccountSecurity/mex" />
+    <MetadataFile FileName="service11.xsd" MetadataType="Schema" ID="f4a6dd7f-197d-4cdb-92dc-4a89e3d8e4a6" SourceId="3" SourceUrl="net.tcp://localhost:8741/YachtDice/AccountSecurity/mex" />
+    <MetadataFile FileName="contracts12.wsdl" MetadataType="Wsdl" ID="b29e7bd8-1e7a-4497-a51d-0e0fdafec3ff" SourceId="4" SourceUrl="net.tcp://localhost:8741/YachtDice/PasskeyManagement/mex" />
+    <MetadataFile FileName="service12.wsdl" MetadataType="Wsdl" ID="36c41acc-82fd-432d-aca4-528c0dbe9ff6" SourceId="4" SourceUrl="net.tcp://localhost:8741/YachtDice/PasskeyManagement/mex" />
+    <MetadataFile FileName="contracts12.xsd" MetadataType="Schema" ID="80b8cf9e-bd29-42a8-9bcd-3c7a5c6faf86" SourceId="4" SourceUrl="net.tcp://localhost:8741/YachtDice/PasskeyManagement/mex" />
+    <MetadataFile FileName="service12.xsd" MetadataType="Schema" ID="96d869f9-d77d-4e88-9654-16ae173e4b87" SourceId="4" SourceUrl="net.tcp://localhost:8741/YachtDice/PasskeyManagement/mex" />
+    <MetadataFile FileName="Arrays1.xsd" MetadataType="Schema" ID="8d04126b-17c4-46d1-8e55-4980aaafb2c3" SourceId="4" SourceUrl="net.tcp://localhost:8741/YachtDice/PasskeyManagement/mex" />
+    <MetadataFile FileName="contracts13.wsdl" MetadataType="Wsdl" ID="0bdafc17-04ad-4252-8329-9f5ba93173fe" SourceId="5" SourceUrl="net.tcp://localhost:8741/YachtDice/PasskeyLogin/mex" />
+    <MetadataFile FileName="service13.wsdl" MetadataType="Wsdl" ID="16b00109-9dc6-4002-a59f-f1499d397409" SourceId="5" SourceUrl="net.tcp://localhost:8741/YachtDice/PasskeyLogin/mex" />
+    <MetadataFile FileName="contracts13.xsd" MetadataType="Schema" ID="fceca4dc-99e9-4ed3-8123-8d974cf02b42" SourceId="5" SourceUrl="net.tcp://localhost:8741/YachtDice/PasskeyLogin/mex" />
+    <MetadataFile FileName="service13.xsd" MetadataType="Schema" ID="074af152-a1bf-488a-9a77-a4df7b30a9a1" SourceId="5" SourceUrl="net.tcp://localhost:8741/YachtDice/PasskeyLogin/mex" />
+    <MetadataFile FileName="Arrays2.xsd" MetadataType="Schema" ID="8792e8e8-9145-4bbe-b05e-79b3bce3d40b" SourceId="5" SourceUrl="net.tcp://localhost:8741/YachtDice/PasskeyLogin/mex" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

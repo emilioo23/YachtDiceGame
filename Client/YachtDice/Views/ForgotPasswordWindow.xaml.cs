@@ -20,14 +20,14 @@ namespace YachtDice.Views
     {
         private readonly AppLogger _logger;
         private readonly ClientServices _services;
-        private readonly AuthenticationGateway _gateway;
+        private readonly PasswordRecoveryGateway _gateway;
 
         /// <summary>
         /// Initializes the password recovery window.
         /// </summary>
         /// <param name="services">Components that the windows share while the application is open.</param>
-        /// <param name="gateway">Connection to the service of the accounts.</param>
-        public ForgotPasswordWindow(ClientServices services, AuthenticationGateway gateway)
+        /// <param name="gateway">Connection to the service that recovers the passwords.</param>
+        public ForgotPasswordWindow(ClientServices services, PasswordRecoveryGateway gateway)
         {
             InitializeComponent();
             EmailTextBox.MaxLength = RegistrationLimits.EmailMaxLength;

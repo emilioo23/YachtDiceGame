@@ -16,7 +16,7 @@ namespace YachtDice.Utils
     public sealed class PlayerLogin
     {
         private readonly AuthenticationGateway _authenticationGateway;
-        private readonly TwoFactorManagementGateway _passkeyGateway;
+        private readonly PasskeyLoginGateway _passkeyGateway;
 
         /// <summary>
         /// Initializes the login with the gateways of both services.
@@ -24,7 +24,7 @@ namespace YachtDice.Utils
         /// <param name="authenticationGateway">Connection to the service that checks the passwords.</param>
         /// <param name="passkeyGateway">Connection to the service that checks the passkeys.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
-        public PlayerLogin(AuthenticationGateway authenticationGateway, TwoFactorManagementGateway passkeyGateway)
+        public PlayerLogin(AuthenticationGateway authenticationGateway, PasskeyLoginGateway passkeyGateway)
         {
             _authenticationGateway = authenticationGateway
                 ?? throw new ArgumentNullException(nameof(authenticationGateway), LogMessages.NullDependencyMessage);

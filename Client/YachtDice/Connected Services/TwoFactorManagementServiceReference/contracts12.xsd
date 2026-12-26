@@ -1,0 +1,142 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="urn:yachtdice:contracts" elementFormDefault="qualified" targetNamespace="urn:yachtdice:contracts" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:element name="BeginPasskeyRegistration">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="sessionToken" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="BeginPasskeyRegistrationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="BeginPasskeyRegistrationResult" nillable="true" type="tns:PasskeyChallengeData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="PasskeyChallengeData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Challenge" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ChallengeId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Code" type="tns:PasskeyStartResultCode" />
+      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ExcludedCredentialIds" nillable="true" type="q1:ArrayOfstring" />
+      <xs:element minOccurs="0" name="UserHandle" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PasskeyChallengeData" nillable="true" type="tns:PasskeyChallengeData" />
+  <xs:simpleType name="PasskeyStartResultCode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Created" />
+      <xs:enumeration value="PlayerNotFound" />
+      <xs:enumeration value="TooManyPasskeys" />
+      <xs:enumeration value="Busy" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="PasskeyStartResultCode" nillable="true" type="tns:PasskeyStartResultCode" />
+  <xs:complexType name="ServiceFault">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Code" type="tns:ServiceErrorCode" />
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ServiceFault" nillable="true" type="tns:ServiceFault" />
+  <xs:simpleType name="ServiceErrorCode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="UnexpectedError" />
+      <xs:enumeration value="DatabaseUnavailable" />
+      <xs:enumeration value="ValidationFailed" />
+      <xs:enumeration value="SessionExpired" />
+      <xs:enumeration value="SessionReplaced" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ServiceErrorCode" nillable="true" type="tns:ServiceErrorCode" />
+  <xs:element name="CompletePasskeyRegistration">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="sessionToken" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="attestation" nillable="true" type="tns:PasskeyAttestationData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="PasskeyAttestationData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AttestationObject" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ChallengeId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ClientDataJson" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Transport" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PasskeyAttestationData" nillable="true" type="tns:PasskeyAttestationData" />
+  <xs:element name="CompletePasskeyRegistrationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CompletePasskeyRegistrationResult" type="tns:PasskeyRegistrationResultCode" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:simpleType name="PasskeyRegistrationResultCode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Registered" />
+      <xs:enumeration value="InvalidResponse" />
+      <xs:enumeration value="ChallengeExpired" />
+      <xs:enumeration value="TooManyPasskeys" />
+      <xs:enumeration value="AlreadyRegistered" />
+      <xs:enumeration value="PlayerNotFound" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="PasskeyRegistrationResultCode" nillable="true" type="tns:PasskeyRegistrationResultCode" />
+  <xs:element name="ListPasskeys">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="sessionToken" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ListPasskeysResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ListPasskeysResult" nillable="true" type="tns:ArrayOfPasskeyInfoData" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:complexType name="ArrayOfPasskeyInfoData">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PasskeyInfoData" nillable="true" type="tns:PasskeyInfoData" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPasskeyInfoData" nillable="true" type="tns:ArrayOfPasskeyInfoData" />
+  <xs:complexType name="PasskeyInfoData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PasskeyInfoData" nillable="true" type="tns:PasskeyInfoData" />
+  <xs:element name="RemovePasskey">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="sessionToken" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="passkeyId" type="xs:int" />
+        <xs:element minOccurs="0" name="password" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RemovePasskeyResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="RemovePasskeyResult" type="tns:PasskeyRemovalResultCode" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:simpleType name="PasskeyRemovalResultCode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Removed" />
+      <xs:enumeration value="InvalidPassword" />
+      <xs:enumeration value="PasskeyNotFound" />
+      <xs:enumeration value="PlayerNotFound" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="PasskeyRemovalResultCode" nillable="true" type="tns:PasskeyRemovalResultCode" />
+</xs:schema>

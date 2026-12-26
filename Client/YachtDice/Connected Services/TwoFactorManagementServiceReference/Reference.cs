@@ -94,6 +94,98 @@ namespace YachtDice.TwoFactorManagementServiceReference {
         SessionReplaced = 4,
     }
     
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="TwoFactorChangeResultCode", Namespace="urn:yachtdice:contracts")]
+    public enum TwoFactorChangeResultCode : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Success = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InvalidPassword = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PlayerNotFound = 2,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="BackupCodesData", Namespace="urn:yachtdice:contracts")]
+    [System.SerializableAttribute()]
+    public partial class BackupCodesData : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private YachtDice.TwoFactorManagementServiceReference.BackupCodesResultCode CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string[] CodesField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public YachtDice.TwoFactorManagementServiceReference.BackupCodesResultCode Code {
+            get {
+                return this.CodeField;
+            }
+            set {
+                if ((this.CodeField.Equals(value) != true)) {
+                    this.CodeField = value;
+                    this.RaisePropertyChanged("Code");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string[] Codes {
+            get {
+                return this.CodesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CodesField, value) != true)) {
+                    this.CodesField = value;
+                    this.RaisePropertyChanged("Codes");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="BackupCodesResultCode", Namespace="urn:yachtdice:contracts")]
+    public enum BackupCodesResultCode : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Created = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InvalidPassword = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        TwoFactorDisabled = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PlayerNotFound = 3,
+    }
+    
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="TwoFactorActivationData", Namespace="urn:yachtdice:contracts")]
@@ -436,120 +528,28 @@ namespace YachtDice.TwoFactorManagementServiceReference {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="BackupCodesData", Namespace="urn:yachtdice:contracts")]
-    [System.SerializableAttribute()]
-    public partial class BackupCodesData : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private YachtDice.TwoFactorManagementServiceReference.BackupCodesResultCode CodeField;
-
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string[] CodesField;
-
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public YachtDice.TwoFactorManagementServiceReference.BackupCodesResultCode Code {
-            get {
-                return this.CodeField;
-            }
-            set {
-                if ((this.CodeField.Equals(value) != true)) {
-                    this.CodeField = value;
-                    this.RaisePropertyChanged("Code");
-                }
-            }
-        }
-
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string[] Codes {
-            get {
-                return this.CodesField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.CodesField, value) != true)) {
-                    this.CodesField = value;
-                    this.RaisePropertyChanged("Codes");
-                }
-            }
-        }
-
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="BackupCodesResultCode", Namespace="urn:yachtdice:contracts")]
-    public enum BackupCodesResultCode : int {
-
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Created = 0,
-
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        InvalidPassword = 1,
-
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        TwoFactorDisabled = 2,
-
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        PlayerNotFound = 3,
-    }
-
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="TwoFactorChangeResultCode", Namespace="urn:yachtdice:contracts")]
-    public enum TwoFactorChangeResultCode : int {
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Success = 0,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        InvalidPassword = 1,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        PlayerNotFound = 2,
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SecuritySummary", Namespace="urn:yachtdice:contracts")]
     [System.SerializableAttribute()]
     public partial class SecuritySummary : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-
+        
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool HasPasswordChangeField;
-
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool HasRecentLockField;
-
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime LastPasswordChangeField;
-
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string LockReasonField;
-
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime LockedUntilField;
-
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -559,7 +559,7 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 this.extensionDataField = value;
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public bool HasPasswordChange {
             get {
@@ -572,7 +572,7 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 }
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public bool HasRecentLock {
             get {
@@ -585,7 +585,7 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 }
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public System.DateTime LastPasswordChange {
             get {
@@ -598,7 +598,7 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 }
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string LockReason {
             get {
@@ -611,7 +611,7 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 }
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public System.DateTime LockedUntil {
             get {
@@ -624,9 +624,9 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 }
             }
         }
-
+        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-
+        
         protected void RaisePropertyChanged(string propertyName) {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
@@ -634,74 +634,34 @@ namespace YachtDice.TwoFactorManagementServiceReference {
             }
         }
     }
-
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PasskeyStartResultCode", Namespace="urn:yachtdice:contracts")]
-    public enum PasskeyStartResultCode : int {
-
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Created = 0,
-
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        PlayerNotFound = 1,
-
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        TooManyPasskeys = 2,
-
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Busy = 3,
-    }
-
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PasskeyRegistrationResultCode", Namespace="urn:yachtdice:contracts")]
-    public enum PasskeyRegistrationResultCode : int {
-
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Registered = 0,
-
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        InvalidResponse = 1,
-
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        ChallengeExpired = 2,
-
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        TooManyPasskeys = 3,
-
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        AlreadyRegistered = 4,
-
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        PlayerNotFound = 5,
-    }
-
+    
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PasskeyChallengeData", Namespace="urn:yachtdice:contracts")]
     [System.SerializableAttribute()]
     public partial class PasskeyChallengeData : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-
+        
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ChallengeField;
-
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ChallengeIdField;
-
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private YachtDice.TwoFactorManagementServiceReference.PasskeyStartResultCode CodeField;
-
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string[] ExcludedCredentialIdsField;
-
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string UserHandleField;
-
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string UserNameField;
-
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -711,7 +671,7 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 this.extensionDataField = value;
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string Challenge {
             get {
@@ -724,7 +684,7 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 }
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string ChallengeId {
             get {
@@ -737,7 +697,7 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 }
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public YachtDice.TwoFactorManagementServiceReference.PasskeyStartResultCode Code {
             get {
@@ -750,7 +710,7 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 }
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string[] ExcludedCredentialIds {
             get {
@@ -763,7 +723,7 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 }
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string UserHandle {
             get {
@@ -776,7 +736,7 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 }
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string UserName {
             get {
@@ -789,9 +749,9 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 }
             }
         }
-
+        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-
+        
         protected void RaisePropertyChanged(string propertyName) {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
@@ -799,28 +759,45 @@ namespace YachtDice.TwoFactorManagementServiceReference {
             }
         }
     }
-
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PasskeyStartResultCode", Namespace="urn:yachtdice:contracts")]
+    public enum PasskeyStartResultCode : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Created = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PlayerNotFound = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        TooManyPasskeys = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Busy = 3,
+    }
+    
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PasskeyAttestationData", Namespace="urn:yachtdice:contracts")]
     [System.SerializableAttribute()]
     public partial class PasskeyAttestationData : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-
+        
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string AttestationObjectField;
-
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ChallengeIdField;
-
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ClientDataJsonField;
-
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int TransportField;
-
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -830,7 +807,7 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 this.extensionDataField = value;
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string AttestationObject {
             get {
@@ -843,7 +820,7 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 }
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string ChallengeId {
             get {
@@ -856,7 +833,7 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 }
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string ClientDataJson {
             get {
@@ -869,7 +846,7 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 }
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public int Transport {
             get {
@@ -882,9 +859,9 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 }
             }
         }
-
+        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-
+        
         protected void RaisePropertyChanged(string propertyName) {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
@@ -892,34 +869,45 @@ namespace YachtDice.TwoFactorManagementServiceReference {
             }
         }
     }
-
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PasskeyRegistrationResultCode", Namespace="urn:yachtdice:contracts")]
+    public enum PasskeyRegistrationResultCode : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Registered = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InvalidResponse = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ChallengeExpired = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        TooManyPasskeys = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        AlreadyRegistered = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PlayerNotFound = 5,
+    }
+    
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PasskeyAssertionData", Namespace="urn:yachtdice:contracts")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PasskeyInfoData", Namespace="urn:yachtdice:contracts")]
     [System.SerializableAttribute()]
-    public partial class PasskeyAssertionData : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-
+    public partial class PasskeyInfoData : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string AuthenticatorDataField;
-
+        private int IdField;
+        
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string ChallengeIdField;
-
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string ClientDataJsonField;
-
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string CredentialIdField;
-
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string SignatureField;
-
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string UserHandleField;
-
+        private string NameField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -929,7 +917,97 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 this.extensionDataField = value;
             }
         }
-
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Id {
+            get {
+                return this.IdField;
+            }
+            set {
+                if ((this.IdField.Equals(value) != true)) {
+                    this.IdField = value;
+                    this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PasskeyRemovalResultCode", Namespace="urn:yachtdice:contracts")]
+    public enum PasskeyRemovalResultCode : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Removed = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InvalidPassword = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PasskeyNotFound = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PlayerNotFound = 3,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PasskeyAssertionData", Namespace="urn:yachtdice:contracts")]
+    [System.SerializableAttribute()]
+    public partial class PasskeyAssertionData : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AuthenticatorDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ChallengeIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ClientDataJsonField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CredentialIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SignatureField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UserHandleField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string AuthenticatorData {
             get {
@@ -942,7 +1020,7 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 }
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string ChallengeId {
             get {
@@ -955,7 +1033,7 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 }
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string ClientDataJson {
             get {
@@ -968,7 +1046,7 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 }
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string CredentialId {
             get {
@@ -981,7 +1059,7 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 }
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string Signature {
             get {
@@ -994,7 +1072,7 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 }
             }
         }
-
+        
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string UserHandle {
             get {
@@ -1007,9 +1085,9 @@ namespace YachtDice.TwoFactorManagementServiceReference {
                 }
             }
         }
-
+        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-
+        
         protected void RaisePropertyChanged(string propertyName) {
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
@@ -1017,7 +1095,7 @@ namespace YachtDice.TwoFactorManagementServiceReference {
             }
         }
     }
-
+    
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="LoginData", Namespace="urn:yachtdice:contracts")]
@@ -1035,6 +1113,9 @@ namespace YachtDice.TwoFactorManagementServiceReference {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string DisplayNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EmailField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string FirstNameField;
@@ -1092,6 +1173,19 @@ namespace YachtDice.TwoFactorManagementServiceReference {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Email {
+            get {
+                return this.EmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
+                    this.EmailField = value;
+                    this.RaisePropertyChanged("Email");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string FirstName {
             get {
                 return this.FirstNameField;
@@ -1126,123 +1220,45 @@ namespace YachtDice.TwoFactorManagementServiceReference {
             }
         }
     }
-
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="LoginResultCode", Namespace="urn:yachtdice:contracts")]
     public enum LoginResultCode : int {
-
+        
         [System.Runtime.Serialization.EnumMemberAttribute()]
         VerificationCodeSent = 0,
-
+        
         [System.Runtime.Serialization.EnumMemberAttribute()]
         MissingRequiredField = 1,
-
+        
         [System.Runtime.Serialization.EnumMemberAttribute()]
         InvalidCredentials = 2,
-
+        
         [System.Runtime.Serialization.EnumMemberAttribute()]
         InvalidEmail = 3,
-
+        
         [System.Runtime.Serialization.EnumMemberAttribute()]
         VerificationLocked = 4,
-
+        
         [System.Runtime.Serialization.EnumMemberAttribute()]
         CodeSendFailed = 5,
-
+        
         [System.Runtime.Serialization.EnumMemberAttribute()]
         LoggedIn = 6,
-
+        
         [System.Runtime.Serialization.EnumMemberAttribute()]
         TemporarilyLocked = 7,
-
+        
         [System.Runtime.Serialization.EnumMemberAttribute()]
         LockedForTheDay = 8,
-
+        
         [System.Runtime.Serialization.EnumMemberAttribute()]
         SuspendedByReports = 9,
-
+        
         [System.Runtime.Serialization.EnumMemberAttribute()]
         InvalidPasskey = 10,
     }
-
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PasskeyRemovalResultCode", Namespace="urn:yachtdice:contracts")]
-    public enum PasskeyRemovalResultCode : int {
-
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Removed = 0,
-
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        InvalidPassword = 1,
-
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        PasskeyNotFound = 2,
-
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        PlayerNotFound = 3,
-    }
-
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PasskeyInfoData", Namespace="urn:yachtdice:contracts")]
-    [System.SerializableAttribute()]
-    public partial class PasskeyInfoData : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int IdField;
-
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string NameField;
-
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int Id {
-            get {
-                return this.IdField;
-            }
-            set {
-                if ((this.IdField.Equals(value) != true)) {
-                    this.IdField = value;
-                    this.RaisePropertyChanged("Id");
-                }
-            }
-        }
-
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Name {
-            get {
-                return this.NameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.NameField, value) != true)) {
-                    this.NameField = value;
-                    this.RaisePropertyChanged("Name");
-                }
-            }
-        }
-
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(Namespace="urn:yachtdice:contracts", ConfigurationName="TwoFactorManagementServiceReference.ITwoFactorManagementService")]
     public interface ITwoFactorManagementService {
@@ -1252,71 +1268,20 @@ namespace YachtDice.TwoFactorManagementServiceReference {
             "tFault", Name="ServiceFault")]
         bool IsTwoFactorEnabled(string sessionToken);
         
-        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/ITwoFactorManagementService/StartTwoFactorActivation", ReplyAction="urn:yachtdice:contracts/ITwoFactorManagementService/StartTwoFactorActivationRespo" +
-            "nse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/ITwoFactorManagementService/StartTwoFactorActivationServi" +
-            "ceFaultFault", Name="ServiceFault")]
-        YachtDice.TwoFactorManagementServiceReference.TwoFactorActivationData StartTwoFactorActivation(string sessionToken, string culture);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/ITwoFactorManagementService/ConfirmTwoFactorActivation", ReplyAction="urn:yachtdice:contracts/ITwoFactorManagementService/ConfirmTwoFactorActivationRes" +
-            "ponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/ITwoFactorManagementService/ConfirmTwoFactorActivationSer" +
-            "viceFaultFault", Name="ServiceFault")]
-        YachtDice.TwoFactorManagementServiceReference.VerificationResultCode ConfirmTwoFactorActivation(string sessionToken, YachtDice.TwoFactorManagementServiceReference.VerificationCode verificationCode);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/ITwoFactorManagementService/ResendActivationCode", ReplyAction="urn:yachtdice:contracts/ITwoFactorManagementService/ResendActivationCodeResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/ITwoFactorManagementService/ResendActivationCodeServiceFa" +
-            "ultFault", Name="ServiceFault")]
-        YachtDice.TwoFactorManagementServiceReference.ResendResultCode ResendActivationCode(string sessionToken, YachtDice.TwoFactorManagementServiceReference.CodeDelivery delivery);
-        
         [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/ITwoFactorManagementService/DisableTwoFactor", ReplyAction="urn:yachtdice:contracts/ITwoFactorManagementService/DisableTwoFactorResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/ITwoFactorManagementService/DisableTwoFactorServiceFaultF" +
             "ault", Name="ServiceFault")]
         YachtDice.TwoFactorManagementServiceReference.TwoFactorChangeResultCode DisableTwoFactor(string sessionToken, string password);
         
-        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/ITwoFactorManagementService/ChangePassword", ReplyAction="urn:yachtdice:contracts/ITwoFactorManagementService/ChangePasswordResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/ITwoFactorManagementService/ChangePasswordServiceFaultFa" +
-            "ult", Name="ServiceFault")]
-        YachtDice.TwoFactorManagementServiceReference.PasswordChangeResultCode ChangePassword(string sessionToken, YachtDice.TwoFactorManagementServiceReference.PasswordChange change);
-
         [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/ITwoFactorManagementService/CreateBackupCodes", ReplyAction="urn:yachtdice:contracts/ITwoFactorManagementService/CreateBackupCodesResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/ITwoFactorManagementService/CreateBackupCodesServiceFault" +
             "Fault", Name="ServiceFault")]
         YachtDice.TwoFactorManagementServiceReference.BackupCodesData CreateBackupCodes(string sessionToken, string password);
-
+        
         [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/ITwoFactorManagementService/CountBackupCodes", ReplyAction="urn:yachtdice:contracts/ITwoFactorManagementService/CountBackupCodesResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/ITwoFactorManagementService/CountBackupCodesServiceFaultF" +
             "ault", Name="ServiceFault")]
         int CountBackupCodes(string sessionToken);
-
-        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/ITwoFactorManagementService/GetSecuritySummary", ReplyAction="urn:yachtdice:contracts/ITwoFactorManagementService/GetSecuritySummaryResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/ITwoFactorManagementService/GetSecuritySummaryServiceFaul" +
-            "tFault", Name="ServiceFault")]
-        YachtDice.TwoFactorManagementServiceReference.SecuritySummary GetSecuritySummary(string sessionToken);
-
-        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/ITwoFactorManagementService/BeginPasskeyRegistration", ReplyAction="urn:yachtdice:contracts/ITwoFactorManagementService/BeginPasskeyRegistrationResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/ITwoFactorManagementService/BeginPasskeyRegistrationServiceFaultFault", Name="ServiceFault")]
-        YachtDice.TwoFactorManagementServiceReference.PasskeyChallengeData BeginPasskeyRegistration(string sessionToken);
-
-        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/ITwoFactorManagementService/CompletePasskeyRegistration", ReplyAction="urn:yachtdice:contracts/ITwoFactorManagementService/CompletePasskeyRegistrationResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/ITwoFactorManagementService/CompletePasskeyRegistrationServiceFaultFault", Name="ServiceFault")]
-        YachtDice.TwoFactorManagementServiceReference.PasskeyRegistrationResultCode CompletePasskeyRegistration(string sessionToken, YachtDice.TwoFactorManagementServiceReference.PasskeyAttestationData attestation);
-
-        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/ITwoFactorManagementService/ListPasskeys", ReplyAction="urn:yachtdice:contracts/ITwoFactorManagementService/ListPasskeysResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/ITwoFactorManagementService/ListPasskeysServiceFaultFault", Name="ServiceFault")]
-        YachtDice.TwoFactorManagementServiceReference.PasskeyInfoData[] ListPasskeys(string sessionToken);
-
-        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/ITwoFactorManagementService/RemovePasskey", ReplyAction="urn:yachtdice:contracts/ITwoFactorManagementService/RemovePasskeyResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/ITwoFactorManagementService/RemovePasskeyServiceFaultFault", Name="ServiceFault")]
-        YachtDice.TwoFactorManagementServiceReference.PasskeyRemovalResultCode RemovePasskey(string sessionToken, int passkeyId, string password);
-
-        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/ITwoFactorManagementService/BeginPasskeyLogin", ReplyAction="urn:yachtdice:contracts/ITwoFactorManagementService/BeginPasskeyLoginResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/ITwoFactorManagementService/BeginPasskeyLoginServiceFaultFault", Name="ServiceFault")]
-        YachtDice.TwoFactorManagementServiceReference.PasskeyChallengeData BeginPasskeyLogin();
-
-        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/ITwoFactorManagementService/CompletePasskeyLogin", ReplyAction="urn:yachtdice:contracts/ITwoFactorManagementService/CompletePasskeyLoginResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/ITwoFactorManagementService/CompletePasskeyLoginServiceFaultFault", Name="ServiceFault")]
-        YachtDice.TwoFactorManagementServiceReference.LoginData CompletePasskeyLogin(YachtDice.TwoFactorManagementServiceReference.PasskeyAssertionData assertion);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -1350,6 +1315,68 @@ namespace YachtDice.TwoFactorManagementServiceReference {
             return base.Channel.IsTwoFactorEnabled(sessionToken);
         }
         
+        public YachtDice.TwoFactorManagementServiceReference.TwoFactorChangeResultCode DisableTwoFactor(string sessionToken, string password) {
+            return base.Channel.DisableTwoFactor(sessionToken, password);
+        }
+        
+        public YachtDice.TwoFactorManagementServiceReference.BackupCodesData CreateBackupCodes(string sessionToken, string password) {
+            return base.Channel.CreateBackupCodes(sessionToken, password);
+        }
+        
+        public int CountBackupCodes(string sessionToken) {
+            return base.Channel.CountBackupCodes(sessionToken);
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.ServiceContractAttribute(Namespace="urn:yachtdice:contracts", ConfigurationName="TwoFactorManagementServiceReference.ITwoFactorActivationService")]
+    public interface ITwoFactorActivationService {
+        
+        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/ITwoFactorActivationService/StartTwoFactorActivation", ReplyAction="urn:yachtdice:contracts/ITwoFactorActivationService/StartTwoFactorActivationRespo" +
+            "nse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/ITwoFactorActivationService/StartTwoFactorActivationServi" +
+            "ceFaultFault", Name="ServiceFault")]
+        YachtDice.TwoFactorManagementServiceReference.TwoFactorActivationData StartTwoFactorActivation(string sessionToken, string culture);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/ITwoFactorActivationService/ConfirmTwoFactorActivation", ReplyAction="urn:yachtdice:contracts/ITwoFactorActivationService/ConfirmTwoFactorActivationRes" +
+            "ponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/ITwoFactorActivationService/ConfirmTwoFactorActivationSer" +
+            "viceFaultFault", Name="ServiceFault")]
+        YachtDice.TwoFactorManagementServiceReference.VerificationResultCode ConfirmTwoFactorActivation(string sessionToken, YachtDice.TwoFactorManagementServiceReference.VerificationCode verificationCode);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/ITwoFactorActivationService/ResendActivationCode", ReplyAction="urn:yachtdice:contracts/ITwoFactorActivationService/ResendActivationCodeResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/ITwoFactorActivationService/ResendActivationCodeServiceFa" +
+            "ultFault", Name="ServiceFault")]
+        YachtDice.TwoFactorManagementServiceReference.ResendResultCode ResendActivationCode(string sessionToken, YachtDice.TwoFactorManagementServiceReference.CodeDelivery delivery);
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public interface ITwoFactorActivationServiceChannel : YachtDice.TwoFactorManagementServiceReference.ITwoFactorActivationService, System.ServiceModel.IClientChannel {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public partial class TwoFactorActivationServiceClient : System.ServiceModel.ClientBase<YachtDice.TwoFactorManagementServiceReference.ITwoFactorActivationService>, YachtDice.TwoFactorManagementServiceReference.ITwoFactorActivationService {
+        
+        public TwoFactorActivationServiceClient() {
+        }
+        
+        public TwoFactorActivationServiceClient(string endpointConfigurationName) : 
+                base(endpointConfigurationName) {
+        }
+        
+        public TwoFactorActivationServiceClient(string endpointConfigurationName, string remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public TwoFactorActivationServiceClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public TwoFactorActivationServiceClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(binding, remoteAddress) {
+        }
+        
         public YachtDice.TwoFactorManagementServiceReference.TwoFactorActivationData StartTwoFactorActivation(string sessionToken, string culture) {
             return base.Channel.StartTwoFactorActivation(sessionToken, culture);
         }
@@ -1361,47 +1388,172 @@ namespace YachtDice.TwoFactorManagementServiceReference {
         public YachtDice.TwoFactorManagementServiceReference.ResendResultCode ResendActivationCode(string sessionToken, YachtDice.TwoFactorManagementServiceReference.CodeDelivery delivery) {
             return base.Channel.ResendActivationCode(sessionToken, delivery);
         }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.ServiceContractAttribute(Namespace="urn:yachtdice:contracts", ConfigurationName="TwoFactorManagementServiceReference.IAccountSecurityService")]
+    public interface IAccountSecurityService {
         
-        public YachtDice.TwoFactorManagementServiceReference.TwoFactorChangeResultCode DisableTwoFactor(string sessionToken, string password) {
-            return base.Channel.DisableTwoFactor(sessionToken, password);
+        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IAccountSecurityService/ChangePassword", ReplyAction="urn:yachtdice:contracts/IAccountSecurityService/ChangePasswordResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IAccountSecurityService/ChangePasswordServiceFaultFault", Name="ServiceFault")]
+        YachtDice.TwoFactorManagementServiceReference.PasswordChangeResultCode ChangePassword(string sessionToken, YachtDice.TwoFactorManagementServiceReference.PasswordChange change);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IAccountSecurityService/GetSecuritySummary", ReplyAction="urn:yachtdice:contracts/IAccountSecurityService/GetSecuritySummaryResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IAccountSecurityService/GetSecuritySummaryServiceFaultFau" +
+            "lt", Name="ServiceFault")]
+        YachtDice.TwoFactorManagementServiceReference.SecuritySummary GetSecuritySummary(string sessionToken);
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public interface IAccountSecurityServiceChannel : YachtDice.TwoFactorManagementServiceReference.IAccountSecurityService, System.ServiceModel.IClientChannel {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public partial class AccountSecurityServiceClient : System.ServiceModel.ClientBase<YachtDice.TwoFactorManagementServiceReference.IAccountSecurityService>, YachtDice.TwoFactorManagementServiceReference.IAccountSecurityService {
+        
+        public AccountSecurityServiceClient() {
+        }
+        
+        public AccountSecurityServiceClient(string endpointConfigurationName) : 
+                base(endpointConfigurationName) {
+        }
+        
+        public AccountSecurityServiceClient(string endpointConfigurationName, string remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public AccountSecurityServiceClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public AccountSecurityServiceClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(binding, remoteAddress) {
         }
         
         public YachtDice.TwoFactorManagementServiceReference.PasswordChangeResultCode ChangePassword(string sessionToken, YachtDice.TwoFactorManagementServiceReference.PasswordChange change) {
             return base.Channel.ChangePassword(sessionToken, change);
         }
-
-        public YachtDice.TwoFactorManagementServiceReference.BackupCodesData CreateBackupCodes(string sessionToken, string password) {
-            return base.Channel.CreateBackupCodes(sessionToken, password);
-        }
-
-        public int CountBackupCodes(string sessionToken) {
-            return base.Channel.CountBackupCodes(sessionToken);
-        }
-
+        
         public YachtDice.TwoFactorManagementServiceReference.SecuritySummary GetSecuritySummary(string sessionToken) {
             return base.Channel.GetSecuritySummary(sessionToken);
         }
-
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.ServiceContractAttribute(Namespace="urn:yachtdice:contracts", ConfigurationName="TwoFactorManagementServiceReference.IPasskeyManagementService")]
+    public interface IPasskeyManagementService {
+        
+        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IPasskeyManagementService/BeginPasskeyRegistration", ReplyAction="urn:yachtdice:contracts/IPasskeyManagementService/BeginPasskeyRegistrationRespons" +
+            "e")]
+        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IPasskeyManagementService/BeginPasskeyRegistrationService" +
+            "FaultFault", Name="ServiceFault")]
+        YachtDice.TwoFactorManagementServiceReference.PasskeyChallengeData BeginPasskeyRegistration(string sessionToken);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IPasskeyManagementService/CompletePasskeyRegistration", ReplyAction="urn:yachtdice:contracts/IPasskeyManagementService/CompletePasskeyRegistrationResp" +
+            "onse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IPasskeyManagementService/CompletePasskeyRegistrationServ" +
+            "iceFaultFault", Name="ServiceFault")]
+        YachtDice.TwoFactorManagementServiceReference.PasskeyRegistrationResultCode CompletePasskeyRegistration(string sessionToken, YachtDice.TwoFactorManagementServiceReference.PasskeyAttestationData attestation);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IPasskeyManagementService/ListPasskeys", ReplyAction="urn:yachtdice:contracts/IPasskeyManagementService/ListPasskeysResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IPasskeyManagementService/ListPasskeysServiceFaultFault", Name="ServiceFault")]
+        YachtDice.TwoFactorManagementServiceReference.PasskeyInfoData[] ListPasskeys(string sessionToken);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IPasskeyManagementService/RemovePasskey", ReplyAction="urn:yachtdice:contracts/IPasskeyManagementService/RemovePasskeyResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IPasskeyManagementService/RemovePasskeyServiceFaultFault", Name="ServiceFault")]
+        YachtDice.TwoFactorManagementServiceReference.PasskeyRemovalResultCode RemovePasskey(string sessionToken, int passkeyId, string password);
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public interface IPasskeyManagementServiceChannel : YachtDice.TwoFactorManagementServiceReference.IPasskeyManagementService, System.ServiceModel.IClientChannel {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public partial class PasskeyManagementServiceClient : System.ServiceModel.ClientBase<YachtDice.TwoFactorManagementServiceReference.IPasskeyManagementService>, YachtDice.TwoFactorManagementServiceReference.IPasskeyManagementService {
+        
+        public PasskeyManagementServiceClient() {
+        }
+        
+        public PasskeyManagementServiceClient(string endpointConfigurationName) : 
+                base(endpointConfigurationName) {
+        }
+        
+        public PasskeyManagementServiceClient(string endpointConfigurationName, string remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public PasskeyManagementServiceClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public PasskeyManagementServiceClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(binding, remoteAddress) {
+        }
+        
         public YachtDice.TwoFactorManagementServiceReference.PasskeyChallengeData BeginPasskeyRegistration(string sessionToken) {
             return base.Channel.BeginPasskeyRegistration(sessionToken);
         }
-
+        
         public YachtDice.TwoFactorManagementServiceReference.PasskeyRegistrationResultCode CompletePasskeyRegistration(string sessionToken, YachtDice.TwoFactorManagementServiceReference.PasskeyAttestationData attestation) {
             return base.Channel.CompletePasskeyRegistration(sessionToken, attestation);
         }
-
+        
         public YachtDice.TwoFactorManagementServiceReference.PasskeyInfoData[] ListPasskeys(string sessionToken) {
             return base.Channel.ListPasskeys(sessionToken);
         }
-
+        
         public YachtDice.TwoFactorManagementServiceReference.PasskeyRemovalResultCode RemovePasskey(string sessionToken, int passkeyId, string password) {
             return base.Channel.RemovePasskey(sessionToken, passkeyId, password);
         }
-
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.ServiceContractAttribute(Namespace="urn:yachtdice:contracts", ConfigurationName="TwoFactorManagementServiceReference.IPasskeyLoginService")]
+    public interface IPasskeyLoginService {
+        
+        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IPasskeyLoginService/BeginPasskeyLogin", ReplyAction="urn:yachtdice:contracts/IPasskeyLoginService/BeginPasskeyLoginResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IPasskeyLoginService/BeginPasskeyLoginServiceFaultFault", Name="ServiceFault")]
+        YachtDice.TwoFactorManagementServiceReference.PasskeyChallengeData BeginPasskeyLogin();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IPasskeyLoginService/CompletePasskeyLogin", ReplyAction="urn:yachtdice:contracts/IPasskeyLoginService/CompletePasskeyLoginResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.TwoFactorManagementServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IPasskeyLoginService/CompletePasskeyLoginServiceFaultFaul" +
+            "t", Name="ServiceFault")]
+        YachtDice.TwoFactorManagementServiceReference.LoginData CompletePasskeyLogin(YachtDice.TwoFactorManagementServiceReference.PasskeyAssertionData assertion);
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public interface IPasskeyLoginServiceChannel : YachtDice.TwoFactorManagementServiceReference.IPasskeyLoginService, System.ServiceModel.IClientChannel {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public partial class PasskeyLoginServiceClient : System.ServiceModel.ClientBase<YachtDice.TwoFactorManagementServiceReference.IPasskeyLoginService>, YachtDice.TwoFactorManagementServiceReference.IPasskeyLoginService {
+        
+        public PasskeyLoginServiceClient() {
+        }
+        
+        public PasskeyLoginServiceClient(string endpointConfigurationName) : 
+                base(endpointConfigurationName) {
+        }
+        
+        public PasskeyLoginServiceClient(string endpointConfigurationName, string remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public PasskeyLoginServiceClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public PasskeyLoginServiceClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(binding, remoteAddress) {
+        }
+        
         public YachtDice.TwoFactorManagementServiceReference.PasskeyChallengeData BeginPasskeyLogin() {
             return base.Channel.BeginPasskeyLogin();
         }
-
+        
         public YachtDice.TwoFactorManagementServiceReference.LoginData CompletePasskeyLogin(YachtDice.TwoFactorManagementServiceReference.PasskeyAssertionData assertion) {
             return base.Channel.CompletePasskeyLogin(assertion);
         }

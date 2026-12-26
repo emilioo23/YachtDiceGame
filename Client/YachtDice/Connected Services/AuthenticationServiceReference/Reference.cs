@@ -245,9 +245,12 @@ namespace YachtDice.AuthenticationServiceReference {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         LockedForTheDay = 8,
-
+        
         [System.Runtime.Serialization.EnumMemberAttribute()]
         SuspendedByReports = 9,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        InvalidPasskey = 10,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -499,9 +502,6 @@ namespace YachtDice.AuthenticationServiceReference {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         MissingRequiredField = 1,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CodeSendFailed = 2,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -622,16 +622,6 @@ namespace YachtDice.AuthenticationServiceReference {
         [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IAuthenticationService/ResendPlayerCode", ReplyAction="urn:yachtdice:contracts/IAuthenticationService/ResendPlayerCodeResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.AuthenticationServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IAuthenticationService/ResendPlayerCodeServiceFaultFault", Name="ServiceFault")]
         YachtDice.AuthenticationServiceReference.ResendResultCode ResendPlayerCode(string email, YachtDice.AuthenticationServiceReference.CodeDelivery delivery);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IAuthenticationService/RequestPasswordReset", ReplyAction="urn:yachtdice:contracts/IAuthenticationService/RequestPasswordResetResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.AuthenticationServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IAuthenticationService/RequestPasswordResetServiceFaultFa" +
-            "ult", Name="ServiceFault")]
-        YachtDice.AuthenticationServiceReference.PasswordResetRequestResultCode RequestPasswordReset(string email, string culture);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IAuthenticationService/ConfirmPasswordReset", ReplyAction="urn:yachtdice:contracts/IAuthenticationService/ConfirmPasswordResetResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.AuthenticationServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IAuthenticationService/ConfirmPasswordResetServiceFaultFa" +
-            "ult", Name="ServiceFault")]
-        YachtDice.AuthenticationServiceReference.PasswordResetResultCode ConfirmPasswordReset(YachtDice.AuthenticationServiceReference.PasswordResetData data);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -671,6 +661,49 @@ namespace YachtDice.AuthenticationServiceReference {
         
         public YachtDice.AuthenticationServiceReference.ResendResultCode ResendPlayerCode(string email, YachtDice.AuthenticationServiceReference.CodeDelivery delivery) {
             return base.Channel.ResendPlayerCode(email, delivery);
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.ServiceContractAttribute(Namespace="urn:yachtdice:contracts", ConfigurationName="AuthenticationServiceReference.IPasswordRecoveryService")]
+    public interface IPasswordRecoveryService {
+        
+        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IPasswordRecoveryService/RequestPasswordReset", ReplyAction="urn:yachtdice:contracts/IPasswordRecoveryService/RequestPasswordResetResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.AuthenticationServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IPasswordRecoveryService/RequestPasswordResetServiceFault" +
+            "Fault", Name="ServiceFault")]
+        YachtDice.AuthenticationServiceReference.PasswordResetRequestResultCode RequestPasswordReset(string email, string culture);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="urn:yachtdice:contracts/IPasswordRecoveryService/ConfirmPasswordReset", ReplyAction="urn:yachtdice:contracts/IPasswordRecoveryService/ConfirmPasswordResetResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(YachtDice.AuthenticationServiceReference.ServiceFault), Action="urn:yachtdice:contracts/IPasswordRecoveryService/ConfirmPasswordResetServiceFault" +
+            "Fault", Name="ServiceFault")]
+        YachtDice.AuthenticationServiceReference.PasswordResetResultCode ConfirmPasswordReset(YachtDice.AuthenticationServiceReference.PasswordResetData data);
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public interface IPasswordRecoveryServiceChannel : YachtDice.AuthenticationServiceReference.IPasswordRecoveryService, System.ServiceModel.IClientChannel {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public partial class PasswordRecoveryServiceClient : System.ServiceModel.ClientBase<YachtDice.AuthenticationServiceReference.IPasswordRecoveryService>, YachtDice.AuthenticationServiceReference.IPasswordRecoveryService {
+        
+        public PasswordRecoveryServiceClient() {
+        }
+        
+        public PasswordRecoveryServiceClient(string endpointConfigurationName) : 
+                base(endpointConfigurationName) {
+        }
+        
+        public PasswordRecoveryServiceClient(string endpointConfigurationName, string remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public PasswordRecoveryServiceClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public PasswordRecoveryServiceClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(binding, remoteAddress) {
         }
         
         public YachtDice.AuthenticationServiceReference.PasswordResetRequestResultCode RequestPasswordReset(string email, string culture) {

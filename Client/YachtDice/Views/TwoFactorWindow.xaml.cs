@@ -35,7 +35,7 @@ namespace YachtDice.Views
         private readonly bool _isRegistration;
 
         private readonly AuthenticationGateway _authGateway;
-        private readonly TwoFactorManagementGateway _twoFactorGateway;
+        private readonly TwoFactorActivationGateway _activationGateway;
 
         private readonly TextBox[] _digitBoxes;
 
@@ -44,11 +44,11 @@ namespace YachtDice.Views
         /// </summary>
         /// <param name="challenge">Data of the verification code that was sent to the player.</param>
         /// <param name="authGateway">Connection to the service of the accounts.</param>
-        /// <param name="twoFactorGateway">Connection to the service of the two-factor verification.</param>
+        /// <param name="activationGateway">Connection to the service that turns on the verification.</param>
         public TwoFactorWindow(
             VerificationChallenge challenge,
             AuthenticationGateway authGateway,
-            TwoFactorManagementGateway twoFactorGateway)
+            TwoFactorActivationGateway activationGateway)
         {
             if (challenge == null)
             {
@@ -59,7 +59,7 @@ namespace YachtDice.Views
 
             _authGateway = authGateway ?? throw new ArgumentNullException(nameof(authGateway),
                 LogMessages.NullDependencyMessage);
-            _twoFactorGateway = twoFactorGateway ?? throw new ArgumentNullException(nameof(twoFactorGateway),
+            _activationGateway = activationGateway ?? throw new ArgumentNullException(nameof(activationGateway),
                 LogMessages.NullDependencyMessage);
             _email = challenge.Email;
             _session = challenge.Session;
@@ -160,7 +160,7 @@ namespace YachtDice.Views
             {
                 if (_isActivation)
                 {
-                    TwoFactorResendResult result = await _twoFactorGateway.ResendActivationCodeAsync(
+                    TwoFactorResendResult result = await _activationGateway.ResendActivationCodeAsync(
                         _session.SessionToken,
                         _challengeId,
                         App.CurrentCultureCode);
@@ -237,7 +237,7 @@ namespace YachtDice.Views
                 if (_isActivation)
                 {
                     var verificationCode = new TwoFactorVerificationCode { Code = code, ChallengeId = _challengeId };
-                    TwoFactorVerificationResult result = await _twoFactorGateway.ConfirmActivationAsync(
+                    TwoFactorVerificationResult result = await _activationGateway.ConfirmActivationAsync(
                         _session.SessionToken,
                         verificationCode);
 
