@@ -97,6 +97,8 @@ Antes de una prueba que cambie o borre la base de datos se corre `BackupYachtDic
 ## Créditos de recursos de terceros
 
 - **Banderas de países:** [flag-icons](https://github.com/lipis/flag-icons), licencia MIT. Se convirtieron a PNG de 48x36 y están en `Client/YachtDice/Resources/Flags`. El texto de la licencia está en `Client/YachtDice/Resources/Flags/LICENSE-flag-icons.txt`.
+- **Efectos de sonido:** los seis sonidos de `Client/YachtDice/Resources/Sounds` (tirada, anotar, Yacht, tu turno, fin de partida y clic) los hizo el equipo, generados con ondas simples. No usan audio de terceros ni tienen derechos de autor de otra persona.
+- **Música de la partida:** `Client/YachtDice/Resources/Music/GameTheme.mp3` la hizo el equipo con ondas simples y se convirtió a mp3 para que pesara menos.
 
 ## Equipo de Desarrollo
 
