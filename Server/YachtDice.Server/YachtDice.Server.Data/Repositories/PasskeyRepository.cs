@@ -85,31 +85,39 @@ namespace YachtDice.Server.Data.Repositories
 
         private static void RemoveEntity(YachtDiceContext context, int passkeyId)
         {
-            Expression<Func<Passkey, bool>> isPasskey = key => key.Id == passkeyId;
-            Passkey entity = context.Passkey.Where(isPasskey).FirstOrDefault();
+            Expression<Func<Passkey, bool>> isPasskey = passkey => passkey.Id == passkeyId;
+            Passkey savedPasskey = context.Passkey.Where(isPasskey).FirstOrDefault();
 
-            if (entity != null)
+            if (savedPasskey != null)
             {
-                context.Passkey.Remove(entity);
+                context.Passkey.Remove(savedPasskey);
             }
         }
 
         private static List<PasskeyRecord> SelectByPlayer(YachtDiceContext context, int playerId)
         {
-            Expression<Func<Passkey, bool>> isPlayerKey = key => key.PlayerId == playerId;
+            Expression<Func<Passkey, bool>> isPlayerKey = passkey => passkey.PlayerId == playerId;
 
-            return context.Passkey.Include(key => key.Player).Where(isPlayerKey).ToList().Select(ToRecord).ToList();
+            return context.Passkey
+                .Include(passkey => passkey.Player)
+                .Where(isPlayerKey)
+                .ToList()
+                .Select(ToRecord)
+                .ToList();
         }
 
         private static PasskeyRecord SelectByCredentialId(YachtDiceContext context, string credentialId)
         {
-            Expression<Func<Passkey, bool>> hasCredential = key => key.CredentialId == credentialId;
-            Passkey entity = context.Passkey.Include(key => key.Player).Where(hasCredential).FirstOrDefault();
+            Expression<Func<Passkey, bool>> hasCredential = passkey => passkey.CredentialId == credentialId;
+            Passkey savedPasskey = context.Passkey
+                .Include(passkey => passkey.Player)
+                .Where(hasCredential)
+                .FirstOrDefault();
             PasskeyRecord record = null;
 
-            if (entity != null)
+            if (savedPasskey != null)
             {
-                record = ToRecord(entity);
+                record = ToRecord(savedPasskey);
             }
 
             return record;
@@ -117,12 +125,12 @@ namespace YachtDice.Server.Data.Repositories
 
         private static void UpdateSignCount(YachtDiceContext context, int passkeyId, long signCount)
         {
-            Expression<Func<Passkey, bool>> isPasskey = key => key.Id == passkeyId;
-            Passkey entity = context.Passkey.Where(isPasskey).FirstOrDefault();
+            Expression<Func<Passkey, bool>> isPasskey = passkey => passkey.Id == passkeyId;
+            Passkey savedPasskey = context.Passkey.Where(isPasskey).FirstOrDefault();
 
-            if (entity != null)
+            if (savedPasskey != null)
             {
-                entity.SignCount = signCount;
+                savedPasskey.SignCount = signCount;
             }
         }
 
@@ -138,18 +146,18 @@ namespace YachtDice.Server.Data.Repositories
             };
         }
 
-        private static PasskeyRecord ToRecord(Passkey entity)
+        private static PasskeyRecord ToRecord(Passkey savedPasskey)
         {
             return new PasskeyRecord
             {
-                Id = entity.Id,
-                PlayerId = entity.PlayerId,
-                CredentialId = entity.CredentialId,
-                PublicKey = entity.PublicKey,
-                SignCount = entity.SignCount,
-                DeviceName = entity.DeviceName,
-                PlayerDisplayName = entity.Player.DisplayName,
-                PlayerFirstName = entity.Player.FirstName
+                Id = savedPasskey.Id,
+                PlayerId = savedPasskey.PlayerId,
+                CredentialId = savedPasskey.CredentialId,
+                PublicKey = savedPasskey.PublicKey,
+                SignCount = savedPasskey.SignCount,
+                DeviceName = savedPasskey.DeviceName,
+                PlayerDisplayName = savedPasskey.Player.DisplayName,
+                PlayerFirstName = savedPasskey.Player.FirstName
             };
         }
     }

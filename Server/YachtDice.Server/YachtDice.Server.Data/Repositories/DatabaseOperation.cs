@@ -33,38 +33,38 @@ namespace YachtDice.Server.Data.Repositories
         /// Reads data from the database.
         /// </summary>
         /// <typeparam name="TResult">Type of the data that is read.</typeparam>
-        /// <param name="query">Query to run.</param>
-        /// <param name="failedMessage">Description of the failure, for the logs.</param>
+        /// <param name="readData">Operation that reads the data from the context.</param>
+        /// <param name="failureMessage">Description of the failure, for the logs.</param>
         /// <returns>The result of the query.</returns>
         /// <exception cref="DataAccessException">The database could not be queried.</exception>
-        public static TResult Query<TResult>(Func<YachtDiceContext, TResult> query, string failedMessage)
+        public static TResult Query<TResult>(Func<YachtDiceContext, TResult> readData, string failureMessage)
         {
-            TResult result;
+            TResult queryResult;
             string connectionString = BuildConnectionString();
 
             try
             {
                 using (var context = new YachtDiceContext(connectionString))
                 {
-                    result = query(context);
+                    queryResult = readData(context);
                 }
             }
             catch (EntityException ex)
             {
-                throw new DataAccessException(failedMessage, ex);
+                throw new DataAccessException(failureMessage, ex);
             }
 
-            return result;
+            return queryResult;
         }
 
         /// <summary>
         /// Applies a change and saves it in the database.
         /// </summary>
-        /// <param name="change">Change to apply.</param>
-        /// <param name="failedMessage">Description of the failure, for the logs.</param>
+        /// <param name="applyChanges">Operation that applies the changes to the context.</param>
+        /// <param name="failureMessage">Description of the failure, for the logs.</param>
         /// <exception cref="ArgumentException">The data to save does not respect the model.</exception>
         /// <exception cref="DataAccessException">The change could not be saved.</exception>
-        public static void Save(Action<YachtDiceContext> change, string failedMessage)
+        public static void Save(Action<YachtDiceContext> applyChanges, string failureMessage)
         {
             string connectionString = BuildConnectionString();
 
@@ -72,7 +72,7 @@ namespace YachtDice.Server.Data.Repositories
             {
                 using (var context = new YachtDiceContext(connectionString))
                 {
-                    change(context);
+                    applyChanges(context);
                     context.SaveChanges();
                 }
             }
@@ -82,11 +82,11 @@ namespace YachtDice.Server.Data.Repositories
             }
             catch (DbUpdateException ex)
             {
-                throw new DataAccessException(failedMessage, ex);
+                throw new DataAccessException(failureMessage, ex);
             }
             catch (EntityException ex)
             {
-                throw new DataAccessException(failedMessage, ex);
+                throw new DataAccessException(failureMessage, ex);
             }
         }
 
@@ -126,18 +126,21 @@ namespace YachtDice.Server.Data.Repositories
             return entityConnection.ConnectionString;
         }
 
-        private static string ReadVariable(string name)
+        private static string ReadVariable(string variableName)
         {
-            string value = Environment.GetEnvironmentVariable(name);
+            string variableValue = Environment.GetEnvironmentVariable(variableName);
 
-            if (string.IsNullOrWhiteSpace(value))
+            if (string.IsNullOrWhiteSpace(variableValue))
             {
-                string message = string.Format(CultureInfo.InvariantCulture, LogMessages.MissingVariableFormat, name);
+                string message = string.Format(
+                    CultureInfo.InvariantCulture,
+                    LogMessages.MissingVariableFormat,
+                    variableName);
 
                 throw new DataAccessException(message);
             }
 
-            return value;
+            return variableValue;
         }
     }
 }

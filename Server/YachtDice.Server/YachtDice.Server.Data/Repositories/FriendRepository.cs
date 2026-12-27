@@ -176,13 +176,15 @@ namespace YachtDice.Server.Data.Repositories
             return friendships;
         }
 
-        private static void ApplyStatus(YachtDiceContext context, Friendship changes)
+        private static void ApplyStatus(YachtDiceContext context, Friendship updatedFriendship)
         {
-            Friendship friendship = context.Friendship.Find(changes.RequesterId, changes.AddresseeId);
+            Friendship friendship = context.Friendship.Find(
+                updatedFriendship.RequesterId,
+                updatedFriendship.AddresseeId);
 
             if (friendship != null)
             {
-                friendship.Status = changes.Status;
+                friendship.Status = updatedFriendship.Status;
             }
         }
 
@@ -274,14 +276,14 @@ namespace YachtDice.Server.Data.Repositories
             context.Friendship.RemoveRange(expired);
         }
 
-        private static TResult Query<TResult>(Func<YachtDiceContext, TResult> query)
+        private static TResult Query<TResult>(Func<YachtDiceContext, TResult> readData)
         {
-            return DatabaseOperation.Query(query, LogMessages.FriendQueryFailedMessage);
+            return DatabaseOperation.Query(readData, LogMessages.FriendQueryFailedMessage);
         }
 
-        private static void Save(Action<YachtDiceContext> change)
+        private static void Save(Action<YachtDiceContext> applyChanges)
         {
-            DatabaseOperation.Save(change, LogMessages.FriendUpdateFailedMessage);
+            DatabaseOperation.Save(applyChanges, LogMessages.FriendUpdateFailedMessage);
         }
     }
 }

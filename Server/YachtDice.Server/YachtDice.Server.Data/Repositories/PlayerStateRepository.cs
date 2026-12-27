@@ -48,19 +48,19 @@ namespace YachtDice.Server.Data.Repositories
         /// Saves the state of the account of a player, for example when the player confirms the email.
         /// </summary>
         /// <param name="playerId">Identifier of the player.</param>
-        /// <param name="state">New state of the account.</param>
+        /// <param name="playerState">New state of the account.</param>
         /// <exception cref="DataAccessException">The state could not be saved.</exception>
-        public void SaveState(int playerId, string state)
+        public void SaveState(int playerId, string playerState)
         {
-            DatabaseOperation.Save(context => ApplyState(context, playerId, state),
+            DatabaseOperation.Save(context => ApplyState(context, playerId, playerState),
                 LogMessages.StateUpdateFailedMessage);
         }
 
         private static bool IsTwoFactorActive(YachtDiceContext context, int playerId)
         {
-            Expression<Func<TwoFactorAuth, bool>> isOfPlayer = auth => auth.PlayerId == playerId;
-            Expression<Func<TwoFactorAuth, bool>> isEmailMethod = auth => auth.Method == EmailMethod;
-            Expression<Func<TwoFactorAuth, bool>> hasActiveStatus = auth => auth.Status == ActiveStatus;
+            Expression<Func<TwoFactorAuth, bool>> isOfPlayer = method => method.PlayerId == playerId;
+            Expression<Func<TwoFactorAuth, bool>> isEmailMethod = method => method.Method == EmailMethod;
+            Expression<Func<TwoFactorAuth, bool>> hasActiveStatus = method => method.Status == ActiveStatus;
             bool isActive = context.TwoFactorAuth
                 .Where(isOfPlayer)
                 .Where(isEmailMethod)
@@ -72,26 +72,31 @@ namespace YachtDice.Server.Data.Repositories
         private static void ApplyTwoFactorStatus(YachtDiceContext context, int playerId, bool isEnabled)
         {
             Expression<Func<TwoFactorAuth, bool>> isEmailMethodOfPlayer =
-                row => row.PlayerId == playerId && row.Method == EmailMethod;
-            TwoFactorAuth auth = context.TwoFactorAuth
+                method => method.PlayerId == playerId && method.Method == EmailMethod;
+            TwoFactorAuth savedMethod = context.TwoFactorAuth
                 .FirstOrDefault(isEmailMethodOfPlayer);
 
-            if (auth == null)
+            if (savedMethod == null)
             {
-                auth = new TwoFactorAuth { PlayerId = playerId, Method = EmailMethod, SecretKey = NoSecretKey };
-                context.TwoFactorAuth.Add(auth);
+                savedMethod = new TwoFactorAuth
+                {
+                    PlayerId = playerId,
+                    Method = EmailMethod,
+                    SecretKey = NoSecretKey
+                };
+                context.TwoFactorAuth.Add(savedMethod);
             }
 
-            auth.Status = isEnabled ? ActiveStatus : InactiveStatus;
+            savedMethod.Status = isEnabled ? ActiveStatus : InactiveStatus;
         }
 
-        private static void ApplyState(YachtDiceContext context, int playerId, string state)
+        private static void ApplyState(YachtDiceContext context, int playerId, string playerState)
         {
             Player player = context.Player.Find(playerId);
 
             if (player != null)
             {
-                player.State = state;
+                player.State = playerState;
             }
         }
     }

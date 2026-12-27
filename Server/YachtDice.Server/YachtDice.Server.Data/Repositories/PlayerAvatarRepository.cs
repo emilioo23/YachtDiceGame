@@ -59,7 +59,7 @@ namespace YachtDice.Server.Data.Repositories
 
         private static string SelectTitle(YachtDiceContext context, int playerId)
         {
-            Expression<Func<PlayerSettings, bool>> isSamePlayer = row => row.PlayerId == playerId;
+            Expression<Func<PlayerSettings, bool>> isSamePlayer = playerSettings => playerSettings.PlayerId == playerId;
             PlayerSettings settings = context.PlayerSettings.FirstOrDefault(isSamePlayer);
 
             return settings?.Title ?? NoTitle;
@@ -67,7 +67,7 @@ namespace YachtDice.Server.Data.Repositories
 
         private static string SelectFlagCode(YachtDiceContext context, int playerId)
         {
-            Expression<Func<PlayerSettings, bool>> isSamePlayer = row => row.PlayerId == playerId;
+            Expression<Func<PlayerSettings, bool>> isSamePlayer = playerSettings => playerSettings.PlayerId == playerId;
             PlayerSettings settings = context.PlayerSettings.FirstOrDefault(isSamePlayer);
 
             return settings?.FlagCode ?? NoFlagCode;
@@ -75,7 +75,7 @@ namespace YachtDice.Server.Data.Repositories
 
         private static void ApplyAvatar(YachtDiceContext context, int playerId, int avatarId)
         {
-            Expression<Func<Player, bool>> isSameId = row => row.Id == playerId;
+            Expression<Func<Player, bool>> isSameId = candidate => candidate.Id == playerId;
             Player player = context.Player.FirstOrDefault(isSameId);
 
             if (player != null)

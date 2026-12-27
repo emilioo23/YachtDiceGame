@@ -67,7 +67,8 @@ namespace YachtDice.Server.Data.Repositories
             return context.Room
                 .Include(room => room.RoomPlayer.Select(roomPlayer => roomPlayer.Player))
                 .Include(room => room.GameHistory.Select(
-                    game => game.Scorecard.Select(card => card.ScorecardEntry.Select(entry => entry.Category))))
+                    game => game.Scorecard.Select(
+                        card => card.ScorecardEntry.Select(scorecardEntry => scorecardEntry.Category))))
                 .Include(room => room.GameHistory.Select(
                     game => game.TurnState.Select(turn => turn.RolledDie)))
                 .Where(isPlaying);
@@ -143,19 +144,19 @@ namespace YachtDice.Server.Data.Repositories
             };
             var game = new GameHistory { Room = room };
 
-            for (int index = 0; index < accounts.Count; index++)
+            for (int playerIndex = 0; playerIndex < accounts.Count; playerIndex++)
             {
                 room.RoomPlayer.Add(new RoomPlayer
                 {
-                    Player = accounts[index],
-                    PlayerId = accounts[index].Id,
-                    JoinDate = now.AddSeconds(index),
+                    Player = accounts[playerIndex],
+                    PlayerId = accounts[playerIndex].Id,
+                    JoinDate = now.AddSeconds(playerIndex),
                     Status = RoomPlayerRecordStatus.Playing.ToString()
                 });
                 game.Scorecard.Add(new Scorecard
                 {
-                    Player = accounts[index],
-                    PlayerId = accounts[index].Id,
+                    Player = accounts[playerIndex],
+                    PlayerId = accounts[playerIndex].Id,
                     UpperBonus = false,
                     YachtBonusCt = NoYachtBonus
                 });
@@ -205,7 +206,7 @@ namespace YachtDice.Server.Data.Repositories
 
             if (category != null)
             {
-                Func<ScorecardEntry, bool> isOfCategory = entry => entry.CategoryId == category.Id;
+                Func<ScorecardEntry, bool> isOfCategory = scorecardEntry => scorecardEntry.CategoryId == category.Id;
                 ScorecardEntry savedEntry = scorecard.ScorecardEntry.FirstOrDefault(isOfCategory);
 
                 if (savedEntry == null)
@@ -372,13 +373,13 @@ namespace YachtDice.Server.Data.Repositories
             return record;
         }
 
-        private static ScoreRecord ToScoreRecord(ScorecardEntry entry)
+        private static ScoreRecord ToScoreRecord(ScorecardEntry scorecardEntry)
         {
             return new ScoreRecord
             {
-                CategoryName = entry.Category.Name,
-                Points = entry.Points,
-                IsUsed = entry.IsUsed ?? true
+                CategoryName = scorecardEntry.Category.Name,
+                Points = scorecardEntry.Points,
+                IsUsed = scorecardEntry.IsUsed ?? true
             };
         }
 

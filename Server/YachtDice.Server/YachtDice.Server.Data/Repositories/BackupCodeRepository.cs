@@ -104,12 +104,12 @@ namespace YachtDice.Server.Data.Repositories
             Expression<Func<BackupCode, bool>> isActivePlayerCode = backupCode =>
                 backupCode.PlayerId == playerId && backupCode.Status == BackupCodeStatus.Active;
             Expression<Func<BackupCode, bool>> hasHash = backupCode => backupCode.Code == codeHash;
-            BackupCode code = context.BackupCode.Where(isActivePlayerCode).FirstOrDefault(hasHash);
+            BackupCode activeCode = context.BackupCode.Where(isActivePlayerCode).FirstOrDefault(hasHash);
             int codeId = NoCodeId;
 
-            if (code != null)
+            if (activeCode != null)
             {
-                codeId = code.Id;
+                codeId = activeCode.Id;
             }
 
             return codeId;
@@ -117,11 +117,11 @@ namespace YachtDice.Server.Data.Repositories
 
         private static void MarkAsUsed(YachtDiceContext context, int codeId)
         {
-            BackupCode code = context.BackupCode.Find(codeId);
+            BackupCode backupCode = context.BackupCode.Find(codeId);
 
-            if (code != null)
+            if (backupCode != null)
             {
-                code.Status = BackupCodeStatus.Used;
+                backupCode.Status = BackupCodeStatus.Used;
             }
         }
 
@@ -133,14 +133,14 @@ namespace YachtDice.Server.Data.Repositories
             return context.BackupCode.Count(isActivePlayerCode);
         }
 
-        private static TResult Query<TResult>(Func<YachtDiceContext, TResult> query)
+        private static TResult Query<TResult>(Func<YachtDiceContext, TResult> readData)
         {
-            return DatabaseOperation.Query(query, LogMessages.BackupCodeQueryFailedMessage);
+            return DatabaseOperation.Query(readData, LogMessages.BackupCodeQueryFailedMessage);
         }
 
-        private static void Save(Action<YachtDiceContext> change)
+        private static void Save(Action<YachtDiceContext> applyChanges)
         {
-            DatabaseOperation.Save(change, LogMessages.BackupCodeUpdateFailedMessage);
+            DatabaseOperation.Save(applyChanges, LogMessages.BackupCodeUpdateFailedMessage);
         }
     }
 }

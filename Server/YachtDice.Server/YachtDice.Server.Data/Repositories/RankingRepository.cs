@@ -44,15 +44,15 @@ namespace YachtDice.Server.Data.Repositories
                 })
                 .Join(
                     context.Player,
-                    totals => totals.PlayerId,
+                    playerTotals => playerTotals.PlayerId,
                     player => player.Id,
-                    (totals, player) => new PlayerRankingRecord
+                    (playerTotals, player) => new PlayerRankingRecord
                     {
                         DisplayName = player.DisplayName,
                         AvatarId = player.AvatarId,
-                        TotalPoints = totals.TotalPoints,
-                        Wins = totals.Wins,
-                        GamesPlayed = totals.GamesPlayed,
+                        TotalPoints = playerTotals.TotalPoints,
+                        Wins = playerTotals.Wins,
+                        GamesPlayed = playerTotals.GamesPlayed,
                         Experience = player.XP ?? NoExperience
                     })
                 .ToList();

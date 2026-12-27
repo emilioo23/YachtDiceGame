@@ -33,12 +33,12 @@ namespace YachtDice.Server.Data.Repositories
             }
         }
 
-        private static void RemoveWhere<TEntity>(DbSet<TEntity> table, Expression<Func<TEntity, bool>> condition)
+        private static void RemoveWhere<TEntity>(DbSet<TEntity> table, Expression<Func<TEntity, bool>> isEntityToRemove)
             where TEntity : class
         {
-            List<TEntity> rows = table.Where(condition).ToList();
+            List<TEntity> entitiesToRemove = table.Where(isEntityToRemove).ToList();
 
-            table.RemoveRange(rows);
+            table.RemoveRange(entitiesToRemove);
         }
 
         private static void RemoveGameData(YachtDiceContext context, int playerId)
@@ -66,8 +66,8 @@ namespace YachtDice.Server.Data.Repositories
 
         private static void RemoveSecurityData(YachtDiceContext context, int playerId)
         {
-            Expression<Func<BackupCode, bool>> isPlayerCode = code => code.PlayerId == playerId;
-            Expression<Func<Passkey, bool>> isPlayerKey = key => key.PlayerId == playerId;
+            Expression<Func<BackupCode, bool>> isPlayerCode = backupCode => backupCode.PlayerId == playerId;
+            Expression<Func<Passkey, bool>> isPlayerKey = passkey => passkey.PlayerId == playerId;
             Expression<Func<PwdResetToken, bool>> isPlayerToken = token => token.PlayerId == playerId;
             Expression<Func<TwoFactorAuth, bool>> isPlayerMethod = method => method.PlayerId == playerId;
             Expression<Func<PlayerSettings, bool>> isPlayerSettings = settings => settings.PlayerId == playerId;

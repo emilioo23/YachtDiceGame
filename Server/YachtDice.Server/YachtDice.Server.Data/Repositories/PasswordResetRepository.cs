@@ -127,33 +127,33 @@ namespace YachtDice.Server.Data.Repositories
 
         private static List<DateTime> SelectChangeDates(YachtDiceContext context, int playerId)
         {
-            Expression<Func<PasswordHistory, bool>> isOfPlayer = row => row.PlayerId == playerId;
+            Expression<Func<PasswordHistory, bool>> isOfPlayer = oldPassword => oldPassword.PlayerId == playerId;
 
             return context.PasswordHistory
                 .Where(isOfPlayer)
-                .OrderByDescending(row => row.ChangeDate)
-                .Select(row => row.ChangeDate)
+                .OrderByDescending(oldPassword => oldPassword.ChangeDate)
+                .Select(oldPassword => oldPassword.ChangeDate)
                 .ToList();
         }
 
         private static List<string> SelectRecentHashes(YachtDiceContext context, int playerId)
         {
-            Expression<Func<Player, bool>> isSameId = row => row.Id == playerId;
-            Expression<Func<PasswordHistory, bool>> isOfPlayer = row => row.PlayerId == playerId;
-            List<string> hashes = context.Player.Where(isSameId).Select(row => row.PwdHash).ToList();
+            Expression<Func<Player, bool>> isSameId = player => player.Id == playerId;
+            Expression<Func<PasswordHistory, bool>> isOfPlayer = oldPassword => oldPassword.PlayerId == playerId;
+            List<string> hashes = context.Player.Where(isSameId).Select(player => player.PwdHash).ToList();
 
             hashes.AddRange(context.PasswordHistory
                 .Where(isOfPlayer)
-                .OrderByDescending(row => row.ChangeDate)
+                .OrderByDescending(oldPassword => oldPassword.ChangeDate)
                 .Take(PreviousPasswordsKept)
-                .Select(row => row.PwdHash));
+                .Select(oldPassword => oldPassword.PwdHash));
 
             return hashes;
         }
 
         private static void ApplyNewPassword(YachtDiceContext context, int playerId, string newPasswordHash)
         {
-            Expression<Func<Player, bool>> isSameId = row => row.Id == playerId;
+            Expression<Func<Player, bool>> isSameId = candidate => candidate.Id == playerId;
             Player player = context.Player.First(isSameId);
 
             RememberPassword(context, playerId, player.PwdHash);
@@ -163,10 +163,10 @@ namespace YachtDice.Server.Data.Repositories
 
         private static void RememberPassword(YachtDiceContext context, int playerId, string oldPasswordHash)
         {
-            Expression<Func<PasswordHistory, bool>> isOfPlayer = row => row.PlayerId == playerId;
+            Expression<Func<PasswordHistory, bool>> isOfPlayer = oldPassword => oldPassword.PlayerId == playerId;
             List<PasswordHistory> tooOld = context.PasswordHistory
                 .Where(isOfPlayer)
-                .OrderByDescending(row => row.ChangeDate)
+                .OrderByDescending(oldPassword => oldPassword.ChangeDate)
                 .Skip(PreviousPasswordsKept - 1)
                 .ToList();
 

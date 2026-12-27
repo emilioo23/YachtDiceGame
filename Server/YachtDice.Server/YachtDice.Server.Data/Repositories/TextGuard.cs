@@ -12,12 +12,12 @@ namespace YachtDice.Server.Data.Repositories
         /// <summary>
         /// Throws when the text is null, empty or only spaces.
         /// </summary>
-        /// <param name="value">Text received by the repository.</param>
+        /// <param name="requiredText">Text received by the repository.</param>
         /// <param name="parameterName">Name of the parameter that carries the text.</param>
         /// <exception cref="ArgumentException">The text is empty.</exception>
-        internal static void RejectBlank(string value, string parameterName)
+        internal static void RejectBlank(string requiredText, string parameterName)
         {
-            if (string.IsNullOrWhiteSpace(value))
+            if (string.IsNullOrWhiteSpace(requiredText))
             {
                 throw new ArgumentException(LogMessages.BlankValueMessage, parameterName);
             }

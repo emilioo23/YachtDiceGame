@@ -17,9 +17,9 @@ namespace YachtDice.Server.Data.Repositories
         /// <summary>
         /// Looks for the player whose display name or username matches the given name.
         /// </summary>
-        /// <param name="name">Display name or username to look for.</param>
+        /// <param name="playerName">Display name or username to look for.</param>
         /// <returns>A list with the matching player, or an empty list if there is none.</returns>
-        List<Player> FindByName(string name);
+        List<Player> FindByName(string playerName);
 
         /// <summary>
         /// Looks for the player who owns exactly the username. The display name is not considered.

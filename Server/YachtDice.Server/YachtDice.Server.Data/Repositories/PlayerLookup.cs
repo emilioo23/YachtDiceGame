@@ -34,15 +34,15 @@ namespace YachtDice.Server.Data.Repositories
         /// <summary>
         /// Looks for the player whose display name or username matches the given name.
         /// </summary>
-        /// <param name="name">Display name or username to look for.</param>
+        /// <param name="playerName">Display name or username to look for.</param>
         /// <returns>A list with the matching player, or an empty list if there is none.</returns>
         /// <exception cref="DataAccessException">The database could not be queried.</exception>
-        public List<Player> FindByName(string name)
+        public List<Player> FindByName(string playerName)
         {
-            TextGuard.RejectBlank(name, nameof(name));
+            TextGuard.RejectBlank(playerName, nameof(playerName));
 
             List<Player> players = DatabaseOperation.Query(
-                context => SelectByName(context, name),
+                context => SelectByName(context, playerName),
                 LogMessages.FindByNameFailedMessage);
 
             return players;
@@ -73,9 +73,10 @@ namespace YachtDice.Server.Data.Repositories
             return players;
         }
 
-        private static List<Player> SelectByName(YachtDiceContext context, string name)
+        private static List<Player> SelectByName(YachtDiceContext context, string playerName)
         {
-            Expression<Func<Player, bool>> hasName = player => player.DisplayName == name || player.Username == name;
+            Expression<Func<Player, bool>> hasName =
+                player => player.DisplayName == playerName || player.Username == playerName;
             List<Player> players = context.Player
                 .Where(hasName)
                 .Take(SingleResultCount)

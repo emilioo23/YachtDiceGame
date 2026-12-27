@@ -65,7 +65,7 @@ namespace YachtDice.Server.Data.Repositories
 
         private static void ApplyUsername(YachtDiceContext context, int playerId, string username)
         {
-            Expression<Func<Player, bool>> isSameId = row => row.Id == playerId;
+            Expression<Func<Player, bool>> isSameId = candidate => candidate.Id == playerId;
             Player player = context.Player.FirstOrDefault(isSameId);
 
             if (player != null)
@@ -83,7 +83,7 @@ namespace YachtDice.Server.Data.Repositories
 
         private static PlayerSettings GetOrCreateSettings(YachtDiceContext context, int playerId)
         {
-            Expression<Func<PlayerSettings, bool>> isSamePlayer = row => row.PlayerId == playerId;
+            Expression<Func<PlayerSettings, bool>> isSamePlayer = playerSettings => playerSettings.PlayerId == playerId;
             PlayerSettings settings = context.PlayerSettings.FirstOrDefault(isSamePlayer);
 
             if (settings == null)

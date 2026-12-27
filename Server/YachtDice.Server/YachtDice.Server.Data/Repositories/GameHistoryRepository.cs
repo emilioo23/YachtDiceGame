@@ -50,17 +50,17 @@ namespace YachtDice.Server.Data.Repositories
         /// the experience and the level of each player in the same transaction. The rooms are not stored while
         /// the game runs, so a row of the room is created only to link the result to it.
         /// </summary>
-        /// <param name="result">Result of the game.</param>
+        /// <param name="gameResult">Result of the game.</param>
         /// <exception cref="ArgumentNullException">The result is null.</exception>
         /// <exception cref="DataAccessException">The database could not be updated.</exception>
-        public void Save(GameResultRecord result)
+        public void Save(GameResultRecord gameResult)
         {
-            if (result == null)
+            if (gameResult == null)
             {
-                throw new ArgumentNullException(nameof(result), LogMessages.NullResultMessage);
+                throw new ArgumentNullException(nameof(gameResult), LogMessages.NullResultMessage);
             }
 
-            DatabaseOperation.Save(context => AddResult(context, result), LogMessages.GameHistorySaveFailedMessage);
+            DatabaseOperation.Save(context => AddResult(context, gameResult), LogMessages.GameHistorySaveFailedMessage);
         }
 
         /// <summary>
@@ -161,15 +161,15 @@ namespace YachtDice.Server.Data.Repositories
                         .Where(historyPlayer => historyPlayer.PlayerId == scorecard.PlayerId)
                         .Select(historyPlayer => historyPlayer.FinalScore)
                         .FirstOrDefault(),
-                    HasUpperBonus = scorecard.UpperBonus == true,
+                    HasUpperBonus = scorecard.UpperBonus ?? false,
                     YachtBonusCount = scorecard.YachtBonusCt ?? NoYachtBonus,
                     Scores = scorecard.ScorecardEntry
-                        .OrderBy(entry => entry.CategoryId)
-                        .Select(entry => new ScoreRecord
+                        .OrderBy(scorecardEntry => scorecardEntry.CategoryId)
+                        .Select(scorecardEntry => new ScoreRecord
                         {
-                            CategoryName = entry.Category.Name,
-                            Points = entry.Points,
-                            IsUsed = entry.IsUsed == true
+                            CategoryName = scorecardEntry.Category.Name,
+                            Points = scorecardEntry.Points,
+                            IsUsed = scorecardEntry.IsUsed ?? false
                         })
                         .ToList()
                 })
@@ -208,15 +208,15 @@ namespace YachtDice.Server.Data.Repositories
             return scorecard;
         }
 
-        private static RoomRecordType ChooseRoomType(GameResultRecord result)
+        private static RoomRecordType ChooseRoomType(GameResultRecord gameResult)
         {
             RoomRecordType roomType = RoomRecordType.Public;
 
-            if (result.HasComputer)
+            if (gameResult.HasComputer)
             {
                 roomType = RoomRecordType.Computer;
             }
-            else if (result.IsPrivate)
+            else if (gameResult.IsPrivate)
             {
                 roomType = RoomRecordType.Private;
             }
@@ -224,23 +224,23 @@ namespace YachtDice.Server.Data.Repositories
             return roomType;
         }
 
-        private static void AddResult(YachtDiceContext context, GameResultRecord result)
+        private static void AddResult(YachtDiceContext context, GameResultRecord gameResult)
         {
             DateTime now = DateTime.UtcNow;
-            RoomRecordType roomType = ChooseRoomType(result);
+            RoomRecordType roomType = ChooseRoomType(gameResult);
             var room = new Room
             {
-                HostPlayerId = result.HostPlayerId,
+                HostPlayerId = gameResult.HostPlayerId,
                 Code = CreateUnusedRoomCode(context),
                 RoomName = ArchivedRoomName,
-                MaxPlayers = result.MaxPlayers,
+                MaxPlayers = gameResult.MaxPlayers,
                 RoomType = roomType.ToString(),
                 Status = RoomRecordStatus.Finished.ToString(),
                 CreateDate = now
             };
             var game = new GameHistory { Room = room, EndDate = now };
 
-            foreach (PlayerResultRecord player in result.Players)
+            foreach (PlayerResultRecord player in gameResult.Players)
             {
                 game.GameHistoryPlayer.Add(new GameHistoryPlayer
                 {
@@ -254,7 +254,7 @@ namespace YachtDice.Server.Data.Repositories
                 scorecard.PlayerId = player.PlayerId;
             }
 
-            foreach (PlayerResultRecord computer in result.ComputerPlayers)
+            foreach (PlayerResultRecord computer in gameResult.ComputerPlayers)
             {
                 AddScorecard(context, game, computer);
             }
@@ -274,21 +274,21 @@ namespace YachtDice.Server.Data.Repositories
 
         private static string CreateUnusedRoomCode(YachtDiceContext context)
         {
-            string code;
+            string roomCode;
             bool isUsed;
 
             do
             {
                 string uniqueText = Guid.NewGuid().ToString(RoomCodeFormat, CultureInfo.InvariantCulture);
 
-                code = string.Concat(uniqueText.Take(RoomCodeLength)).ToUpperInvariant();
+                roomCode = string.Concat(uniqueText.Take(RoomCodeLength)).ToUpperInvariant();
 
-                Expression<Func<Room, bool>> hasCode = candidate => candidate.Code == code;
+                Expression<Func<Room, bool>> hasCode = candidate => candidate.Code == roomCode;
                 isUsed = context.Room.Any(hasCode);
             }
             while (isUsed);
 
-            return code;
+            return roomCode;
         }
     }
 }
