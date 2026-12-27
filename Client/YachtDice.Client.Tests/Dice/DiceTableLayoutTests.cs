@@ -45,9 +45,9 @@ namespace YachtDice.Client.Tests.Dice
         [Theory]
         [InlineData(BelowFirstDie)]
         [InlineData(AfterLastDie)]
-        public void GetRowSlot_PositionOutOfTheFiveDice_ThrowsArgumentOutOfRangeException(int index)
+        public void GetRowSlot_PositionOutOfTheFiveDice_ThrowsArgumentOutOfRangeException(int dieIndex)
         {
-            Assert.Throws<ArgumentOutOfRangeException>(() => DiceTableLayout.GetRowSlot(index));
+            Assert.Throws<ArgumentOutOfRangeException>(() => DiceTableLayout.GetRowSlot(dieIndex));
         }
 
         [Fact]

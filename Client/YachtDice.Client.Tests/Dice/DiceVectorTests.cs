@@ -39,11 +39,11 @@ namespace YachtDice.Client.Tests.Dice
         [Fact]
         public void Negate_VectorNegatedTwice_ReturnsTheSameValues()
         {
-            var vector = new DiceVector(FirstValue, SecondValue, ThirdValue);
+            var vectorExpected = new DiceVector(FirstValue, SecondValue, ThirdValue);
 
-            DiceVector vectorResult = vector.Negate().Negate();
+            DiceVector vectorResult = vectorExpected.Negate().Negate();
 
-            Assert.Equivalent(vector, vectorResult);
+            Assert.Equivalent(vectorExpected, vectorResult);
         }
 
         [Fact]

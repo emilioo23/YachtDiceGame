@@ -15,17 +15,17 @@ namespace YachtDice.Client.Tests.Utils
         [Fact]
         public void GetMessage_SelfRequest_ReturnsTheSelfRequestMessage()
         {
-            string message = FriendRequestMessages.GetMessage(FriendRequestResultCode.SelfRequest);
+            string messageResult = FriendRequestMessages.GetMessage(FriendRequestResultCode.SelfRequest);
 
-            Assert.Equal(Strings.Friends_Result_SelfRequest, message);
+            Assert.Equal(Strings.Friends_Result_SelfRequest, messageResult);
         }
 
         [Fact]
         public void GetMessage_AlreadyFriends_ReturnsTheFriendsMessage()
         {
-            string message = FriendRequestMessages.GetMessage(FriendRequestResultCode.AlreadyFriends);
+            string messageResult = FriendRequestMessages.GetMessage(FriendRequestResultCode.AlreadyFriends);
 
-            Assert.Equal(Strings.Friends_Result_AlreadyFriends, message);
+            Assert.Equal(Strings.Friends_Result_AlreadyFriends, messageResult);
         }
 
         [Fact]
@@ -33,49 +33,49 @@ namespace YachtDice.Client.Tests.Utils
         {
             var unknownCode = (FriendRequestResultCode)UnknownCode;
 
-            string message = FriendRequestMessages.GetMessage(unknownCode);
+            string messageResult = FriendRequestMessages.GetMessage(unknownCode);
 
-            Assert.Equal(Strings.Dialogs_UnexpectedError, message);
+            Assert.Equal(Strings.Dialogs_UnexpectedError, messageResult);
         }
 
         [Fact]
         public void GetMessage_RequestSent_ReturnsTheMessageOfThatResult()
         {
-            string message = FriendRequestMessages.GetMessage(FriendRequestResultCode.RequestSent);
+            string messageResult = FriendRequestMessages.GetMessage(FriendRequestResultCode.RequestSent);
 
-            Assert.Equal(Strings.Friends_Result_RequestSent, message);
+            Assert.Equal(Strings.Friends_Result_RequestSent, messageResult);
         }
 
         [Fact]
         public void GetMessage_RequestAlreadyReceived_ReturnsTheMessageOfThatResult()
         {
-            string message = FriendRequestMessages.GetMessage(FriendRequestResultCode.RequestAlreadyReceived);
+            string messageResult = FriendRequestMessages.GetMessage(FriendRequestResultCode.RequestAlreadyReceived);
 
-            Assert.Equal(Strings.Friends_Result_RequestAlreadyReceived, message);
+            Assert.Equal(Strings.Friends_Result_RequestAlreadyReceived, messageResult);
         }
 
         [Fact]
         public void GetMessage_InvalidUsername_ReturnsTheMessageOfThatResult()
         {
-            string message = FriendRequestMessages.GetMessage(FriendRequestResultCode.InvalidUsername);
+            string messageResult = FriendRequestMessages.GetMessage(FriendRequestResultCode.InvalidUsername);
 
-            Assert.Equal(Strings.Friends_Result_InvalidUsername, message);
+            Assert.Equal(Strings.Friends_Result_InvalidUsername, messageResult);
         }
 
         [Fact]
         public void GetMessage_UsernameNotFound_ReturnsTheMessageOfThatResult()
         {
-            string message = FriendRequestMessages.GetMessage(FriendRequestResultCode.UsernameNotFound);
+            string messageResult = FriendRequestMessages.GetMessage(FriendRequestResultCode.UsernameNotFound);
 
-            Assert.Equal(Strings.Friends_Result_UsernameNotFound, message);
+            Assert.Equal(Strings.Friends_Result_UsernameNotFound, messageResult);
         }
 
         [Fact]
         public void GetMessage_AlreadyRequested_ReturnsTheMessageOfThatResult()
         {
-            string message = FriendRequestMessages.GetMessage(FriendRequestResultCode.AlreadyRequested);
+            string messageResult = FriendRequestMessages.GetMessage(FriendRequestResultCode.AlreadyRequested);
 
-            Assert.Equal(Strings.Friends_Result_AlreadyRequested, message);
+            Assert.Equal(Strings.Friends_Result_AlreadyRequested, messageResult);
         }
     }
 }

@@ -15,17 +15,17 @@ namespace YachtDice.Client.Tests.Utils
         [Fact]
         public void GetMessage_NotYourTurn_ReturnsTheTurnMessage()
         {
-            string message = GameResultMessages.GetMessage(GameResultCode.NotYourTurn);
+            string messageResult = GameResultMessages.GetMessage(GameResultCode.NotYourTurn);
 
-            Assert.Equal(Strings.Game_Result_NotYourTurn, message);
+            Assert.Equal(Strings.Game_Result_NotYourTurn, messageResult);
         }
 
         [Fact]
         public void GetMessage_MustRollFirst_ReturnsTheRollHint()
         {
-            string message = GameResultMessages.GetMessage(GameResultCode.MustRollFirst);
+            string messageResult = GameResultMessages.GetMessage(GameResultCode.MustRollFirst);
 
-            Assert.Equal(Strings.Game_Dice_HintPress, message);
+            Assert.Equal(Strings.Game_Dice_HintPress, messageResult);
         }
 
         [Fact]
@@ -33,57 +33,57 @@ namespace YachtDice.Client.Tests.Utils
         {
             var unknownCode = (GameResultCode)UnknownCode;
 
-            string message = GameResultMessages.GetMessage(unknownCode);
+            string messageResult = GameResultMessages.GetMessage(unknownCode);
 
-            Assert.Equal(Strings.Dialogs_UnexpectedError, message);
+            Assert.Equal(Strings.Dialogs_UnexpectedError, messageResult);
         }
 
         [Fact]
         public void GetMessage_GameNotFound_ReturnsTheMessageOfThatResult()
         {
-            string message = GameResultMessages.GetMessage(GameResultCode.GameNotFound);
+            string messageResult = GameResultMessages.GetMessage(GameResultCode.GameNotFound);
 
-            Assert.Equal(Strings.Game_Result_GameNotFound, message);
+            Assert.Equal(Strings.Game_Result_GameNotFound, messageResult);
         }
 
         [Fact]
         public void GetMessage_PlayerNotInGame_ReturnsTheMessageOfThatResult()
         {
-            string message = GameResultMessages.GetMessage(GameResultCode.PlayerNotInGame);
+            string messageResult = GameResultMessages.GetMessage(GameResultCode.PlayerNotInGame);
 
-            Assert.Equal(Strings.Game_Result_PlayerNotInGame, message);
+            Assert.Equal(Strings.Game_Result_PlayerNotInGame, messageResult);
         }
 
         [Fact]
         public void GetMessage_GameFinished_ReturnsTheMessageOfThatResult()
         {
-            string message = GameResultMessages.GetMessage(GameResultCode.GameFinished);
+            string messageResult = GameResultMessages.GetMessage(GameResultCode.GameFinished);
 
-            Assert.Equal(Strings.Game_Result_GameFinished, message);
+            Assert.Equal(Strings.Game_Result_GameFinished, messageResult);
         }
 
         [Fact]
         public void GetMessage_NoRollsLeft_ReturnsTheMessageOfThatResult()
         {
-            string message = GameResultMessages.GetMessage(GameResultCode.NoRollsLeft);
+            string messageResult = GameResultMessages.GetMessage(GameResultCode.NoRollsLeft);
 
-            Assert.Equal(Strings.Game_Result_NoRollsLeft, message);
+            Assert.Equal(Strings.Game_Result_NoRollsLeft, messageResult);
         }
 
         [Fact]
         public void GetMessage_CategoryFilled_ReturnsTheMessageOfThatResult()
         {
-            string message = GameResultMessages.GetMessage(GameResultCode.CategoryFilled);
+            string messageResult = GameResultMessages.GetMessage(GameResultCode.CategoryFilled);
 
-            Assert.Equal(Strings.Game_Result_CategoryFilled, message);
+            Assert.Equal(Strings.Game_Result_CategoryFilled, messageResult);
         }
 
         [Fact]
         public void GetMessage_CategoryNotAllowed_ReturnsTheMessageOfThatResult()
         {
-            string message = GameResultMessages.GetMessage(GameResultCode.CategoryNotAllowed);
+            string messageResult = GameResultMessages.GetMessage(GameResultCode.CategoryNotAllowed);
 
-            Assert.Equal(Strings.Game_Result_CategoryNotAllowed, message);
+            Assert.Equal(Strings.Game_Result_CategoryNotAllowed, messageResult);
         }
     }
 }

@@ -51,57 +51,57 @@ namespace YachtDice.Client.Tests.Settings
         [Fact]
         public void GetFlagCode_PortugueseCulture_ReturnsTheFlagOfBrazil()
         {
-            string flag = LanguageCatalog.GetFlagCode(PortugueseCulture);
+            string flagCodeResult = LanguageCatalog.GetFlagCode(PortugueseCulture);
 
-            Assert.Equal(BrazilFlag, flag);
+            Assert.Equal(BrazilFlag, flagCodeResult);
         }
 
         [Fact]
         public void GetFlagCode_ChineseCulture_ReturnsTheFlagOfChina()
         {
-            string flag = LanguageCatalog.GetFlagCode(ChineseCulture);
+            string flagCodeResult = LanguageCatalog.GetFlagCode(ChineseCulture);
 
-            Assert.Equal(ChinaFlag, flag);
+            Assert.Equal(ChinaFlag, flagCodeResult);
         }
 
         [Fact]
         public void GetFlagCode_UnknownCulture_ReturnsTheSpanishFlag()
         {
-            string flag = LanguageCatalog.GetFlagCode(UnknownCulture);
+            string flagCodeResult = LanguageCatalog.GetFlagCode(UnknownCulture);
 
-            Assert.Equal(SpanishFlag, flag);
+            Assert.Equal(SpanishFlag, flagCodeResult);
         }
 
         [Fact]
         public void GetShortName_PortugueseCulture_ReturnsPt()
         {
-            string name = LanguageCatalog.GetShortName(PortugueseCulture);
+            string shortNameResult = LanguageCatalog.GetShortName(PortugueseCulture);
 
-            Assert.Equal(PortugueseShortName, name);
+            Assert.Equal(PortugueseShortName, shortNameResult);
         }
 
         [Fact]
         public void GetShortName_ChineseCulture_ReturnsZh()
         {
-            string name = LanguageCatalog.GetShortName(ChineseCulture);
+            string shortNameResult = LanguageCatalog.GetShortName(ChineseCulture);
 
-            Assert.Equal(ChineseShortName, name);
+            Assert.Equal(ChineseShortName, shortNameResult);
         }
 
         [Fact]
         public void IndexOf_EnglishCulture_ReturnsTheSecondPosition()
         {
-            int index = LanguageCatalog.IndexOf(EnglishCulture);
+            int cultureIndexResult = LanguageCatalog.IndexOf(EnglishCulture);
 
-            Assert.Equal(EnglishPosition, index);
+            Assert.Equal(EnglishPosition, cultureIndexResult);
         }
 
         [Fact]
         public void IndexOf_UnknownCulture_ReturnsTheSpanishPosition()
         {
-            int index = LanguageCatalog.IndexOf(UnknownCulture);
+            int cultureIndexResult = LanguageCatalog.IndexOf(UnknownCulture);
 
-            Assert.Equal(SpanishPosition, index);
+            Assert.Equal(SpanishPosition, cultureIndexResult);
         }
     }
 }

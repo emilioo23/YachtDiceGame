@@ -55,7 +55,7 @@ namespace YachtDice.Client.Tests.Utils
 
         private static RoomListItem CreateExpectedItem(RoomSummary summary, bool hasSpace)
         {
-            var item = new RoomListItem
+            var roomItem = new RoomListItem
             {
                 RoomId = RoomId,
                 HostName = HostName,
@@ -70,7 +70,7 @@ namespace YachtDice.Client.Tests.Utils
                 IsPrivate = summary.IsPrivate,
                 HasSpace = hasSpace
             };
-            return item;
+            return roomItem;
         }
 
         private static RoomSummary CreateSummary(int playerCount, int maxPlayers, bool isPrivate)
@@ -90,9 +90,9 @@ namespace YachtDice.Client.Tests.Utils
         {
             RoomSummary[] summaries = { summary };
 
-            List<RoomListItem> items = RoomListItemFactory.Create(summaries);
+            List<RoomListItem> roomItems = RoomListItemFactory.Create(summaries);
 
-            return items.Single();
+            return roomItems.Single();
         }
     }
 }

@@ -15,17 +15,17 @@ namespace YachtDice.Client.Tests.Utils
         [Fact]
         public void GetMessage_RoomFull_ReturnsTheFullRoomMessage()
         {
-            string message = RoomResultMessages.GetMessage(RoomResultCode.RoomFull);
+            string messageResult = RoomResultMessages.GetMessage(RoomResultCode.RoomFull);
 
-            Assert.Equal(Strings.Lobby_Result_RoomFull, message);
+            Assert.Equal(Strings.Lobby_Result_RoomFull, messageResult);
         }
 
         [Fact]
         public void GetMessage_InvalidAccessCode_ReturnsTheCodeMessage()
         {
-            string message = RoomResultMessages.GetMessage(RoomResultCode.InvalidAccessCode);
+            string messageResult = RoomResultMessages.GetMessage(RoomResultCode.InvalidAccessCode);
 
-            Assert.Equal(Strings.Lobby_Result_InvalidAccessCode, message);
+            Assert.Equal(Strings.Lobby_Result_InvalidAccessCode, messageResult);
         }
 
         [Fact]
@@ -33,57 +33,57 @@ namespace YachtDice.Client.Tests.Utils
         {
             var unknownCode = (RoomResultCode)UnknownCode;
 
-            string message = RoomResultMessages.GetMessage(unknownCode);
+            string messageResult = RoomResultMessages.GetMessage(unknownCode);
 
-            Assert.Equal(Strings.Dialogs_UnexpectedError, message);
+            Assert.Equal(Strings.Dialogs_UnexpectedError, messageResult);
         }
 
         [Fact]
         public void GetMessage_RoomNotFound_ReturnsTheMessageOfThatResult()
         {
-            string message = RoomResultMessages.GetMessage(RoomResultCode.RoomNotFound);
+            string messageResult = RoomResultMessages.GetMessage(RoomResultCode.RoomNotFound);
 
-            Assert.Equal(Strings.Lobby_Result_RoomNotFound, message);
+            Assert.Equal(Strings.Lobby_Result_RoomNotFound, messageResult);
         }
 
         [Fact]
         public void GetMessage_GameAlreadyStarted_ReturnsTheMessageOfThatResult()
         {
-            string message = RoomResultMessages.GetMessage(RoomResultCode.GameAlreadyStarted);
+            string messageResult = RoomResultMessages.GetMessage(RoomResultCode.GameAlreadyStarted);
 
-            Assert.Equal(Strings.Lobby_Result_GameAlreadyStarted, message);
+            Assert.Equal(Strings.Lobby_Result_GameAlreadyStarted, messageResult);
         }
 
         [Fact]
         public void GetMessage_NotHost_ReturnsTheMessageOfThatResult()
         {
-            string message = RoomResultMessages.GetMessage(RoomResultCode.NotHost);
+            string messageResult = RoomResultMessages.GetMessage(RoomResultCode.NotHost);
 
-            Assert.Equal(Strings.Lobby_Result_NotHost, message);
+            Assert.Equal(Strings.Lobby_Result_NotHost, messageResult);
         }
 
         [Fact]
         public void GetMessage_NotEnoughPlayers_ReturnsTheMessageOfThatResult()
         {
-            string message = RoomResultMessages.GetMessage(RoomResultCode.NotEnoughPlayers);
+            string messageResult = RoomResultMessages.GetMessage(RoomResultCode.NotEnoughPlayers);
 
-            Assert.Equal(Strings.Lobby_Result_NotEnoughPlayers, message);
+            Assert.Equal(Strings.Lobby_Result_NotEnoughPlayers, messageResult);
         }
 
         [Fact]
         public void GetMessage_InvalidSettings_ReturnsTheMessageOfThatResult()
         {
-            string message = RoomResultMessages.GetMessage(RoomResultCode.InvalidSettings);
+            string messageResult = RoomResultMessages.GetMessage(RoomResultCode.InvalidSettings);
 
-            Assert.Equal(Strings.Lobby_Result_InvalidSettings, message);
+            Assert.Equal(Strings.Lobby_Result_InvalidSettings, messageResult);
         }
 
         [Fact]
         public void GetMessage_PlayerNotFound_ReturnsTheMessageOfThatResult()
         {
-            string message = RoomResultMessages.GetMessage(RoomResultCode.PlayerNotFound);
+            string messageResult = RoomResultMessages.GetMessage(RoomResultCode.PlayerNotFound);
 
-            Assert.Equal(Strings.Lobby_Result_PlayerNotFound, message);
+            Assert.Equal(Strings.Lobby_Result_PlayerNotFound, messageResult);
         }
     }
 }

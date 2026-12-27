@@ -16,57 +16,57 @@ namespace YachtDice.Client.Tests.Utils
         [Fact]
         public void GetName_Yacht_ReturnsTheYachtName()
         {
-            string message = CategoryNames.GetName(ScoreCategory.Yacht);
+            string categoryNameResult = CategoryNames.GetName(ScoreCategory.Yacht);
 
-            Assert.Equal(Strings.Game_Category_Yacht, message);
+            Assert.Equal(Strings.Game_Category_Yacht, categoryNameResult);
         }
 
         [Fact]
         public void GetName_FullHouse_ReturnsTheFullHouseName()
         {
-            string message = CategoryNames.GetName(ScoreCategory.FullHouse);
+            string categoryNameResult = CategoryNames.GetName(ScoreCategory.FullHouse);
 
-            Assert.Equal(Strings.Game_Category_FullHouse, message);
+            Assert.Equal(Strings.Game_Category_FullHouse, categoryNameResult);
         }
 
         [Fact]
         public void GetName_Ones_ReturnsOnesName()
         {
-            string message = CategoryNames.GetName(ScoreCategory.Ones);
+            string categoryNameResult = CategoryNames.GetName(ScoreCategory.Ones);
 
-            Assert.Equal(Strings.Game_Category_Ones, message);
+            Assert.Equal(Strings.Game_Category_Ones, categoryNameResult);
         }
 
         [Fact]
         public void GetName_Sixes_ReturnsSixesName()
         {
-            string message = CategoryNames.GetName(ScoreCategory.Sixes);
+            string categoryNameResult = CategoryNames.GetName(ScoreCategory.Sixes);
 
-            Assert.Equal(Strings.Game_Category_Sixes, message);
+            Assert.Equal(Strings.Game_Category_Sixes, categoryNameResult);
         }
 
         [Fact]
         public void GetName_LittleStraight_ReturnsLittleStraightName()
         {
-            string message = CategoryNames.GetName(ScoreCategory.LittleStraight);
+            string categoryNameResult = CategoryNames.GetName(ScoreCategory.LittleStraight);
 
-            Assert.Equal(Strings.Game_Category_LittleStraight, message);
+            Assert.Equal(Strings.Game_Category_LittleStraight, categoryNameResult);
         }
 
         [Fact]
         public void GetName_Choice_ReturnsChoiceName()
         {
-            string message = CategoryNames.GetName(ScoreCategory.Choice);
+            string categoryNameResult = CategoryNames.GetName(ScoreCategory.Choice);
 
-            Assert.Equal(Strings.Game_Category_Choice, message);
+            Assert.Equal(Strings.Game_Category_Choice, categoryNameResult);
         }
 
         [Fact]
         public void GetName_CategoryOutsideTheList_ReturnsTheNumberOfTheCategory()
         {
-            string message = CategoryNames.GetName((ScoreCategory)UnknownCategoryValue);
+            string categoryNameResult = CategoryNames.GetName((ScoreCategory)UnknownCategoryValue);
 
-            Assert.Equal(UnknownCategoryText, message);
+            Assert.Equal(UnknownCategoryText, categoryNameResult);
         }
     }
 }

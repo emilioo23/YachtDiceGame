@@ -18,9 +18,9 @@ namespace YachtDice.Client.Tests.Authentication
         [Fact]
         public void Validate_CompleteCodeAndMatchingPasswords_ReturnsValid()
         {
-            ResetPasswordStatus status = ValidateInput(Code, Password, Password);
+            ResetPasswordStatus statusResult = ValidateInput(Code, Password, Password);
 
-            Assert.Equal(ResetPasswordStatus.Valid, status);
+            Assert.Equal(ResetPasswordStatus.Valid, statusResult);
         }
 
         [Theory]
@@ -31,9 +31,9 @@ namespace YachtDice.Client.Tests.Authentication
         [InlineData(null)]
         public void Validate_CodeThatIsNotSixDigits_ReturnsIncompleteCode(string code)
         {
-            ResetPasswordStatus status = ValidateInput(code, Password, Password);
+            ResetPasswordStatus statusResult = ValidateInput(code, Password, Password);
 
-            Assert.Equal(ResetPasswordStatus.IncompleteCode, status);
+            Assert.Equal(ResetPasswordStatus.IncompleteCode, statusResult);
         }
 
         [Theory]
@@ -42,57 +42,57 @@ namespace YachtDice.Client.Tests.Authentication
         [InlineData(null)]
         public void Validate_BlankPassword_ReturnsEmptyPassword(string password)
         {
-            ResetPasswordStatus status = ValidateInput(Code, password, password);
+            ResetPasswordStatus statusResult = ValidateInput(Code, password, password);
 
-            Assert.Equal(ResetPasswordStatus.EmptyPassword, status);
+            Assert.Equal(ResetPasswordStatus.EmptyPassword, statusResult);
         }
 
         [Fact]
         public void Validate_ConfirmationDifferentFromPassword_ReturnsPasswordsDoNotMatch()
         {
-            ResetPasswordStatus status = ValidateInput(Code, Password, OtherPassword);
+            ResetPasswordStatus statusResult = ValidateInput(Code, Password, OtherPassword);
 
-            Assert.Equal(ResetPasswordStatus.PasswordsDoNotMatch, status);
+            Assert.Equal(ResetPasswordStatus.PasswordsDoNotMatch, statusResult);
         }
 
         [Fact]
         public void Validate_CodeOfSpaces_ReturnsIncompleteCode()
         {
-            ResetPasswordStatus status = ValidateInput(SixSpaces, Password, Password);
+            ResetPasswordStatus statusResult = ValidateInput(SixSpaces, Password, Password);
 
-            Assert.Equal(ResetPasswordStatus.IncompleteCode, status);
+            Assert.Equal(ResetPasswordStatus.IncompleteCode, statusResult);
         }
 
         [Fact]
         public void Validate_CodeAndPasswordBothWrong_ReportsTheCodeFirst()
         {
-            ResetPasswordStatus status = ValidateInput(ShortCode, string.Empty, Password);
+            ResetPasswordStatus statusResult = ValidateInput(ShortCode, string.Empty, Password);
 
-            Assert.Equal(ResetPasswordStatus.IncompleteCode, status);
+            Assert.Equal(ResetPasswordStatus.IncompleteCode, statusResult);
         }
 
         [Fact]
         public void Validate_BlankPasswordAndDifferentConfirmation_ReportsTheEmptyPassword()
         {
-            ResetPasswordStatus status = ValidateInput(Code, string.Empty, Password);
+            ResetPasswordStatus statusResult = ValidateInput(Code, string.Empty, Password);
 
-            Assert.Equal(ResetPasswordStatus.EmptyPassword, status);
+            Assert.Equal(ResetPasswordStatus.EmptyPassword, statusResult);
         }
 
         [Fact]
         public void Validate_NullConfirmation_ReturnsPasswordsDoNotMatch()
         {
-            ResetPasswordStatus status = ValidateInput(Code, Password, null);
+            ResetPasswordStatus statusResult = ValidateInput(Code, Password, null);
 
-            Assert.Equal(ResetPasswordStatus.PasswordsDoNotMatch, status);
+            Assert.Equal(ResetPasswordStatus.PasswordsDoNotMatch, statusResult);
         }
 
         [Fact]
         public void Validate_ConfirmationWithOtherCase_ReturnsPasswordsDoNotMatch()
         {
-            ResetPasswordStatus status = ValidateInput(Code, Password, Password.ToUpperInvariant());
+            ResetPasswordStatus statusResult = ValidateInput(Code, Password, Password.ToUpperInvariant());
 
-            Assert.Equal(ResetPasswordStatus.PasswordsDoNotMatch, status);
+            Assert.Equal(ResetPasswordStatus.PasswordsDoNotMatch, statusResult);
         }
 
         private static ResetPasswordStatus ValidateInput(string code, string newPassword, string confirmation)

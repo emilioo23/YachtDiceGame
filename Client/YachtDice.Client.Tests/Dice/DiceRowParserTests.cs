@@ -76,9 +76,9 @@ namespace YachtDice.Client.Tests.Dice
         [InlineData("-")]
         [InlineData("3.5")]
         [InlineData("-4")]
-        public void Parse_WordThatIsNotAFace_IsIgnored(string text)
+        public void Parse_WordThatIsNotAFace_IsIgnored(string diceText)
         {
-            List<DieDisplay> dice = DiceRowParser.Parse(text);
+            List<DieDisplay> dice = DiceRowParser.Parse(diceText);
 
             Assert.Empty(dice);
         }
@@ -115,9 +115,9 @@ namespace YachtDice.Client.Tests.Dice
         [InlineData(null)]
         [InlineData("")]
         [InlineData("   ")]
-        public void Parse_EmptyText_ReturnsAnEmptyList(string text)
+        public void Parse_EmptyText_ReturnsAnEmptyList(string diceText)
         {
-            List<DieDisplay> dice = DiceRowParser.Parse(text);
+            List<DieDisplay> dice = DiceRowParser.Parse(diceText);
 
             Assert.Empty(dice);
         }

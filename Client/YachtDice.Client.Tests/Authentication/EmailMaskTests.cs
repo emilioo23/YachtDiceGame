@@ -22,65 +22,65 @@ namespace YachtDice.Client.Tests.Authentication
         [Fact]
         public void Mask_LongLocalPart_KeepsTheFirstTwoCharactersAndTheDomain()
         {
-            string masked = EmailMask.Mask(LongEmail);
+            string maskedEmailResult = EmailMask.Mask(LongEmail);
 
-            Assert.Equal(MaskedLongEmail, masked);
+            Assert.Equal(MaskedLongEmail, maskedEmailResult);
         }
 
         [Fact]
         public void Mask_LocalPartOfTwoCharacters_ReturnsTheSameAddress()
         {
-            string masked = EmailMask.Mask(ShortEmail);
+            string maskedEmailResult = EmailMask.Mask(ShortEmail);
 
-            Assert.Equal(ShortEmail, masked);
+            Assert.Equal(ShortEmail, maskedEmailResult);
         }
 
         [Fact]
         public void Mask_LocalPartOfThreeCharacters_HidesOnlyTheLastOne()
         {
-            string masked = EmailMask.Mask(ThreeCharactersEmail);
+            string maskedEmailResult = EmailMask.Mask(ThreeCharactersEmail);
 
-            Assert.Equal(MaskedThreeCharactersEmail, masked);
+            Assert.Equal(MaskedThreeCharactersEmail, maskedEmailResult);
         }
 
         [Fact]
         public void Mask_LocalPartOfOneCharacter_ReturnsTheSameAddress()
         {
-            string masked = EmailMask.Mask(OneCharacterEmail);
+            string maskedEmailResult = EmailMask.Mask(OneCharacterEmail);
 
-            Assert.Equal(OneCharacterEmail, masked);
+            Assert.Equal(OneCharacterEmail, maskedEmailResult);
         }
 
         [Fact]
         public void Mask_TextWithoutAtSign_ReturnsTheSameText()
         {
-            string masked = EmailMask.Mask(TextWithoutAtSign);
+            string maskedEmailResult = EmailMask.Mask(TextWithoutAtSign);
 
-            Assert.Equal(TextWithoutAtSign, masked);
+            Assert.Equal(TextWithoutAtSign, maskedEmailResult);
         }
 
         [Fact]
         public void Mask_EmptyText_ReturnsAnEmptyText()
         {
-            string masked = EmailMask.Mask(string.Empty);
+            string maskedEmailResult = EmailMask.Mask(string.Empty);
 
-            Assert.Equal(string.Empty, masked);
+            Assert.Equal(string.Empty, maskedEmailResult);
         }
 
         [Fact]
         public void Mask_AtSignAtTheStart_ReturnsTheSameText()
         {
-            string masked = EmailMask.Mask(AtSignFirstText);
+            string maskedEmailResult = EmailMask.Mask(AtSignFirstText);
 
-            Assert.Equal(AtSignFirstText, masked);
+            Assert.Equal(AtSignFirstText, maskedEmailResult);
         }
 
         [Fact]
         public void Mask_TwoAtSigns_MasksUntilTheFirstOne()
         {
-            string masked = EmailMask.Mask(TwoAtSignsText);
+            string maskedEmailResult = EmailMask.Mask(TwoAtSignsText);
 
-            Assert.Equal(MaskedTwoAtSignsText, masked);
+            Assert.Equal(MaskedTwoAtSignsText, maskedEmailResult);
         }
     }
 }

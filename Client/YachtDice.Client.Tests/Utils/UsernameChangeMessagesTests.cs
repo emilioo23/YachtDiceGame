@@ -15,41 +15,41 @@ namespace YachtDice.Client.Tests.Utils
         [Fact]
         public void GetMessage_InvalidUsername_ReturnsTheRulesOfTheUsername()
         {
-            string message = UsernameChangeMessages.GetMessage(UsernameChangeResultCode.InvalidUsername);
+            string messageResult = UsernameChangeMessages.GetMessage(UsernameChangeResultCode.InvalidUsername);
 
-            Assert.Equal(Strings.Auth_ErrorInvalidUsername, message);
+            Assert.Equal(Strings.Auth_ErrorInvalidUsername, messageResult);
         }
 
         [Fact]
         public void GetMessage_OffensiveUsername_ReturnsTheOffensiveWordMessage()
         {
-            string message = UsernameChangeMessages.GetMessage(UsernameChangeResultCode.OffensiveUsername);
+            string messageResult = UsernameChangeMessages.GetMessage(UsernameChangeResultCode.OffensiveUsername);
 
-            Assert.Equal(Strings.Auth_ErrorOffensiveUsername, message);
+            Assert.Equal(Strings.Auth_ErrorOffensiveUsername, messageResult);
         }
 
         [Fact]
         public void GetMessage_UsernameAlreadyTaken_ReturnsTheTakenMessage()
         {
-            string message = UsernameChangeMessages.GetMessage(UsernameChangeResultCode.UsernameAlreadyTaken);
+            string messageResult = UsernameChangeMessages.GetMessage(UsernameChangeResultCode.UsernameAlreadyTaken);
 
-            Assert.Equal(Strings.Dialogs_UsernameTaken, message);
+            Assert.Equal(Strings.Dialogs_UsernameTaken, messageResult);
         }
 
         [Fact]
         public void GetMessage_PlayerNotFound_ReturnsTheSaveError()
         {
-            string message = UsernameChangeMessages.GetMessage(UsernameChangeResultCode.PlayerNotFound);
+            string messageResult = UsernameChangeMessages.GetMessage(UsernameChangeResultCode.PlayerNotFound);
 
-            Assert.Equal(Strings.Profile_UsernameSaveError, message);
+            Assert.Equal(Strings.Profile_UsernameSaveError, messageResult);
         }
 
         [Fact]
         public void GetMessage_ResultCodeOutsideTheList_ReturnsTheSaveError()
         {
-            string message = UsernameChangeMessages.GetMessage((UsernameChangeResultCode)UnknownResultCode);
+            string messageResult = UsernameChangeMessages.GetMessage((UsernameChangeResultCode)UnknownResultCode);
 
-            Assert.Equal(Strings.Profile_UsernameSaveError, message);
+            Assert.Equal(Strings.Profile_UsernameSaveError, messageResult);
         }
     }
 }

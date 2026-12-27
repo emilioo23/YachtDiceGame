@@ -17,17 +17,17 @@ namespace YachtDice.Client.Tests.Utils
         [Fact]
         public void GetMessage_Sent_IncludesTheNameOfTheFriend()
         {
-            string message = InvitationResultMessages.GetMessage(InvitationResultCode.Sent, FriendName);
+            string messageResult = InvitationResultMessages.GetMessage(InvitationResultCode.Sent, FriendName);
 
-            Assert.Equal(string.Format(Strings.Invitations_Result_Sent, FriendName), message);
+            Assert.Equal(string.Format(Strings.Invitations_Result_Sent, FriendName), messageResult);
         }
 
         [Fact]
         public void GetMessage_NotFriends_ReturnsTheNotFriendsMessage()
         {
-            string message = InvitationResultMessages.GetMessage(InvitationResultCode.NotFriends, FriendName);
+            string messageResult = InvitationResultMessages.GetMessage(InvitationResultCode.NotFriends, FriendName);
 
-            Assert.Equal(Strings.Invitations_Result_NotFriends, message);
+            Assert.Equal(Strings.Invitations_Result_NotFriends, messageResult);
         }
 
         [Fact]
@@ -35,41 +35,42 @@ namespace YachtDice.Client.Tests.Utils
         {
             var unknownCode = (InvitationResultCode)UnknownCode;
 
-            string message = InvitationResultMessages.GetMessage(unknownCode, FriendName);
+            string messageResult = InvitationResultMessages.GetMessage(unknownCode, FriendName);
 
-            Assert.Equal(Strings.Dialogs_UnexpectedError, message);
+            Assert.Equal(Strings.Dialogs_UnexpectedError, messageResult);
         }
 
         [Fact]
         public void GetMessage_NotInRoom_ReturnsTheNotInRoomMessage()
         {
-            string message = InvitationResultMessages.GetMessage(InvitationResultCode.NotInRoom, FriendName);
+            string messageResult = InvitationResultMessages.GetMessage(InvitationResultCode.NotInRoom, FriendName);
 
-            Assert.Equal(Strings.Invitations_Result_NotInRoom, message);
+            Assert.Equal(Strings.Invitations_Result_NotInRoom, messageResult);
         }
 
         [Fact]
         public void GetMessage_FriendOffline_IncludesTheNameOfTheFriend()
         {
-            string message = InvitationResultMessages.GetMessage(InvitationResultCode.FriendOffline, FriendName);
+            string messageResult = InvitationResultMessages.GetMessage(InvitationResultCode.FriendOffline, FriendName);
 
-            Assert.Equal(string.Format(Strings.Invitations_Result_FriendOffline, FriendName), message);
+            Assert.Equal(string.Format(Strings.Invitations_Result_FriendOffline, FriendName), messageResult);
         }
 
         [Fact]
         public void GetMessage_SentWithoutName_UsesAnEmptyName()
         {
-            string message = InvitationResultMessages.GetMessage(InvitationResultCode.Sent, string.Empty);
+            string messageResult = InvitationResultMessages.GetMessage(InvitationResultCode.Sent, string.Empty);
 
-            Assert.Equal(string.Format(Strings.Invitations_Result_Sent, string.Empty), message);
+            Assert.Equal(string.Format(Strings.Invitations_Result_Sent, string.Empty), messageResult);
         }
 
         [Fact]
         public void GetMessage_NotFriendsWithAName_IgnoresTheName()
         {
-            string message = InvitationResultMessages.GetMessage(InvitationResultCode.NotFriends, OtherFriendName);
+            string messageResult =
+                InvitationResultMessages.GetMessage(InvitationResultCode.NotFriends, OtherFriendName);
 
-            Assert.Equal(Strings.Invitations_Result_NotFriends, message);
+            Assert.Equal(Strings.Invitations_Result_NotFriends, messageResult);
         }
     }
 }

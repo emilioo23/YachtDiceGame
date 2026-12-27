@@ -96,9 +96,9 @@ namespace YachtDice.Client.Tests.Utils
         [Fact]
         public void CreateOnline_FriendWithAvatar_ShowsThatAvatar()
         {
-            List<FriendItem> items = FriendItemFactory.CreateOnline(_friends, _onlineNames);
+            List<FriendItem> friendItems = FriendItemFactory.CreateOnline(_friends, _onlineNames);
 
-            Assert.Equal(BetoAvatarId, items[0].AvatarId);
+            Assert.Equal(BetoAvatarId, friendItems[0].AvatarId);
         }
 
         [Fact]
@@ -106,9 +106,9 @@ namespace YachtDice.Client.Tests.Utils
         {
             string[] everyoneOnline = { AnaName, BetoName, CesarName };
 
-            List<FriendItem> items = FriendItemFactory.CreateOffline(_friends, everyoneOnline);
+            List<FriendItem> friendItems = FriendItemFactory.CreateOffline(_friends, everyoneOnline);
 
-            Assert.Empty(items);
+            Assert.Empty(friendItems);
         }
 
         [Fact]
@@ -117,21 +117,21 @@ namespace YachtDice.Client.Tests.Utils
             const int UnknownAvatarId = 0;
             string[] names = { AnaName };
 
-            List<FriendItem> items = FriendItemFactory.Create(names, _anyPresence);
+            List<FriendItem> friendItems = FriendItemFactory.Create(names, _anyPresence);
 
-            Assert.Equal(UnknownAvatarId, items[0].AvatarId);
+            Assert.Equal(UnknownAvatarId, friendItems[0].AvatarId);
         }
 
         private static FriendItem CreateItem(string name, string initial, FriendPresence presence)
         {
-            var item = new FriendItem
+            var friendItem = new FriendItem
             {
                 Name = name,
                 Initial = initial,
                 Status = presence.Status,
                 IsOnline = presence.IsOnline
             };
-            return item;
+            return friendItem;
         }
     }
 }

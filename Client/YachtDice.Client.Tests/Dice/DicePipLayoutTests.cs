@@ -24,11 +24,11 @@ namespace YachtDice.Client.Tests.Dice
         [InlineData(4)]
         [InlineData(5)]
         [InlineData(6)]
-        public void GetCells_EachValue_HasAsManyPipsAsItsValue(int value)
+        public void GetCells_EachValue_HasAsManyPipsAsItsValue(int faceValue)
         {
-            int pipCountExpected = value;
+            int pipCountExpected = faceValue;
 
-            int pipCountResult = DicePipLayout.GetCells(value).Count;
+            int pipCountResult = DicePipLayout.GetCells(faceValue).Count;
 
             Assert.Equal(pipCountExpected, pipCountResult);
         }

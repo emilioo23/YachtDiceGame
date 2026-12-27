@@ -20,9 +20,9 @@ namespace YachtDice.Client.Tests.Utils
         [Fact]
         public void DescribePasswordChange_NeverChanged_SaysItNeverChanged()
         {
-            string text = SecuritySummaryTexts.DescribePasswordChange(new SecuritySummary());
+            string textResult = SecuritySummaryTexts.DescribePasswordChange(new SecuritySummary());
 
-            Assert.Equal(Strings.Settings_Security_PasswordNeverChanged, text);
+            Assert.Equal(Strings.Settings_Security_PasswordNeverChanged, textResult);
         }
 
         [Fact]
@@ -40,9 +40,9 @@ namespace YachtDice.Client.Tests.Utils
         [Fact]
         public void DescribeLock_NoRecentLock_ReturnsAnEmptyText()
         {
-            string text = SecuritySummaryTexts.DescribeLock(new SecuritySummary());
+            string textResult = SecuritySummaryTexts.DescribeLock(new SecuritySummary());
 
-            Assert.Equal(string.Empty, text);
+            Assert.Equal(string.Empty, textResult);
         }
 
         [Fact]

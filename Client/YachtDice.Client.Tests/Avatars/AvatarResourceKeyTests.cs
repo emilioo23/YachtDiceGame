@@ -37,41 +37,41 @@ namespace YachtDice.Client.Tests.Avatars
         [Fact]
         public void Create_DefaultAvatar_ReturnsTheKeyOfTheFirstAvatar()
         {
-            string key = AvatarResourceKey.Create(AvatarResourceKey.DefaultAvatarId);
+            string resourceKeyResult = AvatarResourceKey.Create(AvatarResourceKey.DefaultAvatarId);
 
-            Assert.Equal(FirstAvatarKey, key);
+            Assert.Equal(FirstAvatarKey, resourceKeyResult);
         }
 
         [Fact]
         public void Create_LastSingleDigitIdentifier_PadsItWithAZero()
         {
-            string key = AvatarResourceKey.Create(NineAvatarId);
+            string resourceKeyResult = AvatarResourceKey.Create(NineAvatarId);
 
-            Assert.Equal(NineAvatarKey, key);
+            Assert.Equal(NineAvatarKey, resourceKeyResult);
         }
 
         [Fact]
         public void Create_LargestTwoDigitIdentifier_KeepsBothDigits()
         {
-            string key = AvatarResourceKey.Create(NinetyNineAvatarId);
+            string resourceKeyResult = AvatarResourceKey.Create(NinetyNineAvatarId);
 
-            Assert.Equal(NinetyNineAvatarKey, key);
+            Assert.Equal(NinetyNineAvatarKey, resourceKeyResult);
         }
 
         [Fact]
         public void Create_Zero_PadsItWithAZero()
         {
-            string key = AvatarResourceKey.Create(NoAvatarId);
+            string resourceKeyResult = AvatarResourceKey.Create(NoAvatarId);
 
-            Assert.Equal(NoAvatarKey, key);
+            Assert.Equal(NoAvatarKey, resourceKeyResult);
         }
 
         [Fact]
         public void Create_ThreeDigitIdentifier_DoesNotCutTheNumber()
         {
-            string key = AvatarResourceKey.Create(HundredAvatarId);
+            string resourceKeyResult = AvatarResourceKey.Create(HundredAvatarId);
 
-            Assert.Equal(HundredAvatarKey, key);
+            Assert.Equal(HundredAvatarKey, resourceKeyResult);
         }
     }
 }

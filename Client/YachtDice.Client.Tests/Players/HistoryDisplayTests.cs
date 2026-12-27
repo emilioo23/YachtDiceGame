@@ -18,41 +18,41 @@ namespace YachtDice.Client.Tests.Players
         [Fact]
         public void ChooseOpponents_NamesOfRegisteredRivals_ReturnsTheNames()
         {
-            string text = HistoryDisplay.ChooseOpponents(OpponentNames, GuestText);
+            string textResult = HistoryDisplay.ChooseOpponents(OpponentNames, GuestText);
 
-            Assert.Equal(OpponentNames, text);
+            Assert.Equal(OpponentNames, textResult);
         }
 
         [Fact]
         public void ChooseOpponents_EmptyText_ReturnsTheGuestText()
         {
-            string text = HistoryDisplay.ChooseOpponents(NoNames, GuestText);
+            string textResult = HistoryDisplay.ChooseOpponents(NoNames, GuestText);
 
-            Assert.Equal(GuestText, text);
+            Assert.Equal(GuestText, textResult);
         }
 
         [Fact]
         public void ChooseOpponents_NullText_ReturnsTheGuestText()
         {
-            string text = HistoryDisplay.ChooseOpponents(null, GuestText);
+            string textResult = HistoryDisplay.ChooseOpponents(null, GuestText);
 
-            Assert.Equal(GuestText, text);
+            Assert.Equal(GuestText, textResult);
         }
 
         [Fact]
         public void AddComputer_NoNames_ReturnsOnlyTheComputerText()
         {
-            string text = HistoryDisplay.AddComputer(NoNames, ComputerText);
+            string textResult = HistoryDisplay.AddComputer(NoNames, ComputerText);
 
-            Assert.Equal(ComputerText, text);
+            Assert.Equal(ComputerText, textResult);
         }
 
         [Fact]
         public void AddComputer_NamesOfRegisteredRivals_ReturnsTheNamesFollowedByTheComputer()
         {
-            string text = HistoryDisplay.AddComputer(OpponentNames, ComputerText);
+            string textResult = HistoryDisplay.AddComputer(OpponentNames, ComputerText);
 
-            Assert.Equal(OpponentNames + NameSeparator + ComputerText, text);
+            Assert.Equal(OpponentNames + NameSeparator + ComputerText, textResult);
         }
 
         [Fact]

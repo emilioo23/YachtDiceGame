@@ -88,9 +88,9 @@ namespace YachtDice.Client.Tests.Game
         {
             var tracker = new ReconnectWaitTracker();
 
-            int seconds = tracker.GetSecondsLeft(FirstId);
+            int secondsResult = tracker.GetSecondsLeft(FirstId);
 
-            Assert.Equal(NoSeconds, seconds);
+            Assert.Equal(NoSeconds, secondsResult);
         }
 
         [Fact]
@@ -100,9 +100,9 @@ namespace YachtDice.Client.Tests.Game
             tracker.Update(new[] { FirstId });
             CountSeconds(tracker, MoreSecondsThanTheWait);
 
-            IReadOnlyList<string> expired = tracker.TakeExpiredPlayerIds();
+            IReadOnlyList<string> expiredPlayerIdsResult = tracker.TakeExpiredPlayerIds();
 
-            Assert.Equal(new[] { FirstId }, expired);
+            Assert.Equal(new[] { FirstId }, expiredPlayerIdsResult);
         }
 
         [Fact]

@@ -17,25 +17,25 @@ namespace YachtDice.Client.Tests.Utils
         [Fact]
         public void GetDepartureMessage_PlayerKicked_ReturnsTheKickedNotice()
         {
-            string message = PresenceMessages.GetDepartureMessage(RoomEventType.PlayerKicked, PlayerName);
+            string messageResult = PresenceMessages.GetDepartureMessage(RoomEventType.PlayerKicked, PlayerName);
 
-            Assert.Equal(string.Format(Strings.Game_Chat_PlayerKicked, PlayerName), message);
+            Assert.Equal(string.Format(Strings.Game_Chat_PlayerKicked, PlayerName), messageResult);
         }
 
         [Fact]
         public void GetDepartureMessage_PlayerDisconnected_ReturnsTheLeftNotice()
         {
-            string message = PresenceMessages.GetDepartureMessage(RoomEventType.PlayerDisconnected, PlayerName);
+            string messageResult = PresenceMessages.GetDepartureMessage(RoomEventType.PlayerDisconnected, PlayerName);
 
-            Assert.Equal(string.Format(Strings.Game_Chat_PlayerLeft, PlayerName), message);
+            Assert.Equal(string.Format(Strings.Game_Chat_PlayerLeft, PlayerName), messageResult);
         }
 
         [Fact]
         public void GetReturnMessage_PlayerName_ReturnsTheReturnNotice()
         {
-            string message = PresenceMessages.GetReturnMessage(PlayerName);
+            string messageResult = PresenceMessages.GetReturnMessage(PlayerName);
 
-            Assert.Equal(string.Format(Strings.Game_Chat_PlayerReturned, PlayerName), message);
+            Assert.Equal(string.Format(Strings.Game_Chat_PlayerReturned, PlayerName), messageResult);
         }
 
         [Fact]
@@ -43,41 +43,41 @@ namespace YachtDice.Client.Tests.Utils
         {
             var unknownEvent = (RoomEventType)UnknownEvent;
 
-            string message = PresenceMessages.GetDepartureMessage(unknownEvent, PlayerName);
+            string messageResult = PresenceMessages.GetDepartureMessage(unknownEvent, PlayerName);
 
-            Assert.Equal(string.Format(Strings.Game_Chat_PlayerLeft, PlayerName), message);
+            Assert.Equal(string.Format(Strings.Game_Chat_PlayerLeft, PlayerName), messageResult);
         }
 
         [Fact]
         public void GetDepartureMessage_KickedWithoutName_UsesAnEmptyName()
         {
-            string message = PresenceMessages.GetDepartureMessage(RoomEventType.PlayerKicked, string.Empty);
+            string messageResult = PresenceMessages.GetDepartureMessage(RoomEventType.PlayerKicked, string.Empty);
 
-            Assert.Equal(string.Format(Strings.Game_Chat_PlayerKicked, string.Empty), message);
+            Assert.Equal(string.Format(Strings.Game_Chat_PlayerKicked, string.Empty), messageResult);
         }
 
         [Fact]
         public void GetDepartureMessage_NullName_UsesAnEmptyName()
         {
-            string message = PresenceMessages.GetDepartureMessage(RoomEventType.PlayerDisconnected, null);
+            string messageResult = PresenceMessages.GetDepartureMessage(RoomEventType.PlayerDisconnected, null);
 
-            Assert.Equal(string.Format(Strings.Game_Chat_PlayerLeft, string.Empty), message);
+            Assert.Equal(string.Format(Strings.Game_Chat_PlayerLeft, string.Empty), messageResult);
         }
 
         [Fact]
         public void GetReturnMessage_EmptyName_UsesAnEmptyName()
         {
-            string message = PresenceMessages.GetReturnMessage(string.Empty);
+            string messageResult = PresenceMessages.GetReturnMessage(string.Empty);
 
-            Assert.Equal(string.Format(Strings.Game_Chat_PlayerReturned, string.Empty), message);
+            Assert.Equal(string.Format(Strings.Game_Chat_PlayerReturned, string.Empty), messageResult);
         }
 
         [Fact]
         public void GetReturnMessage_NameWithBraces_KeepsTheNameAsWritten()
         {
-            string message = PresenceMessages.GetReturnMessage(NameWithBraces);
+            string messageResult = PresenceMessages.GetReturnMessage(NameWithBraces);
 
-            Assert.Equal(string.Format(Strings.Game_Chat_PlayerReturned, NameWithBraces), message);
+            Assert.Equal(string.Format(Strings.Game_Chat_PlayerReturned, NameWithBraces), messageResult);
         }
     }
 }

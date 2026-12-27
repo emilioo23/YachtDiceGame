@@ -34,11 +34,11 @@ namespace YachtDice.Client.Tests.InMemory
         /// <returns>The next value of the sequence.</returns>
         public double Next()
         {
-            double value = _values[_position % _values.Length];
+            double unitNumber = _values[_position % _values.Length];
 
             _position++;
 
-            return value;
+            return unitNumber;
         }
     }
 }

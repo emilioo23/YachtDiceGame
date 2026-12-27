@@ -100,7 +100,7 @@ namespace YachtDice.Client.Tests.Logging
         [MethodImpl(MethodImplOptions.NoInlining)]
         private static string CatchShortFailure()
         {
-            string text = string.Empty;
+            string logText = string.Empty;
 
             try
             {
@@ -108,16 +108,16 @@ namespace YachtDice.Client.Tests.Logging
             }
             catch (InvalidOperationException ex)
             {
-                text = ErrorLogFormatter.Format(ex, Message);
+                logText = ErrorLogFormatter.Format(ex, Message);
             }
 
-            return text;
+            return logText;
         }
 
         [MethodImpl(MethodImplOptions.NoInlining)]
         private static string CatchLongFailure()
         {
-            string text = string.Empty;
+            string logText = string.Empty;
 
             try
             {
@@ -125,10 +125,10 @@ namespace YachtDice.Client.Tests.Logging
             }
             catch (InvalidOperationException ex)
             {
-                text = ErrorLogFormatter.Format(ex, Message);
+                logText = ErrorLogFormatter.Format(ex, Message);
             }
 
-            return text;
+            return logText;
         }
     }
 }

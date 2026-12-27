@@ -15,25 +15,25 @@ namespace YachtDice.Client.Tests.Utils
         [Fact]
         public void GetMessage_InvalidCredentials_ReturnsTheCredentialsMessage()
         {
-            string message = LoginResultMessages.GetMessage(LoginResultCode.InvalidCredentials);
+            string messageResult = LoginResultMessages.GetMessage(LoginResultCode.InvalidCredentials);
 
-            Assert.Equal(Strings.Auth_ErrorInvalidOrLocked, message);
+            Assert.Equal(Strings.Auth_ErrorInvalidOrLocked, messageResult);
         }
 
         [Fact]
         public void GetMessage_SuspendedByReports_ReturnsTheSuspensionMessage()
         {
-            string message = LoginResultMessages.GetMessage(LoginResultCode.SuspendedByReports);
+            string messageResult = LoginResultMessages.GetMessage(LoginResultCode.SuspendedByReports);
 
-            Assert.Equal(Strings.Auth_ErrorSuspendedByReports, message);
+            Assert.Equal(Strings.Auth_ErrorSuspendedByReports, messageResult);
         }
 
         [Fact]
         public void GetMessage_VerificationLocked_ReturnsTheAttemptsMessage()
         {
-            string message = LoginResultMessages.GetMessage(LoginResultCode.VerificationLocked);
+            string messageResult = LoginResultMessages.GetMessage(LoginResultCode.VerificationLocked);
 
-            Assert.Equal(Strings.Dialogs_TooManyAttempts, message);
+            Assert.Equal(Strings.Dialogs_TooManyAttempts, messageResult);
         }
 
         [Fact]
@@ -41,33 +41,33 @@ namespace YachtDice.Client.Tests.Utils
         {
             var unknownCode = (LoginResultCode)UnknownCode;
 
-            string message = LoginResultMessages.GetMessage(unknownCode);
+            string messageResult = LoginResultMessages.GetMessage(unknownCode);
 
-            Assert.Equal(Strings.Dialogs_UnexpectedError, message);
+            Assert.Equal(Strings.Dialogs_UnexpectedError, messageResult);
         }
 
         [Fact]
         public void GetMessage_MissingRequiredField_ReturnsTheMessageOfThatResult()
         {
-            string message = LoginResultMessages.GetMessage(LoginResultCode.MissingRequiredField);
+            string messageResult = LoginResultMessages.GetMessage(LoginResultCode.MissingRequiredField);
 
-            Assert.Equal(Strings.Auth_ErrorRequiredFields, message);
+            Assert.Equal(Strings.Auth_ErrorRequiredFields, messageResult);
         }
 
         [Fact]
         public void GetMessage_InvalidEmail_ReturnsTheMessageOfThatResult()
         {
-            string message = LoginResultMessages.GetMessage(LoginResultCode.InvalidEmail);
+            string messageResult = LoginResultMessages.GetMessage(LoginResultCode.InvalidEmail);
 
-            Assert.Equal(Strings.Auth_ErrorInvalidEmail, message);
+            Assert.Equal(Strings.Auth_ErrorInvalidEmail, messageResult);
         }
 
         [Fact]
         public void GetMessage_CodeSendFailed_ReturnsTheMessageOfThatResult()
         {
-            string message = LoginResultMessages.GetMessage(LoginResultCode.CodeSendFailed);
+            string messageResult = LoginResultMessages.GetMessage(LoginResultCode.CodeSendFailed);
 
-            Assert.Equal(Strings.TwoFactor_ErrorSendFailed, message);
+            Assert.Equal(Strings.TwoFactor_ErrorSendFailed, messageResult);
         }
     }
 }

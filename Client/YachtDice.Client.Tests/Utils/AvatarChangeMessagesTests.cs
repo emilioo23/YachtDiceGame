@@ -18,57 +18,60 @@ namespace YachtDice.Client.Tests.Utils
         [Fact]
         public void GetMessage_AvatarLocked_IncludesTheRequiredLevel()
         {
-            string message = AvatarChangeMessages.GetMessage(AvatarChangeResultCode.AvatarLocked, RequiredLevel);
+            string messageResult = AvatarChangeMessages.GetMessage(AvatarChangeResultCode.AvatarLocked, RequiredLevel);
 
-            Assert.Equal(string.Format(Strings.Profile_AvatarLocked, RequiredLevel), message);
+            Assert.Equal(string.Format(Strings.Profile_AvatarLocked, RequiredLevel), messageResult);
         }
 
         [Fact]
         public void GetMessage_AvatarNotFound_ReturnsTheSaveError()
         {
-            string message = AvatarChangeMessages.GetMessage(AvatarChangeResultCode.AvatarNotFound, RequiredLevel);
+            string messageResult =
+                AvatarChangeMessages.GetMessage(AvatarChangeResultCode.AvatarNotFound, RequiredLevel);
 
-            Assert.Equal(Strings.Profile_AvatarSaveError, message);
+            Assert.Equal(Strings.Profile_AvatarSaveError, messageResult);
         }
 
         [Fact]
         public void GetMessage_PlayerNotFound_ReturnsTheSaveError()
         {
-            string message = AvatarChangeMessages.GetMessage(AvatarChangeResultCode.PlayerNotFound, RequiredLevel);
+            string messageResult =
+                AvatarChangeMessages.GetMessage(AvatarChangeResultCode.PlayerNotFound, RequiredLevel);
 
-            Assert.Equal(Strings.Profile_AvatarSaveError, message);
+            Assert.Equal(Strings.Profile_AvatarSaveError, messageResult);
         }
 
         [Fact]
         public void GetMessage_ResultCodeOutsideTheList_ReturnsTheSaveError()
         {
-            string message = AvatarChangeMessages.GetMessage((AvatarChangeResultCode)UnknownResultCode, RequiredLevel);
+            string messageResult =
+                AvatarChangeMessages.GetMessage((AvatarChangeResultCode)UnknownResultCode, RequiredLevel);
 
-            Assert.Equal(Strings.Profile_AvatarSaveError, message);
+            Assert.Equal(Strings.Profile_AvatarSaveError, messageResult);
         }
 
         [Fact]
         public void GetMessage_AvatarLockedForTheSecondLevel_IncludesThatLevel()
         {
-            string message = AvatarChangeMessages.GetMessage(AvatarChangeResultCode.AvatarLocked, SecondLevel);
+            string messageResult = AvatarChangeMessages.GetMessage(AvatarChangeResultCode.AvatarLocked, SecondLevel);
 
-            Assert.Equal(string.Format(Strings.Profile_AvatarLocked, SecondLevel), message);
+            Assert.Equal(string.Format(Strings.Profile_AvatarLocked, SecondLevel), messageResult);
         }
 
         [Fact]
         public void GetMessage_AvatarLockedWithoutLevel_IncludesTheZero()
         {
-            string message = AvatarChangeMessages.GetMessage(AvatarChangeResultCode.AvatarLocked, NoLevel);
+            string messageResult = AvatarChangeMessages.GetMessage(AvatarChangeResultCode.AvatarLocked, NoLevel);
 
-            Assert.Equal(string.Format(Strings.Profile_AvatarLocked, NoLevel), message);
+            Assert.Equal(string.Format(Strings.Profile_AvatarLocked, NoLevel), messageResult);
         }
 
         [Fact]
         public void GetMessage_AvatarNotFoundWithALevel_IgnoresTheLevel()
         {
-            string message = AvatarChangeMessages.GetMessage(AvatarChangeResultCode.AvatarNotFound, SecondLevel);
+            string messageResult = AvatarChangeMessages.GetMessage(AvatarChangeResultCode.AvatarNotFound, SecondLevel);
 
-            Assert.Equal(Strings.Profile_AvatarSaveError, message);
+            Assert.Equal(Strings.Profile_AvatarSaveError, messageResult);
         }
     }
 }

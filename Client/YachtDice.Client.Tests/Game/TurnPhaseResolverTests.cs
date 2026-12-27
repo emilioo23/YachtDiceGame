@@ -15,33 +15,33 @@ namespace YachtDice.Client.Tests.Game
         [Fact]
         public void ResolvePhase_FinishedGame_ReturnsFinished()
         {
-            TurnPhase phase = TurnPhaseResolver.ResolvePhase(true, LocalPlayerId, LocalPlayerId);
+            TurnPhase phaseResult = TurnPhaseResolver.ResolvePhase(true, LocalPlayerId, LocalPlayerId);
 
-            Assert.Equal(TurnPhase.Finished, phase);
+            Assert.Equal(TurnPhase.Finished, phaseResult);
         }
 
         [Fact]
         public void ResolvePhase_NobodyInTurn_ReturnsPaused()
         {
-            TurnPhase phase = TurnPhaseResolver.ResolvePhase(false, string.Empty, LocalPlayerId);
+            TurnPhase phaseResult = TurnPhaseResolver.ResolvePhase(false, string.Empty, LocalPlayerId);
 
-            Assert.Equal(TurnPhase.Paused, phase);
+            Assert.Equal(TurnPhase.Paused, phaseResult);
         }
 
         [Fact]
         public void ResolvePhase_LocalPlayerInTurn_ReturnsLocalTurn()
         {
-            TurnPhase phase = TurnPhaseResolver.ResolvePhase(false, LocalPlayerId, LocalPlayerId);
+            TurnPhase phaseResult = TurnPhaseResolver.ResolvePhase(false, LocalPlayerId, LocalPlayerId);
 
-            Assert.Equal(TurnPhase.LocalTurn, phase);
+            Assert.Equal(TurnPhase.LocalTurn, phaseResult);
         }
 
         [Fact]
         public void ResolvePhase_OtherPlayerInTurn_ReturnsOpponentTurn()
         {
-            TurnPhase phase = TurnPhaseResolver.ResolvePhase(false, OtherPlayerId, LocalPlayerId);
+            TurnPhase phaseResult = TurnPhaseResolver.ResolvePhase(false, OtherPlayerId, LocalPlayerId);
 
-            Assert.Equal(TurnPhase.OpponentTurn, phase);
+            Assert.Equal(TurnPhase.OpponentTurn, phaseResult);
         }
 
         [Theory]
@@ -59,17 +59,17 @@ namespace YachtDice.Client.Tests.Game
         [Fact]
         public void ResolveHint_OpponentTurn_ReturnsWaitOpponent()
         {
-            TurnHint hint = TurnPhaseResolver.ResolveHint(TurnPhase.OpponentTurn, MaxRolls, MaxRolls);
+            TurnHint hintResult = TurnPhaseResolver.ResolveHint(TurnPhase.OpponentTurn, MaxRolls, MaxRolls);
 
-            Assert.Equal(TurnHint.WaitOpponent, hint);
+            Assert.Equal(TurnHint.WaitOpponent, hintResult);
         }
 
         [Fact]
         public void ResolveHint_PausedGame_ReturnsNone()
         {
-            TurnHint hint = TurnPhaseResolver.ResolveHint(TurnPhase.Paused, MaxRolls, MaxRolls);
+            TurnHint hintResult = TurnPhaseResolver.ResolveHint(TurnPhase.Paused, MaxRolls, MaxRolls);
 
-            Assert.Equal(TurnHint.None, hint);
+            Assert.Equal(TurnHint.None, hintResult);
         }
     }
 }

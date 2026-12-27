@@ -145,9 +145,9 @@ namespace YachtDice.Client.Tests.Connection
 
             await loop.RunAsync();
 
-            var attemptsAndWaits = new { Attempts = _attempts, Waits = _waits };
+            var attemptsAndWaitsResult = new { Attempts = _attempts, Waits = _waits };
 
-            Assert.Equivalent(new { Attempts = OneAttempt, Waits = new List<int>() }, attemptsAndWaits);
+            Assert.Equivalent(new { Attempts = OneAttempt, Waits = new List<int>() }, attemptsAndWaitsResult);
         }
 
         [Fact]

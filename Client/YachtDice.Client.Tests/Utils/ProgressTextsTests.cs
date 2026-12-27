@@ -18,9 +18,9 @@ namespace YachtDice.Client.Tests.Utils
         [Fact]
         public void GetAchievementName_ExistingAchievement_ReturnsItsName()
         {
-            string name = ProgressTexts.GetAchievementName(FirstWinAchievementId);
+            string achievementNameResult = ProgressTexts.GetAchievementName(FirstWinAchievementId);
 
-            Assert.Equal(Strings.ResourceManager.GetString(AchievementNameKey, Strings.Culture), name);
+            Assert.Equal(Strings.ResourceManager.GetString(AchievementNameKey, Strings.Culture), achievementNameResult);
         }
 
         [Fact]
@@ -38,9 +38,9 @@ namespace YachtDice.Client.Tests.Utils
         [Fact]
         public void GetTitleName_DefaultTitle_ReturnsTheInitialTitle()
         {
-            string title = ProgressTexts.GetTitleName(DefaultTitleId);
+            string titleResult = ProgressTexts.GetTitleName(DefaultTitleId);
 
-            Assert.Equal(Strings.ResourceManager.GetString(DefaultTitleKey, Strings.Culture), title);
+            Assert.Equal(Strings.ResourceManager.GetString(DefaultTitleKey, Strings.Culture), titleResult);
         }
 
         [Fact]

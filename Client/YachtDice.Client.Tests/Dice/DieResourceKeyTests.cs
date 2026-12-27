@@ -29,41 +29,41 @@ namespace YachtDice.Client.Tests.Dice
         [Fact]
         public void Create_DefaultValue_ReturnsTheNameOfTheFirstFace()
         {
-            string key = DieResourceKey.Create(DieResourceKey.DefaultValue);
+            string resourceKeyResult = DieResourceKey.Create(DieResourceKey.DefaultValue);
 
-            Assert.Equal(FirstFaceKey, key);
+            Assert.Equal(FirstFaceKey, resourceKeyResult);
         }
 
         [Fact]
         public void Create_HighestFace_ReturnsTheNameWithThatNumber()
         {
-            string key = DieResourceKey.Create(SixthFace);
+            string resourceKeyResult = DieResourceKey.Create(SixthFace);
 
-            Assert.Equal(SixthFaceKey, key);
+            Assert.Equal(SixthFaceKey, resourceKeyResult);
         }
 
         [Fact]
         public void Create_Zero_ReturnsTheNameWithZero()
         {
-            string key = DieResourceKey.Create(NoFace);
+            string resourceKeyResult = DieResourceKey.Create(NoFace);
 
-            Assert.Equal(NoFaceKey, key);
+            Assert.Equal(NoFaceKey, resourceKeyResult);
         }
 
         [Fact]
         public void Create_NegativeNumber_KeepsTheMinusSign()
         {
-            string key = DieResourceKey.Create(NegativeFace);
+            string resourceKeyResult = DieResourceKey.Create(NegativeFace);
 
-            Assert.Equal(NegativeFaceKey, key);
+            Assert.Equal(NegativeFaceKey, resourceKeyResult);
         }
 
         [Fact]
         public void Create_NumberAboveTheFaces_ReturnsTheNameWithThatNumber()
         {
-            string key = DieResourceKey.Create(SeventhFace);
+            string resourceKeyResult = DieResourceKey.Create(SeventhFace);
 
-            Assert.Equal(SeventhFaceKey, key);
+            Assert.Equal(SeventhFaceKey, resourceKeyResult);
         }
     }
 }

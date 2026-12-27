@@ -15,57 +15,57 @@ namespace YachtDice.Client.Tests.Utils
         [Fact]
         public void GetMessage_Success_ReturnsTheChangedMessage()
         {
-            string message = PasswordChangeMessages.GetMessage(PasswordChangeResultCode.Success);
+            string messageResult = PasswordChangeMessages.GetMessage(PasswordChangeResultCode.Success);
 
-            Assert.Equal(Strings.Settings_Password_Changed, message);
+            Assert.Equal(Strings.Settings_Password_Changed, messageResult);
         }
 
         [Fact]
         public void GetMessage_WrongCurrentPassword_ReturnsTheWrongPasswordMessage()
         {
-            string message = PasswordChangeMessages.GetMessage(PasswordChangeResultCode.WrongCurrentPassword);
+            string messageResult = PasswordChangeMessages.GetMessage(PasswordChangeResultCode.WrongCurrentPassword);
 
-            Assert.Equal(Strings.Settings_Password_WrongCurrent, message);
+            Assert.Equal(Strings.Settings_Password_WrongCurrent, messageResult);
         }
 
         [Fact]
         public void GetMessage_InvalidNewPassword_ReturnsTheWeakPasswordMessage()
         {
-            string message = PasswordChangeMessages.GetMessage(PasswordChangeResultCode.InvalidNewPassword);
+            string messageResult = PasswordChangeMessages.GetMessage(PasswordChangeResultCode.InvalidNewPassword);
 
-            Assert.Equal(Strings.Auth_ErrorWeakPassword, message);
+            Assert.Equal(Strings.Auth_ErrorWeakPassword, messageResult);
         }
 
         [Fact]
         public void GetMessage_PasswordUsedBefore_ReturnsThePasswordUsedBeforeMessage()
         {
-            string message = PasswordChangeMessages.GetMessage(PasswordChangeResultCode.PasswordUsedBefore);
+            string messageResult = PasswordChangeMessages.GetMessage(PasswordChangeResultCode.PasswordUsedBefore);
 
-            Assert.Equal(Strings.ResetPassword_ErrorPasswordUsedBefore, message);
+            Assert.Equal(Strings.ResetPassword_ErrorPasswordUsedBefore, messageResult);
         }
 
         [Fact]
         public void GetMessage_TooManyAttempts_ReturnsTheLockedMessage()
         {
-            string message = PasswordChangeMessages.GetMessage(PasswordChangeResultCode.TooManyAttempts);
+            string messageResult = PasswordChangeMessages.GetMessage(PasswordChangeResultCode.TooManyAttempts);
 
-            Assert.Equal(Strings.Auth_ErrorTemporarilyLocked, message);
+            Assert.Equal(Strings.Auth_ErrorTemporarilyLocked, messageResult);
         }
 
         [Fact]
         public void GetMessage_PlayerNotFound_ReturnsTheUnexpectedErrorMessage()
         {
-            string message = PasswordChangeMessages.GetMessage(PasswordChangeResultCode.PlayerNotFound);
+            string messageResult = PasswordChangeMessages.GetMessage(PasswordChangeResultCode.PlayerNotFound);
 
-            Assert.Equal(Strings.Dialogs_UnexpectedError, message);
+            Assert.Equal(Strings.Dialogs_UnexpectedError, messageResult);
         }
 
         [Fact]
         public void GetMessage_UnknownResult_ReturnsTheUnexpectedErrorMessage()
         {
-            string message = PasswordChangeMessages.GetMessage((PasswordChangeResultCode)UnknownResultCode);
+            string messageResult = PasswordChangeMessages.GetMessage((PasswordChangeResultCode)UnknownResultCode);
 
-            Assert.Equal(Strings.Dialogs_UnexpectedError, message);
+            Assert.Equal(Strings.Dialogs_UnexpectedError, messageResult);
         }
     }
 }

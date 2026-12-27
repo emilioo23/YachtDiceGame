@@ -16,10 +16,10 @@ namespace YachtDice.Client.Tests.Authentication
         [Fact]
         public void Validate_ThreePasswordsWithMatchingConfirmation_ReturnsValid()
         {
-            PasswordChangeStatus status =
+            PasswordChangeStatus statusResult =
                 PasswordChangeValidator.Validate(CurrentPassword, NewPassword, NewPassword);
 
-            Assert.Equal(PasswordChangeStatus.Valid, status);
+            Assert.Equal(PasswordChangeStatus.Valid, statusResult);
         }
 
         [Theory]
@@ -27,10 +27,10 @@ namespace YachtDice.Client.Tests.Authentication
         [InlineData(null)]
         public void Validate_EmptyCurrentPassword_ReturnsEmptyCurrentPassword(string currentPassword)
         {
-            PasswordChangeStatus status =
+            PasswordChangeStatus statusResult =
                 PasswordChangeValidator.Validate(currentPassword, NewPassword, NewPassword);
 
-            Assert.Equal(PasswordChangeStatus.EmptyCurrentPassword, status);
+            Assert.Equal(PasswordChangeStatus.EmptyCurrentPassword, statusResult);
         }
 
         [Theory]
@@ -39,28 +39,28 @@ namespace YachtDice.Client.Tests.Authentication
         [InlineData("      ")]
         public void Validate_EmptyNewPassword_ReturnsEmptyNewPassword(string newPassword)
         {
-            PasswordChangeStatus status =
+            PasswordChangeStatus statusResult =
                 PasswordChangeValidator.Validate(CurrentPassword, newPassword, newPassword);
 
-            Assert.Equal(PasswordChangeStatus.EmptyNewPassword, status);
+            Assert.Equal(PasswordChangeStatus.EmptyNewPassword, statusResult);
         }
 
         [Fact]
         public void Validate_ConfirmationDifferentFromTheNewPassword_ReturnsPasswordsDoNotMatch()
         {
-            PasswordChangeStatus status =
+            PasswordChangeStatus statusResult =
                 PasswordChangeValidator.Validate(CurrentPassword, NewPassword, OtherPassword);
 
-            Assert.Equal(PasswordChangeStatus.PasswordsDoNotMatch, status);
+            Assert.Equal(PasswordChangeStatus.PasswordsDoNotMatch, statusResult);
         }
 
         [Fact]
         public void Validate_CurrentPasswordOfOnlySpaces_ReturnsValid()
         {
-            PasswordChangeStatus status =
+            PasswordChangeStatus statusResult =
                 PasswordChangeValidator.Validate(Spaces, NewPassword, NewPassword);
 
-            Assert.Equal(PasswordChangeStatus.Valid, status);
+            Assert.Equal(PasswordChangeStatus.Valid, statusResult);
         }
     }
 }

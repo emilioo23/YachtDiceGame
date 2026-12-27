@@ -28,12 +28,12 @@ namespace YachtDice.Client.Tests.Rooms
         [Fact]
         public void FindDeparted_PlayerMissingNow_ReturnsThatPlayer()
         {
-            List<GameParticipant> before = CreatePlayers(FirstId, SecondId);
-            List<GameParticipant> after = CreatePlayers(FirstId);
+            List<GameParticipant> previousPlayers = CreatePlayers(FirstId, SecondId);
+            List<GameParticipant> currentPlayers = CreatePlayers(FirstId);
 
             GameParticipant[] departedExpected = { new GameParticipant(SecondId, SecondName) };
 
-            List<GameParticipant> departedResult = PresenceComparer.FindDeparted(before, after);
+            List<GameParticipant> departedResult = PresenceComparer.FindDeparted(previousPlayers, currentPlayers);
 
             Assert.Equivalent(departedExpected, departedResult, strict: true);
         }
@@ -41,8 +41,8 @@ namespace YachtDice.Client.Tests.Rooms
         [Fact]
         public void FindDeparted_TwoPlayersMissing_ReturnsBothInOrder()
         {
-            List<GameParticipant> before = CreatePlayers(FirstId, SecondId, ThirdId);
-            List<GameParticipant> after = CreatePlayers(FirstId);
+            List<GameParticipant> previousPlayers = CreatePlayers(FirstId, SecondId, ThirdId);
+            List<GameParticipant> currentPlayers = CreatePlayers(FirstId);
 
             GameParticipant[] departedExpected =
             {
@@ -50,7 +50,7 @@ namespace YachtDice.Client.Tests.Rooms
                 new GameParticipant(ThirdId, ThirdName)
             };
 
-            List<GameParticipant> departedResult = PresenceComparer.FindDeparted(before, after);
+            List<GameParticipant> departedResult = PresenceComparer.FindDeparted(previousPlayers, currentPlayers);
 
             Assert.Equivalent(departedExpected, departedResult, strict: true);
         }
@@ -58,21 +58,21 @@ namespace YachtDice.Client.Tests.Rooms
         [Fact]
         public void FindDeparted_PlayerArrived_ReturnsNobody()
         {
-            List<GameParticipant> before = CreatePlayers(FirstId);
-            List<GameParticipant> after = CreatePlayers(FirstId, SecondId);
+            List<GameParticipant> previousPlayers = CreatePlayers(FirstId);
+            List<GameParticipant> currentPlayers = CreatePlayers(FirstId, SecondId);
 
-            Assert.Empty(PresenceComparer.FindDeparted(before, after));
+            Assert.Empty(PresenceComparer.FindDeparted(previousPlayers, currentPlayers));
         }
 
         [Fact]
         public void FindArrived_PlayerNewInTheRoom_ReturnsThatPlayer()
         {
-            List<GameParticipant> before = CreatePlayers(FirstId);
-            List<GameParticipant> after = CreatePlayers(FirstId, SecondId);
+            List<GameParticipant> previousPlayers = CreatePlayers(FirstId);
+            List<GameParticipant> currentPlayers = CreatePlayers(FirstId, SecondId);
 
             GameParticipant[] arrivedExpected = { new GameParticipant(SecondId, SecondName) };
 
-            List<GameParticipant> arrivedResult = PresenceComparer.FindArrived(before, after);
+            List<GameParticipant> arrivedResult = PresenceComparer.FindArrived(previousPlayers, currentPlayers);
 
             Assert.Equivalent(arrivedExpected, arrivedResult, strict: true);
         }
@@ -80,16 +80,16 @@ namespace YachtDice.Client.Tests.Rooms
         [Fact]
         public void FindArrived_PlayerLeft_ReturnsNobody()
         {
-            List<GameParticipant> before = CreatePlayers(FirstId, SecondId);
-            List<GameParticipant> after = CreatePlayers(FirstId);
+            List<GameParticipant> previousPlayers = CreatePlayers(FirstId, SecondId);
+            List<GameParticipant> currentPlayers = CreatePlayers(FirstId);
 
-            Assert.Empty(PresenceComparer.FindArrived(before, after));
+            Assert.Empty(PresenceComparer.FindArrived(previousPlayers, currentPlayers));
         }
 
         [Fact]
         public void FindArrived_NobodyBefore_ReturnsEveryone()
         {
-            List<GameParticipant> after = CreatePlayers(FirstId, SecondId);
+            List<GameParticipant> currentPlayers = CreatePlayers(FirstId, SecondId);
 
             GameParticipant[] arrivedExpected =
             {
@@ -97,7 +97,8 @@ namespace YachtDice.Client.Tests.Rooms
                 new GameParticipant(SecondId, SecondName)
             };
 
-            List<GameParticipant> arrivedResult = PresenceComparer.FindArrived(new List<GameParticipant>(), after);
+            List<GameParticipant> arrivedResult =
+                PresenceComparer.FindArrived(new List<GameParticipant>(), currentPlayers);
 
             Assert.Equivalent(arrivedExpected, arrivedResult, strict: true);
         }
@@ -105,12 +106,12 @@ namespace YachtDice.Client.Tests.Rooms
         [Fact]
         public void FindDeparted_SameNameDifferentIdentifier_CountsAsDifferentPlayers()
         {
-            var before = new List<GameParticipant> { new GameParticipant(FirstId, FirstName) };
-            var after = new List<GameParticipant> { new GameParticipant(SecondId, FirstName) };
+            var previousPlayers = new List<GameParticipant> { new GameParticipant(FirstId, FirstName) };
+            var currentPlayers = new List<GameParticipant> { new GameParticipant(SecondId, FirstName) };
 
             GameParticipant[] departedExpected = { new GameParticipant(FirstId, FirstName) };
 
-            List<GameParticipant> departedResult = PresenceComparer.FindDeparted(before, after);
+            List<GameParticipant> departedResult = PresenceComparer.FindDeparted(previousPlayers, currentPlayers);
 
             Assert.Equivalent(departedExpected, departedResult, strict: true);
         }

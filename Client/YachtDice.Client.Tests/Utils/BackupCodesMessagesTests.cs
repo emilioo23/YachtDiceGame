@@ -15,41 +15,41 @@ namespace YachtDice.Client.Tests.Utils
         [Fact]
         public void GetMessage_Created_ReturnsTheKeepThemSafeMessage()
         {
-            string message = BackupCodesMessages.GetMessage(BackupCodesResultCode.Created);
+            string messageResult = BackupCodesMessages.GetMessage(BackupCodesResultCode.Created);
 
-            Assert.Equal(Strings.Settings_Security_BackupCodesCreated, message);
+            Assert.Equal(Strings.Settings_Security_BackupCodesCreated, messageResult);
         }
 
         [Fact]
         public void GetMessage_InvalidPassword_ReturnsTheInvalidCredentialsMessage()
         {
-            string message = BackupCodesMessages.GetMessage(BackupCodesResultCode.InvalidPassword);
+            string messageResult = BackupCodesMessages.GetMessage(BackupCodesResultCode.InvalidPassword);
 
-            Assert.Equal(Strings.Dialogs_InvalidCredentials, message);
+            Assert.Equal(Strings.Dialogs_InvalidCredentials, messageResult);
         }
 
         [Fact]
         public void GetMessage_TwoFactorDisabled_ReturnsTheTurnOnVerificationMessage()
         {
-            string message = BackupCodesMessages.GetMessage(BackupCodesResultCode.TwoFactorDisabled);
+            string messageResult = BackupCodesMessages.GetMessage(BackupCodesResultCode.TwoFactorDisabled);
 
-            Assert.Equal(Strings.Settings_Security_BackupCodesOff, message);
+            Assert.Equal(Strings.Settings_Security_BackupCodesOff, messageResult);
         }
 
         [Fact]
         public void GetMessage_PlayerNotFound_ReturnsTheUnavailableMessage()
         {
-            string message = BackupCodesMessages.GetMessage(BackupCodesResultCode.PlayerNotFound);
+            string messageResult = BackupCodesMessages.GetMessage(BackupCodesResultCode.PlayerNotFound);
 
-            Assert.Equal(Strings.Settings_Security_TwoFactorUnavailableMessage, message);
+            Assert.Equal(Strings.Settings_Security_TwoFactorUnavailableMessage, messageResult);
         }
 
         [Fact]
         public void GetMessage_UnknownResult_ReturnsTheUnexpectedErrorMessage()
         {
-            string message = BackupCodesMessages.GetMessage((BackupCodesResultCode)UnknownResultCode);
+            string messageResult = BackupCodesMessages.GetMessage((BackupCodesResultCode)UnknownResultCode);
 
-            Assert.Equal(Strings.Dialogs_UnexpectedError, message);
+            Assert.Equal(Strings.Dialogs_UnexpectedError, messageResult);
         }
     }
 }

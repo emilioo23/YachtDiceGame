@@ -126,12 +126,12 @@ namespace YachtDice.Client.Tests.Audio
         public void SetMusicVolume_AnyVolume_RaisesChangedOnce()
         {
             var settings = new AudioSettings();
-            var changeCount = 0;
+            var changeCountResult = 0;
 
-            settings.Changed += () => changeCount++;
+            settings.Changed += () => changeCountResult++;
             settings.SetMusicVolume(ValidVolume);
 
-            Assert.Equal(ExpectedChangeCount, changeCount);
+            Assert.Equal(ExpectedChangeCount, changeCountResult);
         }
     }
 }

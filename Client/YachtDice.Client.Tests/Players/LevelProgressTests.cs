@@ -21,33 +21,34 @@ namespace YachtDice.Client.Tests.Players
         [Fact]
         public void GetFraction_HalfwayThroughTheLevel_ReturnsHalf()
         {
-            double fraction = LevelProgress.GetFraction(HalfwayExperience, LevelStart, NextLevelStart);
+            double fractionResult = LevelProgress.GetFraction(HalfwayExperience, LevelStart, NextLevelStart);
 
-            Assert.Equal(HalfFraction, fraction);
+            Assert.Equal(HalfFraction, fractionResult);
         }
 
         [Fact]
         public void GetFraction_ExperienceBelowTheLevel_ReturnsEmpty()
         {
-            double fraction = LevelProgress.GetFraction(BelowLevelExperience, LevelStart, NextLevelStart);
+            double fractionResult = LevelProgress.GetFraction(BelowLevelExperience, LevelStart, NextLevelStart);
 
-            Assert.Equal(LevelProgress.EmptyFraction, fraction);
+            Assert.Equal(LevelProgress.EmptyFraction, fractionResult);
         }
 
         [Fact]
         public void GetFraction_ExperienceAboveTheNextLevel_ReturnsFull()
         {
-            double fraction = LevelProgress.GetFraction(AboveNextLevelExperience, LevelStart, NextLevelStart);
+            double fractionResult = LevelProgress.GetFraction(AboveNextLevelExperience, LevelStart, NextLevelStart);
 
-            Assert.Equal(LevelProgress.FullFraction, fraction);
+            Assert.Equal(LevelProgress.FullFraction, fractionResult);
         }
 
         [Fact]
         public void GetFraction_LastLevel_ReturnsFull()
         {
-            double fraction = LevelProgress.GetFraction(LastLevelExperience, LastLevelExperience, LastLevelExperience);
+            double fractionResult =
+                LevelProgress.GetFraction(LastLevelExperience, LastLevelExperience, LastLevelExperience);
 
-            Assert.Equal(LevelProgress.FullFraction, fraction);
+            Assert.Equal(LevelProgress.FullFraction, fractionResult);
         }
 
         [Fact]

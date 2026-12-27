@@ -16,57 +16,57 @@ namespace YachtDice.Client.Tests.Utils
         [Fact]
         public void GetMessage_ServerUnavailable_ReturnsTheServerMessage()
         {
-            string message = GatewayErrorMessages.GetMessage(GatewayErrorCode.ServerUnavailable);
+            string messageResult = GatewayErrorMessages.GetMessage(GatewayErrorCode.ServerUnavailable);
 
-            Assert.Equal(Strings.Dialogs_ServerUnavailable, message);
+            Assert.Equal(Strings.Dialogs_ServerUnavailable, messageResult);
         }
 
         [Fact]
         public void GetMessage_ConnectionLost_ReturnsTheLostConnectionMessage()
         {
-            string message = GatewayErrorMessages.GetMessage(GatewayErrorCode.ConnectionLost);
+            string messageResult = GatewayErrorMessages.GetMessage(GatewayErrorCode.ConnectionLost);
 
-            Assert.Equal(Strings.Dialogs_NetworkDown, message);
+            Assert.Equal(Strings.Dialogs_NetworkDown, messageResult);
         }
 
         [Fact]
         public void GetMessage_ConnectionLost_IsNotTheMessageOfAnUnreachableServer()
         {
-            string message = GatewayErrorMessages.GetMessage(GatewayErrorCode.ConnectionLost);
+            string messageResult = GatewayErrorMessages.GetMessage(GatewayErrorCode.ConnectionLost);
 
-            Assert.NotEqual(Strings.Dialogs_ServerUnavailable, message);
+            Assert.NotEqual(Strings.Dialogs_ServerUnavailable, messageResult);
         }
 
         [Fact]
         public void GetMessage_DatabaseUnavailable_ReturnsTheDatabaseMessage()
         {
-            string message = GatewayErrorMessages.GetMessage(GatewayErrorCode.DatabaseUnavailable);
+            string messageResult = GatewayErrorMessages.GetMessage(GatewayErrorCode.DatabaseUnavailable);
 
-            Assert.Equal(Strings.Dialogs_DatabaseUnavailable, message);
+            Assert.Equal(Strings.Dialogs_DatabaseUnavailable, messageResult);
         }
 
         [Fact]
         public void GetMessage_ValidationFailed_ReturnsTheInvalidDataMessage()
         {
-            string message = GatewayErrorMessages.GetMessage(GatewayErrorCode.ValidationFailed);
+            string messageResult = GatewayErrorMessages.GetMessage(GatewayErrorCode.ValidationFailed);
 
-            Assert.Equal(Strings.Dialogs_InvalidData, message);
+            Assert.Equal(Strings.Dialogs_InvalidData, messageResult);
         }
 
         [Fact]
         public void GetMessage_SessionReplaced_ReturnsTheSessionReplacedMessage()
         {
-            string message = GatewayErrorMessages.GetMessage(GatewayErrorCode.SessionReplaced);
+            string messageResult = GatewayErrorMessages.GetMessage(GatewayErrorCode.SessionReplaced);
 
-            Assert.Equal(Strings.Dialogs_SessionReplaced, message);
+            Assert.Equal(Strings.Dialogs_SessionReplaced, messageResult);
         }
 
         [Fact]
         public void GetMessage_UnexpectedError_ReturnsTheUnexpectedError()
         {
-            string message = GatewayErrorMessages.GetMessage(GatewayErrorCode.UnexpectedError);
+            string messageResult = GatewayErrorMessages.GetMessage(GatewayErrorCode.UnexpectedError);
 
-            Assert.Equal(Strings.Dialogs_UnexpectedError, message);
+            Assert.Equal(Strings.Dialogs_UnexpectedError, messageResult);
         }
 
         [Fact]
@@ -74,41 +74,43 @@ namespace YachtDice.Client.Tests.Utils
         {
             var unknownCode = (GatewayErrorCode)UnknownCode;
 
-            string message = GatewayErrorMessages.GetMessage(unknownCode);
+            string messageResult = GatewayErrorMessages.GetMessage(unknownCode);
 
-            Assert.Equal(Strings.Dialogs_UnexpectedError, message);
+            Assert.Equal(Strings.Dialogs_UnexpectedError, messageResult);
         }
 
         [Fact]
         public void GetConnectionLossMessage_RegisteredPlayer_ReturnsTheLogInAgainMessage()
         {
-            string message = GatewayErrorMessages.GetConnectionLossMessage(ConnectionLossSituation.RegisteredPlayer);
+            string messageResult =
+                GatewayErrorMessages.GetConnectionLossMessage(ConnectionLossSituation.RegisteredPlayer);
 
-            Assert.Equal(Strings.Dialogs_ConnectionLost, message);
+            Assert.Equal(Strings.Dialogs_ConnectionLost, messageResult);
         }
 
         [Fact]
         public void GetConnectionLossMessage_Guest_ReturnsTheGuestMessage()
         {
-            string message = GatewayErrorMessages.GetConnectionLossMessage(ConnectionLossSituation.Guest);
+            string messageResult = GatewayErrorMessages.GetConnectionLossMessage(ConnectionLossSituation.Guest);
 
-            Assert.Equal(Strings.Dialogs_ConnectionLostGuest, message);
+            Assert.Equal(Strings.Dialogs_ConnectionLostGuest, messageResult);
         }
 
         [Fact]
         public void GetConnectionLossMessage_ResultSaved_ReturnsTheResultSavedMessage()
         {
-            string message = GatewayErrorMessages.GetConnectionLossMessage(ConnectionLossSituation.ResultSaved);
+            string messageResult = GatewayErrorMessages.GetConnectionLossMessage(ConnectionLossSituation.ResultSaved);
 
-            Assert.Equal(Strings.Dialogs_ConnectionLostResultSaved, message);
+            Assert.Equal(Strings.Dialogs_ConnectionLostResultSaved, messageResult);
         }
 
         [Fact]
         public void GetConnectionLossMessage_ResultNotSaved_ReturnsTheResultNotSavedMessage()
         {
-            string message = GatewayErrorMessages.GetConnectionLossMessage(ConnectionLossSituation.ResultNotSaved);
+            string messageResult =
+                GatewayErrorMessages.GetConnectionLossMessage(ConnectionLossSituation.ResultNotSaved);
 
-            Assert.Equal(Strings.Dialogs_ConnectionLostResultNotSaved, message);
+            Assert.Equal(Strings.Dialogs_ConnectionLostResultNotSaved, messageResult);
         }
     }
 }
