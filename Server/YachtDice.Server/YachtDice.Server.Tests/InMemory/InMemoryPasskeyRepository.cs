@@ -36,9 +36,9 @@ namespace YachtDice.Server.Tests.InMemory
         }
 
         /// <inheritdoc />
-        public List<Player> FindByName(string name)
+        public List<Player> FindByName(string playerName)
         {
-            return _players.FindByName(name);
+            return _players.FindByName(playerName);
         }
 
         /// <inheritdoc />

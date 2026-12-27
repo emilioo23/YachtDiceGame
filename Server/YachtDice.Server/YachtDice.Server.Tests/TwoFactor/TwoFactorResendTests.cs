@@ -110,9 +110,9 @@ namespace YachtDice.Server.Tests.TwoFactor
         [Fact]
         public void ResendActivationCode_UnknownPlayer_ReturnsPlayerNotFound()
         {
-            ResendCodeStatus status = _settingsService.ResendActivationCode(UnknownDisplayName, CreateDelivery());
+            ResendCodeStatus statusResult = _settingsService.ResendActivationCode(UnknownDisplayName, CreateDelivery());
 
-            Assert.Equal(ResendCodeStatus.PlayerNotFound, status);
+            Assert.Equal(ResendCodeStatus.PlayerNotFound, statusResult);
         }
 
         [Fact]

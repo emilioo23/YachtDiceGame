@@ -24,11 +24,11 @@ namespace YachtDice.Server.Tests.InMemory
         /// <inheritdoc />
         public int Roll()
         {
-            int value = _values[_position % _values.Count];
+            int faceValue = _values[_position % _values.Count];
 
             _position++;
 
-            return value;
+            return faceValue;
         }
     }
 }

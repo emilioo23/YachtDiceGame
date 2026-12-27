@@ -28,9 +28,9 @@ namespace YachtDice.Server.Tests.Moderation
         [Fact]
         public void Censor_MessageWithoutLinks_KeepsTheMessage()
         {
-            string censoredMessage = ChatCensor.Censor(MessageWithoutLinks);
+            string censoredMessageResult = ChatCensor.Censor(MessageWithoutLinks);
 
-            Assert.Equal(MessageWithoutLinks, censoredMessage);
+            Assert.Equal(MessageWithoutLinks, censoredMessageResult);
         }
 
         [Fact]

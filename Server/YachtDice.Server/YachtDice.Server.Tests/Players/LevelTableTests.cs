@@ -47,9 +47,9 @@ namespace YachtDice.Server.Tests.Players
         {
             var levelTable = new LevelTable(_thresholds);
 
-            int level = levelTable.GetLevel(FarAboveLastLevelExperience);
+            int levelResult = levelTable.GetLevel(FarAboveLastLevelExperience);
 
-            Assert.Equal(levelTable.MaxLevel, level);
+            Assert.Equal(levelTable.MaxLevel, levelResult);
         }
 
         [Fact]
@@ -123,25 +123,25 @@ namespace YachtDice.Server.Tests.Players
         [Fact]
         public void CalculateGain_Winner_AddsTheWinnerBaseToTheTotal()
         {
-            int experienceGained = LevelTable.CalculateGain(GameTotal, true);
+            int experienceGainedResult = LevelTable.CalculateGain(GameTotal, true);
 
-            Assert.Equal(WinnerExperience, experienceGained);
+            Assert.Equal(WinnerExperience, experienceGainedResult);
         }
 
         [Fact]
         public void CalculateGain_Loser_AddsTheLoserBaseToTheTotal()
         {
-            int experienceGained = LevelTable.CalculateGain(GameTotal, false);
+            int experienceGainedResult = LevelTable.CalculateGain(GameTotal, false);
 
-            Assert.Equal(LoserExperience, experienceGained);
+            Assert.Equal(LoserExperience, experienceGainedResult);
         }
 
         [Fact]
         public void CalculateGain_LoserWithoutPoints_GetsOnlyTheLoserBase()
         {
-            int experienceGained = LevelTable.CalculateGain(NoPoints, false);
+            int experienceGainedResult = LevelTable.CalculateGain(NoPoints, false);
 
-            Assert.Equal(LevelTable.LoserBaseExperience, experienceGained);
+            Assert.Equal(LevelTable.LoserBaseExperience, experienceGainedResult);
         }
 
         [Fact]

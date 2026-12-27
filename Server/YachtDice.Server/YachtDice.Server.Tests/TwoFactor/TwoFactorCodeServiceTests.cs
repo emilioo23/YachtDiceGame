@@ -47,7 +47,8 @@ namespace YachtDice.Server.Tests.TwoFactor
         [Fact]
         public void Constructor_NullBackupCodeRepository_ThrowsArgumentNullException()
         {
-            Assert.Throws<ArgumentNullException>(() => new TwoFactorCodeService(null, InMemoryEmailSenders.CreateTwoFactor(_emailService)));
+            Assert.Throws<ArgumentNullException>(
+                () => new TwoFactorCodeService(null, InMemoryEmailSenders.CreateTwoFactor(_emailService)));
         }
 
         [Fact]
@@ -77,9 +78,9 @@ namespace YachtDice.Server.Tests.TwoFactor
         {
             string code = _service.GenerateCode(Email, ChallengeId);
 
-            TwoFactorValidationStatus status = _service.ValidateCode(Email, CreateAnswer(code, ChallengeId));
+            TwoFactorValidationStatus statusResult = _service.ValidateCode(Email, CreateAnswer(code, ChallengeId));
 
-            Assert.Equal(TwoFactorValidationStatus.Valid, status);
+            Assert.Equal(TwoFactorValidationStatus.Valid, statusResult);
         }
 
         [Fact]
@@ -87,9 +88,9 @@ namespace YachtDice.Server.Tests.TwoFactor
         {
             _service.GenerateCode(Email, ChallengeId);
 
-            TwoFactorValidationStatus status = _service.ValidateCode(Email, CreateAnswer(WrongCode, ChallengeId));
+            TwoFactorValidationStatus statusResult = _service.ValidateCode(Email, CreateAnswer(WrongCode, ChallengeId));
 
-            Assert.Equal(TwoFactorValidationStatus.Incorrect, status);
+            Assert.Equal(TwoFactorValidationStatus.Incorrect, statusResult);
         }
 
         [Fact]
@@ -98,17 +99,17 @@ namespace YachtDice.Server.Tests.TwoFactor
             string code = _service.GenerateCode(Email, ChallengeId);
             _service.ValidateCode(Email, CreateAnswer(code, ChallengeId));
 
-            TwoFactorValidationStatus status = _service.ValidateCode(Email, CreateAnswer(code, ChallengeId));
+            TwoFactorValidationStatus statusResult = _service.ValidateCode(Email, CreateAnswer(code, ChallengeId));
 
-            Assert.Equal(TwoFactorValidationStatus.Expired, status);
+            Assert.Equal(TwoFactorValidationStatus.Expired, statusResult);
         }
 
         [Fact]
         public void ValidateCode_EmailWithoutACode_ReturnsExpired()
         {
-            TwoFactorValidationStatus status = _service.ValidateCode(Email, CreateAnswer(WrongCode, ChallengeId));
+            TwoFactorValidationStatus statusResult = _service.ValidateCode(Email, CreateAnswer(WrongCode, ChallengeId));
 
-            Assert.Equal(TwoFactorValidationStatus.Expired, status);
+            Assert.Equal(TwoFactorValidationStatus.Expired, statusResult);
         }
 
         [Fact]
@@ -116,9 +117,9 @@ namespace YachtDice.Server.Tests.TwoFactor
         {
             string code = _service.GenerateCode(OtherEmail, ChallengeId);
 
-            TwoFactorValidationStatus status = _service.ValidateCode(Email, CreateAnswer(code, ChallengeId));
+            TwoFactorValidationStatus statusResult = _service.ValidateCode(Email, CreateAnswer(code, ChallengeId));
 
-            Assert.Equal(TwoFactorValidationStatus.Expired, status);
+            Assert.Equal(TwoFactorValidationStatus.Expired, statusResult);
         }
 
         [Fact]
@@ -126,9 +127,9 @@ namespace YachtDice.Server.Tests.TwoFactor
         {
             string code = _service.GenerateCode(Email, ChallengeId);
 
-            TwoFactorValidationStatus status = _service.ValidateCode(Email, CreateAnswer(code, OtherChallengeId));
+            TwoFactorValidationStatus statusResult = _service.ValidateCode(Email, CreateAnswer(code, OtherChallengeId));
 
-            Assert.Equal(TwoFactorValidationStatus.Expired, status);
+            Assert.Equal(TwoFactorValidationStatus.Expired, statusResult);
         }
 
         [Fact]
@@ -137,9 +138,9 @@ namespace YachtDice.Server.Tests.TwoFactor
             string oldCode = _service.GenerateCode(Email, ChallengeId);
             ReplaceWithDifferentCode(oldCode);
 
-            TwoFactorValidationStatus status = _service.ValidateCode(Email, CreateAnswer(oldCode, ChallengeId));
+            TwoFactorValidationStatus statusResult = _service.ValidateCode(Email, CreateAnswer(oldCode, ChallengeId));
 
-            Assert.Equal(TwoFactorValidationStatus.Incorrect, status);
+            Assert.Equal(TwoFactorValidationStatus.Incorrect, statusResult);
         }
 
         [Fact]
@@ -148,9 +149,9 @@ namespace YachtDice.Server.Tests.TwoFactor
             _service.GenerateCode(Email, ChallengeId);
             FailTimes(AttemptsBeforeTheLock);
 
-            TwoFactorValidationStatus status = _service.ValidateCode(Email, CreateAnswer(WrongCode, ChallengeId));
+            TwoFactorValidationStatus statusResult = _service.ValidateCode(Email, CreateAnswer(WrongCode, ChallengeId));
 
-            Assert.Equal(TwoFactorValidationStatus.Locked, status);
+            Assert.Equal(TwoFactorValidationStatus.Locked, statusResult);
         }
 
         [Fact]
@@ -159,9 +160,9 @@ namespace YachtDice.Server.Tests.TwoFactor
             string code = _service.GenerateCode(Email, ChallengeId);
             FailTimes(SecureCodes.MaxFailedAttempts);
 
-            TwoFactorValidationStatus status = _service.ValidateCode(Email, CreateAnswer(code, ChallengeId));
+            TwoFactorValidationStatus statusResult = _service.ValidateCode(Email, CreateAnswer(code, ChallengeId));
 
-            Assert.Equal(TwoFactorValidationStatus.Locked, status);
+            Assert.Equal(TwoFactorValidationStatus.Locked, statusResult);
         }
 
         [Fact]
@@ -314,9 +315,9 @@ namespace YachtDice.Server.Tests.TwoFactor
         {
             _service.CreateBackupCodes(PlayerId);
 
-            int count = _service.CountBackupCodes(PlayerId);
+            int codeCountResult = _service.CountBackupCodes(PlayerId);
 
-            Assert.Equal(TwoFactorCodeService.BackupCodeCount, count);
+            Assert.Equal(TwoFactorCodeService.BackupCodeCount, codeCountResult);
         }
 
         [Fact]
@@ -325,9 +326,9 @@ namespace YachtDice.Server.Tests.TwoFactor
             _service.CreateBackupCodes(PlayerId);
 
             _service.RemoveBackupCodes(PlayerId);
-            int count = _service.CountBackupCodes(PlayerId);
+            int codeCountResult = _service.CountBackupCodes(PlayerId);
 
-            Assert.Equal(NoBackupCodes, count);
+            Assert.Equal(NoBackupCodes, codeCountResult);
         }
 
         [Fact]
@@ -336,10 +337,10 @@ namespace YachtDice.Server.Tests.TwoFactor
             string backupCode = _service.CreateBackupCodes(PlayerId).First();
             _service.GenerateCode(Email, ChallengeId);
 
-            TwoFactorValidationStatus status =
+            TwoFactorValidationStatus statusResult =
                 _service.ValidateBackupCode(Email, PlayerId, CreateAnswer(backupCode, ChallengeId));
 
-            Assert.Equal(TwoFactorValidationStatus.Valid, status);
+            Assert.Equal(TwoFactorValidationStatus.Valid, statusResult);
         }
 
         [Fact]

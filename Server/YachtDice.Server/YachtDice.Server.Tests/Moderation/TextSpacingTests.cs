@@ -20,19 +20,19 @@ namespace YachtDice.Server.Tests.Moderation
         [InlineData(TextWithTabsAndLineBreaks)]
         [InlineData(TextWithSurroundingSpaces)]
         [InlineData(TextWithSingleSpaces)]
-        public void Collapse_TextWithSpaces_LeavesSingleSpacesBetweenTheWords(string text)
+        public void Collapse_TextWithSpaces_LeavesSingleSpacesBetweenTheWords(string spacedText)
         {
-            string collapsedText = TextSpacing.Collapse(text);
+            string collapsedTextResult = TextSpacing.Collapse(spacedText);
 
-            Assert.Equal(TextWithSingleSpaces, collapsedText);
+            Assert.Equal(TextWithSingleSpaces, collapsedTextResult);
         }
 
         [Fact]
         public void Collapse_OnlySpaces_ReturnsAnEmptyText()
         {
-            string collapsedText = TextSpacing.Collapse(OnlySpaces);
+            string collapsedTextResult = TextSpacing.Collapse(OnlySpaces);
 
-            Assert.Equal(string.Empty, collapsedText);
+            Assert.Equal(string.Empty, collapsedTextResult);
         }
 
         [Fact]

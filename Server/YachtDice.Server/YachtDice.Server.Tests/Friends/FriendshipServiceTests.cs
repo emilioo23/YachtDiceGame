@@ -74,9 +74,9 @@ namespace YachtDice.Server.Tests.Friends
         {
             _service.SendRequest(RequesterName, TargetUsername);
 
-            List<string> requesterNames = _service.GetRequesterNames(TargetDisplayName);
+            List<string> requesterNamesResult = _service.GetRequesterNames(TargetDisplayName);
 
-            Assert.Equal(new[] { RequesterName }, requesterNames);
+            Assert.Equal(new[] { RequesterName }, requesterNamesResult);
         }
 
         [Fact]
@@ -94,9 +94,9 @@ namespace YachtDice.Server.Tests.Friends
         {
             _service.SendRequest(RequesterName, TargetUsername);
             _friends.FindBetween(RequesterId, TargetId).Single().CreateDate = DateTime.UtcNow.AddDays(-EightDays);
-            FriendActionStatus status = _service.RespondToRequest(TargetDisplayName, RequesterName, true);
+            FriendActionStatus statusResult = _service.RespondToRequest(TargetDisplayName, RequesterName, true);
 
-            Assert.Equal(FriendActionStatus.RelationNotFound, status);
+            Assert.Equal(FriendActionStatus.RelationNotFound, statusResult);
         }
 
         [Fact]
@@ -105,9 +105,9 @@ namespace YachtDice.Server.Tests.Friends
             _players.FindByName(TargetDisplayName).Single().AvatarId = TargetAvatarId;
             AcceptRequestBetweenThePlayers();
 
-            int avatarId = _service.GetFriendAvatars(RequesterName)[TargetDisplayName];
+            int avatarIdResult = _service.GetFriendAvatars(RequesterName)[TargetDisplayName];
 
-            Assert.Equal(TargetAvatarId, avatarId);
+            Assert.Equal(TargetAvatarId, avatarIdResult);
         }
 
         [Fact]
@@ -174,9 +174,9 @@ namespace YachtDice.Server.Tests.Friends
         [Fact]
         public void BlockPlayer_Themselves_ReturnsInvalidTarget()
         {
-            FriendActionStatus status = _service.BlockPlayer(RequesterName, RequesterName);
+            FriendActionStatus statusResult = _service.BlockPlayer(RequesterName, RequesterName);
 
-            Assert.Equal(FriendActionStatus.InvalidTarget, status);
+            Assert.Equal(FriendActionStatus.InvalidTarget, statusResult);
         }
 
         [Fact]
@@ -196,9 +196,9 @@ namespace YachtDice.Server.Tests.Friends
             AcceptRequestBetweenThePlayers();
             _service.BlockPlayer(TargetDisplayName, RequesterName);
 
-            FriendActionStatus status = _service.UnblockPlayer(TargetDisplayName, RequesterName);
+            FriendActionStatus statusResult = _service.UnblockPlayer(TargetDisplayName, RequesterName);
 
-            Assert.Equal(FriendActionStatus.Success, status);
+            Assert.Equal(FriendActionStatus.Success, statusResult);
         }
 
         [Fact]
@@ -206,25 +206,25 @@ namespace YachtDice.Server.Tests.Friends
         {
             _service.BlockPlayer(TargetDisplayName, RequesterName);
 
-            FriendActionStatus status = _service.UnblockPlayer(RequesterName, TargetDisplayName);
+            FriendActionStatus statusResult = _service.UnblockPlayer(RequesterName, TargetDisplayName);
 
-            Assert.Equal(FriendActionStatus.RelationNotFound, status);
+            Assert.Equal(FriendActionStatus.RelationNotFound, statusResult);
         }
 
         [Fact]
         public void UnblockPlayer_PlayerWhoIsNotBlocked_ReturnsRelationNotFound()
         {
-            FriendActionStatus status = _service.UnblockPlayer(TargetDisplayName, RequesterName);
+            FriendActionStatus statusResult = _service.UnblockPlayer(TargetDisplayName, RequesterName);
 
-            Assert.Equal(FriendActionStatus.RelationNotFound, status);
+            Assert.Equal(FriendActionStatus.RelationNotFound, statusResult);
         }
 
         [Fact]
         public void UnblockPlayer_UnknownPlayer_ReturnsPlayerNotFound()
         {
-            FriendActionStatus status = _service.UnblockPlayer(RequesterName, UnknownRequesterName);
+            FriendActionStatus statusResult = _service.UnblockPlayer(RequesterName, UnknownRequesterName);
 
-            Assert.Equal(FriendActionStatus.PlayerNotFound, status);
+            Assert.Equal(FriendActionStatus.PlayerNotFound, statusResult);
         }
 
         [Fact]
@@ -232,9 +232,9 @@ namespace YachtDice.Server.Tests.Friends
         {
             _service.BlockPlayer(TargetDisplayName, RequesterName);
 
-            string blockedName = _service.GetBlockedNames(TargetDisplayName).Single();
+            string blockedNameResult = _service.GetBlockedNames(TargetDisplayName).Single();
 
-            Assert.Equal(RequesterName, blockedName);
+            Assert.Equal(RequesterName, blockedNameResult);
         }
 
         [Fact]
@@ -249,9 +249,9 @@ namespace YachtDice.Server.Tests.Friends
         [Fact]
         public void BlockPlayer_UnknownPlayer_ReturnsPlayerNotFound()
         {
-            FriendActionStatus status = _service.BlockPlayer(RequesterName, UnknownRequesterName);
+            FriendActionStatus statusResult = _service.BlockPlayer(RequesterName, UnknownRequesterName);
 
-            Assert.Equal(FriendActionStatus.PlayerNotFound, status);
+            Assert.Equal(FriendActionStatus.PlayerNotFound, statusResult);
         }
 
         [Fact]
@@ -304,9 +304,9 @@ namespace YachtDice.Server.Tests.Friends
         {
             _service.SendRequest(RequesterName, TargetUsername);
             AddFriendships(TargetId, _service.MaxFriends, FriendshipStatus.Accepted);
-            FriendActionStatus status = _service.RespondToRequest(TargetDisplayName, RequesterName, true);
+            FriendActionStatus statusResult = _service.RespondToRequest(TargetDisplayName, RequesterName, true);
 
-            Assert.Equal(FriendActionStatus.FriendLimitReached, status);
+            Assert.Equal(FriendActionStatus.FriendLimitReached, statusResult);
         }
 
         [Fact]
@@ -422,18 +422,18 @@ namespace YachtDice.Server.Tests.Friends
         [Fact]
         public void RespondToRequest_RequesterWithoutRequest_ReturnsRelationNotFound()
         {
-            FriendActionStatus status = RespondAsTarget(RequesterName, true);
+            FriendActionStatus statusResult = RespondAsTarget(RequesterName, true);
 
-            Assert.Equal(FriendActionStatus.RelationNotFound, status);
+            Assert.Equal(FriendActionStatus.RelationNotFound, statusResult);
         }
 
         [Fact]
         public void RespondToRequest_UnknownRequester_ReturnsPlayerNotFound()
         {
-            FriendActionStatus status =
+            FriendActionStatus statusResult =
                 RespondAsTarget(UnknownRequesterName, true);
 
-            Assert.Equal(FriendActionStatus.PlayerNotFound, status);
+            Assert.Equal(FriendActionStatus.PlayerNotFound, statusResult);
         }
 
         private FriendActionStatus RespondAsTarget(string requesterName, bool isAccepted)

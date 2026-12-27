@@ -58,9 +58,9 @@ namespace YachtDice.Server.Tests.Rooms
         [Fact]
         public void UpdateSettings_AskedByAnotherPlayer_ReturnsNotHost()
         {
-            RoomStatus status = _preparer.UpdateSettings(_context.Friend, CreateSettings());
+            RoomStatus statusResult = _preparer.UpdateSettings(_context.Friend, CreateSettings());
 
-            Assert.Equal(RoomStatus.NotHost, status);
+            Assert.Equal(RoomStatus.NotHost, statusResult);
         }
 
         [Fact]
@@ -108,9 +108,9 @@ namespace YachtDice.Server.Tests.Rooms
         [Fact]
         public void StartGame_PlayerNotReady_ReturnsPlayersNotReady()
         {
-            RoomStatus status = _preparer.StartGame(_context.Host);
+            RoomStatus statusResult = _preparer.StartGame(_context.Host);
 
-            Assert.Equal(RoomStatus.PlayersNotReady, status);
+            Assert.Equal(RoomStatus.PlayersNotReady, statusResult);
         }
 
         private static RoomSettings CreateSettings()

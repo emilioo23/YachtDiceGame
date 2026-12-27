@@ -73,9 +73,9 @@ namespace YachtDice.Server.Tests.Game
                 new ScoreEntry(ScoreCategory.Sixes, SixesPoints)
             };
 
-            ScoreCategory category = ComputerSkill.Choose(options);
+            ScoreCategory categoryResult = ComputerSkill.Choose(options);
 
-            Assert.Equal(ScoreCategory.Choice, category);
+            Assert.Equal(ScoreCategory.Choice, categoryResult);
         }
 
         [Fact]
@@ -89,9 +89,9 @@ namespace YachtDice.Server.Tests.Game
                 new ScoreEntry(ScoreCategory.Sixes, NoPoints)
             };
 
-            ScoreCategory category = ComputerSkill.Choose(options);
+            ScoreCategory categoryResult = ComputerSkill.Choose(options);
 
-            Assert.Equal(ScoreCategory.Twos, category);
+            Assert.Equal(ScoreCategory.Twos, categoryResult);
         }
 
         [Fact]
@@ -99,9 +99,9 @@ namespace YachtDice.Server.Tests.Game
         {
             var options = new List<ScoreEntry> { new ScoreEntry(ScoreCategory.Yacht, NoPoints) };
 
-            ScoreCategory category = ComputerSkill.Choose(options);
+            ScoreCategory categoryResult = ComputerSkill.Choose(options);
 
-            Assert.Equal(ScoreCategory.Yacht, category);
+            Assert.Equal(ScoreCategory.Yacht, categoryResult);
         }
 
         [Fact]
@@ -113,9 +113,9 @@ namespace YachtDice.Server.Tests.Game
                 new ScoreEntry(ScoreCategory.Choice, TiedPoints)
             };
 
-            ScoreCategory category = ComputerSkill.Choose(options);
+            ScoreCategory categoryResult = ComputerSkill.Choose(options);
 
-            Assert.Equal(ScoreCategory.Choice, category);
+            Assert.Equal(ScoreCategory.Choice, categoryResult);
         }
 
         [Fact]
@@ -128,9 +128,9 @@ namespace YachtDice.Server.Tests.Game
                 new ScoreEntry(ScoreCategory.Yacht, YachtPoints)
             };
 
-            ScoreCategory category = ComputerSkill.Choose(options);
+            ScoreCategory categoryResult = ComputerSkill.Choose(options);
 
-            Assert.Equal(ScoreCategory.Yacht, category);
+            Assert.Equal(ScoreCategory.Yacht, categoryResult);
         }
 
         [Fact]

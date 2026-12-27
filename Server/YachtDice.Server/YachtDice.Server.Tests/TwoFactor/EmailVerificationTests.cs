@@ -83,9 +83,9 @@ namespace YachtDice.Server.Tests.TwoFactor
             string code = _codeService.GenerateCode(Email, ChallengeId);
             var verificationCode = new VerificationCode { Code = code, ChallengeId = OtherChallengeId };
 
-            TwoFactorValidationStatus status = _verificationService.VerifyPlayerCode(Email, verificationCode);
+            TwoFactorValidationStatus statusResult = _verificationService.VerifyPlayerCode(Email, verificationCode);
 
-            Assert.Equal(TwoFactorValidationStatus.Expired, status);
+            Assert.Equal(TwoFactorValidationStatus.Expired, statusResult);
         }
 
         [Fact]
@@ -96,11 +96,11 @@ namespace YachtDice.Server.Tests.TwoFactor
                 Email,
                 new VerificationCode { Code = code, ChallengeId = OtherChallengeId });
 
-            TwoFactorValidationStatus status = _verificationService.VerifyPlayerCode(
+            TwoFactorValidationStatus statusResult = _verificationService.VerifyPlayerCode(
                 Email,
                 new VerificationCode { Code = code, ChallengeId = ChallengeId });
 
-            Assert.Equal(TwoFactorValidationStatus.Valid, status);
+            Assert.Equal(TwoFactorValidationStatus.Valid, statusResult);
         }
     }
 }

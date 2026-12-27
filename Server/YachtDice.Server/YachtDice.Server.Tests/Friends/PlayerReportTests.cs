@@ -64,9 +64,9 @@ namespace YachtDice.Server.Tests.Friends
         [Fact]
         public void ReportPlayer_OpponentOfARecentGame_ReturnsSent()
         {
-            ReportStatus status = _service.ReportPlayer(ReporterName, CreateDetails(ReportedName));
+            ReportStatus statusResult = _service.ReportPlayer(ReporterName, CreateDetails(ReportedName));
 
-            Assert.Equal(ReportStatus.Sent, status);
+            Assert.Equal(ReportStatus.Sent, statusResult);
         }
 
         [Fact]
@@ -94,9 +94,9 @@ namespace YachtDice.Server.Tests.Friends
             ReportDetails details = CreateDetails(StrangerName);
             details.IsDuringGame = true;
 
-            ReportStatus status = _service.ReportPlayer(ReporterName, details);
+            ReportStatus statusResult = _service.ReportPlayer(ReporterName, details);
 
-            Assert.Equal(ReportStatus.Sent, status);
+            Assert.Equal(ReportStatus.Sent, statusResult);
         }
 
         [Fact]
@@ -115,17 +115,17 @@ namespace YachtDice.Server.Tests.Friends
         {
             _service.ReportPlayer(ReporterName, CreateDetails(ReportedName));
 
-            ReportStatus status = _service.ReportPlayer(ReporterName, CreateDetails(ReportedName));
+            ReportStatus statusResult = _service.ReportPlayer(ReporterName, CreateDetails(ReportedName));
 
-            Assert.Equal(ReportStatus.AlreadyReported, status);
+            Assert.Equal(ReportStatus.AlreadyReported, statusResult);
         }
 
         [Fact]
         public void ReportPlayer_PlayerWithoutARecentGame_ReturnsNoRecentGame()
         {
-            ReportStatus status = _service.ReportPlayer(ReporterName, CreateDetails(StrangerName));
+            ReportStatus statusResult = _service.ReportPlayer(ReporterName, CreateDetails(StrangerName));
 
-            Assert.Equal(ReportStatus.NoRecentGame, status);
+            Assert.Equal(ReportStatus.NoRecentGame, statusResult);
         }
 
         [Fact]
@@ -135,25 +135,25 @@ namespace YachtDice.Server.Tests.Friends
             oldGameReports.AddGame(CreateGame(DateTime.UtcNow.AddDays(TwoDaysAgo)));
             var service = new PlayerReportService(_players, oldGameReports);
 
-            ReportStatus status = service.ReportPlayer(ReporterName, CreateDetails(ReportedName));
+            ReportStatus statusResult = service.ReportPlayer(ReporterName, CreateDetails(ReportedName));
 
-            Assert.Equal(ReportStatus.NoRecentGame, status);
+            Assert.Equal(ReportStatus.NoRecentGame, statusResult);
         }
 
         [Fact]
         public void ReportPlayer_Oneself_ReturnsCannotReportSelf()
         {
-            ReportStatus status = _service.ReportPlayer(ReporterName, CreateDetails(ReporterName));
+            ReportStatus statusResult = _service.ReportPlayer(ReporterName, CreateDetails(ReporterName));
 
-            Assert.Equal(ReportStatus.CannotReportSelf, status);
+            Assert.Equal(ReportStatus.CannotReportSelf, statusResult);
         }
 
         [Fact]
         public void ReportPlayer_UnknownPlayer_ReturnsPlayerNotFound()
         {
-            ReportStatus status = _service.ReportPlayer(ReporterName, CreateDetails(UnknownName));
+            ReportStatus statusResult = _service.ReportPlayer(ReporterName, CreateDetails(UnknownName));
 
-            Assert.Equal(ReportStatus.PlayerNotFound, status);
+            Assert.Equal(ReportStatus.PlayerNotFound, statusResult);
         }
 
         [Fact]
@@ -162,9 +162,9 @@ namespace YachtDice.Server.Tests.Friends
             ReportDetails details = CreateDetails(ReportedName);
             details.Comment = new string(CommentCharacter, TooLongCommentLength);
 
-            ReportStatus status = _service.ReportPlayer(ReporterName, details);
+            ReportStatus statusResult = _service.ReportPlayer(ReporterName, details);
 
-            Assert.Equal(ReportStatus.InvalidComment, status);
+            Assert.Equal(ReportStatus.InvalidComment, statusResult);
         }
 
         [Fact]
@@ -188,9 +188,9 @@ namespace YachtDice.Server.Tests.Friends
             _service.ReportPlayer(ReporterName, CreateDetails(ReportedName));
             _service.ReportPlayer(SecondReporterName, CreateDetails(ReportedName));
 
-            ReportStatus status = _service.ReportPlayer(ThirdReporterName, CreateDetails(ReportedName));
+            ReportStatus statusResult = _service.ReportPlayer(ThirdReporterName, CreateDetails(ReportedName));
 
-            Assert.Equal(ReportStatus.SentAndSuspended, status);
+            Assert.Equal(ReportStatus.SentAndSuspended, statusResult);
         }
 
         [Fact]
@@ -199,9 +199,9 @@ namespace YachtDice.Server.Tests.Friends
             AddReporterWithGame(SecondReporterId, SecondReporterName);
             _service.ReportPlayer(ReporterName, CreateDetails(ReportedName));
 
-            ReportStatus status = _service.ReportPlayer(SecondReporterName, CreateDetails(ReportedName));
+            ReportStatus statusResult = _service.ReportPlayer(SecondReporterName, CreateDetails(ReportedName));
 
-            Assert.Equal(ReportStatus.Sent, status);
+            Assert.Equal(ReportStatus.Sent, statusResult);
         }
 
         [Fact]

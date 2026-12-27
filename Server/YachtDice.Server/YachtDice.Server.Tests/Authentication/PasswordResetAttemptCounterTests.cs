@@ -22,10 +22,10 @@ namespace YachtDice.Server.Tests.Authentication
         {
             var failuresExpected = new { First = OneFailure, Second = TwoFailures };
 
-            int first = _counter.RegisterFailure(FirstPlayerId);
-            int second = _counter.RegisterFailure(FirstPlayerId);
+            int firstCount = _counter.RegisterFailure(FirstPlayerId);
+            int secondCount = _counter.RegisterFailure(FirstPlayerId);
 
-            var failuresResult = new { First = first, Second = second };
+            var failuresResult = new { First = firstCount, Second = secondCount };
             Assert.Equal(failuresExpected, failuresResult);
         }
 
@@ -34,9 +34,9 @@ namespace YachtDice.Server.Tests.Authentication
         {
             _counter.RegisterFailure(FirstPlayerId);
 
-            int secondPlayerFailures = _counter.RegisterFailure(SecondPlayerId);
+            int secondPlayerFailuresResult = _counter.RegisterFailure(SecondPlayerId);
 
-            Assert.Equal(OneFailure, secondPlayerFailures);
+            Assert.Equal(OneFailure, secondPlayerFailuresResult);
         }
 
         [Fact]
@@ -45,9 +45,9 @@ namespace YachtDice.Server.Tests.Authentication
             _counter.RegisterFailure(FirstPlayerId);
             _counter.Reset(FirstPlayerId);
 
-            int failures = _counter.RegisterFailure(FirstPlayerId);
+            int failuresResult = _counter.RegisterFailure(FirstPlayerId);
 
-            Assert.Equal(OneFailure, failures);
+            Assert.Equal(OneFailure, failuresResult);
         }
 
         [Fact]
@@ -56,9 +56,9 @@ namespace YachtDice.Server.Tests.Authentication
             _counter.RegisterFailure(FirstPlayerId);
             _counter.RegisterFailure(FirstPlayerId);
 
-            int failures = _counter.RegisterFailure(FirstPlayerId);
+            int failuresResult = _counter.RegisterFailure(FirstPlayerId);
 
-            Assert.Equal(ThreeFailures, failures);
+            Assert.Equal(ThreeFailures, failuresResult);
         }
 
         [Fact]
@@ -66,9 +66,9 @@ namespace YachtDice.Server.Tests.Authentication
         {
             _counter.Reset(FirstPlayerId);
 
-            int failures = _counter.RegisterFailure(FirstPlayerId);
+            int failuresResult = _counter.RegisterFailure(FirstPlayerId);
 
-            Assert.Equal(OneFailure, failures);
+            Assert.Equal(OneFailure, failuresResult);
         }
 
         [Fact]
@@ -78,9 +78,9 @@ namespace YachtDice.Server.Tests.Authentication
             _counter.RegisterFailure(SecondPlayerId);
             _counter.Reset(FirstPlayerId);
 
-            int failures = _counter.RegisterFailure(SecondPlayerId);
+            int failuresResult = _counter.RegisterFailure(SecondPlayerId);
 
-            Assert.Equal(TwoFailures, failures);
+            Assert.Equal(TwoFailures, failuresResult);
         }
 
         [Fact]
@@ -90,17 +90,17 @@ namespace YachtDice.Server.Tests.Authentication
             _counter.Reset(FirstPlayerId);
             _counter.Reset(FirstPlayerId);
 
-            int failures = _counter.RegisterFailure(FirstPlayerId);
+            int failuresResult = _counter.RegisterFailure(FirstPlayerId);
 
-            Assert.Equal(OneFailure, failures);
+            Assert.Equal(OneFailure, failuresResult);
         }
 
         [Fact]
         public void RegisterFailure_PlayerWithZeroIdentifier_CountsTheFailure()
         {
-            int failures = _counter.RegisterFailure(NoPlayerId);
+            int failuresResult = _counter.RegisterFailure(NoPlayerId);
 
-            Assert.Equal(OneFailure, failures);
+            Assert.Equal(OneFailure, failuresResult);
         }
     }
 }

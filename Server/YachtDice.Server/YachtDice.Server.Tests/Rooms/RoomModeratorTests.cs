@@ -129,9 +129,9 @@ namespace YachtDice.Server.Tests.Rooms
         [Fact]
         public void ReadDisplayName_PlayerOfTheRoom_ReturnsTheName()
         {
-            string displayName = _moderator.ReadDisplayName(_context.Friend);
+            string displayNameResult = _moderator.ReadDisplayName(_context.Friend);
 
-            Assert.Equal(FriendName, displayName);
+            Assert.Equal(FriendName, displayNameResult);
         }
 
         [Fact]

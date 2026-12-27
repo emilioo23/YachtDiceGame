@@ -285,7 +285,7 @@ namespace YachtDice.Server.Tests.Passkeys
 
         private void RegisterPasskeys(int count)
         {
-            for (int index = 0; index < count; index++)
+            for (int passkeyIndex = 0; passkeyIndex < count; passkeyIndex++)
             {
                 using (var authenticator = new FakeAuthenticator())
                 {

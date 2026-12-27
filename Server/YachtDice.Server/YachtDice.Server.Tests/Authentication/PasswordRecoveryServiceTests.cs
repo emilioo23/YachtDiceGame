@@ -61,9 +61,9 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void RequestReset_RegisteredEmail_ReturnsCodeSent()
         {
-            PasswordResetRequestStatus status = _service.RequestReset(Email, CultureInfo.InvariantCulture);
+            PasswordResetRequestStatus statusResult = _service.RequestReset(Email, CultureInfo.InvariantCulture);
 
-            Assert.Equal(PasswordResetRequestStatus.CodeSent, status);
+            Assert.Equal(PasswordResetRequestStatus.CodeSent, statusResult);
         }
 
         [Fact]
@@ -93,9 +93,9 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void RequestReset_UnknownEmail_ReturnsCodeSent()
         {
-            PasswordResetRequestStatus status = _service.RequestReset(UnknownEmail, CultureInfo.InvariantCulture);
+            PasswordResetRequestStatus statusResult = _service.RequestReset(UnknownEmail, CultureInfo.InvariantCulture);
 
-            Assert.Equal(PasswordResetRequestStatus.CodeSent, status);
+            Assert.Equal(PasswordResetRequestStatus.CodeSent, statusResult);
         }
 
         [Fact]
@@ -116,9 +116,9 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void RequestReset_BlankEmail_ReturnsMissingRequiredField()
         {
-            PasswordResetRequestStatus status = _service.RequestReset(BlankEmail, CultureInfo.InvariantCulture);
+            PasswordResetRequestStatus statusResult = _service.RequestReset(BlankEmail, CultureInfo.InvariantCulture);
 
-            Assert.Equal(PasswordResetRequestStatus.MissingRequiredField, status);
+            Assert.Equal(PasswordResetRequestStatus.MissingRequiredField, statusResult);
         }
 
         [Fact]
@@ -146,9 +146,9 @@ namespace YachtDice.Server.Tests.Authentication
         {
             PasswordService service = CreateService(new InMemoryFailingEmailService());
 
-            PasswordResetRequestStatus status = service.RequestReset(Email, CultureInfo.InvariantCulture);
+            PasswordResetRequestStatus statusResult = service.RequestReset(Email, CultureInfo.InvariantCulture);
 
-            Assert.Equal(PasswordResetRequestStatus.CodeSent, status);
+            Assert.Equal(PasswordResetRequestStatus.CodeSent, statusResult);
         }
 
         [Fact]
@@ -172,9 +172,9 @@ namespace YachtDice.Server.Tests.Authentication
         {
             SeedCode(CorrectCode, SecondsOutsideCooldown);
 
-            PasswordResetStatus status = _service.ConfirmReset(Email, CorrectCode, NewPassword);
+            PasswordResetStatus statusResult = _service.ConfirmReset(Email, CorrectCode, NewPassword);
 
-            Assert.Equal(PasswordResetStatus.PasswordChanged, status);
+            Assert.Equal(PasswordResetStatus.PasswordChanged, statusResult);
         }
 
         [Fact]
@@ -198,9 +198,9 @@ namespace YachtDice.Server.Tests.Authentication
         {
             SeedCode(CorrectCode, SecondsOutsideCooldown);
 
-            PasswordResetStatus status = _service.ConfirmReset(Email, CorrectCode, OldPassword);
+            PasswordResetStatus statusResult = _service.ConfirmReset(Email, CorrectCode, OldPassword);
 
-            Assert.Equal(PasswordResetStatus.PasswordUsedBefore, status);
+            Assert.Equal(PasswordResetStatus.PasswordUsedBefore, statusResult);
         }
 
         [Fact]
@@ -210,9 +210,9 @@ namespace YachtDice.Server.Tests.Authentication
             ChangePasswordWithANewCode(ThirdPassword);
             SeedCode(CorrectCode, SecondsOutsideCooldown);
 
-            PasswordResetStatus status = _service.ConfirmReset(Email, CorrectCode, OldPassword);
+            PasswordResetStatus statusResult = _service.ConfirmReset(Email, CorrectCode, OldPassword);
 
-            Assert.Equal(PasswordResetStatus.PasswordUsedBefore, status);
+            Assert.Equal(PasswordResetStatus.PasswordUsedBefore, statusResult);
         }
 
         [Fact]
@@ -223,9 +223,9 @@ namespace YachtDice.Server.Tests.Authentication
             ChangePasswordWithANewCode(FourthPassword);
             SeedCode(CorrectCode, SecondsOutsideCooldown);
 
-            PasswordResetStatus status = _service.ConfirmReset(Email, CorrectCode, OldPassword);
+            PasswordResetStatus statusResult = _service.ConfirmReset(Email, CorrectCode, OldPassword);
 
-            Assert.Equal(PasswordResetStatus.PasswordChanged, status);
+            Assert.Equal(PasswordResetStatus.PasswordChanged, statusResult);
         }
 
         [Fact]
@@ -234,9 +234,9 @@ namespace YachtDice.Server.Tests.Authentication
             SeedCode(CorrectCode, SecondsOutsideCooldown);
             _service.ConfirmReset(Email, CorrectCode, NewPassword);
 
-            PasswordResetStatus status = _service.ConfirmReset(Email, CorrectCode, OldPassword);
+            PasswordResetStatus statusResult = _service.ConfirmReset(Email, CorrectCode, OldPassword);
 
-            Assert.Equal(PasswordResetStatus.CodeExpired, status);
+            Assert.Equal(PasswordResetStatus.CodeExpired, statusResult);
         }
 
         [Fact]
@@ -255,9 +255,9 @@ namespace YachtDice.Server.Tests.Authentication
         {
             SeedCode(CorrectCode, SecondsOutsideCooldown);
 
-            PasswordResetStatus status = _service.ConfirmReset(Email, WrongCode, NewPassword);
+            PasswordResetStatus statusResult = _service.ConfirmReset(Email, WrongCode, NewPassword);
 
-            Assert.Equal(PasswordResetStatus.IncorrectCode, status);
+            Assert.Equal(PasswordResetStatus.IncorrectCode, statusResult);
         }
 
         [Fact]
@@ -281,9 +281,9 @@ namespace YachtDice.Server.Tests.Authentication
         {
             SeedCode(CorrectCode, SecondsOutsideCooldown);
 
-            PasswordResetStatus status = TryWrongCodeUntilDiscarded();
+            PasswordResetStatus statusResult = TryWrongCodeUntilDiscarded();
 
-            Assert.Equal(PasswordResetStatus.TooManyAttempts, status);
+            Assert.Equal(PasswordResetStatus.TooManyAttempts, statusResult);
         }
 
         [Fact]
@@ -302,9 +302,9 @@ namespace YachtDice.Server.Tests.Authentication
             SeedCode(CorrectCode, SecondsOutsideCooldown);
             TryWrongCodeUntilDiscarded();
 
-            PasswordResetStatus status = _service.ConfirmReset(Email, CorrectCode, NewPassword);
+            PasswordResetStatus statusResult = _service.ConfirmReset(Email, CorrectCode, NewPassword);
 
-            Assert.Equal(PasswordResetStatus.CodeExpired, status);
+            Assert.Equal(PasswordResetStatus.CodeExpired, statusResult);
         }
 
         [Fact]
@@ -323,9 +323,9 @@ namespace YachtDice.Server.Tests.Authentication
         {
             SeedExpiredCode();
 
-            PasswordResetStatus status = _service.ConfirmReset(Email, CorrectCode, NewPassword);
+            PasswordResetStatus statusResult = _service.ConfirmReset(Email, CorrectCode, NewPassword);
 
-            Assert.Equal(PasswordResetStatus.CodeExpired, status);
+            Assert.Equal(PasswordResetStatus.CodeExpired, statusResult);
         }
 
         [Fact]
@@ -341,17 +341,17 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void ConfirmReset_NoCodeRequested_ReturnsCodeExpired()
         {
-            PasswordResetStatus status = _service.ConfirmReset(Email, CorrectCode, NewPassword);
+            PasswordResetStatus statusResult = _service.ConfirmReset(Email, CorrectCode, NewPassword);
 
-            Assert.Equal(PasswordResetStatus.CodeExpired, status);
+            Assert.Equal(PasswordResetStatus.CodeExpired, statusResult);
         }
 
         [Fact]
         public void ConfirmReset_UnknownEmail_ReturnsCodeExpired()
         {
-            PasswordResetStatus status = _service.ConfirmReset(UnknownEmail, CorrectCode, NewPassword);
+            PasswordResetStatus statusResult = _service.ConfirmReset(UnknownEmail, CorrectCode, NewPassword);
 
-            Assert.Equal(PasswordResetStatus.CodeExpired, status);
+            Assert.Equal(PasswordResetStatus.CodeExpired, statusResult);
         }
 
         [Fact]
@@ -359,9 +359,9 @@ namespace YachtDice.Server.Tests.Authentication
         {
             SeedCode(CorrectCode, SecondsOutsideCooldown);
 
-            PasswordResetStatus status = _service.ConfirmReset(Email, CorrectCode, WeakPassword);
+            PasswordResetStatus statusResult = _service.ConfirmReset(Email, CorrectCode, WeakPassword);
 
-            Assert.Equal(PasswordResetStatus.WeakPassword, status);
+            Assert.Equal(PasswordResetStatus.WeakPassword, statusResult);
         }
 
         [Fact]
@@ -380,9 +380,9 @@ namespace YachtDice.Server.Tests.Authentication
         [InlineData(CorrectCode, "   ")]
         public void ConfirmReset_BlankCodeOrPassword_ReturnsMissingRequiredField(string code, string newPassword)
         {
-            PasswordResetStatus status = _service.ConfirmReset(Email, code, newPassword);
+            PasswordResetStatus statusResult = _service.ConfirmReset(Email, code, newPassword);
 
-            Assert.Equal(PasswordResetStatus.MissingRequiredField, status);
+            Assert.Equal(PasswordResetStatus.MissingRequiredField, statusResult);
         }
 
         private static DateTime ExpiredDate()

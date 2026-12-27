@@ -123,9 +123,9 @@ namespace YachtDice.Server.Tests.Players
         [Fact]
         public void ChangeTitle_DefaultTitle_ReturnsSuccess()
         {
-            TitleChangeStatus status = _service.ChangeTitle(CurrentUsername, AchievementCatalog.DefaultTitleId);
+            TitleChangeStatus statusResult = _service.ChangeTitle(CurrentUsername, AchievementCatalog.DefaultTitleId);
 
-            Assert.Equal(TitleChangeStatus.Success, status);
+            Assert.Equal(TitleChangeStatus.Success, statusResult);
         }
 
         [Fact]
@@ -133,9 +133,9 @@ namespace YachtDice.Server.Tests.Players
         {
             _history.AddPlayedGame(CurrentPlayerId, WinningScore, true);
 
-            TitleChangeStatus status = _service.ChangeTitle(CurrentUsername, FirstWinAchievementId);
+            TitleChangeStatus statusResult = _service.ChangeTitle(CurrentUsername, FirstWinAchievementId);
 
-            Assert.Equal(TitleChangeStatus.Success, status);
+            Assert.Equal(TitleChangeStatus.Success, statusResult);
         }
 
         [Fact]
@@ -151,9 +151,9 @@ namespace YachtDice.Server.Tests.Players
         [Fact]
         public void ChangeTitle_LockedTitle_ReturnsTitleLocked()
         {
-            TitleChangeStatus status = _service.ChangeTitle(CurrentUsername, FirstWinAchievementId);
+            TitleChangeStatus statusResult = _service.ChangeTitle(CurrentUsername, FirstWinAchievementId);
 
-            Assert.Equal(TitleChangeStatus.TitleLocked, status);
+            Assert.Equal(TitleChangeStatus.TitleLocked, statusResult);
         }
 
         [Fact]
@@ -167,33 +167,33 @@ namespace YachtDice.Server.Tests.Players
         [Fact]
         public void ChangeTitle_UnknownTitle_ReturnsTitleNotFound()
         {
-            TitleChangeStatus status = _service.ChangeTitle(CurrentUsername, UnknownTitleId);
+            TitleChangeStatus statusResult = _service.ChangeTitle(CurrentUsername, UnknownTitleId);
 
-            Assert.Equal(TitleChangeStatus.TitleNotFound, status);
+            Assert.Equal(TitleChangeStatus.TitleNotFound, statusResult);
         }
 
         [Fact]
         public void ChangeTitle_AchievementWithoutTitle_ReturnsTitleNotFound()
         {
-            TitleChangeStatus status = _service.ChangeTitle(CurrentUsername, CollectorAchievementId);
+            TitleChangeStatus statusResult = _service.ChangeTitle(CurrentUsername, CollectorAchievementId);
 
-            Assert.Equal(TitleChangeStatus.TitleNotFound, status);
+            Assert.Equal(TitleChangeStatus.TitleNotFound, statusResult);
         }
 
         [Fact]
         public void ChangeTitle_UnknownPlayer_ReturnsPlayerNotFound()
         {
-            TitleChangeStatus status = _service.ChangeTitle(UnknownName, AchievementCatalog.DefaultTitleId);
+            TitleChangeStatus statusResult = _service.ChangeTitle(UnknownName, AchievementCatalog.DefaultTitleId);
 
-            Assert.Equal(TitleChangeStatus.PlayerNotFound, status);
+            Assert.Equal(TitleChangeStatus.PlayerNotFound, statusResult);
         }
 
         [Fact]
         public void ChangeFlag_ValidCode_ReturnsSuccess()
         {
-            FlagChangeStatus status = _service.ChangeFlag(CurrentUsername, MexicoFlagCode);
+            FlagChangeStatus statusResult = _service.ChangeFlag(CurrentUsername, MexicoFlagCode);
 
-            Assert.Equal(FlagChangeStatus.Success, status);
+            Assert.Equal(FlagChangeStatus.Success, statusResult);
         }
 
         [Fact]
@@ -225,33 +225,33 @@ namespace YachtDice.Server.Tests.Players
         [Fact]
         public void ChangeFlag_NullCode_ReturnsSuccess()
         {
-            FlagChangeStatus status = _service.ChangeFlag(CurrentUsername, null);
+            FlagChangeStatus statusResult = _service.ChangeFlag(CurrentUsername, null);
 
-            Assert.Equal(FlagChangeStatus.Success, status);
+            Assert.Equal(FlagChangeStatus.Success, statusResult);
         }
 
         [Fact]
         public void ChangeFlag_OneLetter_ReturnsInvalidFlag()
         {
-            FlagChangeStatus status = _service.ChangeFlag(CurrentUsername, OneLetterFlagCode);
+            FlagChangeStatus statusResult = _service.ChangeFlag(CurrentUsername, OneLetterFlagCode);
 
-            Assert.Equal(FlagChangeStatus.InvalidFlag, status);
+            Assert.Equal(FlagChangeStatus.InvalidFlag, statusResult);
         }
 
         [Fact]
         public void ChangeFlag_ThreeLetters_ReturnsInvalidFlag()
         {
-            FlagChangeStatus status = _service.ChangeFlag(CurrentUsername, ThreeLetterFlagCode);
+            FlagChangeStatus statusResult = _service.ChangeFlag(CurrentUsername, ThreeLetterFlagCode);
 
-            Assert.Equal(FlagChangeStatus.InvalidFlag, status);
+            Assert.Equal(FlagChangeStatus.InvalidFlag, statusResult);
         }
 
         [Fact]
         public void ChangeFlag_DigitAndSymbol_ReturnsInvalidFlag()
         {
-            FlagChangeStatus status = _service.ChangeFlag(CurrentUsername, SymbolFlagCode);
+            FlagChangeStatus statusResult = _service.ChangeFlag(CurrentUsername, SymbolFlagCode);
 
-            Assert.Equal(FlagChangeStatus.InvalidFlag, status);
+            Assert.Equal(FlagChangeStatus.InvalidFlag, statusResult);
         }
 
         [Fact]
@@ -265,9 +265,9 @@ namespace YachtDice.Server.Tests.Players
         [Fact]
         public void ChangeFlag_UnknownPlayer_ReturnsPlayerNotFound()
         {
-            FlagChangeStatus status = _service.ChangeFlag(UnknownName, MexicoFlagCode);
+            FlagChangeStatus statusResult = _service.ChangeFlag(UnknownName, MexicoFlagCode);
 
-            Assert.Equal(FlagChangeStatus.PlayerNotFound, status);
+            Assert.Equal(FlagChangeStatus.PlayerNotFound, statusResult);
         }
 
         [Fact]
@@ -275,9 +275,9 @@ namespace YachtDice.Server.Tests.Players
         {
             _players.FindByName(CurrentUsername).Single().LastUserChange = DateTime.UtcNow.AddDays(-TenDays);
 
-            UsernameChangeStatus status = _service.ChangeUsername(CurrentUsername, NewUsername);
+            UsernameChangeStatus statusResult = _service.ChangeUsername(CurrentUsername, NewUsername);
 
-            Assert.Equal(UsernameChangeStatus.ChangedRecently, status);
+            Assert.Equal(UsernameChangeStatus.ChangedRecently, statusResult);
         }
 
         [Fact]
@@ -285,9 +285,9 @@ namespace YachtDice.Server.Tests.Players
         {
             _players.FindByName(CurrentUsername).Single().LastUserChange = DateTime.UtcNow.AddDays(-FortyDays);
 
-            UsernameChangeStatus status = _service.ChangeUsername(CurrentUsername, NewUsername);
+            UsernameChangeStatus statusResult = _service.ChangeUsername(CurrentUsername, NewUsername);
 
-            Assert.Equal(UsernameChangeStatus.Success, status);
+            Assert.Equal(UsernameChangeStatus.Success, statusResult);
         }
 
         [Fact]
@@ -295,9 +295,9 @@ namespace YachtDice.Server.Tests.Players
         {
             _players.FindByName(CurrentUsername).Single().LastUserChange = DateTime.UtcNow.AddDays(-TenDays);
 
-            UsernameChangeStatus status = _service.ChangeUsername(CurrentUsername, CurrentUsername);
+            UsernameChangeStatus statusResult = _service.ChangeUsername(CurrentUsername, CurrentUsername);
 
-            Assert.Equal(UsernameChangeStatus.Success, status);
+            Assert.Equal(UsernameChangeStatus.Success, statusResult);
         }
 
         [Fact]
@@ -305,17 +305,17 @@ namespace YachtDice.Server.Tests.Players
         {
             _service.ChangeUsername(CurrentUsername, NewUsername);
 
-            UsernameChangeStatus status = _service.ChangeUsername(NewUsername, SecondNewUsername);
+            UsernameChangeStatus statusResult = _service.ChangeUsername(NewUsername, SecondNewUsername);
 
-            Assert.Equal(UsernameChangeStatus.ChangedRecently, status);
+            Assert.Equal(UsernameChangeStatus.ChangedRecently, statusResult);
         }
 
         [Fact]
         public void ChangeUsername_FreeValidName_ReturnsSuccess()
         {
-            UsernameChangeStatus status = _service.ChangeUsername(CurrentUsername, NewUsername);
+            UsernameChangeStatus statusResult = _service.ChangeUsername(CurrentUsername, NewUsername);
 
-            Assert.Equal(UsernameChangeStatus.Success, status);
+            Assert.Equal(UsernameChangeStatus.Success, statusResult);
         }
 
         [Fact]
@@ -345,49 +345,49 @@ namespace YachtDice.Server.Tests.Players
         [Fact]
         public void ChangeUsername_UnknownPlayer_ReturnsPlayerNotFound()
         {
-            UsernameChangeStatus status = _service.ChangeUsername(UnknownName, NewUsername);
+            UsernameChangeStatus statusResult = _service.ChangeUsername(UnknownName, NewUsername);
 
-            Assert.Equal(UsernameChangeStatus.PlayerNotFound, status);
+            Assert.Equal(UsernameChangeStatus.PlayerNotFound, statusResult);
         }
 
         [Fact]
         public void ChangeUsername_BlankCurrentName_ReturnsPlayerNotFound()
         {
-            UsernameChangeStatus status = _service.ChangeUsername(BlankName, NewUsername);
+            UsernameChangeStatus statusResult = _service.ChangeUsername(BlankName, NewUsername);
 
-            Assert.Equal(UsernameChangeStatus.PlayerNotFound, status);
+            Assert.Equal(UsernameChangeStatus.PlayerNotFound, statusResult);
         }
 
         [Fact]
         public void ChangeUsername_InvalidCharacters_ReturnsInvalidUsername()
         {
-            UsernameChangeStatus status = _service.ChangeUsername(CurrentUsername, InvalidUsername);
+            UsernameChangeStatus statusResult = _service.ChangeUsername(CurrentUsername, InvalidUsername);
 
-            Assert.Equal(UsernameChangeStatus.InvalidUsername, status);
+            Assert.Equal(UsernameChangeStatus.InvalidUsername, statusResult);
         }
 
         [Fact]
         public void ChangeUsername_NullNewUsername_ReturnsInvalidUsername()
         {
-            UsernameChangeStatus status = _service.ChangeUsername(CurrentUsername, null);
+            UsernameChangeStatus statusResult = _service.ChangeUsername(CurrentUsername, null);
 
-            Assert.Equal(UsernameChangeStatus.InvalidUsername, status);
+            Assert.Equal(UsernameChangeStatus.InvalidUsername, statusResult);
         }
 
         [Fact]
         public void ChangeUsername_OffensiveWord_ReturnsOffensiveUsername()
         {
-            UsernameChangeStatus status = _service.ChangeUsername(CurrentUsername, OffensiveWord);
+            UsernameChangeStatus statusResult = _service.ChangeUsername(CurrentUsername, OffensiveWord);
 
-            Assert.Equal(UsernameChangeStatus.OffensiveUsername, status);
+            Assert.Equal(UsernameChangeStatus.OffensiveUsername, statusResult);
         }
 
         [Fact]
         public void ChangeUsername_UsedByAnotherPlayer_ReturnsUsernameAlreadyTaken()
         {
-            UsernameChangeStatus status = _service.ChangeUsername(CurrentUsername, OtherUsername);
+            UsernameChangeStatus statusResult = _service.ChangeUsername(CurrentUsername, OtherUsername);
 
-            Assert.Equal(UsernameChangeStatus.UsernameAlreadyTaken, status);
+            Assert.Equal(UsernameChangeStatus.UsernameAlreadyTaken, statusResult);
         }
 
         [Fact]
@@ -401,25 +401,25 @@ namespace YachtDice.Server.Tests.Players
         [Fact]
         public void ChangeUsername_SameNameWithOtherCase_ReturnsSuccess()
         {
-            UsernameChangeStatus status = _service.ChangeUsername(CurrentUsername, UpperCaseCurrentUsername);
+            UsernameChangeStatus statusResult = _service.ChangeUsername(CurrentUsername, UpperCaseCurrentUsername);
 
-            Assert.Equal(UsernameChangeStatus.Success, status);
+            Assert.Equal(UsernameChangeStatus.Success, statusResult);
         }
 
         [Fact]
         public void ChangeUsername_SameName_ReturnsSuccess()
         {
-            UsernameChangeStatus status = _service.ChangeUsername(CurrentUsername, CurrentUsername);
+            UsernameChangeStatus statusResult = _service.ChangeUsername(CurrentUsername, CurrentUsername);
 
-            Assert.Equal(UsernameChangeStatus.Success, status);
+            Assert.Equal(UsernameChangeStatus.Success, statusResult);
         }
 
         [Fact]
         public void DeleteAccount_ExistingPlayer_ReturnsSuccess()
         {
-            AccountDeletionStatus status = _service.DeleteAccount(CurrentUsername, CurrentPassword);
+            AccountDeletionStatus statusResult = _service.DeleteAccount(CurrentUsername, CurrentPassword);
 
-            Assert.Equal(AccountDeletionStatus.Success, status);
+            Assert.Equal(AccountDeletionStatus.Success, statusResult);
         }
 
         [Fact]
@@ -449,9 +449,9 @@ namespace YachtDice.Server.Tests.Players
         [Fact]
         public void DeleteAccount_UnknownPlayer_ReturnsPlayerNotFound()
         {
-            AccountDeletionStatus status = _service.DeleteAccount(UnknownName, CurrentPassword);
+            AccountDeletionStatus statusResult = _service.DeleteAccount(UnknownName, CurrentPassword);
 
-            Assert.Equal(AccountDeletionStatus.PlayerNotFound, status);
+            Assert.Equal(AccountDeletionStatus.PlayerNotFound, statusResult);
         }
 
         [Fact]
@@ -465,17 +465,17 @@ namespace YachtDice.Server.Tests.Players
         [Fact]
         public void DeleteAccount_BlankName_ReturnsPlayerNotFound()
         {
-            AccountDeletionStatus status = _service.DeleteAccount(BlankName, CurrentPassword);
+            AccountDeletionStatus statusResult = _service.DeleteAccount(BlankName, CurrentPassword);
 
-            Assert.Equal(AccountDeletionStatus.PlayerNotFound, status);
+            Assert.Equal(AccountDeletionStatus.PlayerNotFound, statusResult);
         }
 
         [Fact]
         public void DeleteAccount_WrongPassword_ReturnsWrongPassword()
         {
-            AccountDeletionStatus status = _service.DeleteAccount(CurrentUsername, WrongPassword);
+            AccountDeletionStatus statusResult = _service.DeleteAccount(CurrentUsername, WrongPassword);
 
-            Assert.Equal(AccountDeletionStatus.WrongPassword, status);
+            Assert.Equal(AccountDeletionStatus.WrongPassword, statusResult);
         }
 
         [Fact]
@@ -491,9 +491,9 @@ namespace YachtDice.Server.Tests.Players
         {
             _service.DeleteAccount(CurrentUsername, CurrentPassword);
 
-            AccountDeletionStatus status = _service.DeleteAccount(CurrentUsername, CurrentPassword);
+            AccountDeletionStatus statusResult = _service.DeleteAccount(CurrentUsername, CurrentPassword);
 
-            Assert.Equal(AccountDeletionStatus.PlayerNotFound, status);
+            Assert.Equal(AccountDeletionStatus.PlayerNotFound, statusResult);
         }
 
         private List<int> FindUnlockedIds()

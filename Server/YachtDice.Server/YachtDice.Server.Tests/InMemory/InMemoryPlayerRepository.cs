@@ -52,10 +52,10 @@ namespace YachtDice.Server.Tests.InMemory
         }
 
         /// <inheritdoc />
-        public List<Player> FindByName(string name)
+        public List<Player> FindByName(string playerName)
         {
             Func<Player, bool> hasName =
-                player => IsSameText(player.DisplayName, name) || IsSameText(player.Username, name);
+                player => IsSameText(player.DisplayName, playerName) || IsSameText(player.Username, playerName);
             List<Player> matches = _players
                 .Where(hasName)
                 .Take(SingleResultCount)
@@ -190,11 +190,11 @@ namespace YachtDice.Server.Tests.InMemory
         }
 
         /// <inheritdoc />
-        public void SaveState(int playerId, string state)
+        public void SaveState(int playerId, string playerState)
         {
             Func<Player, bool> isSameId = candidate => candidate.Id == playerId;
 
-            _players.First(isSameId).State = state;
+            _players.First(isSameId).State = playerState;
         }
 
         /// <inheritdoc />

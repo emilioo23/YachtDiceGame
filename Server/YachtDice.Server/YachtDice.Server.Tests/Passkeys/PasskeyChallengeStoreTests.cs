@@ -79,7 +79,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void Issue_TooManyChallengesWaiting_ReturnsNull()
         {
-            for (int index = 0; index < PasskeyRules.MaxPendingChallenges; index++)
+            for (int challengeIndex = 0; challengeIndex < PasskeyRules.MaxPendingChallenges; challengeIndex++)
             {
                 _store.Issue(PasskeyPurpose.Login, 0);
             }

@@ -69,13 +69,13 @@ namespace YachtDice.Server.Tests.Security
         [Fact]
         public void Next_DieRange_StaysInsideTheRange()
         {
-            int[] values = Enumerable.Range(0, RandomRepetitions)
+            int[] randomNumbers = Enumerable.Range(0, RandomRepetitions)
                 .Select(repetition => RollDie())
                 .ToArray();
-            Func<int, bool> isNotDieFace = value => !IsDieFace(value);
+            Func<int, bool> isNotDieFace = randomNumber => !IsDieFace(randomNumber);
 
-            int[] outsideValues = values.Where(isNotDieFace).ToArray();
-            Assert.Empty(outsideValues);
+            int[] outsideNumbers = randomNumbers.Where(isNotDieFace).ToArray();
+            Assert.Empty(outsideNumbers);
         }
 
         [Fact]
@@ -92,21 +92,21 @@ namespace YachtDice.Server.Tests.Security
         [Fact]
         public void Next_RangeOfOneValue_ReturnsTheMinimum()
         {
-            int value = SecureCodes.Next(SingleValue, SingleValue + 1);
+            int randomValueResult = SecureCodes.Next(SingleValue, SingleValue + 1);
 
-            Assert.Equal(SingleValue, value);
+            Assert.Equal(SingleValue, randomValueResult);
         }
 
         [Fact]
         public void Next_NegativeRange_StaysInsideTheRange()
         {
-            int[] values = Enumerable.Range(0, RandomRepetitions)
+            int[] randomNumbers = Enumerable.Range(0, RandomRepetitions)
                 .Select(repetition => SecureCodes.Next(NegativeMinimum, NegativeMaximum))
                 .ToArray();
-            Func<int, bool> isNotInNegativeRange = value => !IsInNegativeRange(value);
+            Func<int, bool> isNotInNegativeRange = randomNumber => !IsInNegativeRange(randomNumber);
 
-            int[] outsideValues = values.Where(isNotInNegativeRange).ToArray();
-            Assert.Empty(outsideValues);
+            int[] outsideNumbers = randomNumbers.Where(isNotInNegativeRange).ToArray();
+            Assert.Empty(outsideNumbers);
         }
 
         [Theory]
@@ -132,14 +132,14 @@ namespace YachtDice.Server.Tests.Security
             return SecureCodes.Next(DiceHand.MinimumFaceValue, DiceHand.MaximumFaceValue + 1);
         }
 
-        private static bool IsDieFace(int value)
+        private static bool IsDieFace(int randomNumber)
         {
-            return value >= DiceHand.MinimumFaceValue && value <= DiceHand.MaximumFaceValue;
+            return randomNumber >= DiceHand.MinimumFaceValue && randomNumber <= DiceHand.MaximumFaceValue;
         }
 
-        private static bool IsInNegativeRange(int value)
+        private static bool IsInNegativeRange(int randomNumber)
         {
-            return value >= NegativeMinimum && value < NegativeMaximum;
+            return randomNumber >= NegativeMinimum && randomNumber < NegativeMaximum;
         }
     }
 }

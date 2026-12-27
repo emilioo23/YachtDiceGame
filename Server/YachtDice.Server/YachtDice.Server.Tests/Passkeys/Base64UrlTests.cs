@@ -37,7 +37,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void TryDecode_TextWithInvalidCharacters_ReturnsFalse()
         {
-            bool isValid = Base64Url.TryDecode(InvalidText, out byte[] bytes);
+            bool isValid = Base64Url.TryDecode(InvalidText, out byte[] decodedBytes);
 
             Assert.False(isValid);
         }
@@ -45,7 +45,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void TryDecode_EmptyText_ReturnsFalse()
         {
-            bool isValid = Base64Url.TryDecode(string.Empty, out byte[] bytes);
+            bool isValid = Base64Url.TryDecode(string.Empty, out byte[] decodedBytes);
 
             Assert.False(isValid);
         }

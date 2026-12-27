@@ -58,9 +58,9 @@ namespace YachtDice.Server.Tests.Game
         {
             var calculator = new ScoreCalculator();
 
-            int points = calculator.Calculate(ScoreCategory.FullHouse, dice);
+            int pointsResult = calculator.Calculate(ScoreCategory.FullHouse, dice);
 
-            Assert.Equal(0, points);
+            Assert.Equal(0, pointsResult);
         }
 
         [Theory]
@@ -81,9 +81,9 @@ namespace YachtDice.Server.Tests.Game
         {
             var calculator = new ScoreCalculator();
 
-            int points = calculator.Calculate(ScoreCategory.FourOfAKind, _threeFoursAndTwoOthers);
+            int pointsResult = calculator.Calculate(ScoreCategory.FourOfAKind, _threeFoursAndTwoOthers);
 
-            Assert.Equal(0, points);
+            Assert.Equal(0, pointsResult);
         }
 
         [Theory]
@@ -119,9 +119,9 @@ namespace YachtDice.Server.Tests.Game
         {
             var calculator = new ScoreCalculator();
 
-            int points = calculator.Calculate(ScoreCategory.Choice, _noCombination);
+            int pointsResult = calculator.Calculate(ScoreCategory.Choice, _noCombination);
 
-            Assert.Equal(NoCombinationChoicePoints, points);
+            Assert.Equal(NoCombinationChoicePoints, pointsResult);
         }
 
         [Theory]

@@ -112,7 +112,7 @@ namespace YachtDice.Server.Tests.InMemory
         /// <inheritdoc />
         public void UpdateStatus(Friendship friendship)
         {
-            Friendship stored = _friendships.First(row => IsSamePlayers(row, friendship));
+            Friendship stored = _friendships.First(candidate => IsSamePlayers(candidate, friendship));
 
             stored.Status = friendship.Status;
         }
@@ -120,13 +120,13 @@ namespace YachtDice.Server.Tests.InMemory
         /// <inheritdoc />
         public void Remove(Friendship friendship)
         {
-            _friendships.RemoveAll(row => IsSamePlayers(row, friendship));
+            _friendships.RemoveAll(candidate => IsSamePlayers(candidate, friendship));
         }
 
-        private static bool IsSamePlayers(Friendship first, Friendship second)
+        private static bool IsSamePlayers(Friendship firstFriendship, Friendship secondFriendship)
         {
-            bool isSameRequester = first.RequesterId == second.RequesterId;
-            bool isSameAddressee = first.AddresseeId == second.AddresseeId;
+            bool isSameRequester = firstFriendship.RequesterId == secondFriendship.RequesterId;
+            bool isSameAddressee = firstFriendship.AddresseeId == secondFriendship.AddresseeId;
 
             return isSameRequester && isSameAddressee;
         }

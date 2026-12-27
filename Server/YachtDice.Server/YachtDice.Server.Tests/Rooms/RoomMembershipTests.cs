@@ -50,9 +50,9 @@ namespace YachtDice.Server.Tests.Rooms
         [Fact]
         public void Create_NewRoom_ReturnsTheIdentifierOfTheHost()
         {
-            RoomResult created = _membership.Create(NewPlayerName);
+            RoomResult createdRoom = _membership.Create(NewPlayerName);
 
-            Assert.Equal(created.Room.HostId, created.PlayerId);
+            Assert.Equal(createdRoom.Room.HostId, createdRoom.PlayerId);
         }
 
         [Fact]
@@ -134,9 +134,9 @@ namespace YachtDice.Server.Tests.Rooms
         [Fact]
         public void FindWaitingSeats_PlayerInsideARoom_ReturnsThePlace()
         {
-            int seatCount = _membership.FindWaitingSeats(FriendName).Count;
+            int seatCountResult = _membership.FindWaitingSeats(FriendName).Count;
 
-            Assert.Equal(OneSeat, seatCount);
+            Assert.Equal(OneSeat, seatCountResult);
         }
 
         private void StartGame()

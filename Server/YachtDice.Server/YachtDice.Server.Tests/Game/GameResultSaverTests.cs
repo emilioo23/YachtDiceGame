@@ -74,9 +74,10 @@ namespace YachtDice.Server.Tests.Game
         public void Save_DatabaseComesBack_SavesTheExperienceThatThePlayerEarned()
         {
             var recorder = new InMemoryGameResultRecorder(TwoFailures);
+            Func<bool> isSaved = () => recorder.SavedGame != null;
 
             CreateSaver(recorder).Save(CreateGame());
-            WaitUntil(() => recorder.SavedGame != null);
+            WaitUntil(isSaved);
 
             int experienceResult = recorder.SavedGame.Players[0].ExperienceGained;
 
@@ -87,9 +88,10 @@ namespace YachtDice.Server.Tests.Game
         public void Save_DatabaseComesBack_RemovesTheGameInProgressOfTheRoom()
         {
             var recorder = new InMemoryGameResultRecorder(TwoFailures);
+            Func<bool> isSaved = () => recorder.SavedGame != null;
 
             CreateSaver(recorder).Save(CreateGame());
-            WaitUntil(() => recorder.SavedGame != null);
+            WaitUntil(isSaved);
 
             Assert.Equal(RoomCode, _cleaner.CleanedRoomCode);
         }
@@ -99,9 +101,10 @@ namespace YachtDice.Server.Tests.Game
         {
             var recorder = new InMemoryGameResultRecorder(int.MaxValue);
             int attemptsExpected = OneAttempt + GameResultSaver.MaxRetries;
+            Func<bool> hasAllAttempts = () => recorder.AttemptCount >= attemptsExpected;
 
             CreateSaver(recorder).Save(CreateGame());
-            WaitUntil(() => recorder.AttemptCount >= attemptsExpected);
+            WaitUntil(hasAllAttempts);
             Thread.Sleep(ShortWaitMilliseconds);
 
             int attemptsResult = recorder.AttemptCount;

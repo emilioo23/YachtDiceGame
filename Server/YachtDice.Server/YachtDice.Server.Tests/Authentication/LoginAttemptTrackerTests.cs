@@ -36,9 +36,9 @@ namespace YachtDice.Server.Tests.Authentication
         {
             _tracker.RegisterFailure(PlayerId, _start);
 
-            LoginLock newLock = _tracker.RegisterFailure(PlayerId, _start);
+            LoginLock newLockResult = _tracker.RegisterFailure(PlayerId, _start);
 
-            Assert.Equal(LoginLock.None, newLock);
+            Assert.Equal(LoginLock.None, newLockResult);
         }
 
         [Fact]
@@ -46,9 +46,9 @@ namespace YachtDice.Server.Tests.Authentication
         {
             FailTimes(PlayerId, LoginAttemptTracker.FailuresForTemporaryLock - 1, _start);
 
-            LoginLock newLock = _tracker.RegisterFailure(PlayerId, _start);
+            LoginLock newLockResult = _tracker.RegisterFailure(PlayerId, _start);
 
-            Assert.Equal(LoginLock.Temporary, newLock);
+            Assert.Equal(LoginLock.Temporary, newLockResult);
         }
 
         [Fact]
@@ -56,9 +56,9 @@ namespace YachtDice.Server.Tests.Authentication
         {
             FailTimes(PlayerId, LoginAttemptTracker.FailuresForTemporaryLock, _start);
 
-            LoginLock currentLock = _tracker.GetLock(PlayerId, _start.AddMinutes(FourMinutes));
+            LoginLock currentLockResult = _tracker.GetLock(PlayerId, _start.AddMinutes(FourMinutes));
 
-            Assert.Equal(LoginLock.Temporary, currentLock);
+            Assert.Equal(LoginLock.Temporary, currentLockResult);
         }
 
         [Fact]
@@ -66,9 +66,9 @@ namespace YachtDice.Server.Tests.Authentication
         {
             FailTimes(PlayerId, LoginAttemptTracker.FailuresForTemporaryLock, _start);
 
-            LoginLock currentLock = _tracker.GetLock(PlayerId, _start.AddMinutes(SixMinutes));
+            LoginLock currentLockResult = _tracker.GetLock(PlayerId, _start.AddMinutes(SixMinutes));
 
-            Assert.Equal(LoginLock.None, currentLock);
+            Assert.Equal(LoginLock.None, currentLockResult);
         }
 
         [Fact]
@@ -77,9 +77,9 @@ namespace YachtDice.Server.Tests.Authentication
             FailTimes(PlayerId, LoginAttemptTracker.FailuresForTemporaryLock - 1, _start);
             _tracker.RegisterSuccess(PlayerId);
 
-            LoginLock newLock = _tracker.RegisterFailure(PlayerId, _start);
+            LoginLock newLockResult = _tracker.RegisterFailure(PlayerId, _start);
 
-            Assert.Equal(LoginLock.None, newLock);
+            Assert.Equal(LoginLock.None, newLockResult);
         }
 
         [Fact]
@@ -94,9 +94,9 @@ namespace YachtDice.Server.Tests.Authentication
                 moment = moment.AddMinutes(TenMinutes);
             }
 
-            LoginLock newLock = _tracker.RegisterFailure(PlayerId, moment);
+            LoginLock newLockResult = _tracker.RegisterFailure(PlayerId, moment);
 
-            Assert.Equal(LoginLock.Daily, newLock);
+            Assert.Equal(LoginLock.Daily, newLockResult);
         }
 
         [Fact]
@@ -104,9 +104,9 @@ namespace YachtDice.Server.Tests.Authentication
         {
             FailTimes(PlayerId, LoginAttemptTracker.FailuresForDailyLock, _start);
 
-            LoginLock currentLock = _tracker.GetLock(PlayerId, _start.AddHours(TwentyFiveHours));
+            LoginLock currentLockResult = _tracker.GetLock(PlayerId, _start.AddHours(TwentyFiveHours));
 
-            Assert.Equal(LoginLock.None, currentLock);
+            Assert.Equal(LoginLock.None, currentLockResult);
         }
 
         [Fact]
@@ -114,9 +114,9 @@ namespace YachtDice.Server.Tests.Authentication
         {
             FailTimes(PlayerId, LoginAttemptTracker.FailuresForTemporaryLock, _start);
 
-            LoginLock currentLock = _tracker.GetLock(OtherPlayerId, _start);
+            LoginLock currentLockResult = _tracker.GetLock(OtherPlayerId, _start);
 
-            Assert.Equal(LoginLock.None, currentLock);
+            Assert.Equal(LoginLock.None, currentLockResult);
         }
 
         [Fact]
@@ -167,25 +167,25 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void ToStatus_TemporaryLock_ReturnsTemporarilyLocked()
         {
-            LoginStatus status = LoginAttemptTracker.ToStatus(LoginLock.Temporary);
+            LoginStatus statusResult = LoginAttemptTracker.ToStatus(LoginLock.Temporary);
 
-            Assert.Equal(LoginStatus.TemporarilyLocked, status);
+            Assert.Equal(LoginStatus.TemporarilyLocked, statusResult);
         }
 
         [Fact]
         public void ToStatus_DailyLock_ReturnsLockedForTheDay()
         {
-            LoginStatus status = LoginAttemptTracker.ToStatus(LoginLock.Daily);
+            LoginStatus statusResult = LoginAttemptTracker.ToStatus(LoginLock.Daily);
 
-            Assert.Equal(LoginStatus.LockedForTheDay, status);
+            Assert.Equal(LoginStatus.LockedForTheDay, statusResult);
         }
 
         [Fact]
         public void ToStatus_LockForReports_ReturnsSuspendedByReports()
         {
-            LoginStatus status = LoginAttemptTracker.ToStatus(LoginLock.Reported);
+            LoginStatus statusResult = LoginAttemptTracker.ToStatus(LoginLock.Reported);
 
-            Assert.Equal(LoginStatus.SuspendedByReports, status);
+            Assert.Equal(LoginStatus.SuspendedByReports, statusResult);
         }
 
         [Fact]
@@ -194,9 +194,9 @@ namespace YachtDice.Server.Tests.Authentication
             FailTimes(PlayerId, LoginAttemptTracker.FailuresForTemporaryLock, _start);
             _tracker.RegisterFailure(PlayerId, _start.AddMinutes(FourMinutes));
 
-            LoginLock currentLock = _tracker.GetLock(PlayerId, _start.AddMinutes(FourMinutes));
+            LoginLock currentLockResult = _tracker.GetLock(PlayerId, _start.AddMinutes(FourMinutes));
 
-            Assert.Equal(LoginLock.Temporary, currentLock);
+            Assert.Equal(LoginLock.Temporary, currentLockResult);
         }
 
         [Fact]
@@ -204,9 +204,9 @@ namespace YachtDice.Server.Tests.Authentication
         {
             _tracker.RegisterSuccess(PlayerId);
 
-            LoginLock currentLock = _tracker.GetLock(PlayerId, _start);
+            LoginLock currentLockResult = _tracker.GetLock(PlayerId, _start);
 
-            Assert.Equal(LoginLock.None, currentLock);
+            Assert.Equal(LoginLock.None, currentLockResult);
         }
 
         private void FailTimes(int playerId, int failures, DateTime moment)

@@ -57,17 +57,17 @@ namespace YachtDice.Server.Tests.Moderation
         [Fact]
         public void Censor_MessageWithOffensiveWords_ReplacesEachLetterWithAnAsterisk()
         {
-            string censoredMessage = _filter.Censor(MessageWithWords);
+            string censoredMessageResult = _filter.Censor(MessageWithWords);
 
-            Assert.Equal(CensoredMessage, censoredMessage);
+            Assert.Equal(CensoredMessage, censoredMessageResult);
         }
 
         [Fact]
         public void Censor_WordInsideAnotherWord_KeepsTheMessage()
         {
-            string censoredMessage = _filter.Censor(MessageWithWordInsideAnotherWord);
+            string censoredMessageResult = _filter.Censor(MessageWithWordInsideAnotherWord);
 
-            Assert.Equal(MessageWithWordInsideAnotherWord, censoredMessage);
+            Assert.Equal(MessageWithWordInsideAnotherWord, censoredMessageResult);
         }
 
         [Fact]
@@ -75,9 +75,9 @@ namespace YachtDice.Server.Tests.Moderation
         {
             var emptyFilter = new OffensiveWordFilter(Array.Empty<string>());
 
-            string censoredMessage = emptyFilter.Censor(MessageWithWords);
+            string censoredMessageResult = emptyFilter.Censor(MessageWithWords);
 
-            Assert.Equal(MessageWithWords, censoredMessage);
+            Assert.Equal(MessageWithWords, censoredMessageResult);
         }
 
         [Fact]

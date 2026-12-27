@@ -98,9 +98,9 @@ namespace YachtDice.Server.Tests.Authentication
         {
             _service.RegisterPlayer(CreatePlayer(Username, Email), Password);
 
-            int removedCount = _service.RemoveUnverifiedAccounts(DateTime.UtcNow.AddHours(FiftyHours));
+            int removedCountResult = _service.RemoveUnverifiedAccounts(DateTime.UtcNow.AddHours(FiftyHours));
 
-            Assert.Equal(OneAccount, removedCount);
+            Assert.Equal(OneAccount, removedCountResult);
         }
 
         [Fact]
@@ -462,9 +462,9 @@ namespace YachtDice.Server.Tests.Authentication
             string code = _codeRegex.Match(_emailService.LastMessage.Body).Value;
             var verificationCode = new VerificationCode { Code = code, ChallengeId = verification.ChallengeId };
 
-            TwoFactorValidationStatus validationStatus = _codeService.ValidateCode(Email, verificationCode);
+            TwoFactorValidationStatus validationStatusResult = _codeService.ValidateCode(Email, verificationCode);
 
-            Assert.Equal(TwoFactorValidationStatus.Valid, validationStatus);
+            Assert.Equal(TwoFactorValidationStatus.Valid, validationStatusResult);
         }
 
         private RegistrationService CreateService(TwoFactorCodeService codeService)

@@ -115,11 +115,11 @@ namespace YachtDice.Server.Tests.TwoFactor
             string backupCode = _settingsService.CreateBackupCodes(DisplayName, Password).Codes.First();
             _codeService.GenerateCode(Email, ChallengeId);
 
-            TwoFactorValidationStatus status = _verificationService.VerifyPlayerCode(
+            TwoFactorValidationStatus statusResult = _verificationService.VerifyPlayerCode(
                 Email,
                 new VerificationCode { Code = backupCode, ChallengeId = ChallengeId });
 
-            Assert.Equal(TwoFactorValidationStatus.Valid, status);
+            Assert.Equal(TwoFactorValidationStatus.Valid, statusResult);
         }
 
         [Fact]
@@ -129,11 +129,11 @@ namespace YachtDice.Server.Tests.TwoFactor
             UseBackupCode(backupCode, ChallengeId);
             _codeService.GenerateCode(Email, SecondChallengeId);
 
-            TwoFactorValidationStatus status = _verificationService.VerifyPlayerCode(
+            TwoFactorValidationStatus statusResult = _verificationService.VerifyPlayerCode(
                 Email,
                 new VerificationCode { Code = backupCode, ChallengeId = SecondChallengeId });
 
-            Assert.Equal(TwoFactorValidationStatus.Incorrect, status);
+            Assert.Equal(TwoFactorValidationStatus.Incorrect, statusResult);
         }
 
         [Fact]
@@ -142,11 +142,11 @@ namespace YachtDice.Server.Tests.TwoFactor
             _settingsService.CreateBackupCodes(DisplayName, Password);
             _codeService.GenerateCode(Email, ChallengeId);
 
-            TwoFactorValidationStatus status = _verificationService.VerifyPlayerCode(
+            TwoFactorValidationStatus statusResult = _verificationService.VerifyPlayerCode(
                 Email,
                 new VerificationCode { Code = WrongBackupCode, ChallengeId = ChallengeId });
 
-            Assert.Equal(TwoFactorValidationStatus.Incorrect, status);
+            Assert.Equal(TwoFactorValidationStatus.Incorrect, statusResult);
         }
 
         [Fact]
@@ -154,11 +154,11 @@ namespace YachtDice.Server.Tests.TwoFactor
         {
             string backupCode = _settingsService.CreateBackupCodes(DisplayName, Password).Codes.First();
 
-            TwoFactorValidationStatus status = _verificationService.VerifyPlayerCode(
+            TwoFactorValidationStatus statusResult = _verificationService.VerifyPlayerCode(
                 Email,
                 new VerificationCode { Code = backupCode, ChallengeId = ChallengeId });
 
-            Assert.Equal(TwoFactorValidationStatus.Expired, status);
+            Assert.Equal(TwoFactorValidationStatus.Expired, statusResult);
         }
 
         [Fact]
@@ -167,9 +167,9 @@ namespace YachtDice.Server.Tests.TwoFactor
             string backupCode = _settingsService.CreateBackupCodes(DisplayName, Password).Codes.First();
             UseBackupCode(backupCode, ChallengeId);
 
-            int codeCount = _settingsService.CountBackupCodes(DisplayName);
+            int codeCountResult = _settingsService.CountBackupCodes(DisplayName);
 
-            Assert.Equal(CodesLeftAfterOneUse, codeCount);
+            Assert.Equal(CodesLeftAfterOneUse, codeCountResult);
         }
 
         [Fact]

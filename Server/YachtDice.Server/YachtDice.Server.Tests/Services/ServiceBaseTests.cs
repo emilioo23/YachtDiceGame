@@ -44,17 +44,17 @@ namespace YachtDice.Server.Tests.Services
         {
             string token = _sessions.Start(PlayerName);
 
-            string caller = _service.FindCaller(token, AccountName);
+            string callerResult = _service.FindCaller(token, AccountName);
 
-            Assert.Equal(PlayerName, caller);
+            Assert.Equal(PlayerName, callerResult);
         }
 
         [Fact]
         public void FindCaller_GuestWithAFreeName_ReturnsTheGuestName()
         {
-            string caller = _service.FindCaller(NoToken, GuestName);
+            string callerResult = _service.FindCaller(NoToken, GuestName);
 
-            Assert.Equal(GuestName, caller);
+            Assert.Equal(GuestName, callerResult);
         }
 
         [Fact]
@@ -139,9 +139,9 @@ namespace YachtDice.Server.Tests.Services
         {
             string token = _sessions.Start(PlayerName);
 
-            string receivedName = _service.RunForPlayer(token, playerName => playerName);
+            string receivedNameResult = _service.RunForPlayer(token, playerName => playerName);
 
-            Assert.Equal(PlayerName, receivedName);
+            Assert.Equal(PlayerName, receivedNameResult);
         }
 
         [Fact]
@@ -150,9 +150,9 @@ namespace YachtDice.Server.Tests.Services
             string token = _sessions.Start(PlayerName);
             _sessions.Rename(PlayerName, AccountName);
 
-            string receivedName = _service.RunForPlayer(token, playerName => playerName);
+            string receivedNameResult = _service.RunForPlayer(token, playerName => playerName);
 
-            Assert.Equal(AccountName, receivedName);
+            Assert.Equal(AccountName, receivedNameResult);
         }
 
         [Fact]

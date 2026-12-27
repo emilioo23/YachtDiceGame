@@ -54,9 +54,9 @@ namespace YachtDice.Server.Tests.Data
         /// </summary>
         public void Dispose()
         {
-            for (int index = 0; index < _databaseVariables.Length; index++)
+            for (int variableIndex = 0; variableIndex < _databaseVariables.Length; variableIndex++)
             {
-                Environment.SetEnvironmentVariable(_databaseVariables[index], _savedValues[index]);
+                Environment.SetEnvironmentVariable(_databaseVariables[variableIndex], _savedValues[variableIndex]);
             }
         }
 

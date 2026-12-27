@@ -77,9 +77,9 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Track_RoomWithAComputerPlayer_ReturnsFalse()
         {
-            RoomResult created = _roomManager.CreateRoom(HostName);
+            RoomResult createdRoom = _roomManager.CreateRoom(HostName);
             RoomResult withComputer = _roomManager.AddComputer(
-                new RoomMember(created.Room.Code, created.PlayerId),
+                new RoomMember(createdRoom.Room.Code, createdRoom.PlayerId),
                 ComputerDifficulty.Normal);
 
             bool isTracked = _service.Track(withComputer.Room);
@@ -98,7 +98,7 @@ namespace YachtDice.Server.Tests.Game
                 CurrentPlayerName = HostName,
                 RollsMade = OneRollMade,
                 Dice = _littleStraightDice
-                    .Select((value, index) => new { Position = index + FirstDiePosition, Value = value })
+                    .Select((faceValue, dieIndex) => new { Position = dieIndex + FirstDiePosition, Value = faceValue })
                     .ToArray()
             };
 
@@ -223,10 +223,10 @@ namespace YachtDice.Server.Tests.Game
 
         private RoomDetails CreateRoom(string secondPlayerName)
         {
-            RoomResult created = _roomManager.CreateRoom(HostName);
-            RoomResult joined = _roomManager.Join(created.Room.Code, secondPlayerName);
+            RoomResult createdRoom = _roomManager.CreateRoom(HostName);
+            RoomResult joinedRoom = _roomManager.Join(createdRoom.Room.Code, secondPlayerName);
 
-            return joined.Room;
+            return joinedRoom.Room;
         }
 
         private GameSnapshot StartGame(RoomDetails room)

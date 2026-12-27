@@ -38,19 +38,19 @@ namespace YachtDice.Server.Tests.Security
         [Fact]
         public void Compute_SameCodeForTwoPlayers_ReturnsDifferentHashes()
         {
-            string first = PasswordHasher.ComputeResetCodeHash(FirstPlayerId, Code);
-            string second = PasswordHasher.ComputeResetCodeHash(SecondPlayerId, Code);
+            string firstHash = PasswordHasher.ComputeResetCodeHash(FirstPlayerId, Code);
+            string secondHash = PasswordHasher.ComputeResetCodeHash(SecondPlayerId, Code);
 
-            Assert.NotEqual(first, second);
+            Assert.NotEqual(firstHash, secondHash);
         }
 
         [Fact]
         public void Compute_DifferentCodes_ReturnsDifferentHashes()
         {
-            string first = PasswordHasher.ComputeResetCodeHash(FirstPlayerId, Code);
-            string second = PasswordHasher.ComputeResetCodeHash(FirstPlayerId, OtherCode);
+            string firstHash = PasswordHasher.ComputeResetCodeHash(FirstPlayerId, Code);
+            string secondHash = PasswordHasher.ComputeResetCodeHash(FirstPlayerId, OtherCode);
 
-            Assert.NotEqual(first, second);
+            Assert.NotEqual(firstHash, secondHash);
         }
 
         [Fact]
@@ -112,10 +112,10 @@ namespace YachtDice.Server.Tests.Security
         [Fact]
         public void ComputeHash_SamePasswordTwice_ReturnsDifferentHashes()
         {
-            string first = PasswordHasher.ComputeHash(Password);
-            string second = PasswordHasher.ComputeHash(Password);
+            string firstHash = PasswordHasher.ComputeHash(Password);
+            string secondHash = PasswordHasher.ComputeHash(Password);
 
-            Assert.NotEqual(first, second);
+            Assert.NotEqual(firstHash, secondHash);
         }
 
         [Fact]

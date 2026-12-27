@@ -52,9 +52,9 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void ChangePassword_RightCurrentPassword_ReturnsSuccess()
         {
-            PasswordChangeStatus status = _service.ChangePassword(DisplayName, OldPassword, NewPassword);
+            PasswordChangeStatus statusResult = _service.ChangePassword(DisplayName, OldPassword, NewPassword);
 
-            Assert.Equal(PasswordChangeStatus.Success, status);
+            Assert.Equal(PasswordChangeStatus.Success, statusResult);
         }
 
         [Fact]
@@ -68,11 +68,11 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void ChangePassword_WrongCurrentPassword_ReturnsWrongCurrentPassword()
         {
-            PasswordChangeStatus status = _service.ChangePassword(
+            PasswordChangeStatus statusResult = _service.ChangePassword(
                 DisplayName,
                 WrongPassword, NewPassword);
 
-            Assert.Equal(PasswordChangeStatus.WrongCurrentPassword, status);
+            Assert.Equal(PasswordChangeStatus.WrongCurrentPassword, statusResult);
         }
 
         [Fact]
@@ -86,11 +86,11 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void ChangePassword_EmptyCurrentPassword_ReturnsWrongCurrentPassword()
         {
-            PasswordChangeStatus status = _service.ChangePassword(
+            PasswordChangeStatus statusResult = _service.ChangePassword(
                 DisplayName,
                 string.Empty, NewPassword);
 
-            Assert.Equal(PasswordChangeStatus.WrongCurrentPassword, status);
+            Assert.Equal(PasswordChangeStatus.WrongCurrentPassword, statusResult);
         }
 
         [Fact]
@@ -98,9 +98,9 @@ namespace YachtDice.Server.Tests.Authentication
         {
             var tooLong = new string(FillCharacter, CredentialRules.PasswordMaxLength + 1);
 
-            PasswordChangeStatus status = _service.ChangePassword(DisplayName, tooLong, NewPassword);
+            PasswordChangeStatus statusResult = _service.ChangePassword(DisplayName, tooLong, NewPassword);
 
-            Assert.Equal(PasswordChangeStatus.WrongCurrentPassword, status);
+            Assert.Equal(PasswordChangeStatus.WrongCurrentPassword, statusResult);
         }
 
         [Theory]
@@ -109,11 +109,11 @@ namespace YachtDice.Server.Tests.Authentication
         [InlineData("abcdefgh")]
         public void ChangePassword_WeakNewPassword_ReturnsInvalidNewPassword(string weakPassword)
         {
-            PasswordChangeStatus status = _service.ChangePassword(
+            PasswordChangeStatus statusResult = _service.ChangePassword(
                 DisplayName,
                 OldPassword, weakPassword);
 
-            Assert.Equal(PasswordChangeStatus.InvalidNewPassword, status);
+            Assert.Equal(PasswordChangeStatus.InvalidNewPassword, statusResult);
         }
 
         [Fact]
@@ -121,9 +121,9 @@ namespace YachtDice.Server.Tests.Authentication
         {
             var tooLong = new string(FillCharacter, CredentialRules.PasswordMaxLength) + Digit;
 
-            PasswordChangeStatus status = _service.ChangePassword(DisplayName, OldPassword, tooLong);
+            PasswordChangeStatus statusResult = _service.ChangePassword(DisplayName, OldPassword, tooLong);
 
-            Assert.Equal(PasswordChangeStatus.InvalidNewPassword, status);
+            Assert.Equal(PasswordChangeStatus.InvalidNewPassword, statusResult);
         }
 
         [Fact]
@@ -137,11 +137,11 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void ChangePassword_NewPasswordEqualToTheCurrentOne_ReturnsPasswordUsedBefore()
         {
-            PasswordChangeStatus status = _service.ChangePassword(
+            PasswordChangeStatus statusResult = _service.ChangePassword(
                 DisplayName,
                 OldPassword, OldPassword);
 
-            Assert.Equal(PasswordChangeStatus.PasswordUsedBefore, status);
+            Assert.Equal(PasswordChangeStatus.PasswordUsedBefore, statusResult);
         }
 
         [Fact]
@@ -149,11 +149,11 @@ namespace YachtDice.Server.Tests.Authentication
         {
             _service.ChangePassword(DisplayName, OldPassword, NewPassword);
 
-            PasswordChangeStatus status = _service.ChangePassword(
+            PasswordChangeStatus statusResult = _service.ChangePassword(
                 DisplayName,
                 NewPassword, OldPassword);
 
-            Assert.Equal(PasswordChangeStatus.PasswordUsedBefore, status);
+            Assert.Equal(PasswordChangeStatus.PasswordUsedBefore, statusResult);
         }
 
         [Fact]
@@ -167,9 +167,9 @@ namespace YachtDice.Server.Tests.Authentication
             });
             _service.ChangePassword(DisplayName, OldPassword, NewPassword);
 
-            PasswordChangeStatus status = _service.ChangePassword(OtherDisplayName, OtherPassword, OldPassword);
+            PasswordChangeStatus statusResult = _service.ChangePassword(OtherDisplayName, OtherPassword, OldPassword);
 
-            Assert.Equal(PasswordChangeStatus.Success, status);
+            Assert.Equal(PasswordChangeStatus.Success, statusResult);
         }
 
         [Fact]
@@ -191,19 +191,19 @@ namespace YachtDice.Server.Tests.Authentication
         [Fact]
         public void ChangePassword_UnknownPlayer_ReturnsPlayerNotFound()
         {
-            PasswordChangeStatus status = _service.ChangePassword(
+            PasswordChangeStatus statusResult = _service.ChangePassword(
                 UnknownName,
                 OldPassword, NewPassword);
 
-            Assert.Equal(PasswordChangeStatus.PlayerNotFound, status);
+            Assert.Equal(PasswordChangeStatus.PlayerNotFound, statusResult);
         }
 
         [Fact]
         public void ChangePassword_BlankName_ReturnsPlayerNotFound()
         {
-            PasswordChangeStatus status = _service.ChangePassword(BlankName, OldPassword, NewPassword);
+            PasswordChangeStatus statusResult = _service.ChangePassword(BlankName, OldPassword, NewPassword);
 
-            Assert.Equal(PasswordChangeStatus.PlayerNotFound, status);
+            Assert.Equal(PasswordChangeStatus.PlayerNotFound, statusResult);
         }
 
         [Fact]
@@ -211,11 +211,11 @@ namespace YachtDice.Server.Tests.Authentication
         {
             RegisterWrongPasswords(LoginAttemptTracker.FailuresForTemporaryLock);
 
-            PasswordChangeStatus status = _service.ChangePassword(
+            PasswordChangeStatus statusResult = _service.ChangePassword(
                 DisplayName,
                 OldPassword, NewPassword);
 
-            Assert.Equal(PasswordChangeStatus.TooManyAttempts, status);
+            Assert.Equal(PasswordChangeStatus.TooManyAttempts, statusResult);
         }
 
         [Fact]

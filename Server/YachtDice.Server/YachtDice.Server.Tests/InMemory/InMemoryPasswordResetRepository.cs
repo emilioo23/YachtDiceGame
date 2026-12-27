@@ -39,9 +39,9 @@ namespace YachtDice.Server.Tests.InMemory
         }
 
         /// <inheritdoc />
-        public List<Player> FindByName(string name)
+        public List<Player> FindByName(string playerName)
         {
-            return _players.FindByName(name);
+            return _players.FindByName(playerName);
         }
 
         /// <inheritdoc />
@@ -76,7 +76,7 @@ namespace YachtDice.Server.Tests.InMemory
         /// <inheritdoc />
         public void CompleteReset(int playerId, string newPasswordHash)
         {
-            Func<Player, bool> isSameId = row => row.Id == playerId;
+            Func<Player, bool> isSameId = candidate => candidate.Id == playerId;
             Player player = _players.Players.First(isSameId);
 
             _previousPasswords.Insert(0, new PreviousPassword(playerId, player.PwdHash));
@@ -93,7 +93,7 @@ namespace YachtDice.Server.Tests.InMemory
         /// <inheritdoc />
         public List<string> FindRecentPasswordHashes(int playerId)
         {
-            Func<Player, bool> isSameId = row => row.Id == playerId;
+            Func<Player, bool> isSameId = player => player.Id == playerId;
             var hashes = new List<string> { _players.Players.First(isSameId).PwdHash };
 
             hashes.AddRange(FindPreviousPasswords(playerId)
@@ -105,7 +105,9 @@ namespace YachtDice.Server.Tests.InMemory
 
         private IEnumerable<PreviousPassword> FindPreviousPasswords(int playerId)
         {
-            return _previousPasswords.Where(password => password.PlayerId == playerId);
+            Func<PreviousPassword, bool> isOfPlayer = password => password.PlayerId == playerId;
+
+            return _previousPasswords.Where(isOfPlayer);
         }
 
         private sealed class PreviousPassword

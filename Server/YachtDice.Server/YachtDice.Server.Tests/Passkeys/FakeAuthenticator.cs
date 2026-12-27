@@ -163,13 +163,13 @@ namespace YachtDice.Server.Tests.Passkeys
             return signature;
         }
 
-        private static byte[] ToDerInteger(byte[] value)
+        private static byte[] ToDerInteger(byte[] number)
         {
-            Func<byte, bool> isZero = item => item == 0;
-            byte[] trimmed = value.SkipWhile(isZero).ToArray();
-            byte[] content = trimmed;
+            Func<byte, bool> isZero = numberByte => numberByte == 0;
+            byte[] trimmedNumber = number.SkipWhile(isZero).ToArray();
+            byte[] content = trimmedNumber;
 
-            if (trimmed.Length == 0)
+            if (trimmedNumber.Length == 0)
             {
                 content = new byte[] { 0 };
             }
@@ -200,30 +200,31 @@ namespace YachtDice.Server.Tests.Passkeys
         {
             byte[] authenticatorData;
 
-            using (var data = new MemoryStream())
+            using (var writtenData = new MemoryStream())
             {
-                byte[] hash = ComputeHash(Encoding.UTF8.GetBytes(options.RelyingPartyId));
+                byte[] relyingPartyHash = ComputeHash(Encoding.UTF8.GetBytes(options.RelyingPartyId));
 
-                data.Write(hash, 0, hash.Length);
-                data.WriteByte((byte)(includeCredential ? options.Flags | AttestedCredentialFlag : options.Flags));
+                writtenData.Write(relyingPartyHash, 0, relyingPartyHash.Length);
+                writtenData.WriteByte(
+                    (byte)(includeCredential ? options.Flags | AttestedCredentialFlag : options.Flags));
 
-                for (int index = CounterSize - 1; index >= 0; index--)
+                for (int byteIndex = CounterSize - 1; byteIndex >= 0; byteIndex--)
                 {
-                    data.WriteByte((byte)((options.SignCount >> (index * BitsPerByte)) & ByteMask));
+                    writtenData.WriteByte((byte)((options.SignCount >> (byteIndex * BitsPerByte)) & ByteMask));
                 }
 
                 if (includeCredential)
                 {
-                    data.Write(new byte[AaguidSize], 0, AaguidSize);
-                    data.WriteByte((byte)(CredentialId.Length >> BitsPerByte));
-                    data.WriteByte((byte)(CredentialId.Length & ByteMask));
-                    data.Write(CredentialId, 0, CredentialId.Length);
+                    writtenData.Write(new byte[AaguidSize], 0, AaguidSize);
+                    writtenData.WriteByte((byte)(CredentialId.Length >> BitsPerByte));
+                    writtenData.WriteByte((byte)(CredentialId.Length & ByteMask));
+                    writtenData.Write(CredentialId, 0, CredentialId.Length);
                     byte[] coseKey = GetCoseKey();
 
-                    data.Write(coseKey, 0, coseKey.Length);
+                    writtenData.Write(coseKey, 0, coseKey.Length);
                 }
 
-                authenticatorData = data.ToArray();
+                authenticatorData = writtenData.ToArray();
             }
 
             return authenticatorData;

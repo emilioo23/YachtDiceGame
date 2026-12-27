@@ -85,9 +85,9 @@ namespace YachtDice.Server.Tests.Mapping
         [Fact]
         public void ToLogic_Yacht_ReturnsTheYachtOfTheLogic()
         {
-            LogicGame.ScoreCategory category = GameMapper.ToLogic(GameContracts.ScoreCategory.Yacht);
+            LogicGame.ScoreCategory categoryResult = GameMapper.ToLogic(GameContracts.ScoreCategory.Yacht);
 
-            Assert.Equal(LogicGame.ScoreCategory.Yacht, category);
+            Assert.Equal(LogicGame.ScoreCategory.Yacht, categoryResult);
         }
     }
 }

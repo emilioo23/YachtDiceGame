@@ -27,7 +27,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void TryParse_DataShorterThanTheFixedPart_ReturnsFalse()
         {
-            bool isParsed = AuthenticatorData.TryParse(new byte[ShortSize], out AuthenticatorData data);
+            bool isParsed = AuthenticatorData.TryParse(new byte[ShortSize], out AuthenticatorData authenticatorData);
 
             Assert.False(isParsed);
         }
@@ -35,28 +35,32 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void TryParse_UserVerifiedFlag_MarksTheUserAsVerified()
         {
-            AuthenticatorData.TryParse(CreateData(AuthenticatorOptions.PresentAndVerified), out AuthenticatorData data);
+            AuthenticatorData.TryParse(
+                CreateData(AuthenticatorOptions.PresentAndVerified),
+                out AuthenticatorData authenticatorData);
 
-            Assert.True(data.IsUserVerified);
+            Assert.True(authenticatorData.IsUserVerified);
         }
 
         [Fact]
         public void TryParse_OnlyUserPresentFlag_DoesNotMarkTheUserAsVerified()
         {
-            AuthenticatorData.TryParse(CreateData(AuthenticatorOptions.PresentOnly), out AuthenticatorData data);
+            AuthenticatorData.TryParse(
+                CreateData(AuthenticatorOptions.PresentOnly),
+                out AuthenticatorData authenticatorData);
 
-            Assert.False(data.IsUserVerified);
+            Assert.False(authenticatorData.IsUserVerified);
         }
 
         [Fact]
         public void TryParse_CounterInTheLastByte_ReadsTheSignCount()
         {
             long signCountExpected = CounterValue;
-            byte[] bytes = CreateData(AuthenticatorOptions.PresentAndVerified);
+            byte[] authenticatorBytes = CreateData(AuthenticatorOptions.PresentAndVerified);
 
-            bytes[CounterLastOffset] = CounterValue;
-            AuthenticatorData.TryParse(bytes, out AuthenticatorData data);
-            long signCountResult = data.SignCount;
+            authenticatorBytes[CounterLastOffset] = CounterValue;
+            AuthenticatorData.TryParse(authenticatorBytes, out AuthenticatorData authenticatorData);
+            long signCountResult = authenticatorData.SignCount;
 
             Assert.Equal(signCountExpected, signCountResult);
         }
@@ -64,9 +68,9 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void TryParse_AttestedFlagWithoutCredential_ReturnsFalse()
         {
-            byte[] bytes = CreateData((byte)(AuthenticatorOptions.PresentAndVerified | AttestedFlag));
+            byte[] authenticatorBytes = CreateData((byte)(AuthenticatorOptions.PresentAndVerified | AttestedFlag));
 
-            bool isParsed = AuthenticatorData.TryParse(bytes, out AuthenticatorData data);
+            bool isParsed = AuthenticatorData.TryParse(authenticatorBytes, out AuthenticatorData authenticatorData);
 
             Assert.False(isParsed);
         }
@@ -77,9 +81,9 @@ namespace YachtDice.Server.Tests.Passkeys
             using (var authenticator = new FakeAuthenticator())
             {
                 int credentialLength = PasskeyRules.MaxCredentialIdSize + ExtraByte;
-                byte[] bytes = ResizeCredentialId(ReadRegistrationData(authenticator), credentialLength);
+                byte[] authenticatorBytes = ResizeCredentialId(ReadRegistrationData(authenticator), credentialLength);
 
-                bool isParsed = AuthenticatorData.TryParse(bytes, out AuthenticatorData data);
+                bool isParsed = AuthenticatorData.TryParse(authenticatorBytes, out AuthenticatorData authenticatorData);
 
                 Assert.False(isParsed);
             }
@@ -91,9 +95,9 @@ namespace YachtDice.Server.Tests.Passkeys
             using (var authenticator = new FakeAuthenticator())
             {
                 int credentialLength = PasskeyRules.MaxCredentialIdSize;
-                byte[] bytes = ResizeCredentialId(ReadRegistrationData(authenticator), credentialLength);
+                byte[] authenticatorBytes = ResizeCredentialId(ReadRegistrationData(authenticator), credentialLength);
 
-                bool isParsed = AuthenticatorData.TryParse(bytes, out AuthenticatorData data);
+                bool isParsed = AuthenticatorData.TryParse(authenticatorBytes, out AuthenticatorData authenticatorData);
 
                 Assert.True(isParsed);
             }
@@ -105,10 +109,10 @@ namespace YachtDice.Server.Tests.Passkeys
             using (var authenticator = new FakeAuthenticator())
             {
                 byte[] credentialIdExpected = authenticator.CredentialId;
-                byte[] bytes = ReadRegistrationData(authenticator);
+                byte[] authenticatorBytes = ReadRegistrationData(authenticator);
 
-                AuthenticatorData.TryParse(bytes, out AuthenticatorData data);
-                byte[] credentialIdResult = data.CredentialId;
+                AuthenticatorData.TryParse(authenticatorBytes, out AuthenticatorData authenticatorData);
+                byte[] credentialIdResult = authenticatorData.CredentialId;
 
                 Assert.Equal(credentialIdExpected, credentialIdResult);
             }
@@ -151,7 +155,7 @@ namespace YachtDice.Server.Tests.Passkeys
         {
             byte[] marker = Encoding.UTF8.GetBytes(AuthenticatorDataKey);
             int markerIndex = Enumerable.Range(0, attestationObject.Length - marker.Length)
-                .First(index => attestationObject.Skip(index).Take(marker.Length).SequenceEqual(marker));
+                .First(byteIndex => attestationObject.Skip(byteIndex).Take(marker.Length).SequenceEqual(marker));
             const int HeaderAfterMarker = 2;
 
             return markerIndex + marker.Length + HeaderAfterMarker;

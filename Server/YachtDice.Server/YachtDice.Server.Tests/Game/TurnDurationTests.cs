@@ -57,9 +57,9 @@ namespace YachtDice.Server.Tests.Game
             var turnDuration = new TurnDuration(secondsBySpeed);
             secondsBySpeed[GameSpeed.Normal] = ShorterTurnSeconds;
 
-            int seconds = turnDuration.GetSeconds(GameSpeed.Normal);
+            int secondsResult = turnDuration.GetSeconds(GameSpeed.Normal);
 
-            Assert.Equal(LongerTurnSeconds, seconds);
+            Assert.Equal(LongerTurnSeconds, secondsResult);
         }
 
         private static Dictionary<GameSpeed, int> CreateSecondsBySpeed()

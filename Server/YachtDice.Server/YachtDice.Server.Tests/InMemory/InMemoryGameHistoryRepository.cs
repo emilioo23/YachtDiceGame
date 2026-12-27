@@ -121,9 +121,9 @@ namespace YachtDice.Server.Tests.InMemory
         }
 
         /// <inheritdoc />
-        public void Save(GameResultRecord record)
+        public void Save(GameResultRecord gameResult)
         {
-            _savedResults.Add(record);
+            _savedResults.Add(gameResult);
         }
     }
 }

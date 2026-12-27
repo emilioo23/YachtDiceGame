@@ -64,41 +64,41 @@ namespace YachtDice.Server.Tests.Avatars
         [Fact]
         public void GetLevel_RegisteredPlayer_ReturnsTheLevelOfThePlayer()
         {
-            int level = _service.GetLevel(PlayerName);
+            int levelResult = _service.GetLevel(PlayerName);
 
-            Assert.Equal(PlayerLevel, level);
+            Assert.Equal(PlayerLevel, levelResult);
         }
 
         [Fact]
         public void GetLevel_Guest_ReturnsZero()
         {
-            int level = _service.GetLevel(UnknownName);
+            int levelResult = _service.GetLevel(UnknownName);
 
-            Assert.Equal(GuestLevel, level);
+            Assert.Equal(GuestLevel, levelResult);
         }
 
         [Fact]
         public void GetAvatarId_RegisteredPlayer_ReturnsTheAvatarOfThePlayer()
         {
-            int avatarId = _service.GetAvatarId(PlayerName);
+            int avatarIdResult = _service.GetAvatarId(PlayerName);
 
-            Assert.Equal(CurrentAvatarId, avatarId);
+            Assert.Equal(CurrentAvatarId, avatarIdResult);
         }
 
         [Fact]
         public void GetAvatarId_UnknownPlayer_ReturnsTheDefaultAvatar()
         {
-            int avatarId = _service.GetAvatarId(UnknownName);
+            int avatarIdResult = _service.GetAvatarId(UnknownName);
 
-            Assert.Equal(AvatarService.DefaultAvatarId, avatarId);
+            Assert.Equal(AvatarService.DefaultAvatarId, avatarIdResult);
         }
 
         [Fact]
         public void GetAvatarId_BlankName_ReturnsTheDefaultAvatar()
         {
-            int avatarId = _service.GetAvatarId(BlankName);
+            int avatarIdResult = _service.GetAvatarId(BlankName);
 
-            Assert.Equal(AvatarService.DefaultAvatarId, avatarId);
+            Assert.Equal(AvatarService.DefaultAvatarId, avatarIdResult);
         }
 
         [Fact]
@@ -140,9 +140,9 @@ namespace YachtDice.Server.Tests.Avatars
         [Fact]
         public void ChangeAvatar_UnlockedAvatar_ReturnsSuccess()
         {
-            AvatarChangeStatus status = _service.ChangeAvatar(PlayerName, UnlockedAvatarId);
+            AvatarChangeStatus statusResult = _service.ChangeAvatar(PlayerName, UnlockedAvatarId);
 
-            Assert.Equal(AvatarChangeStatus.Success, status);
+            Assert.Equal(AvatarChangeStatus.Success, statusResult);
         }
 
         [Fact]
@@ -160,9 +160,9 @@ namespace YachtDice.Server.Tests.Avatars
         [Fact]
         public void ChangeAvatar_LockedAvatar_ReturnsAvatarLocked()
         {
-            AvatarChangeStatus status = _service.ChangeAvatar(PlayerName, LockedAvatarId);
+            AvatarChangeStatus statusResult = _service.ChangeAvatar(PlayerName, LockedAvatarId);
 
-            Assert.Equal(AvatarChangeStatus.AvatarLocked, status);
+            Assert.Equal(AvatarChangeStatus.AvatarLocked, statusResult);
         }
 
         [Theory]
@@ -185,9 +185,9 @@ namespace YachtDice.Server.Tests.Avatars
             AvatarService.TryFind(UnlockedAvatarId, out UnlockableAvatar avatar);
             _players.Players.Single().XP = CreateLevelTable().GetLevelStart(avatar.RequiredLevel);
 
-            AvatarChangeStatus status = _service.ChangeAvatar(PlayerName, UnlockedAvatarId);
+            AvatarChangeStatus statusResult = _service.ChangeAvatar(PlayerName, UnlockedAvatarId);
 
-            Assert.Equal(AvatarChangeStatus.Success, status);
+            Assert.Equal(AvatarChangeStatus.Success, statusResult);
         }
 
         [Fact]
@@ -195,25 +195,25 @@ namespace YachtDice.Server.Tests.Avatars
         {
             _players.Players.Single().XP = null;
 
-            AvatarChangeStatus status = _service.ChangeAvatar(PlayerName, UnlockedAvatarId);
+            AvatarChangeStatus statusResult = _service.ChangeAvatar(PlayerName, UnlockedAvatarId);
 
-            Assert.Equal(AvatarChangeStatus.AvatarLocked, status);
+            Assert.Equal(AvatarChangeStatus.AvatarLocked, statusResult);
         }
 
         [Fact]
         public void ChangeAvatar_UnknownAvatar_ReturnsAvatarNotFound()
         {
-            AvatarChangeStatus status = _service.ChangeAvatar(PlayerName, UnknownAvatarId);
+            AvatarChangeStatus statusResult = _service.ChangeAvatar(PlayerName, UnknownAvatarId);
 
-            Assert.Equal(AvatarChangeStatus.AvatarNotFound, status);
+            Assert.Equal(AvatarChangeStatus.AvatarNotFound, statusResult);
         }
 
         [Fact]
         public void ChangeAvatar_UnknownPlayer_ReturnsPlayerNotFound()
         {
-            AvatarChangeStatus status = _service.ChangeAvatar(UnknownName, CurrentAvatarId);
+            AvatarChangeStatus statusResult = _service.ChangeAvatar(UnknownName, CurrentAvatarId);
 
-            Assert.Equal(AvatarChangeStatus.PlayerNotFound, status);
+            Assert.Equal(AvatarChangeStatus.PlayerNotFound, statusResult);
         }
 
         [Fact]
@@ -297,11 +297,11 @@ namespace YachtDice.Server.Tests.Avatars
         public void GetAll_ChangingTheReturnedList_DoesNotChangeTheCatalog()
         {
             List<UnlockableAvatar> firstCopy = AvatarService.GetAll();
-            int originalCount = firstCopy.Count;
+            int countExpected = firstCopy.Count;
 
             firstCopy.Clear();
 
-            Assert.Equal(originalCount, AvatarService.GetAll().Count);
+            Assert.Equal(countExpected, AvatarService.GetAll().Count);
         }
 
         private static Player CreatePlayer(int avatarId)

@@ -24,25 +24,25 @@ namespace YachtDice.Server.Tests.Mapping
         [Fact]
         public void Parse_MalformedCulture_ReturnsTheInvariantCulture()
         {
-            CultureInfo culture = CultureParser.Parse(MalformedCultureName);
+            CultureInfo cultureResult = CultureParser.Parse(MalformedCultureName);
 
-            Assert.Equal(CultureInfo.InvariantCulture, culture);
+            Assert.Equal(CultureInfo.InvariantCulture, cultureResult);
         }
 
         [Fact]
         public void Parse_BlankName_ReturnsTheInvariantCulture()
         {
-            CultureInfo culture = CultureParser.Parse(BlankCultureName);
+            CultureInfo cultureResult = CultureParser.Parse(BlankCultureName);
 
-            Assert.Equal(CultureInfo.InvariantCulture, culture);
+            Assert.Equal(CultureInfo.InvariantCulture, cultureResult);
         }
 
         [Fact]
         public void Parse_NullName_ReturnsTheInvariantCulture()
         {
-            CultureInfo culture = CultureParser.Parse(null);
+            CultureInfo cultureResult = CultureParser.Parse(null);
 
-            Assert.Equal(CultureInfo.InvariantCulture, culture);
+            Assert.Equal(CultureInfo.InvariantCulture, cultureResult);
         }
     }
 }

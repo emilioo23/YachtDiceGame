@@ -28,9 +28,9 @@ namespace YachtDice.Server.Tests.Game
         {
             var hand = new DiceHand(_fullHouseDice);
 
-            int threes = hand.CountFace(Three);
+            int threesCountResult = hand.CountFace(Three);
 
-            Assert.Equal(ThreeDice, threes);
+            Assert.Equal(ThreeDice, threesCountResult);
         }
 
         [Fact]
@@ -38,9 +38,9 @@ namespace YachtDice.Server.Tests.Game
         {
             var hand = new DiceHand(_fullHouseDice);
 
-            int sum = hand.Sum;
+            int sumResult = hand.Sum;
 
-            Assert.Equal(FullHouseSum, sum);
+            Assert.Equal(FullHouseSum, sumResult);
         }
 
         [Fact]
@@ -58,9 +58,9 @@ namespace YachtDice.Server.Tests.Game
         {
             var hand = new DiceHand(_fullHouseDice);
 
-            int face = hand.GetFaceRepeatedAtLeast(FourOfAKindCount);
+            int faceResult = hand.GetFaceRepeatedAtLeast(FourOfAKindCount);
 
-            Assert.Equal(NoFace, face);
+            Assert.Equal(NoFace, faceResult);
         }
 
         [Fact]

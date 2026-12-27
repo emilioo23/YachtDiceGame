@@ -67,9 +67,9 @@ namespace YachtDice.Server.Tests.Rooms
         {
             _manager.TryRestoreRoom(CreateSavedGame(false), out _);
 
-            string roomCode = _manager.FindPendingRoomCode(PlayerName);
+            string roomCodeResult = _manager.FindPendingRoomCode(PlayerName);
 
-            Assert.Equal(SavedRoomCode, roomCode);
+            Assert.Equal(SavedRoomCode, roomCodeResult);
         }
 
         [Fact]
@@ -77,9 +77,9 @@ namespace YachtDice.Server.Tests.Rooms
         {
             _manager.TryRestoreRoom(CreateSavedGame(true), out _);
 
-            string roomCode = _manager.FindPendingRoomCode(PlayerName);
+            string roomCodeResult = _manager.FindPendingRoomCode(PlayerName);
 
-            Assert.Equal(string.Empty, roomCode);
+            Assert.Equal(string.Empty, roomCodeResult);
         }
 
         [Fact]
@@ -226,8 +226,8 @@ namespace YachtDice.Server.Tests.Rooms
 
             RoomResult third = _manager.Join(host.Room.Code, GuestName);
 
-            string[] names = third.Room.Players.Select(player => player.DisplayName).ToArray();
-            Assert.Equal(new[] { GuestName, SecondGuestName, ThirdGuestName }, names);
+            string[] playerNamesResult = third.Room.Players.Select(player => player.DisplayName).ToArray();
+            Assert.Equal(new[] { GuestName, SecondGuestName, ThirdGuestName }, playerNamesResult);
         }
 
         [Fact]
@@ -396,9 +396,9 @@ namespace YachtDice.Server.Tests.Rooms
             StartWhenEveryoneIsReady(host);
             _manager.Leave(new RoomMember(host.Room.Code, player.PlayerId));
 
-            string code = _manager.FindPendingRoomCode(PlayerName);
+            string roomCodeResult = _manager.FindPendingRoomCode(PlayerName);
 
-            Assert.Equal(host.Room.Code, code);
+            Assert.Equal(host.Room.Code, roomCodeResult);
         }
 
         [Fact]
@@ -410,9 +410,9 @@ namespace YachtDice.Server.Tests.Rooms
             _manager.Leave(new RoomMember(host.Room.Code, player.PlayerId));
             _manager.ForgetAbsentPlayer(new RoomMember(host.Room.Code, player.PlayerId));
 
-            string code = _manager.FindPendingRoomCode(PlayerName);
+            string roomCodeResult = _manager.FindPendingRoomCode(PlayerName);
 
-            Assert.Equal(string.Empty, code);
+            Assert.Equal(string.Empty, roomCodeResult);
         }
 
         [Fact]
@@ -450,9 +450,9 @@ namespace YachtDice.Server.Tests.Rooms
             RoomResult player = _manager.Join(host.Room.Code, PlayerName);
             var seatExpected = new RoomMember(host.Room.Code, player.PlayerId);
 
-            List<RoomMember> seats = _manager.FindWaitingSeats(PlayerName);
+            List<RoomMember> seatsResult = _manager.FindWaitingSeats(PlayerName);
 
-            Assert.Equivalent(new[] { seatExpected }, seats);
+            Assert.Equivalent(new[] { seatExpected }, seatsResult);
         }
 
         [Fact]
@@ -484,9 +484,9 @@ namespace YachtDice.Server.Tests.Rooms
             _manager.Leave(new RoomMember(host.Room.Code, player.PlayerId));
             _manager.Join(host.Room.Code, PlayerName);
 
-            string code = _manager.FindPendingRoomCode(PlayerName);
+            string roomCodeResult = _manager.FindPendingRoomCode(PlayerName);
 
-            Assert.Equal(string.Empty, code);
+            Assert.Equal(string.Empty, roomCodeResult);
         }
 
         [Fact]
@@ -496,9 +496,9 @@ namespace YachtDice.Server.Tests.Rooms
             RoomResult player = _manager.Join(host.Room.Code, PlayerName);
             _manager.Leave(new RoomMember(host.Room.Code, player.PlayerId));
 
-            string code = _manager.FindPendingRoomCode(PlayerName);
+            string roomCodeResult = _manager.FindPendingRoomCode(PlayerName);
 
-            Assert.Equal(string.Empty, code);
+            Assert.Equal(string.Empty, roomCodeResult);
         }
 
         [Fact]
@@ -566,12 +566,12 @@ namespace YachtDice.Server.Tests.Rooms
         [Fact]
         public void Leave_PlayerWithTheSameNameAsAnother_RemovesOnlyThatPlayer()
         {
-            RoomResult first = _manager.CreateRoom(GuestName);
-            RoomResult second = _manager.Join(first.Room.Code, GuestName);
+            RoomResult createdRoom = _manager.CreateRoom(GuestName);
+            RoomResult joinedRoom = _manager.Join(createdRoom.Room.Code, GuestName);
 
-            var remainingPlayerExpected = new { Status = RoomStatus.Success, RemainingId = first.PlayerId };
+            var remainingPlayerExpected = new { Status = RoomStatus.Success, RemainingId = createdRoom.PlayerId };
 
-            RoomResult afterLeaving = _manager.Leave(new RoomMember(first.Room.Code, second.PlayerId));
+            RoomResult afterLeaving = _manager.Leave(new RoomMember(createdRoom.Room.Code, joinedRoom.PlayerId));
 
             var remainingPlayerResult = new
             {
@@ -665,9 +665,9 @@ namespace YachtDice.Server.Tests.Rooms
 
             _manager.RegisterChatInfraction(writer);
             _manager.RegisterChatInfraction(writer);
-            int infractions = _manager.RegisterChatInfraction(writer);
+            int infractionsResult = _manager.RegisterChatInfraction(writer);
 
-            Assert.Equal(ThreeInfractions, infractions);
+            Assert.Equal(ThreeInfractions, infractionsResult);
         }
 
         [Fact]
@@ -675,9 +675,9 @@ namespace YachtDice.Server.Tests.Rooms
         {
             RoomResult host = _manager.CreateRoom(HostName);
 
-            int infractions = _manager.RegisterChatInfraction(new RoomMember(host.Room.Code, UnknownPlayerId));
+            int infractionsResult = _manager.RegisterChatInfraction(new RoomMember(host.Room.Code, UnknownPlayerId));
 
-            Assert.Equal(NoInfractions, infractions);
+            Assert.Equal(NoInfractions, infractionsResult);
         }
 
         [Fact]
@@ -960,9 +960,9 @@ namespace YachtDice.Server.Tests.Rooms
             _manager.CreateRoom(PlayerName);
             _manager.CreateRoom(HostName);
 
-            string[] hosts = _manager.GetOpenRooms().Select(room => room.HostName).ToArray();
+            string[] hostNamesResult = _manager.GetOpenRooms().Select(room => room.HostName).ToArray();
 
-            Assert.Equal(new[] { HostName, PlayerName }, hosts);
+            Assert.Equal(new[] { HostName, PlayerName }, hostNamesResult);
         }
 
         [Fact]
@@ -1029,9 +1029,9 @@ namespace YachtDice.Server.Tests.Rooms
             string roomId = _manager.GetOpenRooms().Single().RoomId;
             _manager.JoinListed(PlayerName, CreateListedRoom(roomId, accessCode));
 
-            int playerCount = _manager.GetOpenRooms().Single().PlayerCount;
+            int playerCountResult = _manager.GetOpenRooms().Single().PlayerCount;
 
-            Assert.Equal(SingleSlot, playerCount);
+            Assert.Equal(SingleSlot, playerCountResult);
         }
 
         [Fact]
@@ -1365,8 +1365,8 @@ namespace YachtDice.Server.Tests.Rooms
 
             RoomResult player = _manager.Join(host.Room.Code, PlayerName);
 
-            int[] avatarIds = player.Room.Players.Select(member => member.AvatarId).ToArray();
-            Assert.Equal(new[] { HostAvatarId, PlayerAvatarId }, avatarIds);
+            int[] avatarIdsResult = player.Room.Players.Select(member => member.AvatarId).ToArray();
+            Assert.Equal(new[] { HostAvatarId, PlayerAvatarId }, avatarIdsResult);
         }
 
         [Fact]

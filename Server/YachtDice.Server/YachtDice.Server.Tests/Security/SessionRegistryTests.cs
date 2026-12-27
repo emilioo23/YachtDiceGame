@@ -22,9 +22,9 @@ namespace YachtDice.Server.Tests.Security
         {
             string token = _sessions.Start(PlayerName);
 
-            _sessions.TryGetPlayerName(token, out string playerName);
+            _sessions.TryGetPlayerName(token, out string playerNameResult);
 
-            Assert.Equal(PlayerName, playerName);
+            Assert.Equal(PlayerName, playerNameResult);
         }
 
         [Fact]
@@ -60,9 +60,9 @@ namespace YachtDice.Server.Tests.Security
         {
             _sessions.StartPending(PlayerName, ChallengeId);
 
-            _sessions.TryGetPendingPlayerName(ChallengeId, out string playerName);
+            _sessions.TryGetPendingPlayerName(ChallengeId, out string playerNameResult);
 
-            Assert.Equal(PlayerName, playerName);
+            Assert.Equal(PlayerName, playerNameResult);
         }
 
         [Fact]
@@ -137,8 +137,8 @@ namespace YachtDice.Server.Tests.Security
 
             _sessions.Rename(PlayerName, NewPlayerName);
 
-            _sessions.TryGetPlayerName(token, out string playerName);
-            Assert.Equal(NewPlayerName, playerName);
+            _sessions.TryGetPlayerName(token, out string playerNameResult);
+            Assert.Equal(NewPlayerName, playerNameResult);
         }
 
         [Fact]
