@@ -53,9 +53,9 @@ namespace YachtDice.Client.Logic.Settings
         /// <returns>The code of the flag, or the one of the Spanish language when the culture is unknown.</returns>
         public static string GetFlagCode(string cultureCode)
         {
-            string key = _flagCodes.ContainsKey(cultureCode) ? cultureCode : DefaultCultureCode;
+            string knownCultureCode = _flagCodes.ContainsKey(cultureCode) ? cultureCode : DefaultCultureCode;
 
-            return _flagCodes[key];
+            return _flagCodes[knownCultureCode];
         }
 
         /// <summary>
@@ -87,9 +87,9 @@ namespace YachtDice.Client.Logic.Settings
         /// <returns>The position, or the one of the Spanish language when the culture is unknown.</returns>
         public static int IndexOf(string cultureCode)
         {
-            int index = Array.IndexOf(_cultureCodes, cultureCode);
+            int cultureIndex = Array.IndexOf(_cultureCodes, cultureCode);
 
-            return index == NotFoundIndex ? DefaultIndex : index;
+            return cultureIndex == NotFoundIndex ? DefaultIndex : cultureIndex;
         }
     }
 }

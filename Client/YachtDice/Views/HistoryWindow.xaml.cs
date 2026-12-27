@@ -134,9 +134,9 @@ namespace YachtDice.Views
 
         private async void ScorecardButton_Click(object sender, RoutedEventArgs e)
         {
-            var row = (HistoryRow)((FrameworkElement)sender).DataContext;
+            var historyRow = (HistoryRow)((FrameworkElement)sender).DataContext;
 
-            await GatewayCallRunner.RunAsync(this, _logger, () => ShowScorecardsAsync(row.GameId));
+            await GatewayCallRunner.RunAsync(this, _logger, () => ShowScorecardsAsync(historyRow.GameId));
         }
 
         private async Task ShowScorecardsAsync(int gameId)

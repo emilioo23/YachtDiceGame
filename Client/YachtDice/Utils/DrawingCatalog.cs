@@ -31,12 +31,12 @@ namespace YachtDice.Utils
         /// <summary>
         /// Gets a drawing by its key.
         /// </summary>
-        /// <param name="key">Key of the drawing.</param>
+        /// <param name="drawingKey">Key of the drawing.</param>
         /// <param name="fallbackKey">Key of the drawing to use when the first one does not exist.</param>
         /// <returns>The drawing.</returns>
-        public ImageSource Get(string key, string fallbackKey)
+        public ImageSource Get(string drawingKey, string fallbackKey)
         {
-            string foundKey = _drawings.Contains(key) ? key : fallbackKey;
+            string foundKey = _drawings.Contains(drawingKey) ? drawingKey : fallbackKey;
 
             return (ImageSource)_drawings[foundKey];
         }

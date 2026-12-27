@@ -17,24 +17,24 @@ namespace YachtDice.Client.Logic.Game
         /// <summary>
         /// Tells whether a die is held.
         /// </summary>
-        /// <param name="index">Position of the die, from zero to four.</param>
+        /// <param name="dieIndex">Position of the die, from zero to four.</param>
         /// <returns>True if the die is held.</returns>
-        public bool IsHeld(int index)
+        public bool IsHeld(int dieIndex)
         {
-            return _held[index];
+            return _held[dieIndex];
         }
 
         /// <summary>
         /// Holds a die that is free, or frees a die that is held.
         /// </summary>
-        /// <param name="index">Position of the die, from zero to four.</param>
+        /// <param name="dieIndex">Position of the die, from zero to four.</param>
         /// <param name="canHold">False when holding is not allowed, for example before the first roll.</param>
         /// <returns>True if the selection changed.</returns>
-        public bool Toggle(int index, bool canHold)
+        public bool Toggle(int dieIndex, bool canHold)
         {
             if (canHold)
             {
-                _held[index] = !_held[index];
+                _held[dieIndex] = !_held[dieIndex];
             }
 
             return canHold;

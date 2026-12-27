@@ -16,14 +16,14 @@ namespace YachtDice.Client.Logic.Passkeys
         /// <summary>
         /// Writes the client data of a ceremony.
         /// </summary>
-        /// <param name="type">Type of the ceremony, create or get.</param>
+        /// <param name="clientDataType">Type of the ceremony, create or get.</param>
         /// <param name="challenge">Challenge of the server, as base64url text.</param>
         /// <returns>The JSON as UTF-8 bytes.</returns>
-        public static byte[] Create(string type, string challenge)
+        public static byte[] Create(string clientDataType, string challenge)
         {
-            if (string.IsNullOrEmpty(type))
+            if (string.IsNullOrEmpty(clientDataType))
             {
-                throw new ArgumentException(LogMessages.EmptyTypeMessage, nameof(type));
+                throw new ArgumentException(LogMessages.EmptyTypeMessage, nameof(clientDataType));
             }
 
             if (string.IsNullOrEmpty(challenge))
@@ -31,7 +31,7 @@ namespace YachtDice.Client.Logic.Passkeys
                 throw new ArgumentException(LogMessages.EmptyChallengeMessage, nameof(challenge));
             }
 
-            return Encoding.UTF8.GetBytes(string.Format(Format, type, challenge, PasskeyRules.Origin));
+            return Encoding.UTF8.GetBytes(string.Format(Format, clientDataType, challenge, PasskeyRules.Origin));
         }
     }
 }

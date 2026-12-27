@@ -52,25 +52,25 @@ namespace YachtDice.Utils
         /// <returns>The name of the reason in the language of the player.</returns>
         public static string GetReasonName(ReportReason reason)
         {
-            string name;
+            string reasonName;
 
             switch (reason)
             {
                 case ReportReason.OffensiveLanguage:
-                    name = Strings.Report_Reason_OffensiveLanguage;
+                    reasonName = Strings.Report_Reason_OffensiveLanguage;
                     break;
                 case ReportReason.Cheating:
-                    name = Strings.Report_Reason_Cheating;
+                    reasonName = Strings.Report_Reason_Cheating;
                     break;
                 case ReportReason.UnsportingBehavior:
-                    name = Strings.Report_Reason_UnsportingBehavior;
+                    reasonName = Strings.Report_Reason_UnsportingBehavior;
                     break;
                 default:
-                    name = Strings.Report_Reason_Other;
+                    reasonName = Strings.Report_Reason_Other;
                     break;
             }
 
-            return name;
+            return reasonName;
         }
     }
 }

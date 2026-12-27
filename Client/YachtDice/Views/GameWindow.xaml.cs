@@ -171,15 +171,15 @@ namespace YachtDice.Views
             return window;
         }
 
-        private void ContinueTurn(GameState state, HeldDiceSelection heldDice)
+        private void ContinueTurn(GameState state, HeldDiceSelection savedHeldDice)
         {
-            bool[] held = heldDice.ToArray();
+            bool[] heldDice = savedHeldDice.ToArray();
 
             _state = state;
 
-            for (int index = 0; index < held.Length; index++)
+            for (int dieIndex = 0; dieIndex < heldDice.Length; dieIndex++)
             {
-                _heldDice.Toggle(index, held[index]);
+                _heldDice.Toggle(dieIndex, heldDice[dieIndex]);
             }
         }
 
@@ -361,13 +361,13 @@ namespace YachtDice.Views
             _diceBoard.Render(_state.Dice, IsDieHeld);
         }
 
-        private bool IsDieHeld(int index)
+        private bool IsDieHeld(int dieIndex)
         {
-            bool isHeld = index < _state.HeldDice.Length && _state.HeldDice[index];
+            bool isHeld = dieIndex < _state.HeldDice.Length && _state.HeldDice[dieIndex];
 
             if (IsLocalTurn)
             {
-                isHeld = _heldDice.IsHeld(index);
+                isHeld = _heldDice.IsHeld(dieIndex);
             }
 
             return isHeld;
@@ -379,9 +379,9 @@ namespace YachtDice.Views
             RollButton.IsEnabled = CanRoll;
         }
 
-        private void HandleDieClick(int index)
+        private void HandleDieClick(int dieIndex)
         {
-            if (_state != null && _heldDice.Toggle(index, CanHold))
+            if (_state != null && _heldDice.Toggle(dieIndex, CanHold))
             {
                 RenderDice();
             }
@@ -424,7 +424,7 @@ namespace YachtDice.Views
             }
         }
 
-        private async Task RunActionAsync(Func<Task<string>> action)
+        private async Task RunActionAsync(Func<Task<string>> gameAction)
         {
             if (!_isBusy && !_reconnectionPanel.IsReconnecting)
             {
@@ -432,7 +432,7 @@ namespace YachtDice.Views
                 RollButton.IsEnabled = false;
                 LanguageSwitcherControl.IsEnabled = false;
 
-                string errorMessage = await action();
+                string errorMessage = await gameAction();
 
                 _isBusy = false;
 
@@ -468,7 +468,7 @@ namespace YachtDice.Views
 
         private void GoToResultsWindow()
         {
-            List<FinalPlace> entries = FinalPlaceFactory.Create(_state, _gamePlayers);
+            List<FinalPlace> finalPlaces = FinalPlaceFactory.Create(_state, _gamePlayers);
 
             if (!_roomGateway.Session.IsGuest)
             {
@@ -479,7 +479,7 @@ namespace YachtDice.Views
             RememberFinishedMatch();
             SwitchTo(_services.Windows.Create<ResultsWindow, PlayerSession, MatchOutcome>(
                 _roomGateway.Session,
-                new MatchOutcome(StandingsBuilder.Build(entries), _playerId)));
+                new MatchOutcome(StandingsBuilder.Build(finalPlaces), _playerId)));
         }
 
         private void TellIfResultWasSaved()

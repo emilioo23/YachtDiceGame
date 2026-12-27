@@ -132,10 +132,10 @@ namespace YachtDice.Gateway
         /// <inheritdoc />
         protected override RoomServiceClient CreateClient()
         {
-            var handler = new RoomCallbackHandler();
-            handler.RoomChanged += HandleRoomChanged;
+            var callbackHandler = new RoomCallbackHandler();
+            callbackHandler.RoomChanged += HandleRoomChanged;
 
-            var client = new RoomServiceClient(new InstanceContext(handler));
+            var client = new RoomServiceClient(new InstanceContext(callbackHandler));
             ServerAddress.Apply(client.Endpoint);
 
             return client;

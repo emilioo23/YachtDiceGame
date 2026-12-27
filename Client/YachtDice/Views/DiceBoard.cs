@@ -42,7 +42,7 @@ namespace YachtDice.Views
 
         private readonly Viewport3D _viewport;
         private readonly Die3D[] _dice = new Die3D[HeldDiceSelection.DiceCount];
-        private readonly Dictionary<Visual3D, int> _indexByVisual = new Dictionary<Visual3D, int>();
+        private readonly Dictionary<Visual3D, int> _dieIndexByVisual = new Dictionary<Visual3D, int>();
         private readonly DiceThrowAnimation _animation = new DiceThrowAnimation();
         private readonly SecureRandom _random = new SecureRandom();
 
@@ -66,14 +66,14 @@ namespace YachtDice.Views
             Canvas.SetLeft(_viewport, ViewportOffsetX);
             Canvas.SetTop(_viewport, ViewportOffsetY);
 
-            for (var index = 0; index < HeldDiceSelection.DiceCount; index++)
+            for (var dieIndex = 0; dieIndex < HeldDiceSelection.DiceCount; dieIndex++)
             {
                 var die = new Die3D(materials);
 
-                die.PlaceAt(DiceTableLayout.GetRowSlot(index), NoYaw, DiceLocation.Table);
-                die.ShowValue(ReadValue(Array.Empty<int>(), index));
-                _dice[index] = die;
-                _indexByVisual[die.Body] = index;
+                die.PlaceAt(DiceTableLayout.GetRowSlot(dieIndex), NoYaw, DiceLocation.Table);
+                die.ShowValue(ReadValue(Array.Empty<int>(), dieIndex));
+                _dice[dieIndex] = die;
+                _dieIndexByVisual[die.Body] = dieIndex;
                 _viewport.Children.Add(die.Root);
             }
 
@@ -91,61 +91,61 @@ namespace YachtDice.Views
         /// that are not held lie on the table; a die that changes place does it with a short hop. It stops a
         /// throw that is still running.
         /// </summary>
-        /// <param name="values">Value of each die; a missing or zero value is a die not rolled yet, which
+        /// <param name="diceValues">Value of each die; a missing or zero value is a die not rolled yet, which
         /// shows a decorative face.</param>
         /// <param name="isHeld">Tells if a die is held, given its position.</param>
-        public void Render(IReadOnlyList<int> values, Func<int, bool> isHeld)
+        public void Render(IReadOnlyList<int> diceValues, Func<int, bool> isHeld)
         {
-            PrepareDice(values);
+            PrepareDice(diceValues);
 
-            List<DiceSlot> occupied = FindTablePlaces(isHeld);
+            List<DiceSlot> occupiedSlots = FindTablePlaces(isHeld);
 
-            MoveDice(isHeld, index => ReturnToTable(index, occupied));
+            MoveDice(isHeld, dieIndex => ReturnToTable(dieIndex, occupiedSlots));
         }
 
         /// <summary>
         /// Throws the dice that are not held. They go to the hand, fly turning in the air, bounce and land in free
         /// places of the table with the value of the roll on top. The dice that are held stay in the row.
         /// </summary>
-        /// <param name="values">Value of each die, as the server rolled it.</param>
+        /// <param name="diceValues">Value of each die, as the server rolled it.</param>
         /// <param name="isHeld">Tells if a die is held, given its position.</param>
-        public void Roll(IReadOnlyList<int> values, Func<int, bool> isHeld)
+        public void Roll(IReadOnlyList<int> diceValues, Func<int, bool> isHeld)
         {
-            PrepareDice(values);
+            PrepareDice(diceValues);
 
-            var landed = new List<DiceSlot>();
+            var landedSlots = new List<DiceSlot>();
 
-            MoveDice(isHeld, index => Throw(index, landed));
+            MoveDice(isHeld, dieIndex => Throw(dieIndex, landedSlots));
         }
 
-        private static int ReadValue(IReadOnlyList<int> values, int index)
+        private static int ReadValue(IReadOnlyList<int> diceValues, int dieIndex)
         {
-            bool isRolled = index < values.Count && values[index] > NoValue;
+            bool isRolled = dieIndex < diceValues.Count && diceValues[dieIndex] > NoValue;
 
-            return isRolled ? values[index] : index + IdleFaceOffset;
+            return isRolled ? diceValues[dieIndex] : dieIndex + IdleFaceOffset;
         }
 
         private static int CountHeld(Func<int, bool> isHeld)
         {
-            var count = 0;
+            var heldCount = 0;
 
-            for (var index = 0; index < HeldDiceSelection.DiceCount; index++)
+            for (var dieIndex = 0; dieIndex < HeldDiceSelection.DiceCount; dieIndex++)
             {
-                if (isHeld(index))
+                if (isHeld(dieIndex))
                 {
-                    count++;
+                    heldCount++;
                 }
             }
 
-            return count;
+            return heldCount;
         }
 
-        private static DieMotion CreateGlide(DiceSlot end, DiceLocation location, double delayMilliseconds)
+        private static DieMotion CreateGlide(DiceSlot endSlot, DiceLocation location, double delayMilliseconds)
         {
             return new DieMotion
             {
                 IsThrow = false,
-                End = end,
+                End = endSlot,
                 Location = location,
                 DelayMilliseconds = delayMilliseconds,
                 DurationMilliseconds = GlideMilliseconds
@@ -155,33 +155,33 @@ namespace YachtDice.Views
         private void MoveDice(Func<int, bool> isHeld, Func<int, double> moveFreeDie)
         {
             int rackCount = CountHeld(isHeld);
-            double finish = NoDuration;
+            double finishMilliseconds = NoDuration;
             var rackPosition = 0;
 
-            for (var index = 0; index < HeldDiceSelection.DiceCount; index++)
+            for (var dieIndex = 0; dieIndex < HeldDiceSelection.DiceCount; dieIndex++)
             {
-                if (isHeld(index))
+                if (isHeld(dieIndex))
                 {
-                    finish = Math.Max(finish, SendToRack(index, rackPosition, rackCount));
+                    finishMilliseconds = Math.Max(finishMilliseconds, SendToRack(dieIndex, rackPosition, rackCount));
                     rackPosition++;
                 }
                 else
                 {
-                    finish = Math.Max(finish, moveFreeDie(index));
+                    finishMilliseconds = Math.Max(finishMilliseconds, moveFreeDie(dieIndex));
                 }
             }
 
-            Play(finish);
+            Play(finishMilliseconds);
         }
 
-        private void PrepareDice(IReadOnlyList<int> values)
+        private void PrepareDice(IReadOnlyList<int> diceValues)
         {
             _animation.Stop();
 
-            for (var index = 0; index < HeldDiceSelection.DiceCount; index++)
+            for (var dieIndex = 0; dieIndex < HeldDiceSelection.DiceCount; dieIndex++)
             {
-                _dice[index].Settle();
-                _dice[index].ShowValue(ReadValue(values, index));
+                _dice[dieIndex].Settle();
+                _dice[dieIndex].ShowValue(ReadValue(diceValues, dieIndex));
             }
         }
 
@@ -189,60 +189,60 @@ namespace YachtDice.Views
         {
             var places = new List<DiceSlot>();
 
-            for (var index = 0; index < HeldDiceSelection.DiceCount; index++)
+            for (var dieIndex = 0; dieIndex < HeldDiceSelection.DiceCount; dieIndex++)
             {
-                if (!isHeld(index) && _dice[index].Location == DiceLocation.Table)
+                if (!isHeld(dieIndex) && _dice[dieIndex].Location == DiceLocation.Table)
                 {
-                    places.Add(new DiceSlot(_dice[index].X, _dice[index].Z));
+                    places.Add(new DiceSlot(_dice[dieIndex].X, _dice[dieIndex].Z));
                 }
             }
 
             return places;
         }
 
-        private double SendToRack(int index, int position, int count)
+        private double SendToRack(int dieIndex, int rackPosition, int rackCount)
         {
-            Die3D die = _dice[index];
-            DiceSlot slot = DiceTableLayout.GetRackSlot(position, count);
+            Die3D die = _dice[dieIndex];
+            DiceSlot slot = DiceTableLayout.GetRackSlot(rackPosition, rackCount);
             bool isThere = die.Location == DiceLocation.Rack
                 && Math.Abs(die.X - slot.X) < SameSpotTolerance
                 && Math.Abs(die.Z - slot.Z) < SameSpotTolerance;
-            double finish = NoDuration;
+            double finishMilliseconds = NoDuration;
 
             if (!isThere)
             {
-                DieMotion motion = CreateGlide(slot, DiceLocation.Rack, position * GlideStaggerMilliseconds);
+                DieMotion motion = CreateGlide(slot, DiceLocation.Rack, rackPosition * GlideStaggerMilliseconds);
 
                 motion.YawDegrees = NoYaw;
                 die.Begin(motion);
-                finish = motion.FinishMilliseconds;
+                finishMilliseconds = motion.FinishMilliseconds;
             }
 
-            return finish;
+            return finishMilliseconds;
         }
 
-        private double ReturnToTable(int index, List<DiceSlot> occupied)
+        private double ReturnToTable(int dieIndex, List<DiceSlot> occupiedSlots)
         {
-            Die3D die = _dice[index];
-            double finish = NoDuration;
+            Die3D die = _dice[dieIndex];
+            double finishMilliseconds = NoDuration;
 
             if (die.Location == DiceLocation.Rack)
             {
-                DiceSlot slot = DiceLanding.Choose(occupied, _random.NextDouble);
+                DiceSlot slot = DiceLanding.Choose(occupiedSlots, _random.NextDouble);
                 DieMotion motion = CreateGlide(slot, DiceLocation.Table, NoDuration);
 
-                occupied.Add(slot);
+                occupiedSlots.Add(slot);
                 motion.YawDegrees = NextYaw();
                 die.Begin(motion);
-                finish = motion.FinishMilliseconds;
+                finishMilliseconds = motion.FinishMilliseconds;
             }
 
-            return finish;
+            return finishMilliseconds;
         }
 
-        private double Throw(int index, List<DiceSlot> landed)
+        private double Throw(int dieIndex, List<DiceSlot> landedSlots)
         {
-            DiceSlot slot = DiceLanding.Choose(landed, _random.NextDouble);
+            DiceSlot slot = DiceLanding.Choose(landedSlots, _random.NextDouble);
             int tumbleTurns = MinTumbleTurns + _random.Next(ExtraTumbleTurns);
             var motion = new DieMotion
             {
@@ -257,8 +257,8 @@ namespace YachtDice.Views
                 DurationMilliseconds = ThrowMilliseconds
             };
 
-            landed.Add(slot);
-            _dice[index].Begin(motion);
+            landedSlots.Add(slot);
+            _dice[dieIndex].Begin(motion);
 
             return motion.FinishMilliseconds;
         }
@@ -288,20 +288,20 @@ namespace YachtDice.Views
 
         private void ShowFrame(TimeSpan elapsed)
         {
-            for (var index = 0; index < HeldDiceSelection.DiceCount; index++)
+            for (var dieIndex = 0; dieIndex < HeldDiceSelection.DiceCount; dieIndex++)
             {
-                if (_dice[index].IsMoving)
+                if (_dice[dieIndex].IsMoving)
                 {
-                    _dice[index].Advance(elapsed.TotalMilliseconds);
+                    _dice[dieIndex].Advance(elapsed.TotalMilliseconds);
                 }
             }
         }
 
         private void Land()
         {
-            for (var index = 0; index < HeldDiceSelection.DiceCount; index++)
+            for (var dieIndex = 0; dieIndex < HeldDiceSelection.DiceCount; dieIndex++)
             {
-                _dice[index].Settle();
+                _dice[dieIndex].Settle();
             }
         }
 
@@ -310,9 +310,9 @@ namespace YachtDice.Views
             HitTestResult hit = VisualTreeHelper.HitTest(_viewport, e.GetPosition(_viewport));
             var meshHit = hit as RayMeshGeometry3DHitTestResult;
 
-            if (meshHit != null && _indexByVisual.TryGetValue(meshHit.VisualHit, out int index))
+            if (meshHit != null && _dieIndexByVisual.TryGetValue(meshHit.VisualHit, out int dieIndex))
             {
-                DieClicked?.Invoke(index);
+                DieClicked?.Invoke(dieIndex);
             }
         }
     }

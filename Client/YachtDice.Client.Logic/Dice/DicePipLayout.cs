@@ -58,16 +58,16 @@ namespace YachtDice.Client.Logic.Dice
         /// <summary>
         /// Gets the cells that have a pip in a face.
         /// </summary>
-        /// <param name="value">Value of the face from one to six; zero is a die that was not rolled yet.</param>
+        /// <param name="faceValue">Value of the face from one to six; zero is a die that was not rolled yet.</param>
         /// <returns>The cells with a pip; none when the value is zero.</returns>
         /// <exception cref="ArgumentOutOfRangeException">The value is not between zero and six.</exception>
-        public static IReadOnlyList<PipCell> GetCells(int value)
+        public static IReadOnlyList<PipCell> GetCells(int faceValue)
         {
             PipCell[] cells;
 
-            if (!_layouts.TryGetValue(value, out cells))
+            if (!_layouts.TryGetValue(faceValue, out cells))
             {
-                throw new ArgumentOutOfRangeException(nameof(value), LogMessages.InvalidValueMessage);
+                throw new ArgumentOutOfRangeException(nameof(faceValue), LogMessages.InvalidValueMessage);
             }
 
             return cells;

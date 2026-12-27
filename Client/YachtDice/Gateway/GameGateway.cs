@@ -89,10 +89,10 @@ namespace YachtDice.Gateway
         /// <inheritdoc />
         protected override GameServiceClient CreateClient()
         {
-            var handler = new GameCallbackHandler();
-            handler.GameChanged += HandleGameChanged;
+            var callbackHandler = new GameCallbackHandler();
+            callbackHandler.GameChanged += HandleGameChanged;
 
-            var client = new GameServiceClient(new InstanceContext(handler));
+            var client = new GameServiceClient(new InstanceContext(callbackHandler));
             ServerAddress.Apply(client.Endpoint);
 
             return client;

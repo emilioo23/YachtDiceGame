@@ -36,7 +36,8 @@ namespace YachtDice.Views
         public ReconnectionPanel(GameConnectionRecovery recovery, ConnectionLossHandler connectionLoss)
         {
             InitializeComponent();
-            _recovery = recovery ?? throw new ArgumentNullException(nameof(recovery), LogMessages.NullDependencyMessage);
+            _recovery = recovery
+                ?? throw new ArgumentNullException(nameof(recovery), LogMessages.NullDependencyMessage);
             _connectionLoss = connectionLoss
                 ?? throw new ArgumentNullException(nameof(connectionLoss), LogMessages.NullDependencyMessage);
             _recoverConnection = RecoverConnectionAsync;
@@ -96,9 +97,9 @@ namespace YachtDice.Views
         /// <param name="isFinished">True if the game ended, so it waits for nobody.</param>
         public void ShowWaitingPlayers(GameState state, bool isFinished)
         {
-            IReadOnlyList<string> waiting = _waitTracker.GetWaitingPlayerIds();
+            IReadOnlyList<string> waitingPlayerIds = _waitTracker.GetWaitingPlayerIds();
 
-            if (waiting.Count > NoWaitingPlayers && !isFinished)
+            if (waitingPlayerIds.Count > NoWaitingPlayers && !isFinished)
             {
                 Func<string, string> findName =
                     playerId => GameStateReader.FindPlayerName(state, playerId);
@@ -106,8 +107,8 @@ namespace YachtDice.Views
 
                 ReconnectTextBlock.Text = string.Format(
                     Strings.Game_Reconnect_WaitingFormat,
-                    string.Join(NameSeparator, waiting.Select(findName)),
-                    waiting.Min(findSeconds));
+                    string.Join(NameSeparator, waitingPlayerIds.Select(findName)),
+                    waitingPlayerIds.Min(findSeconds));
                 ReconnectBanner.Visibility = Visibility.Visible;
             }
             else
@@ -134,9 +135,9 @@ namespace YachtDice.Views
             ReconnectingChanged?.Invoke(this, EventArgs.Empty);
         }
 
-        private void HandleAttemptStarted(int attempt)
+        private void HandleAttemptStarted(int attemptNumber)
         {
-            LinkTextBlock.Text = string.Format(Strings.Game_Link_ReconnectingFormat, attempt);
+            LinkTextBlock.Text = string.Format(Strings.Game_Link_ReconnectingFormat, attemptNumber);
             LinkBanner.Visibility = Visibility.Visible;
         }
     }

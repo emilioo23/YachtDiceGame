@@ -26,6 +26,7 @@ namespace YachtDice.Views
     public partial class ProfileWindow : Window
     {
         private const int NoLevelRequired = 0;
+        private const int FirstLevel = 1;
         private const int DefaultTitleId = 0;
         private const double LockedOpacity = 0.6;
         private const string HeaderWithCountFormat = "{0} - {1}";
@@ -52,9 +53,9 @@ namespace YachtDice.Views
         private readonly ProfileEditor _editor;
         private readonly AppLogger _logger = new AppLogger(typeof(ProfileWindow));
 
-        private List<AvatarRequirement> _catalog = new List<AvatarRequirement>();
+        private List<AvatarRequirement> _avatarCatalog = new List<AvatarRequirement>();
         private List<AvatarOption> _options = new List<AvatarOption>();
-        private int _level = AvatarResourceKey.DefaultAvatarId;
+        private int _playerLevel = FirstLevel;
         private int _savedAvatarId = AvatarResourceKey.DefaultAvatarId;
         private int _selectedAvatarId = AvatarResourceKey.DefaultAvatarId;
         private int _savedTitleId = DefaultTitleId;
@@ -105,10 +106,10 @@ namespace YachtDice.Views
         private async Task LoadAvatarsAsync()
         {
             PlayerProfile profile = await _overview.GetProfileAsync(_session.DisplayName);
-            List<UnlockableAvatar> catalog = await _editor.GetAvatarCatalogAsync();
+            List<UnlockableAvatar> avatarCatalog = await _editor.GetAvatarCatalogAsync();
 
-            _catalog = catalog.Select(ToRequirement).ToList();
-            _level = profile.Level;
+            _avatarCatalog = avatarCatalog.Select(ToRequirement).ToList();
+            _playerLevel = profile.Level;
             _savedAvatarId = profile.AvatarId;
             _selectedAvatarId = profile.AvatarId;
 
@@ -141,27 +142,27 @@ namespace YachtDice.Views
                 TitleComboBox.Items.Add(CreateTitleItem(achievement.Id, achievement.IsUnlocked));
             }
 
-            Func<ComboBoxItem, bool> isSavedTitle = item => (int)item.Tag == _savedTitleId;
-            ComboBoxItem savedItem = TitleComboBox.Items.Cast<ComboBoxItem>().FirstOrDefault(isSavedTitle);
+            Func<ComboBoxItem, bool> isSavedTitle = titleComboBoxItem => (int)titleComboBoxItem.Tag == _savedTitleId;
+            ComboBoxItem savedTitleComboBoxItem = TitleComboBox.Items.Cast<ComboBoxItem>().FirstOrDefault(isSavedTitle);
 
-            TitleComboBox.SelectedItem = savedItem ?? TitleComboBox.Items[0];
+            TitleComboBox.SelectedItem = savedTitleComboBoxItem ?? TitleComboBox.Items[0];
         }
 
         private static ComboBoxItem CreateTitleItem(int titleId, bool isUnlocked)
         {
-            string name = ProgressTexts.GetTitleName(titleId);
-            string content = name;
+            string titleName = ProgressTexts.GetTitleName(titleId);
+            string titleText = titleName;
 
             if (!isUnlocked)
             {
-                content = string.Format(Strings.Profile_TitleLocked, name);
+                titleText = string.Format(Strings.Profile_TitleLocked, titleName);
             }
 
             return new ComboBoxItem
             {
                 Tag = titleId,
                 IsEnabled = isUnlocked,
-                Content = content
+                Content = titleText
             };
         }
 
@@ -186,7 +187,7 @@ namespace YachtDice.Views
         {
             string textBrushKey = achievement.IsUnlocked ? UnlockedTextBrushKey : LockedTextBrushKey;
             string backgroundBrushKey = achievement.IsUnlocked ? UnlockedBackgroundBrushKey : LockedBackgroundBrushKey;
-            var name = new TextBlock
+            var nameTextBlock = new TextBlock
             {
                 Text = ProgressTexts.GetAchievementName(achievement.Id),
                 FontSize = BadgeFontSize,
@@ -196,7 +197,7 @@ namespace YachtDice.Views
 
             return new Border
             {
-                Child = name,
+                Child = nameTextBlock,
                 CornerRadius = new CornerRadius(BadgeCornerRadius),
                 Padding = new Thickness(
                     BadgeHorizontalPadding,
@@ -218,31 +219,31 @@ namespace YachtDice.Views
             FlagComboBox.Items.Clear();
             FlagComboBox.Items.Add(new ComboBoxItem { Tag = NoFlagCode, Content = Strings.Flag_None });
 
-            foreach (string code in sortedCodes)
+            foreach (string flagCode in sortedCodes)
             {
-                FlagComboBox.Items.Add(CreateFlagItem(code));
+                FlagComboBox.Items.Add(CreateFlagItem(flagCode));
             }
 
-            Func<ComboBoxItem, bool> isSavedFlag = item => (string)item.Tag == _savedFlagCode;
+            Func<ComboBoxItem, bool> isSavedFlag = flagComboBoxItem => (string)flagComboBoxItem.Tag == _savedFlagCode;
 
             FlagComboBox.SelectedItem = FlagComboBox.Items.Cast<ComboBoxItem>().FirstOrDefault(isSavedFlag)
                 ?? FlagComboBox.Items[0];
         }
 
-        private static ComboBoxItem CreateFlagItem(string code)
+        private static ComboBoxItem CreateFlagItem(string flagCode)
         {
-            var row = new StackPanel { Orientation = Orientation.Horizontal };
+            var flagStackPanel = new StackPanel { Orientation = Orientation.Horizontal };
 
-            row.Children.Add(new Image
+            flagStackPanel.Children.Add(new Image
             {
-                Source = FlagImages.Get(code),
+                Source = FlagImages.Get(flagCode),
                 Width = FlagIconWidth,
                 Height = FlagIconHeight,
                 Margin = new Thickness(0, 0, FlagIconGap, 0)
             });
-            row.Children.Add(new TextBlock { Text = ProgressTexts.GetFlagName(code) });
+            flagStackPanel.Children.Add(new TextBlock { Text = ProgressTexts.GetFlagName(flagCode) });
 
-            return new ComboBoxItem { Tag = code, Content = row };
+            return new ComboBoxItem { Tag = flagCode, Content = flagStackPanel };
         }
 
         private string GetSelectedFlagCode()
@@ -254,19 +255,21 @@ namespace YachtDice.Views
 
         private void FlagSearchTextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
-            string query = FlagSearchTextBox.Text.Trim();
+            string searchedCountry = FlagSearchTextBox.Text.Trim();
 
             FlagSearchHintTextBlock.Visibility = FlagSearchTextBox.Text.Length == NoQueryLength
                 ? Visibility.Visible
                 : Visibility.Collapsed;
 
-            foreach (ComboBoxItem item in FlagComboBox.Items.Cast<ComboBoxItem>())
+            foreach (ComboBoxItem flagComboBoxItem in FlagComboBox.Items.Cast<ComboBoxItem>())
             {
-                item.Visibility = IsFlagItemShown(item, query) ? Visibility.Visible : Visibility.Collapsed;
+                flagComboBoxItem.Visibility = IsFlagItemShown(flagComboBoxItem, searchedCountry)
+                    ? Visibility.Visible
+                    : Visibility.Collapsed;
             }
 
             Func<ComboBoxItem, bool> isShownCountry = IsShownCountry;
-            bool hasQuery = query.Length > NoQueryLength;
+            bool hasQuery = searchedCountry.Length > NoQueryLength;
             bool hasMatches = FlagComboBox.Items.Cast<ComboBoxItem>().Any(isShownCountry);
             bool hasNoResults = hasQuery && !hasMatches;
 
@@ -274,24 +277,25 @@ namespace YachtDice.Views
             FlagComboBox.IsDropDownOpen = hasQuery && hasMatches;
         }
 
-        private static bool IsShownCountry(ComboBoxItem item)
+        private static bool IsShownCountry(ComboBoxItem flagComboBoxItem)
         {
-            var code = (string)item.Tag;
+            var flagCode = (string)flagComboBoxItem.Tag;
 
-            return code != NoFlagCode && item.Visibility == Visibility.Visible;
+            return flagCode != NoFlagCode && flagComboBoxItem.Visibility == Visibility.Visible;
         }
 
-        private static bool IsFlagItemShown(ComboBoxItem item, string query)
+        private static bool IsFlagItemShown(ComboBoxItem flagComboBoxItem, string searchedCountry)
         {
-            var code = (string)item.Tag;
-            bool isShown = code == NoFlagCode || query.Length == NoQueryLength;
+            var flagCode = (string)flagComboBoxItem.Tag;
+            bool isShown = flagCode == NoFlagCode || searchedCountry.Length == NoQueryLength;
 
             if (!isShown)
             {
                 CompareOptions ignoreCaseAndAccents = CompareOptions.IgnoreCase | CompareOptions.IgnoreNonSpace;
 
+                string countryName = ProgressTexts.GetFlagName(flagCode);
                 isShown = CultureInfo.CurrentCulture.CompareInfo
-                    .IndexOf(ProgressTexts.GetFlagName(code), query, ignoreCaseAndAccents) != NotFoundIndex;
+                    .IndexOf(countryName, searchedCountry, ignoreCaseAndAccents) != NotFoundIndex;
             }
 
             return isShown;
@@ -299,15 +303,15 @@ namespace YachtDice.Views
 
         private void FlagComboBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            string code = GetSelectedFlagCode();
-            bool hasFlag = FlagCodes.IsKnown(code);
+            string flagCode = GetSelectedFlagCode();
+            bool hasFlag = FlagCodes.IsKnown(flagCode);
 
             FlagPreviewImage.Source = null;
             FlagPreviewImage.Visibility = Visibility.Collapsed;
 
             if (hasFlag)
             {
-                FlagPreviewImage.Source = FlagImages.Get(code);
+                FlagPreviewImage.Source = FlagImages.Get(flagCode);
                 FlagPreviewImage.Visibility = Visibility.Visible;
             }
         }
@@ -336,7 +340,7 @@ namespace YachtDice.Views
 
         private void ShowSelection()
         {
-            _options = AvatarOptionBuilder.Build(_catalog, _level, _selectedAvatarId);
+            _options = AvatarOptionBuilder.Build(_avatarCatalog, _playerLevel, _selectedAvatarId);
 
             AvatarPreviewImage.Source = AvatarImages.Get(_selectedAvatarId);
             AvatarOptionsItemsControl.ItemsSource = _options;

@@ -77,9 +77,9 @@ namespace YachtDice.Navigation
             return (int)_stopwatch.Elapsed.TotalSeconds;
         }
 
-        private void HandleAttemptStarted(int attempt)
+        private void HandleAttemptStarted(int attemptNumber)
         {
-            AttemptStarted?.Invoke(attempt);
+            AttemptStarted?.Invoke(attemptNumber);
         }
 
         private async Task<ReconnectAttemptResult> TryRestoreAsync()

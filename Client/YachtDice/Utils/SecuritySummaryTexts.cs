@@ -18,15 +18,15 @@ namespace YachtDice.Utils
         /// <returns>The sentence in the language of the player.</returns>
         public static string DescribePasswordChange(SecuritySummary summary)
         {
-            string text = Strings.Settings_Security_PasswordNeverChanged;
+            string description = Strings.Settings_Security_PasswordNeverChanged;
 
             if (summary.HasPasswordChange)
             {
                 string changeDate = FormatDate(summary.LastPasswordChange);
-                text = string.Format(Strings.Settings_Security_PasswordChangedFormat, changeDate);
+                description = string.Format(Strings.Settings_Security_PasswordChangedFormat, changeDate);
             }
 
-            return text;
+            return description;
         }
 
         /// <summary>
@@ -36,7 +36,7 @@ namespace YachtDice.Utils
         /// <returns>The sentence, or an empty text if there was no recent lock.</returns>
         public static string DescribeLock(SecuritySummary summary)
         {
-            string text = string.Empty;
+            string description = string.Empty;
 
             if (summary.HasRecentLock)
             {
@@ -45,10 +45,10 @@ namespace YachtDice.Utils
                     ? Strings.Settings_Security_LockByReportsFormat
                     : Strings.Settings_Security_LockByAttemptsFormat;
 
-                text = string.Format(format, FormatDate(summary.LockedUntil));
+                description = string.Format(format, FormatDate(summary.LockedUntil));
             }
 
-            return text;
+            return description;
         }
 
         private static string FormatDate(DateTime universalDate)

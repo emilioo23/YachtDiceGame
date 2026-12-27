@@ -59,7 +59,7 @@ namespace YachtDice.Views
 
         private static Image CreateDieImage(DieDisplay die)
         {
-            var image = new Image
+            var dieImage = new Image
             {
                 Source = _diceCatalog.Get(
                     DieResourceKey.Create(die.Value),
@@ -71,17 +71,17 @@ namespace YachtDice.Views
 
             if (die.IsDimmed)
             {
-                image.Opacity = DimmedOpacity;
+                dieImage.Opacity = DimmedOpacity;
             }
 
-            return image;
+            return dieImage;
         }
 
-        private void ShowDice(string text)
+        private void ShowDice(string diceText)
         {
             Children.Clear();
 
-            foreach (DieDisplay die in DiceRowParser.Parse(text))
+            foreach (DieDisplay die in DiceRowParser.Parse(diceText))
             {
                 Children.Add(CreateDieImage(die));
             }

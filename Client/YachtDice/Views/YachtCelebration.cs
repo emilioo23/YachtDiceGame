@@ -126,9 +126,9 @@ namespace YachtDice.Views
             }
         }
 
-        private Brush FindBrush(string key)
+        private Brush FindBrush(string brushKey)
         {
-            return (Brush)_resources.FindResource(key);
+            return (Brush)_resources.FindResource(brushKey);
         }
 
         private Color FindColor(string brushKey)
@@ -139,7 +139,7 @@ namespace YachtDice.Views
         private void AddFlash()
         {
             var scale = new ScaleTransform(FlashStartScale, FlashStartScale);
-            var flash = new Ellipse
+            var flashEllipse = new Ellipse
             {
                 Width = FlashSize,
                 Height = FlashSize,
@@ -149,26 +149,26 @@ namespace YachtDice.Views
                 RenderTransformOrigin = new Point(CenterOrigin, CenterOrigin)
             };
 
-            Canvas.SetLeft(flash, TableLeft + (TableWidth - FlashSize) / HalfDivisor);
-            Canvas.SetTop(flash, TableCenterY - FlashSize / HalfDivisor);
-            _canvas.Children.Add(flash);
+            Canvas.SetLeft(flashEllipse, TableLeft + (TableWidth - FlashSize) / HalfDivisor);
+            Canvas.SetTop(flashEllipse, TableCenterY - FlashSize / HalfDivisor);
+            _canvas.Children.Add(flashEllipse);
 
             var grow = new DoubleAnimation(FlashStartScale, FlashEndScale, TimeSpan.FromSeconds(FlashSeconds));
             var vanish = new DoubleAnimation(FlashOpacity, NoOpacity, TimeSpan.FromSeconds(FlashSeconds));
 
             scale.BeginAnimation(ScaleTransform.ScaleXProperty, grow);
             scale.BeginAnimation(ScaleTransform.ScaleYProperty, grow);
-            flash.BeginAnimation(UIElement.OpacityProperty, vanish);
+            flashEllipse.BeginAnimation(UIElement.OpacityProperty, vanish);
         }
 
         private void AddTitle(string subtitle)
         {
             var scale = new ScaleTransform(NoScale, NoScale);
-            StackPanel stage = CreateTitleStage(subtitle, scale);
+            StackPanel titleStackPanel = CreateTitleStage(subtitle, scale);
 
-            Canvas.SetLeft(stage, TableLeft);
-            Canvas.SetTop(stage, TableCenterY - TitleCenterOffset);
-            _canvas.Children.Add(stage);
+            Canvas.SetLeft(titleStackPanel, TableLeft);
+            Canvas.SetTop(titleStackPanel, TableCenterY - TitleCenterOffset);
+            _canvas.Children.Add(titleStackPanel);
 
             var bounce = new DoubleAnimation(NoScale, FullScale, TimeSpan.FromSeconds(TitleSeconds))
             {
@@ -186,24 +186,25 @@ namespace YachtDice.Views
 
         private StackPanel CreateTitleStage(string subtitle, ScaleTransform scale)
         {
-            var stage = new StackPanel
+            var titleStackPanel = new StackPanel
             {
                 Width = TableWidth,
                 RenderTransform = scale,
                 RenderTransformOrigin = new Point(CenterOrigin, CenterOrigin)
             };
 
-            stage.Children.Add(CreateTitleText(Strings.Game_Celebration_YachtTitle, TitleFontSize, GoldBrushKey));
-            stage.Children.Add(CreateTitleText(subtitle, SubtitleFontSize, CreamBrushKey));
+            titleStackPanel.Children.Add(
+                CreateTitleText(Strings.Game_Celebration_YachtTitle, TitleFontSize, GoldBrushKey));
+            titleStackPanel.Children.Add(CreateTitleText(subtitle, SubtitleFontSize, CreamBrushKey));
 
-            return stage;
+            return titleStackPanel;
         }
 
-        private TextBlock CreateTitleText(string text, double fontSize, string brushKey)
+        private TextBlock CreateTitleText(string titleText, double fontSize, string brushKey)
         {
             return new TextBlock
             {
-                Text = text,
+                Text = titleText,
                 FontSize = fontSize,
                 FontFamily = (FontFamily)_resources.FindResource(DisplayFontKey),
                 Foreground = FindBrush(brushKey),
@@ -220,7 +221,7 @@ namespace YachtDice.Views
 
         private void AddConfetti()
         {
-            for (var index = 0; index < ConfettiCount; index++)
+            for (var pieceIndex = 0; pieceIndex < ConfettiCount; pieceIndex++)
             {
                 AddConfettiPiece();
             }
@@ -229,7 +230,7 @@ namespace YachtDice.Views
         private void AddConfettiPiece()
         {
             var rotation = new RotateTransform(0);
-            var piece = new Rectangle
+            var confettiRectangle = new Rectangle
             {
                 Width = ConfettiWidth,
                 Height = ConfettiHeight,
@@ -238,9 +239,9 @@ namespace YachtDice.Views
                 RenderTransformOrigin = new Point(CenterOrigin, CenterOrigin)
             };
 
-            Canvas.SetLeft(piece, _random.NextDouble() * StageWidth);
-            Canvas.SetTop(piece, ConfettiStartTop);
-            _canvas.Children.Add(piece);
+            Canvas.SetLeft(confettiRectangle, _random.NextDouble() * StageWidth);
+            Canvas.SetTop(confettiRectangle, ConfettiStartTop);
+            _canvas.Children.Add(confettiRectangle);
 
             TimeSpan delay = TimeSpan.FromSeconds(_random.NextDouble() * ConfettiMaxDelay);
             TimeSpan duration = TimeSpan.FromSeconds(ConfettiMinSeconds + _random.NextDouble() * ConfettiExtraSeconds);
@@ -250,7 +251,7 @@ namespace YachtDice.Views
                 BeginTime = delay
             };
 
-            piece.BeginAnimation(Canvas.TopProperty, fall);
+            confettiRectangle.BeginAnimation(Canvas.TopProperty, fall);
             rotation.BeginAnimation(RotateTransform.AngleProperty, spin);
         }
     }

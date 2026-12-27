@@ -74,7 +74,7 @@ namespace YachtDice.Passkeys
             byte[] clientDataJson = PasskeyClientData.Create(PasskeyRules.CreateClientDataType, challenge.Challenge);
             IntPtr attestationPointer;
             PasskeyAttestationData attestation = null;
-            int result;
+            int resultCode;
 
             using (var scope = new NativeScope())
             {
@@ -84,7 +84,7 @@ namespace YachtDice.Passkeys
                 NativeClientData clientData = BuildClientData(scope, clientDataJson);
                 MakeOptions options = BuildMakeOptions(scope, challenge);
 
-                result = WebAuthNAuthenticatorMakeCredential(
+                resultCode = WebAuthNAuthenticatorMakeCredential(
                     windowHandle,
                     ref relyingParty,
                     ref user,
@@ -94,10 +94,10 @@ namespace YachtDice.Passkeys
                     out attestationPointer);
             }
 
-            if (!IsCancelled(result))
+            if (!IsCancelled(resultCode))
             {
                 var ceremony = new Ceremony(challenge.ChallengeId, clientDataJson);
-                attestation = ReadAttestation(result, attestationPointer, ceremony);
+                attestation = ReadAttestation(resultCode, attestationPointer, ceremony);
             }
 
             return attestation;
@@ -120,14 +120,14 @@ namespace YachtDice.Passkeys
             byte[] clientDataJson = PasskeyClientData.Create(PasskeyRules.GetClientDataType, challenge.Challenge);
             IntPtr assertionPointer;
             PasskeyAssertionData assertion = null;
-            int result;
+            int resultCode;
 
             using (var scope = new NativeScope())
             {
                 NativeClientData clientData = BuildClientData(scope, clientDataJson);
                 GetOptions options = BuildGetOptions();
 
-                result = WebAuthNAuthenticatorGetAssertion(
+                resultCode = WebAuthNAuthenticatorGetAssertion(
                     windowHandle,
                     PasskeyRules.RelyingPartyId,
                     ref clientData,
@@ -135,10 +135,10 @@ namespace YachtDice.Passkeys
                     out assertionPointer);
             }
 
-            if (!IsCancelled(result))
+            if (!IsCancelled(resultCode))
             {
                 var ceremony = new Ceremony(challenge.ChallengeId, clientDataJson);
-                assertion = ReadAssertion(result, assertionPointer, ceremony);
+                assertion = ReadAssertion(resultCode, assertionPointer, ceremony);
             }
 
             return assertion;
@@ -170,14 +170,24 @@ namespace YachtDice.Passkeys
 
         private static CoseParameters BuildParameters(NativeScope scope)
         {
-            IntPtr type = scope.Text(PublicKeyType);
-            var items = new List<CoseParameter>
+            IntPtr credentialType = scope.Text(PublicKeyType);
+            var coseParameters = new List<CoseParameter>
             {
-                new CoseParameter { Version = StructureVersion, CredentialType = type, Algorithm = EcdsaAlgorithm },
-                new CoseParameter { Version = StructureVersion, CredentialType = type, Algorithm = RsaAlgorithm }
+                new CoseParameter
+                {
+                    Version = StructureVersion,
+                    CredentialType = credentialType,
+                    Algorithm = EcdsaAlgorithm
+                },
+                new CoseParameter
+                {
+                    Version = StructureVersion,
+                    CredentialType = credentialType,
+                    Algorithm = RsaAlgorithm
+                }
             };
 
-            return new CoseParameters { Count = (uint)items.Count, Items = scope.Array(items) };
+            return new CoseParameters { Count = (uint)coseParameters.Count, Items = scope.Array(coseParameters) };
         }
 
         private static NativeClientData BuildClientData(NativeScope scope, byte[] clientDataJson)
@@ -193,19 +203,19 @@ namespace YachtDice.Passkeys
 
         private static MakeOptions BuildMakeOptions(NativeScope scope, PasskeyChallengeData challenge)
         {
-            var excluded = new List<NativeCredential>();
-            IntPtr type = scope.Text(PublicKeyType);
+            var excludedCredentials = new List<NativeCredential>();
+            IntPtr credentialType = scope.Text(PublicKeyType);
 
             foreach (string credentialId in challenge.ExcludedCredentialIds ?? new string[0])
             {
-                byte[] id = DecodeOrThrow(credentialId);
+                byte[] credentialIdBytes = DecodeOrThrow(credentialId);
 
-                excluded.Add(new NativeCredential
+                excludedCredentials.Add(new NativeCredential
                 {
                     Version = StructureVersion,
-                    IdSize = (uint)id.Length,
-                    Id = scope.Bytes(id),
-                    CredentialType = type
+                    IdSize = (uint)credentialIdBytes.Length,
+                    Id = scope.Bytes(credentialIdBytes),
+                    CredentialType = credentialType
                 });
             }
 
@@ -215,8 +225,8 @@ namespace YachtDice.Passkeys
                 TimeoutMilliseconds = PasskeyRules.TimeoutMilliseconds,
                 ExcludedCredentials = new CredentialList
                 {
-                    Count = (uint)excluded.Count,
-                    Items = scope.Array(excluded)
+                    Count = (uint)excludedCredentials.Count,
+                    Items = scope.Array(excludedCredentials)
                 },
                 Attachment = AttachmentAny,
                 RequireResidentKey = NativeTrue,
@@ -236,11 +246,11 @@ namespace YachtDice.Passkeys
             };
         }
 
-        private static PasskeyAttestationData ReadAttestation(int result, IntPtr pointer, Ceremony ceremony)
+        private static PasskeyAttestationData ReadAttestation(int resultCode, IntPtr pointer, Ceremony ceremony)
         {
             PasskeyAttestationData attestation;
 
-            ThrowIfFailed(result, pointer);
+            ThrowIfFailed(resultCode, pointer);
 
             try
             {
@@ -278,11 +288,11 @@ namespace YachtDice.Passkeys
             return transport;
         }
 
-        private static PasskeyAssertionData ReadAssertion(int result, IntPtr pointer, Ceremony ceremony)
+        private static PasskeyAssertionData ReadAssertion(int resultCode, IntPtr pointer, Ceremony ceremony)
         {
             PasskeyAssertionData assertion;
 
-            ThrowIfFailed(result, pointer);
+            ThrowIfFailed(resultCode, pointer);
 
             try
             {
@@ -306,16 +316,16 @@ namespace YachtDice.Passkeys
             return assertion;
         }
 
-        private static bool IsCancelled(int result)
+        private static bool IsCancelled(int resultCode)
         {
-            return result == CancelledByUser || result == CancelledByWindows || result == TimedOut;
+            return resultCode == CancelledByUser || resultCode == CancelledByWindows || resultCode == TimedOut;
         }
 
-        private static void ThrowIfFailed(int result, IntPtr pointer)
+        private static void ThrowIfFailed(int resultCode, IntPtr pointer)
         {
-            if (result < 0)
+            if (resultCode < 0)
             {
-                throw new PasskeyException(string.Format(LogMessages.CallFailedMessage, result));
+                throw new PasskeyException(string.Format(LogMessages.CallFailedMessage, resultCode));
             }
 
             if (pointer == IntPtr.Zero)
@@ -336,9 +346,9 @@ namespace YachtDice.Passkeys
             return Base64Url.Encode(data);
         }
 
-        private static byte[] DecodeOrThrow(string text)
+        private static byte[] DecodeOrThrow(string encodedText)
         {
-            if (!Base64Url.TryDecode(text, out byte[] data))
+            if (!Base64Url.TryDecode(encodedText, out byte[] data))
             {
                 throw new PasskeyException(LogMessages.InvalidBase64Message);
             }

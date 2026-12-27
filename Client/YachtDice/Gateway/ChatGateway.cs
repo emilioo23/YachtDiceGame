@@ -88,15 +88,15 @@ namespace YachtDice.Gateway
         /// is never lost nor given twice: it is either in the returned list or given to the handler. The handler
         /// can be called from any thread.
         /// </summary>
-        /// <param name="handler">Method that receives every message that arrives, including the own ones.</param>
+        /// <param name="messageHandler">Method that receives every message, including the own ones.</param>
         /// <returns>A copy of the messages that arrived before, in order; it is empty if there are none.</returns>
-        public List<ChatMessage> Subscribe(Action<ChatMessage> handler)
+        public List<ChatMessage> Subscribe(Action<ChatMessage> messageHandler)
         {
             List<ChatMessage> history;
 
             lock (_syncRoot)
             {
-                _messageReceived += handler;
+                _messageReceived += messageHandler;
                 history = new List<ChatMessage>(_history);
             }
 
@@ -106,12 +106,12 @@ namespace YachtDice.Gateway
         /// <summary>
         /// Stops giving the new messages to the handler.
         /// </summary>
-        /// <param name="handler">Method that was passed to <see cref="Subscribe"/>.</param>
-        public void Unsubscribe(Action<ChatMessage> handler)
+        /// <param name="messageHandler">Method that was passed to <see cref="Subscribe"/>.</param>
+        public void Unsubscribe(Action<ChatMessage> messageHandler)
         {
             lock (_syncRoot)
             {
-                _messageReceived -= handler;
+                _messageReceived -= messageHandler;
             }
         }
 
@@ -142,10 +142,10 @@ namespace YachtDice.Gateway
         /// <inheritdoc />
         protected override ChatServiceClient CreateClient()
         {
-            var handler = new ChatCallbackHandler();
-            handler.MessageReceived += HandleMessageReceived;
+            var callbackHandler = new ChatCallbackHandler();
+            callbackHandler.MessageReceived += HandleMessageReceived;
 
-            var client = new ChatServiceClient(new InstanceContext(handler));
+            var client = new ChatServiceClient(new InstanceContext(callbackHandler));
             ServerAddress.Apply(client.Endpoint);
 
             return client;
@@ -161,15 +161,15 @@ namespace YachtDice.Gateway
 
         private void HandleMessageReceived(ChatMessage message)
         {
-            Action<ChatMessage> handler;
+            Action<ChatMessage> messageHandler;
 
             lock (_syncRoot)
             {
                 _history.Add(message);
-                handler = _messageReceived;
+                messageHandler = _messageReceived;
             }
 
-            handler?.Invoke(message);
+            messageHandler?.Invoke(message);
         }
     }
 }

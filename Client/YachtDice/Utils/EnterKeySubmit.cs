@@ -44,10 +44,10 @@ namespace YachtDice.Utils
 
         private static void HandleButtonChanged(DependencyObject element, DependencyPropertyChangedEventArgs e)
         {
-            if (element is UIElement box)
+            if (element is UIElement inputElement)
             {
-                box.KeyDown -= HandleKeyDown;
-                box.KeyDown += HandleKeyDown;
+                inputElement.KeyDown -= HandleKeyDown;
+                inputElement.KeyDown += HandleKeyDown;
             }
         }
 

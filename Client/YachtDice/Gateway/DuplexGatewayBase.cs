@@ -94,13 +94,13 @@ namespace YachtDice.Gateway
         /// <exception cref="GatewayException">The server reported an error or could not be reached.</exception>
         protected async Task<TResult> ConnectAndExecuteAsync<TResult>(Func<TClient, TResult> operation)
         {
-            TResult result;
+            TResult operationResult;
 
             SaveClient(CreateClient());
 
             try
             {
-                result = await ExecuteAsync(operation);
+                operationResult = await ExecuteAsync(operation);
             }
             catch (GatewayException)
             {
@@ -108,7 +108,7 @@ namespace YachtDice.Gateway
                 throw;
             }
 
-            return result;
+            return operationResult;
         }
 
         /// <summary>
@@ -132,11 +132,11 @@ namespace YachtDice.Gateway
         protected async Task<TResult> ExecuteAsync<TResult>(Func<TClient, TResult> operation)
         {
             TClient client = RequireClient();
-            TResult result;
+            TResult operationResult;
 
             try
             {
-                result = await Task.Run(() => operation(client));
+                operationResult = await Task.Run(() => operation(client));
             }
             catch (FaultException ex)
             {
@@ -159,7 +159,7 @@ namespace YachtDice.Gateway
                 throw _connectionFailures.Handle(ex);
             }
 
-            return result;
+            return operationResult;
         }
 
         /// <summary>

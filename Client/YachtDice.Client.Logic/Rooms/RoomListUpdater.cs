@@ -33,13 +33,13 @@ namespace YachtDice.Client.Logic.Rooms
         /// <param name="newRooms">Rows built from the latest answer of the server; they are changed.</param>
         public static void KeepTypedCodes(IEnumerable<RoomListItem> oldRooms, IEnumerable<RoomListItem> newRooms)
         {
-            Dictionary<string, string> codes = oldRooms.ToDictionary(room => room.RoomId, room => room.AccessCode);
+            Dictionary<string, string> typedCodes = oldRooms.ToDictionary(room => room.RoomId, room => room.AccessCode);
 
             foreach (RoomListItem room in newRooms)
             {
-                if (codes.TryGetValue(room.RoomId, out string code))
+                if (typedCodes.TryGetValue(room.RoomId, out string typedCode))
                 {
-                    room.AccessCode = code;
+                    room.AccessCode = typedCode;
                 }
             }
         }

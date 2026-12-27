@@ -93,13 +93,13 @@ namespace YachtDice.Utils
             return await RunAsync(() => _moderationGateway.TransferHostAsync(host, newHostId));
         }
 
-        private static async Task<string> RunAsync(Func<Task<RoomResultCode>> operation)
+        private static async Task<string> RunAsync(Func<Task<RoomResultCode>> roomAction)
         {
             string errorMessage = string.Empty;
 
             try
             {
-                RoomResultCode result = await operation();
+                RoomResultCode result = await roomAction();
 
                 if (result != RoomResultCode.Success)
                 {

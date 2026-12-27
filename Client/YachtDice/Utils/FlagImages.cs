@@ -14,11 +14,11 @@ namespace YachtDice.Utils
         /// <summary>
         /// Gets the image of a flag. The code must belong to the list of countries.
         /// </summary>
-        /// <param name="code">Code of the country with two lowercase letters.</param>
+        /// <param name="flagCode">Code of the country with two lowercase letters.</param>
         /// <returns>The image of the flag.</returns>
-        public static ImageSource Get(string code)
+        public static ImageSource Get(string flagCode)
         {
-            return new BitmapImage(new Uri(string.Format(FlagUriFormat, code)));
+            return new BitmapImage(new Uri(string.Format(FlagUriFormat, flagCode)));
         }
     }
 }

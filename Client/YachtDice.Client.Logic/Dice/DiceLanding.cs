@@ -23,50 +23,50 @@ namespace YachtDice.Client.Logic.Dice
         /// Chooses a landing place. It tries random places until one is far enough from the others; if none is
         /// after several tries, it uses the one that was farthest.
         /// </summary>
-        /// <param name="occupied">Places of the dice that are already on the table.</param>
-        /// <param name="nextUnit">Gives a random number from zero up to one that is not included.</param>
+        /// <param name="occupiedSlots">Places of the dice that are already on the table.</param>
+        /// <param name="getRandomNumber">Gives a random number from zero up to one that is not included.</param>
         /// <returns>The place where the die lands.</returns>
-        public static DiceSlot Choose(IReadOnlyList<DiceSlot> occupied, Func<double> nextUnit)
+        public static DiceSlot Choose(IReadOnlyList<DiceSlot> occupiedSlots, Func<double> getRandomNumber)
         {
-            DiceSlot best = null;
+            DiceSlot bestSlot = null;
             double bestClearance = NoClearance;
             var attempt = 0;
 
             while (attempt < MaxAttempts && bestClearance < MinimumGap)
             {
-                DiceSlot candidate = Sample(nextUnit);
-                double clearance = FindClearance(candidate, occupied);
+                DiceSlot candidate = Sample(getRandomNumber);
+                double clearance = FindClearance(candidate, occupiedSlots);
 
                 if (clearance > bestClearance)
                 {
-                    best = candidate;
+                    bestSlot = candidate;
                     bestClearance = clearance;
                 }
 
                 attempt++;
             }
 
-            return best;
+            return bestSlot;
         }
 
-        private static DiceSlot Sample(Func<double> nextUnit)
+        private static DiceSlot Sample(Func<double> getRandomNumber)
         {
-            double radiusUnit = nextUnit();
-            double angleUnit = nextUnit();
+            double radiusUnit = getRandomNumber();
+            double angleUnit = getRandomNumber();
             double radius = DiceTableLayout.LandingRadius * Math.Sqrt(radiusUnit);
             double angle = FullTurnRadians * angleUnit;
 
             return new DiceSlot(radius * Math.Cos(angle), radius * Math.Sin(angle));
         }
 
-        private static double FindClearance(DiceSlot candidate, IReadOnlyList<DiceSlot> occupied)
+        private static double FindClearance(DiceSlot candidate, IReadOnlyList<DiceSlot> occupiedSlots)
         {
             double clearance = double.MaxValue;
 
-            foreach (DiceSlot other in occupied)
+            foreach (DiceSlot occupiedSlot in occupiedSlots)
             {
-                double deltaX = candidate.X - other.X;
-                double deltaZ = candidate.Z - other.Z;
+                double deltaX = candidate.X - occupiedSlot.X;
+                double deltaZ = candidate.Z - occupiedSlot.Z;
 
                 clearance = Math.Min(clearance, Math.Sqrt((deltaX * deltaX) + (deltaZ * deltaZ)));
             }

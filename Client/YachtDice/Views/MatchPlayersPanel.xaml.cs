@@ -84,16 +84,16 @@ namespace YachtDice.Views
             IEnumerable<GamePlayer> candidates,
             RoutedEventHandler onChosen)
         {
-            var menu = new ContextMenu { PlacementTarget = anchor, Placement = PlacementMode.Top };
+            var playersContextMenu = new ContextMenu { PlacementTarget = anchor, Placement = PlacementMode.Top };
 
             foreach (GamePlayer candidate in candidates)
             {
-                var item = new MenuItem { Header = candidate.Name, Tag = candidate.Id };
-                item.Click += onChosen;
-                menu.Items.Add(item);
+                var playerMenuItem = new MenuItem { Header = candidate.Name, Tag = candidate.Id };
+                playerMenuItem.Click += onChosen;
+                playersContextMenu.Items.Add(playerMenuItem);
             }
 
-            menu.IsOpen = true;
+            playersContextMenu.IsOpen = true;
         }
 
         private void ReportPlayerButton_Click(object sender, RoutedEventArgs e)
@@ -116,11 +116,11 @@ namespace YachtDice.Views
 
         private void ReportMenuItem_Click(object sender, RoutedEventArgs e)
         {
-            var item = (MenuItem)sender;
+            var playerMenuItem = (MenuItem)sender;
             ReportPlayerWindow reportWindow =
                 _session.Services.Windows.Create<ReportPlayerWindow, PlayerSession, string>(
                     _session,
-                    (string)item.Header);
+                    (string)playerMenuItem.Header);
 
             reportWindow.Owner = Window.GetWindow(this);
             reportWindow.ShowDialog();
@@ -128,12 +128,12 @@ namespace YachtDice.Views
 
         private async void KickMenuItem_Click(object sender, RoutedEventArgs e)
         {
-            var item = (MenuItem)sender;
-            string question = string.Format(Strings.Lobby_ConfirmKick, item.Header);
+            var playerMenuItem = (MenuItem)sender;
+            string question = string.Format(Strings.Lobby_ConfirmKick, playerMenuItem.Header);
 
             if (CustomDialogWindow.Confirm(Window.GetWindow(this), question))
             {
-                await KickAsync((string)item.Tag);
+                await KickAsync((string)playerMenuItem.Tag);
             }
         }
 

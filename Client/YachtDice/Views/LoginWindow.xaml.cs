@@ -226,11 +226,11 @@ namespace YachtDice.Views
             WindowNavigator.SwitchTo(this, _services.Windows.Create<ForgotPasswordWindow>());
         }
 
-        private static string GetRegisterMessage(RegisterResultCode code)
+        private static string GetRegisterMessage(RegisterResultCode resultCode)
         {
             string message;
 
-            switch (code)
+            switch (resultCode)
             {
                 case RegisterResultCode.MissingRequiredField:
                     message = Strings.Auth_ErrorRequiredFields;
@@ -251,18 +251,18 @@ namespace YachtDice.Views
                     message = Strings.Auth_ErrorWeakPassword;
                     break;
                 default:
-                    message = GetAccountConflictMessage(code);
+                    message = GetAccountConflictMessage(resultCode);
                     break;
             }
 
             return message;
         }
 
-        private static string GetAccountConflictMessage(RegisterResultCode code)
+        private static string GetAccountConflictMessage(RegisterResultCode resultCode)
         {
             string message;
 
-            switch (code)
+            switch (resultCode)
             {
                 case RegisterResultCode.EmailAlreadyRegistered:
                     message = Strings.Dialogs_EmailRegistered;

@@ -36,7 +36,7 @@ namespace YachtDice.Utils
 
         private static RoomListItem CreateItem(RoomSummary room)
         {
-            var item = new RoomListItem
+            var roomListItem = new RoomListItem
             {
                 RoomId = room.RoomId,
                 HostName = room.HostName,
@@ -52,7 +52,7 @@ namespace YachtDice.Utils
                 HasSpace = room.PlayerCount < room.MaxPlayers
             };
 
-            return item;
+            return roomListItem;
         }
 
         private static string GetSpeedText(GameSpeed speed)

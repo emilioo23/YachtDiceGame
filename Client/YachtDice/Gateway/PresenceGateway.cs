@@ -156,11 +156,11 @@ namespace YachtDice.Gateway
 
         private async Task OpenConnectionAsync(string displayName, string sessionToken)
         {
-            var handler = new PresenceCallbackHandler();
-            handler.PresenceChanged += HandlePresenceChanged;
-            handler.InvitationReceived += HandleInvitationReceived;
+            var callbackHandler = new PresenceCallbackHandler();
+            callbackHandler.PresenceChanged += HandlePresenceChanged;
+            callbackHandler.InvitationReceived += HandleInvitationReceived;
 
-            var client = new PresenceServiceClient(new InstanceContext(handler));
+            var client = new PresenceServiceClient(new InstanceContext(callbackHandler));
             ServerAddress.Apply(client.Endpoint);
 
             try
@@ -188,14 +188,14 @@ namespace YachtDice.Gateway
             }
         }
 
-        private void SaveConnection(PresenceServiceClient client, string displayName, IEnumerable<string> names)
+        private void SaveConnection(PresenceServiceClient client, string displayName, IEnumerable<string> onlineNames)
         {
             lock (_syncRoot)
             {
                 _client = client;
                 _displayName = displayName;
                 _onlinePlayers.Clear();
-                _onlinePlayers.UnionWith(names);
+                _onlinePlayers.UnionWith(onlineNames);
             }
 
             PlayersChanged?.Invoke();

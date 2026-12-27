@@ -26,8 +26,9 @@ namespace YachtDice.Client.Logic.Rooms
             RoomPrivacyFilter privacy,
             string searchText)
         {
-            string search = (searchText ?? string.Empty).Trim();
-            Func<RoomListItem, bool> isVisible = room => MatchesPrivacy(room, privacy) && MatchesName(room, search);
+            string searchedName = (searchText ?? string.Empty).Trim();
+            Func<RoomListItem, bool> isVisible = room =>
+                MatchesPrivacy(room, privacy) && MatchesName(room, searchedName);
 
             return rooms
                 .Where(isVisible)
@@ -41,13 +42,13 @@ namespace YachtDice.Client.Logic.Rooms
             return privacy == RoomPrivacyFilter.All || room.IsPrivate == isPrivateWanted;
         }
 
-        private static bool MatchesName(RoomListItem room, string search)
+        private static bool MatchesName(RoomListItem room, string searchedName)
         {
-            bool isInHostName = room.HostName.IndexOf(search, StringComparison.OrdinalIgnoreCase) > NotFoundIndex;
-            bool isInTitle = (room.Title ?? string.Empty).IndexOf(search, StringComparison.OrdinalIgnoreCase)
+            bool isInHostName = room.HostName.IndexOf(searchedName, StringComparison.OrdinalIgnoreCase) > NotFoundIndex;
+            bool isInTitle = (room.Title ?? string.Empty).IndexOf(searchedName, StringComparison.OrdinalIgnoreCase)
                 > NotFoundIndex;
 
-            return search.Length == EmptyLength || isInHostName || isInTitle;
+            return searchedName.Length == EmptyLength || isInHostName || isInTitle;
         }
     }
 }

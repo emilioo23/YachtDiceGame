@@ -101,14 +101,14 @@ namespace YachtDice.Views
                 { SecondPlace, Strings.Global_SymbolMedalSilver },
                 { ThirdPlace, Strings.Global_SymbolMedalBronze }
             };
-            string text;
+            string placeText;
 
-            if (!medals.TryGetValue(standing.Rank, out text))
+            if (!medals.TryGetValue(standing.Rank, out placeText))
             {
-                text = standing.Rank.ToString();
+                placeText = standing.Rank.ToString();
             }
 
-            return text;
+            return placeText;
         }
 
         private void ShowWinner(IReadOnlyList<FinalPlace> standings)
@@ -165,11 +165,11 @@ namespace YachtDice.Views
 
         private void ReportButton_Click(object sender, RoutedEventArgs e)
         {
-            var row = (StandingRow)((FrameworkElement)sender).DataContext;
+            var standingRow = (StandingRow)((FrameworkElement)sender).DataContext;
             ReportPlayerWindow reportWindow =
                 _session.Services.Windows.Create<ReportPlayerWindow, PlayerSession, string>(
                     _session,
-                    row.Name);
+                    standingRow.Name);
 
             reportWindow.Owner = this;
             reportWindow.ShowDialog();
@@ -182,11 +182,11 @@ namespace YachtDice.Views
 
         private async void NewGameButton_Click(object sender, RoutedEventArgs e)
         {
-            var button = (Button)sender;
+            var newGameButton = (Button)sender;
 
-            button.IsEnabled = false;
+            newGameButton.IsEnabled = false;
             await LobbyNavigator.CreateRoomAndOpenAsync(this, _session);
-            button.IsEnabled = true;
+            newGameButton.IsEnabled = true;
         }
     }
 }

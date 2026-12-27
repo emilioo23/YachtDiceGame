@@ -4,8 +4,8 @@ using TwoFactorFault = YachtDice.TwoFactorManagementServiceReference.ServiceFaul
 namespace YachtDice.Gateway
 {
     /// <summary>
-    /// Common behavior of the gateways that share the reference <c>TwoFactorManagementServiceReference</c>: it reads the
-    /// error code of the faults of those services.
+    /// Common behavior of the gateways that share the reference <c>TwoFactorManagementServiceReference</c>: it reads
+    /// the error code of the faults of those services.
     /// </summary>
     /// <typeparam name="TClient">Type of the generated WCF client that the gateway uses.</typeparam>
     /// <typeparam name="TChannel">Service contract of the generated WCF client.</typeparam>

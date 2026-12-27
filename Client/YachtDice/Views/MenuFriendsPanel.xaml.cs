@@ -116,9 +116,9 @@ namespace YachtDice.Views
             _ = RunAsync(LoadAsync);
         }
 
-        private Task RunAsync(Func<Task> call)
+        private Task RunAsync(Func<Task> gatewayCall)
         {
-            return GatewayCallRunner.RunAsync(Window.GetWindow(this), _logger, call);
+            return GatewayCallRunner.RunAsync(Window.GetWindow(this), _logger, gatewayCall);
         }
 
         private void ShowOnlinePlayers()
@@ -181,13 +181,13 @@ namespace YachtDice.Views
             }
         }
 
-        private async Task AnswerRequestAsync(Button button, bool isAccepted)
+        private async Task AnswerRequestAsync(Button answerButton, bool isAccepted)
         {
-            var answer = new FriendRequestAnswer { RequesterName = ReadTag(button), IsAccepted = isAccepted };
+            var answer = new FriendRequestAnswer { RequesterName = ReadTag(answerButton), IsAccepted = isAccepted };
 
-            button.IsEnabled = false;
+            answerButton.IsEnabled = false;
             await RunAsync(() => RespondToRequestAsync(answer));
-            button.IsEnabled = true;
+            answerButton.IsEnabled = true;
         }
 
         private async Task RespondToRequestAsync(FriendRequestAnswer answer)

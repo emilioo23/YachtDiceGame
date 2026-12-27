@@ -53,9 +53,9 @@ namespace YachtDice.Views
             Color edgeColor = ReadColor(resources, EdgeBrushKey);
             var faces = new Material[DiceFaceOrientation.LastFace + 1];
 
-            for (var value = NoValue; value <= DiceFaceOrientation.LastFace; value++)
+            for (var faceValue = NoValue; faceValue <= DiceFaceOrientation.LastFace; faceValue++)
             {
-                faces[value] = Freeze(new DiffuseMaterial(CreateFaceBrush(value, pipColor, edgeColor)));
+                faces[faceValue] = Freeze(new DiffuseMaterial(CreateFaceBrush(faceValue, pipColor, edgeColor)));
             }
 
             return new DiceMaterials(faces, CreateShadow());
@@ -64,16 +64,16 @@ namespace YachtDice.Views
         /// <summary>
         /// Gets the material of a face.
         /// </summary>
-        /// <param name="value">Value of the face, from one to six.</param>
+        /// <param name="faceValue">Value of the face, from one to six.</param>
         /// <returns>The material with the pips of the value.</returns>
-        public Material GetFace(int value)
+        public Material GetFace(int faceValue)
         {
-            return _faces[value];
+            return _faces[faceValue];
         }
 
-        private static Color ReadColor(FrameworkElement resources, string key)
+        private static Color ReadColor(FrameworkElement resources, string brushKey)
         {
-            return ((SolidColorBrush)resources.FindResource(key)).Color;
+            return ((SolidColorBrush)resources.FindResource(brushKey)).Color;
         }
 
         private static Material Freeze(Material material)
@@ -91,7 +91,7 @@ namespace YachtDice.Views
             return Freeze(new DiffuseMaterial(new RadialGradientBrush(center, edge)));
         }
 
-        private static Brush CreateFaceBrush(int value, Color pipColor, Color edgeColor)
+        private static Brush CreateFaceBrush(int faceValue, Color pipColor, Color edgeColor)
         {
             var group = new DrawingGroup();
             var edge = new Pen(new SolidColorBrush(edgeColor), EdgeThickness);
@@ -99,7 +99,7 @@ namespace YachtDice.Views
 
             group.Children.Add(new GeometryDrawing(Brushes.White, edge, square));
 
-            foreach (PipCell cell in DicePipLayout.GetCells(value))
+            foreach (PipCell cell in DicePipLayout.GetCells(faceValue))
             {
                 var center = new Point(PipStart + (cell.Column * PipStep), PipStart + (cell.Row * PipStep));
                 var pip = new EllipseGeometry(center, PipRadius, PipRadius);

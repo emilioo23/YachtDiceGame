@@ -68,11 +68,11 @@ namespace YachtDice.Views
             return message;
         }
 
-        private static string GetResultMessage(PasswordResetResultCode code)
+        private static string GetResultMessage(PasswordResetResultCode resultCode)
         {
             string message;
 
-            switch (code)
+            switch (resultCode)
             {
                 case PasswordResetResultCode.MissingRequiredField:
                     message = Strings.Auth_ErrorRequiredFields;
@@ -141,14 +141,14 @@ namespace YachtDice.Views
 
         private async Task SendNewPasswordAsync()
         {
-            var data = new PasswordResetData
+            var resetData = new PasswordResetData
             {
                 Email = _email,
                 Code = CodeTextBox.Text.Trim(),
                 NewPassword = NewPasswordBox.Password
             };
 
-            PasswordResetResultCode result = await _gateway.ConfirmPasswordResetAsync(data);
+            PasswordResetResultCode result = await _gateway.ConfirmPasswordResetAsync(resetData);
 
             if (result == PasswordResetResultCode.PasswordChanged)
             {

@@ -55,14 +55,14 @@ namespace YachtDice.Utils
 
         private static string ReadCategoryName(string category)
         {
-            string name = category;
+            string categoryName = category;
 
             if (Enum.TryParse(category, out GameCategory gameCategory))
             {
-                name = CategoryNames.GetName(gameCategory);
+                categoryName = CategoryNames.GetName(gameCategory);
             }
 
-            return name;
+            return categoryName;
         }
     }
 }

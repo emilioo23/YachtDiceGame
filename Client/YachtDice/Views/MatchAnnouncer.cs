@@ -35,10 +35,10 @@ namespace YachtDice.Views
         /// <summary>
         /// Announces what changed between two states of the game.
         /// </summary>
-        /// <param name="previous">State before the change.</param>
+        /// <param name="previousState">State before the change.</param>
         /// <param name="state">State after the change.</param>
         /// <param name="eventType">What happened in the game.</param>
-        public void Announce(GameState previous, GameState state, GameEventType eventType)
+        public void Announce(GameState previousState, GameState state, GameEventType eventType)
         {
             if (eventType == GameEventType.DiceRolled)
             {
@@ -46,12 +46,12 @@ namespace YachtDice.Views
             }
             else if (eventType == GameEventType.TurnTimedOut)
             {
-                ShowPlayerNotice(Strings.Game_Chat_TurnTimedOut, previous, previous.CurrentPlayerId);
+                ShowPlayerNotice(Strings.Game_Chat_TurnTimedOut, previousState, previousState.CurrentPlayerId);
             }
             else if (eventType == GameEventType.CategoryScored)
             {
-                AnnounceYachtBonus(previous, state);
-                CelebrateYacht(previous, state);
+                AnnounceYachtBonus(previousState, state);
+                CelebrateYacht(previousState, state);
             }
         }
 
@@ -68,26 +68,29 @@ namespace YachtDice.Views
             }
         }
 
-        private void AnnounceYachtBonus(GameState previous, GameState state)
+        private void AnnounceYachtBonus(GameState previousState, GameState state)
         {
-            if (GameStateReader.HasNewYachtBonus(previous, state))
+            if (GameStateReader.HasNewYachtBonus(previousState, state))
             {
-                ShowPlayerNotice(Strings.Game_Chat_YachtBonus, previous, previous.CurrentPlayerId);
+                ShowPlayerNotice(Strings.Game_Chat_YachtBonus, previousState, previousState.CurrentPlayerId);
             }
         }
 
-        private void CelebrateYacht(GameState previous, GameState state)
+        private void CelebrateYacht(GameState previousState, GameState state)
         {
-            string scorerId = previous.CurrentPlayerId;
-            CategoryScore before = GameStateReader.FindYachtScore(previous, scorerId);
-            CategoryScore after = GameStateReader.FindYachtScore(state, scorerId);
-            bool isFilledBefore = before != null && before.IsFilled;
-            bool isCelebrationDue = after != null
-                && YachtCelebrationRule.IsCelebrationDue(isFilledBefore, after.IsFilled, after.Points);
+            string scorerId = previousState.CurrentPlayerId;
+            CategoryScore previousYachtScore = GameStateReader.FindYachtScore(previousState, scorerId);
+            CategoryScore currentYachtScore = GameStateReader.FindYachtScore(state, scorerId);
+            bool isFilledBefore = previousYachtScore != null && previousYachtScore.IsFilled;
+            bool isCelebrationDue = currentYachtScore != null
+                && YachtCelebrationRule.IsCelebrationDue(
+                    isFilledBefore,
+                    currentYachtScore.IsFilled,
+                    currentYachtScore.Points);
 
             if (isCelebrationDue)
             {
-                _celebration.Play(GameStateReader.FindPlayerName(state, scorerId), after.Points);
+                _celebration.Play(GameStateReader.FindPlayerName(state, scorerId), currentYachtScore.Points);
                 _sounds.Play(SoundEffect.Yacht);
             }
             else

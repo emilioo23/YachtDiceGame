@@ -15,14 +15,14 @@ namespace YachtDice.Utils
         /// <summary>
         /// Creates the rows for the players who share the same status, ordered by name.
         /// </summary>
-        /// <param name="names">Names of the players.</param>
+        /// <param name="friendNames">Names of the players.</param>
         /// <param name="presence">Status and connection that all of them share.</param>
         /// <returns>One row for each name.</returns>
-        public static List<FriendItem> Create(IEnumerable<string> names, FriendPresence presence)
+        public static List<FriendItem> Create(IEnumerable<string> friendNames, FriendPresence presence)
         {
-            List<FriendItem> friendItems = names
-                .OrderBy(name => name)
-                .Select(name => CreateItem(name, presence))
+            List<FriendItem> friendItems = friendNames
+                .OrderBy(friendName => friendName)
+                .Select(friendName => CreateItem(friendName, presence))
                 .ToList();
 
             return friendItems;
@@ -37,7 +37,7 @@ namespace YachtDice.Utils
         public static List<FriendItem> CreateOnline(IDictionary<string, int> friends, ICollection<string> onlineNames)
         {
             var presence = new FriendPresence(Strings.MainMenu_Friends_StatusOnline, true);
-            Func<string, bool> isOnline = name => IsOnline(name, onlineNames);
+            Func<string, bool> isOnline = friendName => IsOnline(friendName, onlineNames);
 
             return WithAvatars(Create(friends.Keys.Where(isOnline), presence), friends);
         }
@@ -50,7 +50,7 @@ namespace YachtDice.Utils
         /// <returns>One row for each friend who is offline, ordered by name.</returns>
         public static List<FriendItem> CreateOffline(IDictionary<string, int> friends, ICollection<string> onlineNames)
         {
-            Func<string, bool> isNotOnline = name => !IsOnline(name, onlineNames);
+            Func<string, bool> isNotOnline = friendName => !IsOnline(friendName, onlineNames);
             var presence = new FriendPresence(Strings.MainMenu_Friends_StatusOffline, false);
 
             return WithAvatars(Create(friends.Keys.Where(isNotOnline), presence), friends);
@@ -66,17 +66,17 @@ namespace YachtDice.Utils
             return friendItems;
         }
 
-        private static bool IsOnline(string name, ICollection<string> onlineNames)
+        private static bool IsOnline(string friendName, ICollection<string> onlineNames)
         {
-            return onlineNames.Contains(name, StringComparer.OrdinalIgnoreCase);
+            return onlineNames.Contains(friendName, StringComparer.OrdinalIgnoreCase);
         }
 
-        private static FriendItem CreateItem(string name, FriendPresence presence)
+        private static FriendItem CreateItem(string friendName, FriendPresence presence)
         {
             var friend = new FriendItem
             {
-                Name = name,
-                Initial = InitialLetter.From(name, Strings.Global_UnknownInitial),
+                Name = friendName,
+                Initial = InitialLetter.From(friendName, Strings.Global_UnknownInitial),
                 Status = presence.Status,
                 IsOnline = presence.IsOnline
             };

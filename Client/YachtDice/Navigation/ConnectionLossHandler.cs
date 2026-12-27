@@ -25,7 +25,7 @@ namespace YachtDice.Navigation
         private readonly ConnectionLossGate _gate = new ConnectionLossGate();
         private readonly ConnectionLossGate _recoveryGate = new ConnectionLossGate();
         private readonly ClientServices _services;
-        private Func<Task<bool>> _recovery;
+        private Func<Task<bool>> _recoverConnection;
 
         /// <summary>
         /// Initializes the handler of the lost connections.
@@ -52,21 +52,21 @@ namespace YachtDice.Navigation
         /// Registers what to do when the connection is lost before sending the player to the login window.
         /// Only one recovery can be registered, the one of the window that is open.
         /// </summary>
-        /// <param name="recovery">Tries to get the connection back; it tells whether it worked.</param>
-        public void UseRecovery(Func<Task<bool>> recovery)
+        /// <param name="recoverConnection">Tries to get the connection back; it tells whether it worked.</param>
+        public void UseRecovery(Func<Task<bool>> recoverConnection)
         {
-            _recovery = recovery;
+            _recoverConnection = recoverConnection;
         }
 
         /// <summary>
         /// Removes the recovery, unless another window already registered its own one.
         /// </summary>
-        /// <param name="recovery">The recovery that the window registered before.</param>
-        public void ReleaseRecovery(Func<Task<bool>> recovery)
+        /// <param name="recoverConnection">The recovery that the window registered before.</param>
+        public void ReleaseRecovery(Func<Task<bool>> recoverConnection)
         {
-            if (_recovery == recovery)
+            if (_recoverConnection == recoverConnection)
             {
-                _recovery = null;
+                _recoverConnection = null;
             }
         }
 
@@ -106,9 +106,9 @@ namespace YachtDice.Navigation
 
         private async Task HandleLossAsync()
         {
-            Func<Task<bool>> recovery = _recovery;
+            Func<Task<bool>> recoverConnection = _recoverConnection;
 
-            if (recovery == null)
+            if (recoverConnection == null)
             {
                 ReturnToLogin(GatewayErrorMessages.GetConnectionLossMessage(Situation));
             }
@@ -118,7 +118,7 @@ namespace YachtDice.Navigation
 
                 try
                 {
-                    isRecovered = await recovery();
+                    isRecovered = await recoverConnection();
                 }
                 finally
                 {

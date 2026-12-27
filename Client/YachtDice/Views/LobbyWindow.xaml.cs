@@ -147,13 +147,17 @@ namespace YachtDice.Views
         {
             foreach (ComputerDifficulty difficulty in Enum.GetValues(typeof(ComputerDifficulty)))
             {
-                var item = new ComboBoxItem { Content = GetDifficultyName(difficulty), Tag = difficulty };
+                var difficultyComboBoxItem = new ComboBoxItem
+                {
+                    Content = GetDifficultyName(difficulty),
+                    Tag = difficulty
+                };
 
-                ComputerDifficultyComboBox.Items.Add(item);
+                ComputerDifficultyComboBox.Items.Add(difficultyComboBoxItem);
 
                 if (difficulty == ComputerDifficulty.Normal)
                 {
-                    ComputerDifficultyComboBox.SelectedItem = item;
+                    ComputerDifficultyComboBox.SelectedItem = difficultyComboBoxItem;
                 }
             }
         }
@@ -163,9 +167,9 @@ namespace YachtDice.Views
             return (string)((FrameworkElement)sender).Tag;
         }
 
-        private static int ParseMaxPlayers(ComboBoxItem item)
+        private static int ParseMaxPlayers(ComboBoxItem maxPlayersComboBoxItem)
         {
-            return int.Parse((string)item.Content, CultureInfo.InvariantCulture);
+            return int.Parse((string)maxPlayersComboBoxItem.Content, CultureInfo.InvariantCulture);
         }
 
         private Window ReopenWindow()
@@ -223,11 +227,11 @@ namespace YachtDice.Views
 
         private void SelectMaxPlayers(int maxPlayers)
         {
-            foreach (ComboBoxItem item in MaxPlayersComboBox.Items)
+            foreach (ComboBoxItem maxPlayersComboBoxItem in MaxPlayersComboBox.Items)
             {
-                if (ParseMaxPlayers(item) == maxPlayers)
+                if (ParseMaxPlayers(maxPlayersComboBoxItem) == maxPlayers)
                 {
-                    MaxPlayersComboBox.SelectedItem = item;
+                    MaxPlayersComboBox.SelectedItem = maxPlayersComboBoxItem;
                 }
             }
         }
@@ -261,15 +265,15 @@ namespace YachtDice.Views
             }
         }
 
-        private void SelectModeBorder(Border selected, Border unselected)
+        private void SelectModeBorder(Border selectedBorder, Border unselectedBorder)
         {
-            selected.Background = (SolidColorBrush)FindResource(ThemeResourceKeys.Cream2BrushKey);
-            selected.BorderBrush = (SolidColorBrush)FindResource(ThemeResourceKeys.FeltLightBrushKey);
-            selected.BorderThickness = new Thickness(SelectedBorderThickness);
+            selectedBorder.Background = (SolidColorBrush)FindResource(ThemeResourceKeys.Cream2BrushKey);
+            selectedBorder.BorderBrush = (SolidColorBrush)FindResource(ThemeResourceKeys.FeltLightBrushKey);
+            selectedBorder.BorderThickness = new Thickness(SelectedBorderThickness);
 
-            unselected.Background = Brushes.Transparent;
-            unselected.BorderBrush = (SolidColorBrush)FindResource(ThemeResourceKeys.BorderBrushKey);
-            unselected.BorderThickness = new Thickness(UnselectedBorderThickness);
+            unselectedBorder.Background = Brushes.Transparent;
+            unselectedBorder.BorderBrush = (SolidColorBrush)FindResource(ThemeResourceKeys.BorderBrushKey);
+            unselectedBorder.BorderThickness = new Thickness(UnselectedBorderThickness);
         }
 
         private RoomSettings ReadSettings(GameSpeed speed)
@@ -296,9 +300,9 @@ namespace YachtDice.Views
             }
         }
 
-        private async Task RunHostActionAsync(Task<string> action)
+        private async Task RunHostActionAsync(Task<string> hostAction)
         {
-            string errorMessage = await action;
+            string errorMessage = await hostAction;
 
             if (errorMessage.Length > EmptyLength)
             {
@@ -504,13 +508,13 @@ namespace YachtDice.Views
 
         private async Task SaveRoomNameAsync()
         {
-            RoomSettings current = _roomGateway.CurrentRoom.Settings;
+            RoomSettings currentSettings = _roomGateway.CurrentRoom.Settings;
             bool isHost = _roomGateway.CurrentRoom.HostId == _roomGateway.PlayerId;
-            bool hasChanged = !string.Equals(RoomNameTextBox.Text.Trim(), current.Name ?? string.Empty);
+            bool hasChanged = !string.Equals(RoomNameTextBox.Text.Trim(), currentSettings.Name ?? string.Empty);
 
             if (isHost && hasChanged)
             {
-                await SendSettingsAsync(ReadSettings(current.Speed));
+                await SendSettingsAsync(ReadSettings(currentSettings.Speed));
             }
         }
 

@@ -95,22 +95,22 @@ namespace YachtDice.Views
         /// <summary>
         /// Shows a face on top of the die.
         /// </summary>
-        /// <param name="value">Value from one to six; zero shows a die without pips that was not rolled yet.</param>
-        public void ShowValue(int value)
+        /// <param name="faceValue">Value from one to six; zero shows a die that was not rolled yet.</param>
+        public void ShowValue(int faceValue)
         {
-            bool isBlank = value < FirstFace;
-            FaceUpRotation faceUp = DiceFaceOrientation.GetFaceUp(isBlank ? FirstFace : value);
+            bool isBlank = faceValue < FirstFace;
+            FaceUpRotation faceUp = DiceFaceOrientation.GetFaceUp(isBlank ? FirstFace : faceValue);
 
-            for (var index = 0; index < FaceCount; index++)
+            for (var faceIndex = 0; faceIndex < FaceCount; faceIndex++)
             {
                 Material material = _materials.Blank;
 
                 if (!isBlank)
                 {
-                    material = _materials.GetFace(index + FirstFace);
+                    material = _materials.GetFace(faceIndex + FirstFace);
                 }
 
-                _faces[index].Material = material;
+                _faces[faceIndex].Material = material;
             }
 
             _faceUp.Axis = new Vector3D(faceUp.Axis.X, faceUp.Axis.Y, faceUp.Axis.Z);
@@ -218,14 +218,14 @@ namespace YachtDice.Views
         {
             var body = new Model3DGroup();
 
-            for (var index = 0; index < FaceCount; index++)
+            for (var faceIndex = 0; faceIndex < FaceCount; faceIndex++)
             {
-                DiceVector normal = DiceFaceOrientation.GetNormal(index + FirstFace);
+                DiceVector normal = DiceFaceOrientation.GetNormal(faceIndex + FirstFace);
                 var direction = new Vector3D(normal.X, normal.Y, normal.Z);
                 MeshGeometry3D mesh = DiceMeshFactory.CreateCubeFace(direction, FindRight(direction), CubeSize * Half);
 
-                _faces[index] = new GeometryModel3D(mesh, _materials.Blank);
-                body.Children.Add(_faces[index]);
+                _faces[faceIndex] = new GeometryModel3D(mesh, _materials.Blank);
+                body.Children.Add(_faces[faceIndex]);
             }
 
             return body;

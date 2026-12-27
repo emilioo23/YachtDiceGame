@@ -32,34 +32,34 @@ namespace YachtDice.Client.Logic.Dice
         /// <summary>
         /// Gets the place of a die in the row that crosses the middle of the table.
         /// </summary>
-        /// <param name="index">Position of the die, from zero to four.</param>
+        /// <param name="dieIndex">Position of the die, from zero to four.</param>
         /// <returns>The place where the die waits.</returns>
         /// <exception cref="ArgumentOutOfRangeException">The position is not from zero to four.</exception>
-        public static DiceSlot GetRowSlot(int index)
+        public static DiceSlot GetRowSlot(int dieIndex)
         {
-            if (index < 0 || index >= HeldDiceSelection.DiceCount)
+            if (dieIndex < 0 || dieIndex >= HeldDiceSelection.DiceCount)
             {
-                throw new ArgumentOutOfRangeException(nameof(index), LogMessages.InvalidDieMessage);
+                throw new ArgumentOutOfRangeException(nameof(dieIndex), LogMessages.InvalidDieMessage);
             }
 
-            return new DiceSlot((index - ((HeldDiceSelection.DiceCount - 1) * Half)) * RowSpacing, TableCenter);
+            return new DiceSlot((dieIndex - ((HeldDiceSelection.DiceCount - 1) * Half)) * RowSpacing, TableCenter);
         }
 
         /// <summary>
         /// Gets the place of a die in the row under the table. The row is centered, so it grows to both sides.
         /// </summary>
-        /// <param name="position">Position of the die among the dice that are kept, from zero.</param>
-        /// <param name="count">How many dice are kept.</param>
+        /// <param name="rackPosition">Position of the die among the dice that are kept, from zero.</param>
+        /// <param name="rackCount">How many dice are kept.</param>
         /// <returns>The place where the die waits.</returns>
         /// <exception cref="ArgumentOutOfRangeException">The position is not inside the dice that are kept.</exception>
-        public static DiceSlot GetRackSlot(int position, int count)
+        public static DiceSlot GetRackSlot(int rackPosition, int rackCount)
         {
-            if (count < 1 || position < 0 || position >= count)
+            if (rackCount < 1 || rackPosition < 0 || rackPosition >= rackCount)
             {
-                throw new ArgumentOutOfRangeException(nameof(position), LogMessages.InvalidRackMessage);
+                throw new ArgumentOutOfRangeException(nameof(rackPosition), LogMessages.InvalidRackMessage);
             }
 
-            return new DiceSlot((position - ((count - 1) * Half)) * RowSpacing, RackDepth);
+            return new DiceSlot((rackPosition - ((rackCount - 1) * Half)) * RowSpacing, RackDepth);
         }
     }
 }

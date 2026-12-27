@@ -54,9 +54,9 @@ namespace YachtDice.Passkeys
 
             _blocks.Add(block);
 
-            for (int index = 0; index < items.Count; index++)
+            for (int itemIndex = 0; itemIndex < items.Count; itemIndex++)
             {
-                Marshal.StructureToPtr(items[index], new IntPtr(block.ToInt64() + (index * itemSize)), false);
+                Marshal.StructureToPtr(items[itemIndex], new IntPtr(block.ToInt64() + (itemIndex * itemSize)), false);
             }
 
             return block;

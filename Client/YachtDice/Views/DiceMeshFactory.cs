@@ -69,9 +69,9 @@ namespace YachtDice.Views
                 mesh.Normals.Add(normal);
             }
 
-            foreach (int index in _quadIndices)
+            foreach (int vertexIndex in _quadIndices)
             {
-                mesh.TriangleIndices.Add(index);
+                mesh.TriangleIndices.Add(vertexIndex);
             }
 
             return mesh;

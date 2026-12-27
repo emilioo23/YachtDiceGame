@@ -78,14 +78,14 @@ namespace YachtDice.Views
 
         private static string BuildPasskeysCountText(int passkeysCount)
         {
-            string text = Strings.Settings_Security_PasskeysCountSingle;
+            string countText = Strings.Settings_Security_PasskeysCountSingle;
 
             if (passkeysCount != SinglePasskey)
             {
-                text = string.Format(Strings.Settings_Security_PasskeysCount, passkeysCount);
+                countText = string.Format(Strings.Settings_Security_PasskeysCount, passkeysCount);
             }
 
-            return text;
+            return countText;
         }
 
         private async void RemovePasskeyButton_Click(object sender, RoutedEventArgs e)

@@ -136,7 +136,7 @@ namespace YachtDice.Views
 
         private TextBlock CreateMessageBlock(ChatEntry chatEntry)
         {
-            var textBlock = new TextBlock
+            var messageTextBlock = new TextBlock
             {
                 Margin = new Thickness(EmptyLength, EmptyLength, EmptyLength, MessageMarginBottom),
                 TextWrapping = TextWrapping.Wrap
@@ -144,21 +144,21 @@ namespace YachtDice.Views
 
             if (chatEntry.AvatarId != ChatEntry.NoAvatar)
             {
-                textBlock.Inlines.Add(CreateAvatarInline(chatEntry.AvatarId));
+                messageTextBlock.Inlines.Add(CreateAvatarInline(chatEntry.AvatarId));
             }
 
-            textBlock.Inlines.Add(new Run(FormatAuthor(chatEntry) + Strings.Game_Chat_AuthorSeparator)
+            messageTextBlock.Inlines.Add(new Run(FormatAuthor(chatEntry) + Strings.Game_Chat_AuthorSeparator)
             {
                 FontWeight = FontWeights.Bold,
                 Foreground = GetAuthorBrush(chatEntry.Kind)
             });
 
-            textBlock.Inlines.Add(new Run(chatEntry.Content)
+            messageTextBlock.Inlines.Add(new Run(chatEntry.Content)
             {
                 Foreground = GetContentBrush(chatEntry.Kind)
             });
 
-            return textBlock;
+            return messageTextBlock;
         }
 
         private static string FormatAuthor(ChatEntry chatEntry)
@@ -196,7 +196,7 @@ namespace YachtDice.Views
 
         private static InlineUIContainer CreateAvatarInline(int avatarId)
         {
-            var image = new Image
+            var avatarImage = new Image
             {
                 Source = AvatarImages.Get(avatarId),
                 Width = AvatarSize,
@@ -204,7 +204,7 @@ namespace YachtDice.Views
                 Margin = new Thickness(EmptyLength, EmptyLength, AvatarGap, EmptyLength)
             };
 
-            return new InlineUIContainer(image) { BaselineAlignment = BaselineAlignment.Center };
+            return new InlineUIContainer(avatarImage) { BaselineAlignment = BaselineAlignment.Center };
         }
 
         private static string GetContentBrushKey(ChatMessageKind kind)
@@ -273,20 +273,20 @@ namespace YachtDice.Views
 
         private void QuickMessagesButton_Click(object sender, RoutedEventArgs e)
         {
-            var menu = new ContextMenu { PlacementTarget = QuickMessagesButton };
+            var messagesContextMenu = new ContextMenu { PlacementTarget = QuickMessagesButton };
 
-            string[] keys = IsInWaitingRoom ? _waitingRoomQuickMessageKeys : _quickMessageKeys;
+            string[] messageKeys = IsInWaitingRoom ? _waitingRoomQuickMessageKeys : _quickMessageKeys;
 
-            foreach (string key in keys)
+            foreach (string messageKey in messageKeys)
             {
-                string text = Strings.ResourceManager.GetString(key, Strings.Culture);
-                var item = new MenuItem { Header = text };
+                string quickMessage = Strings.ResourceManager.GetString(messageKey, Strings.Culture);
+                var messageMenuItem = new MenuItem { Header = quickMessage };
 
-                item.Click += (itemSender, itemArgs) => MessageSubmitted?.Invoke(text);
-                menu.Items.Add(item);
+                messageMenuItem.Click += (itemSender, itemArgs) => MessageSubmitted?.Invoke(quickMessage);
+                messagesContextMenu.Items.Add(messageMenuItem);
             }
 
-            menu.IsOpen = true;
+            messagesContextMenu.IsOpen = true;
         }
 
         private void SendButton_Click(object sender, RoutedEventArgs e)

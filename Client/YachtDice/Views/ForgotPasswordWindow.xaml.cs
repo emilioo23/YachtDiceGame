@@ -38,11 +38,11 @@ namespace YachtDice.Views
             LanguageSwitcherControl.ReopenWindowFunc = services.Windows.Create<ForgotPasswordWindow>;
         }
 
-        private static string GetRequestMessage(PasswordResetRequestResultCode code)
+        private static string GetRequestMessage(PasswordResetRequestResultCode resultCode)
         {
             string message;
 
-            switch (code)
+            switch (resultCode)
             {
                 case PasswordResetRequestResultCode.MissingRequiredField:
                     message = Strings.ForgotPassword_ErrorRequiredEmail;

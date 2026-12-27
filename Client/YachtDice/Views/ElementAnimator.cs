@@ -55,26 +55,26 @@ namespace YachtDice.Views
 
         private static ScaleTransform FindScale(TransformGroup group)
         {
-            ScaleTransform found = null;
+            ScaleTransform foundScale = null;
 
             foreach (Transform transform in group.Children)
             {
-                found = found ?? transform as ScaleTransform;
+                foundScale = foundScale ?? transform as ScaleTransform;
             }
 
-            return found;
+            return foundScale;
         }
 
-        private static Transform CombineWithScale(Transform current, ScaleTransform scale)
+        private static Transform CombineWithScale(Transform currentTransform, ScaleTransform scale)
         {
             Transform combined = scale;
 
-            if (current != null && current != Transform.Identity)
+            if (currentTransform != null && currentTransform != Transform.Identity)
             {
                 var group = new TransformGroup();
 
                 group.Children.Add(scale);
-                group.Children.Add(current);
+                group.Children.Add(currentTransform);
                 combined = group;
             }
 

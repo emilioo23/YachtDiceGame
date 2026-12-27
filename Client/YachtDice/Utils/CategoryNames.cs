@@ -15,66 +15,66 @@ namespace YachtDice.Utils
         /// <returns>The text to show to the player.</returns>
         public static string GetName(ScoreCategory category)
         {
-            string name;
+            string categoryName;
 
             switch (category)
             {
                 case ScoreCategory.Ones:
-                    name = Strings.Game_Category_Ones;
+                    categoryName = Strings.Game_Category_Ones;
                     break;
                 case ScoreCategory.Twos:
-                    name = Strings.Game_Category_Twos;
+                    categoryName = Strings.Game_Category_Twos;
                     break;
                 case ScoreCategory.Threes:
-                    name = Strings.Game_Category_Threes;
+                    categoryName = Strings.Game_Category_Threes;
                     break;
                 case ScoreCategory.Fours:
-                    name = Strings.Game_Category_Fours;
+                    categoryName = Strings.Game_Category_Fours;
                     break;
                 case ScoreCategory.Fives:
-                    name = Strings.Game_Category_Fives;
+                    categoryName = Strings.Game_Category_Fives;
                     break;
                 case ScoreCategory.Sixes:
-                    name = Strings.Game_Category_Sixes;
+                    categoryName = Strings.Game_Category_Sixes;
                     break;
                 default:
-                    name = GetLowerSectionName(category);
+                    categoryName = GetLowerSectionName(category);
                     break;
             }
 
-            return name;
+            return categoryName;
         }
 
         private static string GetLowerSectionName(ScoreCategory category)
         {
-            string name;
+            string categoryName;
 
             switch (category)
             {
                 case ScoreCategory.FullHouse:
-                    name = Strings.Game_Category_FullHouse;
+                    categoryName = Strings.Game_Category_FullHouse;
                     break;
                 case ScoreCategory.FourOfAKind:
-                    name = Strings.Game_Category_FourOfAKind;
+                    categoryName = Strings.Game_Category_FourOfAKind;
                     break;
                 case ScoreCategory.LittleStraight:
-                    name = Strings.Game_Category_LittleStraight;
+                    categoryName = Strings.Game_Category_LittleStraight;
                     break;
                 case ScoreCategory.BigStraight:
-                    name = Strings.Game_Category_BigStraight;
+                    categoryName = Strings.Game_Category_BigStraight;
                     break;
                 case ScoreCategory.Choice:
-                    name = Strings.Game_Category_Choice;
+                    categoryName = Strings.Game_Category_Choice;
                     break;
                 case ScoreCategory.Yacht:
-                    name = Strings.Game_Category_Yacht;
+                    categoryName = Strings.Game_Category_Yacht;
                     break;
                 default:
-                    name = category.ToString();
+                    categoryName = category.ToString();
                     break;
             }
 
-            return name;
+            return categoryName;
         }
     }
 }

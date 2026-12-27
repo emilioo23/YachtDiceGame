@@ -54,25 +54,25 @@ namespace YachtDice.Utils
         /// <returns>A value greater than or equal to zero and smaller than one.</returns>
         public double NextDouble()
         {
-            var buffer = new byte[sizeof(ulong)];
+            var randomBytes = new byte[sizeof(ulong)];
 
             using (RandomNumberGenerator generator = RandomNumberGenerator.Create())
             {
-                generator.GetBytes(buffer);
+                generator.GetBytes(randomBytes);
             }
 
-            ulong value = BitConverter.ToUInt64(buffer, BufferStartIndex);
+            ulong randomValue = BitConverter.ToUInt64(randomBytes, BufferStartIndex);
 
-            return (value >> DiscardedBits) * DoubleScale;
+            return (randomValue >> DiscardedBits) * DoubleScale;
         }
 
         private static ulong NextUnsignedInteger(RandomNumberGenerator generator)
         {
-            var buffer = new byte[sizeof(uint)];
+            var randomBytes = new byte[sizeof(uint)];
 
-            generator.GetBytes(buffer);
+            generator.GetBytes(randomBytes);
 
-            return BitConverter.ToUInt32(buffer, BufferStartIndex);
+            return BitConverter.ToUInt32(randomBytes, BufferStartIndex);
         }
     }
 }

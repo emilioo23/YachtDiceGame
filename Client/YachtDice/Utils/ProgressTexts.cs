@@ -52,9 +52,9 @@ namespace YachtDice.Utils
             return Read(string.Format(FlagKey, flagCode));
         }
 
-        private static string Read(string key)
+        private static string Read(string resourceKey)
         {
-            return Strings.ResourceManager.GetString(key, Strings.Culture) ?? string.Empty;
+            return Strings.ResourceManager.GetString(resourceKey, Strings.Culture) ?? string.Empty;
         }
     }
 }

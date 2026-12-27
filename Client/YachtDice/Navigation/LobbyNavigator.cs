@@ -114,11 +114,11 @@ namespace YachtDice.Navigation
         private static async Task JoinAndOpenAsync(
             Window currentWindow,
             RoomGateway roomGateway,
-            Func<Task<RoomResultCode>> join)
+            Func<Task<RoomResultCode>> joinRoom)
         {
             try
             {
-                RoomResultCode result = await join();
+                RoomResultCode result = await joinRoom();
 
                 if (result == RoomResultCode.Success)
                 {

@@ -8,8 +8,9 @@ namespace YachtDice.Client.Logic.Connection
     /// <summary>
     /// Tries again and again to get back the connection of a match, waiting between the attempts, until it
     /// works, the server does not wait for the player anymore (after
-    /// <see cref="ReconnectWaitTracker.ReconnectSeconds"/>) or the server says that the session ended. What an attempt does and how the time
-    /// passes are given by the caller, so the loop does not depend on the network or on the clock.
+    /// <see cref="ReconnectWaitTracker.ReconnectSeconds"/>) or the server says that the session ended.
+    /// What an attempt does and how the time passes are given by the caller, so the loop does not depend on
+    /// the network or on the clock.
     /// </summary>
     public sealed class ReconnectLoop
     {
@@ -32,7 +33,10 @@ namespace YachtDice.Client.Logic.Connection
         /// <param name="wait">Waits the given seconds between two attempts.</param>
         /// <param name="getElapsedSeconds">Gives the seconds that passed since the connection was lost.</param>
         /// <exception cref="ArgumentNullException">Any of the delegates is null.</exception>
-        public ReconnectLoop(Func<Task<ReconnectAttemptResult>> tryRestore, Func<int, Task> wait, Func<int> getElapsedSeconds)
+        public ReconnectLoop(
+            Func<Task<ReconnectAttemptResult>> tryRestore,
+            Func<int, Task> wait,
+            Func<int> getElapsedSeconds)
         {
             _tryRestore = tryRestore ?? throw new ArgumentNullException(nameof(tryRestore),
                 LogMessages.NullDelegateMessage);

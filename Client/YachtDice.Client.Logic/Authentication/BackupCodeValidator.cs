@@ -15,13 +15,13 @@ namespace YachtDice.Client.Logic.Authentication
         /// <summary>
         /// Indicates whether the text has the shape of a backup code: only digits, with the exact length.
         /// </summary>
-        /// <param name="code">Text written by the player, without the spaces around it.</param>
+        /// <param name="backupCode">Text written by the player, without the spaces around it.</param>
         /// <returns>True if the code can be sent to the server.</returns>
-        public static bool IsValid(string code)
+        public static bool IsValid(string backupCode)
         {
-            bool hasBackupLength = code != null && code.Length == BackupCodeLength;
+            bool hasBackupLength = backupCode != null && backupCode.Length == BackupCodeLength;
 
-            return hasBackupLength && code.All(char.IsDigit);
+            return hasBackupLength && backupCode.All(char.IsDigit);
         }
     }
 }

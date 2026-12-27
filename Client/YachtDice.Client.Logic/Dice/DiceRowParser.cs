@@ -20,15 +20,15 @@ namespace YachtDice.Client.Logic.Dice
         /// Converts the text into the dice that must be drawn. Words that are not a number from 1 to 6 are
         /// ignored, so a typing mistake in an example does not break the window.
         /// </summary>
-        /// <param name="text">Text with the dice separated by spaces; it can be empty.</param>
+        /// <param name="diceText">Text with the dice separated by spaces; it can be empty.</param>
         /// <returns>The dice, in the same order as in the text; an empty list if there are none.</returns>
-        public static List<DieDisplay> Parse(string text)
+        public static List<DieDisplay> Parse(string diceText)
         {
             var dice = new List<DieDisplay>();
 
-            if (!string.IsNullOrWhiteSpace(text))
+            if (!string.IsNullOrWhiteSpace(diceText))
             {
-                foreach (string word in text.Split(new[] { Separator }, StringSplitOptions.RemoveEmptyEntries))
+                foreach (string word in diceText.Split(new[] { Separator }, StringSplitOptions.RemoveEmptyEntries))
                 {
                     AddIfValid(dice, word);
                 }
@@ -47,12 +47,12 @@ namespace YachtDice.Client.Logic.Dice
                 digits = word.Substring(FirstCharacterIndex, word.Length - DimmedMarker.Length);
             }
 
-            bool isNumber = int.TryParse(digits, NumberStyles.None, CultureInfo.InvariantCulture, out int value);
-            bool isFaceValue = value >= LowestValue && value <= HighestValue;
+            bool isNumber = int.TryParse(digits, NumberStyles.None, CultureInfo.InvariantCulture, out int faceValue);
+            bool isFaceValue = faceValue >= LowestValue && faceValue <= HighestValue;
 
             if (isNumber && isFaceValue)
             {
-                dice.Add(new DieDisplay { Value = value, IsDimmed = isDimmed });
+                dice.Add(new DieDisplay { Value = faceValue, IsDimmed = isDimmed });
             }
         }
     }

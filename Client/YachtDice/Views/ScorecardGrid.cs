@@ -119,76 +119,79 @@ namespace YachtDice.Views
         private void AddCategoryRow(ScoreCategory category, RenderContext context)
         {
             string title = CategoryNames.GetName(category);
-            Grid row = CreateRow(title, context.Columns.Count, FindBrush(ResourceBrushCream2));
+            Grid rowGrid = CreateRow(title, context.Columns.Count, FindBrush(ResourceBrushCream2));
             bool canPick = context.IsLocalTurn && context.FindOption(category) != null;
             var isFilledByLocal = false;
 
-            for (var index = 0; index < context.Columns.Count; index++)
+            for (var playerIndex = 0; playerIndex < context.Columns.Count; playerIndex++)
             {
-                GamePlayer player = context.Columns[index];
+                GamePlayer player = context.Columns[playerIndex];
                 bool isFilled = GetPoints(FindCard(context.State, player.Id), category).Length > 0;
 
                 isFilledByLocal |= player.IsLocalPlayer && isFilled;
-                AddCell(row, CreateCell(GetCellText(player, category, context), player.IsLocalPlayer, canPick), index);
+                AddCell(
+                    rowGrid,
+                    CreateCell(GetCellText(player, category, context), player.IsLocalPlayer, canPick),
+                    playerIndex);
             }
 
-            row.Opacity = isFilledByLocal ? FilledRowOpacity : NormalOpacity;
-            row.Cursor = canPick ? Cursors.Hand : Cursors.Arrow;
-            row.MouseLeftButtonUp += async (sender, e) => await context.OnCategoryClick(category);
-            _panel.Children.Add(row);
+            rowGrid.Opacity = isFilledByLocal ? FilledRowOpacity : NormalOpacity;
+            rowGrid.Cursor = canPick ? Cursors.Hand : Cursors.Arrow;
+            rowGrid.MouseLeftButtonUp += async (sender, e) => await context.OnCategoryClick(category);
+            _panel.Children.Add(rowGrid);
         }
 
         private string GetCellText(GamePlayer player, ScoreCategory category, RenderContext context)
         {
-            string text = GetPoints(FindCard(context.State, player.Id), category);
+            string cellText = GetPoints(FindCard(context.State, player.Id), category);
             ScoreChoice option = context.FindOption(category);
             bool isLocalPlayerTurn = player.IsLocalPlayer && context.IsLocalTurn;
-            bool isOpenCell = text.Length == 0 && isLocalPlayerTurn;
+            bool isOpenCell = cellText.Length == 0 && isLocalPlayerTurn;
             bool canPreviewPoints = isOpenCell && option != null && _gameplay.ShowsPotentialPoints;
 
             if (canPreviewPoints)
             {
-                text = option.Points.ToString();
+                cellText = option.Points.ToString();
             }
 
-            return text;
+            return cellText;
         }
 
-        private void AddMetaRow(string label, RenderContext context, Func<PlayerScorecard, int> getValue)
+        private void AddMetaRow(string label, RenderContext context, Func<PlayerScorecard, int> readPoints)
         {
-            Grid row = CreateRow(label, context.Columns.Count, FindBrush(ResourceBrushWood));
+            Grid rowGrid = CreateRow(label, context.Columns.Count, FindBrush(ResourceBrushWood));
 
-            ((TextBlock)row.Children[0]).Foreground = Brushes.White;
+            ((TextBlock)rowGrid.Children[0]).Foreground = Brushes.White;
 
-            for (var index = 0; index < context.Columns.Count; index++)
+            for (var playerIndex = 0; playerIndex < context.Columns.Count; playerIndex++)
             {
-                string text = getValue(FindCard(context.State, context.Columns[index].Id)).ToString();
+                string cellText = readPoints(FindCard(context.State, context.Columns[playerIndex].Id)).ToString();
 
-                AddCell(row, CreateLabel(text, Brushes.White, FontWeights.Bold), index);
+                AddCell(rowGrid, CreateLabel(cellText, Brushes.White, FontWeights.Bold), playerIndex);
             }
 
-            _panel.Children.Add(row);
+            _panel.Children.Add(rowGrid);
         }
 
         private Grid CreateRow(string title, int playerCount, Brush background)
         {
-            var row = new Grid
+            var rowGrid = new Grid
             {
                 Background = background,
                 Margin = new Thickness(NoPadding, NoPadding, NoPadding, RowMarginBottom)
             };
 
-            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(CategoryColumnWidth) });
+            rowGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(CategoryColumnWidth) });
 
-            for (var index = 0; index < playerCount; index++)
+            for (var playerIndex = 0; playerIndex < playerCount; playerIndex++)
             {
-                row.ColumnDefinitions.Add(new ColumnDefinition
+                rowGrid.ColumnDefinitions.Add(new ColumnDefinition
                 {
                     Width = new GridLength(PlayerColumnWeight, GridUnitType.Star)
                 });
             }
 
-            var label = new TextBlock
+            var titleTextBlock = new TextBlock
             {
                 Text = title,
                 FontSize = FontSizeSmall,
@@ -198,12 +201,12 @@ namespace YachtDice.Views
                 VerticalAlignment = VerticalAlignment.Center
             };
 
-            row.Children.Add(label);
+            rowGrid.Children.Add(titleTextBlock);
 
-            return row;
+            return rowGrid;
         }
 
-        private TextBlock CreateCell(string text, bool isLocalPlayer, bool isPreview)
+        private TextBlock CreateCell(string cellText, bool isLocalPlayer, bool isPreview)
         {
             Brush foreground = FindBrush(ResourceBrushTextMuted);
             FontWeight weight = FontWeights.Normal;
@@ -214,11 +217,11 @@ namespace YachtDice.Views
                 weight = FontWeights.Bold;
             }
 
-            TextBlock cell = CreateLabel(text, foreground, weight);
+            TextBlock cellTextBlock = CreateLabel(cellText, foreground, weight);
 
-            cell.Opacity = isLocalPlayer && isPreview ? PreviewOpacity : NormalOpacity;
+            cellTextBlock.Opacity = isLocalPlayer && isPreview ? PreviewOpacity : NormalOpacity;
 
-            return cell;
+            return cellTextBlock;
         }
 
         private static TextBlock CreateLabel(string text, Brush foreground, FontWeight weight)
@@ -234,10 +237,10 @@ namespace YachtDice.Views
             };
         }
 
-        private static void AddCell(Grid row, TextBlock cell, int playerIndex)
+        private static void AddCell(Grid rowGrid, TextBlock cellTextBlock, int playerIndex)
         {
-            Grid.SetColumn(cell, playerIndex + FirstPlayerColumn);
-            row.Children.Add(cell);
+            Grid.SetColumn(cellTextBlock, playerIndex + FirstPlayerColumn);
+            rowGrid.Children.Add(cellTextBlock);
         }
 
         private Brush FindBrush(string resourceKey)

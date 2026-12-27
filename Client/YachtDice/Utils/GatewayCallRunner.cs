@@ -20,13 +20,13 @@ namespace YachtDice.Utils
         /// </summary>
         /// <param name="owner">Window that shows the message when the call fails.</param>
         /// <param name="logger">Logger used for the unexpected failures.</param>
-        /// <param name="call">Call to run.</param>
+        /// <param name="gatewayCall">Call to run.</param>
         /// <returns>A task that finishes when the call and its error handling finish.</returns>
-        public static async Task RunAsync(Window owner, AppLogger logger, Func<Task> call)
+        public static async Task RunAsync(Window owner, AppLogger logger, Func<Task> gatewayCall)
         {
             try
             {
-                await call();
+                await gatewayCall();
             }
             catch (GatewayException ex)
             {

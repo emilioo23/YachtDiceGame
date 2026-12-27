@@ -41,16 +41,16 @@ namespace YachtDice.Utils
 
             try
             {
-                Settings saved = Settings.Default;
+                Settings savedSettings = Settings.Default;
 
                 preferences = new UserPreferences
                 {
-                    CultureCode = saved.CultureCode,
-                    IsDarkTheme = saved.IsDarkTheme,
-                    AreEffectsEnabled = saved.AreEffectsEnabled,
-                    IsMusicMuted = saved.IsMusicMuted,
-                    MusicVolume = saved.MusicVolume,
-                    ShowsPotentialPoints = saved.ShowsPotentialPoints
+                    CultureCode = savedSettings.CultureCode,
+                    IsDarkTheme = savedSettings.IsDarkTheme,
+                    AreEffectsEnabled = savedSettings.AreEffectsEnabled,
+                    IsMusicMuted = savedSettings.IsMusicMuted,
+                    MusicVolume = savedSettings.MusicVolume,
+                    ShowsPotentialPoints = savedSettings.ShowsPotentialPoints
                 };
             }
             catch (ConfigurationErrorsException ex)
@@ -65,15 +65,15 @@ namespace YachtDice.Utils
         {
             try
             {
-                Settings saved = Settings.Default;
+                Settings savedSettings = Settings.Default;
 
-                saved.CultureCode = preferences.CultureCode;
-                saved.IsDarkTheme = preferences.IsDarkTheme;
-                saved.AreEffectsEnabled = preferences.AreEffectsEnabled;
-                saved.IsMusicMuted = preferences.IsMusicMuted;
-                saved.MusicVolume = preferences.MusicVolume;
-                saved.ShowsPotentialPoints = preferences.ShowsPotentialPoints;
-                saved.Save();
+                savedSettings.CultureCode = preferences.CultureCode;
+                savedSettings.IsDarkTheme = preferences.IsDarkTheme;
+                savedSettings.AreEffectsEnabled = preferences.AreEffectsEnabled;
+                savedSettings.IsMusicMuted = preferences.IsMusicMuted;
+                savedSettings.MusicVolume = preferences.MusicVolume;
+                savedSettings.ShowsPotentialPoints = preferences.ShowsPotentialPoints;
+                savedSettings.Save();
             }
             catch (ConfigurationErrorsException ex)
             {

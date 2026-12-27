@@ -137,11 +137,11 @@ namespace YachtDice.Views
 
         private async void CreateRoomButton_Click(object sender, RoutedEventArgs e)
         {
-            var button = (Button)sender;
+            var createRoomButton = (Button)sender;
 
-            button.IsEnabled = false;
+            createRoomButton.IsEnabled = false;
             await LobbyNavigator.CreateRoomAndOpenAsync(this, _session);
-            button.IsEnabled = true;
+            createRoomButton.IsEnabled = true;
         }
 
         private void RoomsNavButton_Click(object sender, RoutedEventArgs e)
@@ -196,11 +196,11 @@ namespace YachtDice.Views
             }
             else
             {
-                var button = (Button)sender;
+                var joinRoomButton = (Button)sender;
 
-                button.IsEnabled = false;
+                joinRoomButton.IsEnabled = false;
                 await LobbyNavigator.JoinRoomAndOpenAsync(this, _session, roomCode);
-                button.IsEnabled = true;
+                joinRoomButton.IsEnabled = true;
             }
         }
     }

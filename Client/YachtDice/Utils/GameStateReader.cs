@@ -55,19 +55,19 @@ namespace YachtDice.Utils
         /// <summary>
         /// Tells whether the player of the previous turn won a new bonus for another Yacht.
         /// </summary>
-        /// <param name="previous">State before the change.</param>
+        /// <param name="previousState">State before the change.</param>
         /// <param name="state">State after the change.</param>
         /// <returns>True if the bonus of that player grew.</returns>
-        public static bool HasNewYachtBonus(GameState previous, GameState state)
+        public static bool HasNewYachtBonus(GameState previousState, GameState state)
         {
-            string scorerId = previous.CurrentPlayerId;
+            string scorerId = previousState.CurrentPlayerId;
             Func<PlayerScorecard, bool> isScorer = player => player.PlayerId == scorerId;
-            PlayerScorecard before = previous.Players.FirstOrDefault(isScorer);
-            PlayerScorecard after = state.Players.FirstOrDefault(isScorer);
+            PlayerScorecard previousScorecard = previousState.Players.FirstOrDefault(isScorer);
+            PlayerScorecard currentScorecard = state.Players.FirstOrDefault(isScorer);
 
-            bool hasBothScorecards = before != null && after != null;
+            bool hasBothScorecards = previousScorecard != null && currentScorecard != null;
 
-            return hasBothScorecards && after.YachtBonus > before.YachtBonus;
+            return hasBothScorecards && currentScorecard.YachtBonus > previousScorecard.YachtBonus;
         }
     }
 }

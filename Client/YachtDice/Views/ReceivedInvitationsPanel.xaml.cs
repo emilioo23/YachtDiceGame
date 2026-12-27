@@ -65,11 +65,14 @@ namespace YachtDice.Views
 
         private async void JoinInvitationButton_Click(object sender, RoutedEventArgs e)
         {
-            var button = (Button)sender;
+            var joinInvitationButton = (Button)sender;
 
-            button.IsEnabled = false;
-            await LobbyNavigator.JoinRoomAndOpenAsync(Window.GetWindow(this), _session, (string)button.Tag);
-            button.IsEnabled = true;
+            joinInvitationButton.IsEnabled = false;
+            await LobbyNavigator.JoinRoomAndOpenAsync(
+                Window.GetWindow(this),
+                _session,
+                (string)joinInvitationButton.Tag);
+            joinInvitationButton.IsEnabled = true;
         }
     }
 }

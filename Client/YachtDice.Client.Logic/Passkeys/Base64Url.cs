@@ -36,23 +36,23 @@ namespace YachtDice.Client.Logic.Passkeys
         /// <summary>
         /// Reads a base64url text, with or without padding.
         /// </summary>
-        /// <param name="text">Text to read.</param>
+        /// <param name="encodedText">Text to read.</param>
         /// <param name="data">The bytes, or null if the text is not valid.</param>
         /// <returns>True if the text is valid base64url.</returns>
-        public static bool TryDecode(string text, out byte[] data)
+        public static bool TryDecode(string encodedText, out byte[] data)
         {
             var isValid = false;
 
             data = null;
 
-            if (!string.IsNullOrEmpty(text))
+            if (!string.IsNullOrEmpty(encodedText))
             {
-                string standard = text.Replace(UrlMinus, StandardPlus).Replace(UrlUnderscore, StandardSlash);
-                int missing = (GroupSize - (standard.Length % GroupSize)) % GroupSize;
+                string standard = encodedText.Replace(UrlMinus, StandardPlus).Replace(UrlUnderscore, StandardSlash);
+                int missingPadding = (GroupSize - (standard.Length % GroupSize)) % GroupSize;
 
                 try
                 {
-                    data = Convert.FromBase64String(standard.PadRight(standard.Length + missing, Padding));
+                    data = Convert.FromBase64String(standard.PadRight(standard.Length + missingPadding, Padding));
                     isValid = true;
                 }
                 catch (FormatException)

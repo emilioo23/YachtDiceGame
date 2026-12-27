@@ -70,12 +70,12 @@ namespace YachtDice.Utils
         {
             var uri = new Uri(string.Format(SoundUriFormat, effect));
             StreamResourceInfo resource = Application.GetResourceStream(uri);
-            var content = new MemoryStream();
+            var soundContent = new MemoryStream();
 
-            resource.Stream.CopyTo(content);
-            content.Position = 0;
+            resource.Stream.CopyTo(soundContent);
+            soundContent.Position = 0;
 
-            return new SoundPlayer(content);
+            return new SoundPlayer(soundContent);
         }
     }
 }

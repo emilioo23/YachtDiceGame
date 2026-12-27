@@ -23,13 +23,13 @@ namespace YachtDice.Utils
         /// <returns>Text for the top of the game.</returns>
         public static string GetTurnText(GameState state, TurnPhase phase)
         {
-            string name = GameStateReader.FindPlayerName(state, state.CurrentPlayerId);
+            string currentPlayerName = GameStateReader.FindPlayerName(state, state.CurrentPlayerId);
             var texts = new Dictionary<TurnPhase, string>
             {
                 { TurnPhase.Finished, Strings.Game_Topbar_GameOver },
                 { TurnPhase.Paused, Strings.Game_Topbar_Paused },
                 { TurnPhase.LocalTurn, Strings.Game_Topbar_YourTurn },
-                { TurnPhase.OpponentTurn, string.Format(Strings.Game_Topbar_TurnOf, name) }
+                { TurnPhase.OpponentTurn, string.Format(Strings.Game_Topbar_TurnOf, currentPlayerName) }
             };
 
             return texts[phase];
@@ -43,7 +43,7 @@ namespace YachtDice.Utils
         /// <returns>Text under the dice, or an empty text if there is nothing to say.</returns>
         public static string GetHintText(GameState state, TurnPhase phase)
         {
-            string name = GameStateReader.FindPlayerName(state, state.CurrentPlayerId);
+            string currentPlayerName = GameStateReader.FindPlayerName(state, state.CurrentPlayerId);
             TurnHint hint = TurnPhaseResolver.ResolveHint(phase, state.RollsLeft, MaxRolls);
             var texts = new Dictionary<TurnHint, string>
             {
@@ -51,7 +51,7 @@ namespace YachtDice.Utils
                 { TurnHint.PressRoll, Strings.Game_Dice_HintPress },
                 { TurnHint.ChooseOrRoll, Strings.Game_Dice_HintChoose },
                 { TurnHint.PickBox, Strings.Game_Dice_HintPickBox },
-                { TurnHint.WaitOpponent, string.Format(Strings.Game_Dice_HintOpponent, name) }
+                { TurnHint.WaitOpponent, string.Format(Strings.Game_Dice_HintOpponent, currentPlayerName) }
             };
 
             return texts[hint];

@@ -12,24 +12,30 @@ namespace YachtDice.Utils
         /// <summary>
         /// Describes an expulsion: the player either expelled someone or was expelled by someone.
         /// </summary>
-        /// <param name="entry">Expulsion that the server sent.</param>
+        /// <param name="kickHistoryEntry">Expulsion that the server sent.</param>
         /// <param name="ownName">Name of the player who reads the history.</param>
         /// <returns>The sentence in the language of the player.</returns>
-        public static string Describe(KickHistoryEntry entry, string ownName)
+        public static string Describe(KickHistoryEntry kickHistoryEntry, string ownName)
         {
-            bool isOwnExpulsion = string.Equals(entry.HostName, ownName, StringComparison.OrdinalIgnoreCase);
-            string text;
+            bool isOwnExpulsion = string.Equals(kickHistoryEntry.HostName, ownName, StringComparison.OrdinalIgnoreCase);
+            string description;
 
             if (isOwnExpulsion)
             {
-                text = string.Format(Strings.History_KickedByYouFormat, entry.TargetName, entry.RoomCode);
+                description = string.Format(
+                    Strings.History_KickedByYouFormat,
+                    kickHistoryEntry.TargetName,
+                    kickHistoryEntry.RoomCode);
             }
             else
             {
-                text = string.Format(Strings.History_KickedYouFormat, entry.HostName, entry.RoomCode);
+                description = string.Format(
+                    Strings.History_KickedYouFormat,
+                    kickHistoryEntry.HostName,
+                    kickHistoryEntry.RoomCode);
             }
 
-            return text;
+            return description;
         }
     }
 }

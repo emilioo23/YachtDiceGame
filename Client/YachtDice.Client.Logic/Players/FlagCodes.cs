@@ -49,11 +49,11 @@ namespace YachtDice.Client.Logic.Players
         /// <summary>
         /// Decides if a code belongs to a country that has a flag.
         /// </summary>
-        /// <param name="code">Code to check.</param>
+        /// <param name="flagCode">Code to check.</param>
         /// <returns>True if the code is in the list of countries.</returns>
-        public static bool IsKnown(string code)
+        public static bool IsKnown(string flagCode)
         {
-            return code != null && _countryCodes.Contains(code);
+            return flagCode != null && _countryCodes.Contains(flagCode);
         }
     }
 }

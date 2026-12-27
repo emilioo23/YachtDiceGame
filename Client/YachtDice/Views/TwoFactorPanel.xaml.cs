@@ -144,11 +144,11 @@ namespace YachtDice.Views
             }
         }
 
-        private static string GetActivationMessage(TwoFactorActivationResultCode code)
+        private static string GetActivationMessage(TwoFactorActivationResultCode resultCode)
         {
             string message;
 
-            switch (code)
+            switch (resultCode)
             {
                 case TwoFactorActivationResultCode.PlayerNotFound:
                     message = Strings.Settings_Security_TwoFactorUnavailableMessage;

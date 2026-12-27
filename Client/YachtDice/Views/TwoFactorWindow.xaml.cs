@@ -37,7 +37,7 @@ namespace YachtDice.Views
         private readonly AuthenticationGateway _authGateway;
         private readonly TwoFactorActivationGateway _activationGateway;
 
-        private readonly TextBox[] _digitBoxes;
+        private readonly TextBox[] _digitTextBoxes;
 
         /// <summary>
         /// Initializes the verification window for a pending login.
@@ -66,15 +66,15 @@ namespace YachtDice.Views
             _challengeId = challenge.ChallengeId;
             _isActivation = challenge.IsActivation;
             _isRegistration = challenge.IsRegistration;
-            _digitBoxes = new[]
+            _digitTextBoxes = new[]
             {
                 Digit1TextBox, Digit2TextBox, Digit3TextBox,
                 Digit4TextBox, Digit5TextBox, Digit6TextBox
             };
 
-            foreach (TextBox box in _digitBoxes)
+            foreach (TextBox digitTextBox in _digitTextBoxes)
             {
-                box.MaxLength = MaxDigitsPerBox;
+                digitTextBox.MaxLength = MaxDigitsPerBox;
             }
 
             ShowDestination();
@@ -107,10 +107,10 @@ namespace YachtDice.Views
 
         private void DigitTextBox_PreviewKeyDown(object sender, KeyEventArgs e)
         {
-            var box = (TextBox)sender;
-            int index = Array.IndexOf(_digitBoxes, box);
+            var digitTextBox = (TextBox)sender;
+            int digitIndex = Array.IndexOf(_digitTextBoxes, digitTextBox);
             bool isPaste = e.Key == Key.V && Keyboard.Modifiers == ModifierKeys.Control;
-            bool isEmptyBoxAfterFirst = box.Text.Length == 0 && index > FirstBoxIndex;
+            bool isEmptyBoxAfterFirst = digitTextBox.Text.Length == 0 && digitIndex > FirstBoxIndex;
             bool isBackOnEmptyBox = e.Key == Key.Back && isEmptyBoxAfterFirst;
 
             if (isPaste)
@@ -120,21 +120,21 @@ namespace YachtDice.Views
             }
             else if (isBackOnEmptyBox)
             {
-                _digitBoxes[index - 1].Clear();
-                _digitBoxes[index - 1].Focus();
+                _digitTextBoxes[digitIndex - 1].Clear();
+                _digitTextBoxes[digitIndex - 1].Focus();
                 e.Handled = true;
             }
         }
 
         private async void DigitTextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
-            var box = (TextBox)sender;
-            int index = Array.IndexOf(_digitBoxes, box);
-            bool hasNextBox = index < _digitBoxes.Length - 1;
+            var digitTextBox = (TextBox)sender;
+            int digitIndex = Array.IndexOf(_digitTextBoxes, digitTextBox);
+            bool hasNextBox = digitIndex < _digitTextBoxes.Length - 1;
 
-            if (!string.IsNullOrEmpty(box.Text) && hasNextBox)
+            if (!string.IsNullOrEmpty(digitTextBox.Text) && hasNextBox)
             {
-                _digitBoxes[index + 1].Focus();
+                _digitTextBoxes[digitIndex + 1].Focus();
             }
             else if (IsCodeComplete())
             {
@@ -219,24 +219,28 @@ namespace YachtDice.Views
 
         private bool IsCodeComplete()
         {
-            Func<TextBox, bool> hasDigit = box => !string.IsNullOrEmpty(box.Text);
-            bool isComplete = _digitBoxes.All(hasDigit);
+            Func<TextBox, bool> hasDigit = digitTextBox => !string.IsNullOrEmpty(digitTextBox.Text);
+            bool isComplete = _digitTextBoxes.All(hasDigit);
 
             return isComplete;
         }
 
         private string ReadDigits()
         {
-            return string.Concat(_digitBoxes.Select(box => box.Text));
+            return string.Concat(_digitTextBoxes.Select(digitTextBox => digitTextBox.Text));
         }
 
-        private async Task VerifyCodeAsync(string code)
+        private async Task VerifyCodeAsync(string typedCode)
         {
             try
             {
                 if (_isActivation)
                 {
-                    var verificationCode = new TwoFactorVerificationCode { Code = code, ChallengeId = _challengeId };
+                    var verificationCode = new TwoFactorVerificationCode
+                    {
+                        Code = typedCode,
+                        ChallengeId = _challengeId
+                    };
                     TwoFactorVerificationResult result = await _activationGateway.ConfirmActivationAsync(
                         _session.SessionToken,
                         verificationCode);
@@ -245,7 +249,7 @@ namespace YachtDice.Views
                 }
                 else
                 {
-                    var verificationCode = new AuthVerificationCode { Code = code, ChallengeId = _challengeId };
+                    var verificationCode = new AuthVerificationCode { Code = typedCode, ChallengeId = _challengeId };
                     AuthVerificationResult result = await _authGateway.VerifyCodeAsync(_email, verificationCode);
                     HandleVerificationResult(result);
                 }
@@ -338,21 +342,21 @@ namespace YachtDice.Views
                 clipboardText = Clipboard.GetText();
             }
 
-            var digits = new string(clipboardText.Where(char.IsDigit).Take(_digitBoxes.Length).ToArray());
+            var digits = new string(clipboardText.Where(char.IsDigit).Take(_digitTextBoxes.Length).ToArray());
 
             ClearDigits();
 
             for (int digitIndex = 0; digitIndex < digits.Length; digitIndex++)
             {
-                _digitBoxes[digitIndex].Text = digits[digitIndex].ToString();
+                _digitTextBoxes[digitIndex].Text = digits[digitIndex].ToString();
             }
         }
 
         private void ClearDigits()
         {
-            foreach (TextBox box in _digitBoxes)
+            foreach (TextBox digitTextBox in _digitTextBoxes)
             {
-                box.Clear();
+                digitTextBox.Clear();
             }
 
             Digit1TextBox.Focus();

@@ -168,15 +168,15 @@ namespace YachtDice.Views
 
         private async void JoinButton_Click(object sender, RoutedEventArgs e)
         {
-            var button = (Button)sender;
-            var room = (RoomListItem)button.DataContext;
+            var joinButton = (Button)sender;
+            var room = (RoomListItem)joinButton.DataContext;
 
-            button.IsEnabled = false;
+            joinButton.IsEnabled = false;
             await LobbyNavigator.JoinListedRoomAndOpenAsync(this, _session, room);
 
             if (!_isClosed)
             {
-                button.IsEnabled = true;
+                joinButton.IsEnabled = true;
                 await RefreshAsync(false);
             }
         }

@@ -12,7 +12,7 @@ namespace YachtDice.Views
     internal sealed class DiceThrowAnimation
     {
         private readonly Stopwatch _clock = new Stopwatch();
-        private TimeSpan _total;
+        private TimeSpan _duration;
         private Action<TimeSpan> _showFrame;
         private Action _finish;
         private bool _isRunning;
@@ -20,12 +20,12 @@ namespace YachtDice.Views
         /// <summary>
         /// Starts the animation, or starts it again if it was running.
         /// </summary>
-        /// <param name="total">Time that the animation lasts.</param>
+        /// <param name="duration">Time that the animation lasts.</param>
         /// <param name="showFrame">Draws the dice for the time that passed since the start.</param>
         /// <param name="finish">Leaves the dice still, when the time is over.</param>
-        public void Play(TimeSpan total, Action<TimeSpan> showFrame, Action finish)
+        public void Play(TimeSpan duration, Action<TimeSpan> showFrame, Action finish)
         {
-            _total = total;
+            _duration = duration;
             _showFrame = showFrame;
             _finish = finish;
             _clock.Restart();
@@ -54,7 +54,7 @@ namespace YachtDice.Views
         {
             TimeSpan elapsed = _clock.Elapsed;
 
-            if (elapsed < _total)
+            if (elapsed < _duration)
             {
                 _showFrame(elapsed);
             }

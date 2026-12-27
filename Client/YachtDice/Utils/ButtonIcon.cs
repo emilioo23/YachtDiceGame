@@ -78,12 +78,12 @@ namespace YachtDice.Utils
 
         private static void HandleKeyChanged(DependencyObject element, DependencyPropertyChangedEventArgs e)
         {
-            string key = (string)e.NewValue;
+            string iconKey = (string)e.NewValue;
             Geometry geometry;
 
-            if (key != null && _icons.Value.Contains(key))
+            if (iconKey != null && _icons.Value.Contains(iconKey))
             {
-                geometry = (Geometry)_icons.Value[key];
+                geometry = (Geometry)_icons.Value[iconKey];
             }
             else
             {

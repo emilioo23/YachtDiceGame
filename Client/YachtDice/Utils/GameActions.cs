@@ -43,13 +43,13 @@ namespace YachtDice.Utils
             return await RunAsync(() => _gateway.SelectCategoryAsync(category));
         }
 
-        private static async Task<string> RunAsync(Func<Task<GameResultCode>> action)
+        private static async Task<string> RunAsync(Func<Task<GameResultCode>> gameAction)
         {
             string errorMessage = string.Empty;
 
             try
             {
-                GameResultCode result = await action();
+                GameResultCode result = await gameAction();
 
                 if (result != GameResultCode.Success)
                 {

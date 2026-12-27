@@ -42,15 +42,22 @@ namespace YachtDice.Views
             {
                 CustomDialogWindow.ShowMessage(Window.GetWindow(this), Strings.Settings_DeleteAccount_PasswordRequired);
             }
-            else if (CustomDialogWindow.Confirm(Window.GetWindow(this), Strings.Settings_DeleteAccount_FirstConfirmation)
-                && CustomDialogWindow.Confirm(Window.GetWindow(this), Strings.Settings_DeleteAccount_FinalConfirmation))
+            else if (HasConfirmedDeletion())
             {
-                var button = (Button)sender;
+                var deleteAccountButton = (Button)sender;
 
-                button.IsEnabled = false;
+                deleteAccountButton.IsEnabled = false;
                 await GatewayCallRunner.RunAsync(Window.GetWindow(this), _logger, DeleteAccountAsync);
-                button.IsEnabled = true;
+                deleteAccountButton.IsEnabled = true;
             }
+        }
+
+        private bool HasConfirmedDeletion()
+        {
+            Window ownerWindow = Window.GetWindow(this);
+
+            return CustomDialogWindow.Confirm(ownerWindow, Strings.Settings_DeleteAccount_FirstConfirmation)
+                && CustomDialogWindow.Confirm(ownerWindow, Strings.Settings_DeleteAccount_FinalConfirmation);
         }
 
         private async Task DeleteAccountAsync()

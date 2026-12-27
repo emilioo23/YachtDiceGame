@@ -30,10 +30,10 @@ namespace YachtDice.Client.Logic.Game
         /// <param name="absentPlayerIds">Identifiers of the players who are not connected to the match.</param>
         public void Update(IEnumerable<string> absentPlayerIds)
         {
-            var absent = new HashSet<string>(absentPlayerIds);
+            var absentIds = new HashSet<string>(absentPlayerIds);
 
-            Func<string, bool> hasComeBack = id => !absent.Contains(id);
-            Func<string, bool> justLeft = id => !_secondsLeft.ContainsKey(id);
+            Func<string, bool> hasComeBack = playerId => !absentIds.Contains(playerId);
+            Func<string, bool> justLeft = playerId => !_secondsLeft.ContainsKey(playerId);
 
             foreach (string playerId in _secondsLeft.Keys.Where(hasComeBack).ToList())
             {
@@ -41,7 +41,7 @@ namespace YachtDice.Client.Logic.Game
                 _reported.Remove(playerId);
             }
 
-            foreach (string playerId in absent.Where(justLeft).ToList())
+            foreach (string playerId in absentIds.Where(justLeft).ToList())
             {
                 _secondsLeft[playerId] = ReconnectSeconds;
             }

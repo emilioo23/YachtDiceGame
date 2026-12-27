@@ -17,25 +17,25 @@ namespace YachtDice.Client.Logic.Game
         /// <summary>
         /// Creates the final scoreboard.
         /// </summary>
-        /// <param name="entries">Players of the game, in any order.</param>
+        /// <param name="finalPlaces">Players of the game, in any order.</param>
         /// <returns>The players from the first place to the last. Players that tie keep their order.</returns>
-        public static IReadOnlyList<FinalPlace> Build(IEnumerable<FinalPlace> entries)
+        public static IReadOnlyList<FinalPlace> Build(IEnumerable<FinalPlace> finalPlaces)
         {
-            List<FinalPlace> sorted = entries.OrderByDescending(finalPlace => finalPlace.Total).ToList();
+            List<FinalPlace> sortedPlaces = finalPlaces.OrderByDescending(finalPlace => finalPlace.Total).ToList();
 
-            for (var position = 0; position < sorted.Count; position++)
+            for (var position = 0; position < sortedPlaces.Count; position++)
             {
-                sorted[position].Rank = FindRank(sorted, position);
+                sortedPlaces[position].Rank = FindRank(sortedPlaces, position);
             }
 
-            return sorted;
+            return sortedPlaces;
         }
 
-        private static int FindRank(IReadOnlyList<FinalPlace> sorted, int position)
+        private static int FindRank(IReadOnlyList<FinalPlace> sortedPlaces, int position)
         {
             var firstWithSameTotal = 0;
 
-            while (sorted[firstWithSameTotal].Total != sorted[position].Total)
+            while (sortedPlaces[firstWithSameTotal].Total != sortedPlaces[position].Total)
             {
                 firstWithSameTotal++;
             }

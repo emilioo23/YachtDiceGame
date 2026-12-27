@@ -17,11 +17,11 @@ namespace YachtDice.Client.Logic.Dice
         /// <summary>
         /// Gets the resource name of the image of a face.
         /// </summary>
-        /// <param name="value">Number of the face, from 1 to 6.</param>
+        /// <param name="faceValue">Number of the face, from 1 to 6.</param>
         /// <returns>The resource name, for example Die_4.</returns>
-        public static string Create(int value)
+        public static string Create(int faceValue)
         {
-            return string.Format(CultureInfo.InvariantCulture, KeyFormat, value);
+            return string.Format(CultureInfo.InvariantCulture, KeyFormat, faceValue);
         }
     }
 }

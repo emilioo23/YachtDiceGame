@@ -31,9 +31,9 @@ namespace YachtDice.Gateway
         /// <returns>The ranking, from the player with most points to the one with least.</returns>
         public async Task<List<LeaderboardEntry>> GetLeaderboardAsync(string displayName)
         {
-            LeaderboardEntry[] entries = await ExecuteAsync(client => client.GetLeaderboard(displayName));
+            LeaderboardEntry[] leaderboardEntries = await ExecuteAsync(client => client.GetLeaderboard(displayName));
 
-            return entries.ToList();
+            return leaderboardEntries.ToList();
         }
 
         /// <summary>

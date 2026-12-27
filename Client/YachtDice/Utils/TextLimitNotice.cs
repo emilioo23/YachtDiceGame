@@ -17,7 +17,7 @@ namespace YachtDice.Utils
         private const int NoLimit = 0;
         private const int NoticeSeconds = 3;
 
-        private static readonly ToolTip _notice = new ToolTip { Placement = PlacementMode.Bottom };
+        private static readonly ToolTip _noticeToolTip = new ToolTip { Placement = PlacementMode.Bottom };
         private static readonly DispatcherTimer _hideTimer = CreateHideTimer();
 
         /// <summary>
@@ -47,35 +47,35 @@ namespace YachtDice.Utils
         private static void HandleHideTimerTick(object sender, EventArgs e)
         {
             _hideTimer.Stop();
-            _notice.IsOpen = false;
+            _noticeToolTip.IsOpen = false;
         }
 
         private static void HandleTextBoxInput(object sender, TextCompositionEventArgs e)
         {
-            var box = (TextBox)sender;
-            bool hasLimit = box.MaxLength > NoLimit && box.SelectionLength == NoLimit;
+            var textBox = (TextBox)sender;
+            bool hasLimit = textBox.MaxLength > NoLimit && textBox.SelectionLength == NoLimit;
 
-            if (hasLimit && box.Text.Length >= box.MaxLength)
+            if (hasLimit && textBox.Text.Length >= textBox.MaxLength)
             {
-                Show(box, box.MaxLength);
+                Show(textBox, textBox.MaxLength);
             }
         }
 
         private static void HandlePasswordBoxInput(object sender, TextCompositionEventArgs e)
         {
-            var box = (PasswordBox)sender;
+            var passwordBox = (PasswordBox)sender;
 
-            if (box.MaxLength > NoLimit && box.Password.Length >= box.MaxLength)
+            if (passwordBox.MaxLength > NoLimit && passwordBox.Password.Length >= passwordBox.MaxLength)
             {
-                Show(box, box.MaxLength);
+                Show(passwordBox, passwordBox.MaxLength);
             }
         }
 
-        private static void Show(UIElement box, int maxLength)
+        private static void Show(UIElement limitedElement, int maxLength)
         {
-            _notice.Content = string.Format(Strings.Global_TextLimitFormat, maxLength);
-            _notice.PlacementTarget = box;
-            _notice.IsOpen = true;
+            _noticeToolTip.Content = string.Format(Strings.Global_TextLimitFormat, maxLength);
+            _noticeToolTip.PlacementTarget = limitedElement;
+            _noticeToolTip.IsOpen = true;
             _hideTimer.Stop();
             _hideTimer.Start();
         }

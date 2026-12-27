@@ -45,11 +45,11 @@ namespace YachtDice.Gateway
         protected async Task<TResult> ExecuteAsync<TResult>(Func<TClient, TResult> operation)
         {
             TClient client = CreateConfiguredClient();
-            TResult result;
+            TResult operationResult;
 
             try
             {
-                result = await Task.Run(() => operation(client));
+                operationResult = await Task.Run(() => operation(client));
                 client.Close();
             }
             catch (FaultException ex)
@@ -77,7 +77,7 @@ namespace YachtDice.Gateway
                 }
             }
 
-            return result;
+            return operationResult;
         }
 
         private static TClient CreateConfiguredClient()

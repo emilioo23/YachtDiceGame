@@ -121,25 +121,25 @@ namespace YachtDice.Views
             return medal;
         }
 
-        private static StackPanel CreateNameCell(LeaderboardEntry leaderboardEntry, TextBlock nameLabel)
+        private static StackPanel CreateNameCell(LeaderboardEntry leaderboardEntry, TextBlock nameTextBlock)
         {
-            var avatar = new Image
+            var avatarImage = new Image
             {
                 Source = AvatarImages.Get(leaderboardEntry.AvatarId),
                 Width = AvatarSize,
                 Height = AvatarSize,
                 Margin = new Thickness(NoSpacing, NoSpacing, AvatarGap, NoSpacing)
             };
-            var cell = new StackPanel
+            var nameStackPanel = new StackPanel
             {
                 Orientation = Orientation.Horizontal,
                 VerticalAlignment = VerticalAlignment.Center
             };
 
-            cell.Children.Add(avatar);
-            cell.Children.Add(nameLabel);
+            nameStackPanel.Children.Add(avatarImage);
+            nameStackPanel.Children.Add(nameTextBlock);
 
-            return cell;
+            return nameStackPanel;
         }
 
         private static LeaderboardEntry CreateEntry(ServerLeaderboardEntry serverEntry)
@@ -206,38 +206,38 @@ namespace YachtDice.Views
             return string.Equals(leaderboardEntry.Name, _session.DisplayName, StringComparison.OrdinalIgnoreCase);
         }
 
-        private TextBlock CreateCellLabel(string text, Brush textBrush)
+        private TextBlock CreateCellLabel(string cellText, Brush textBrush)
         {
-            var label = new TextBlock
+            var cellTextBlock = new TextBlock
             {
-                Text = text,
+                Text = cellText,
                 FontSize = CellFontSize,
                 Foreground = textBrush,
                 Padding = new Thickness(NoSpacing, CellVerticalPadding, NoSpacing, CellVerticalPadding),
                 VerticalAlignment = VerticalAlignment.Center
             };
 
-            return label;
+            return cellTextBlock;
         }
 
         private void AddRankingRow(LeaderboardEntry leaderboardEntry, bool isViewer)
         {
             string textBrushKey = isViewer ? ViewerTextBrushKey : ThemeResourceKeys.TextBrushKey;
             var textBrush = (Brush)FindResource(textBrushKey);
-            var row = new Grid { Margin = new Thickness(NoSpacing, NoSpacing, NoSpacing, RowBottomMargin) };
-            TextBlock nameLabel = CreateCellLabel(leaderboardEntry.Name, textBrush);
+            var rowGrid = new Grid { Margin = new Thickness(NoSpacing, NoSpacing, NoSpacing, RowBottomMargin) };
+            TextBlock nameTextBlock = CreateCellLabel(leaderboardEntry.Name, textBrush);
 
-            nameLabel.FontWeight = FontWeights.SemiBold;
+            nameTextBlock.FontWeight = FontWeights.SemiBold;
 
             if (isViewer)
             {
-                row.Background = (Brush)FindResource(ViewerRowBrushKey);
+                rowGrid.Background = (Brush)FindResource(ViewerRowBrushKey);
             }
 
             var cells = new List<UIElement>
             {
                 CreateMedalLabel(leaderboardEntry, textBrush),
-                CreateNameCell(leaderboardEntry, nameLabel),
+                CreateNameCell(leaderboardEntry, nameTextBlock),
                 CreateCellLabel(leaderboardEntry.Level.ToString(), textBrush),
                 CreateCellLabel(leaderboardEntry.Points.ToString(PointsFormat), textBrush),
                 CreateCellLabel(leaderboardEntry.Wins.ToString(), textBrush),
@@ -246,12 +246,12 @@ namespace YachtDice.Views
 
             for (int column = 0; column < cells.Count; column++)
             {
-                row.ColumnDefinitions.Add(new ColumnDefinition { Width = _columnWidths[column] });
+                rowGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = _columnWidths[column] });
                 Grid.SetColumn(cells[column], column);
-                row.Children.Add(cells[column]);
+                rowGrid.Children.Add(cells[column]);
             }
 
-            RankingPanel.Children.Add(row);
+            RankingPanel.Children.Add(rowGrid);
         }
 
         private TextBlock CreateMedalLabel(LeaderboardEntry leaderboardEntry, Brush textBrush)
