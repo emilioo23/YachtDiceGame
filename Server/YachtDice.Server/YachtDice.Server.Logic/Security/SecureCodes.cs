@@ -49,14 +49,14 @@ namespace YachtDice.Server.Logic.Security
             }
 
             var upperBound = (long)Math.Pow(DecimalBase, length);
-            var buffer = new byte[sizeof(uint)];
+            var randomBytes = new byte[sizeof(uint)];
 
             using (RandomNumberGenerator generator = RandomNumberGenerator.Create())
             {
-                generator.GetBytes(buffer);
+                generator.GetBytes(randomBytes);
             }
 
-            uint randomValue = BitConverter.ToUInt32(buffer, BufferStartIndex);
+            uint randomValue = BitConverter.ToUInt32(randomBytes, BufferStartIndex);
 
             return (randomValue % upperBound)
                 .ToString(CultureInfo.InvariantCulture)
@@ -95,11 +95,11 @@ namespace YachtDice.Server.Logic.Security
 
         private static ulong NextUnsigned(RandomNumberGenerator generator)
         {
-            var buffer = new byte[sizeof(uint)];
+            var randomBytes = new byte[sizeof(uint)];
 
-            generator.GetBytes(buffer);
+            generator.GetBytes(randomBytes);
 
-            return BitConverter.ToUInt32(buffer, BufferStartIndex);
+            return BitConverter.ToUInt32(randomBytes, BufferStartIndex);
         }
     }
 }

@@ -1,10 +1,10 @@
 ﻿using System;
 using YachtDice.Server.Data.Logging;
-using YachtDice.Server.Logic.Friends;
-using YachtDice.Server.Logic.Security;
 
 namespace YachtDice.Server.Services
 {
+    using LogicFriends = YachtDice.Server.Logic.Friends;
+    using LogicSecurity = YachtDice.Server.Logic.Security;
     /// <summary>
     /// What every service needs to know who calls: the sessions of the players and the accounts of their names.
     /// </summary>
@@ -18,7 +18,7 @@ namespace YachtDice.Server.Services
         /// </param>
         /// <param name="playerIds">Finds the account of a name, to write who did something in the log.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
-        public SessionAccess(SessionRegistry sessions, IPlayerIdFinder playerIds)
+        public SessionAccess(LogicSecurity.ISessionRegistry sessions, LogicFriends.IPlayerIdFinder playerIds)
         {
             Sessions = sessions
                 ?? throw new ArgumentNullException(nameof(sessions), LogMessages.SessionAccessNullDependencyMessage);
@@ -29,11 +29,11 @@ namespace YachtDice.Server.Services
         /// <summary>
         /// Gets the sessions of the players.
         /// </summary>
-        public SessionRegistry Sessions { get; }
+        public LogicSecurity.ISessionRegistry Sessions { get; }
 
         /// <summary>
         /// Gets what finds the identifier of the account of a name.
         /// </summary>
-        public IPlayerIdFinder PlayerIds { get; }
+        public LogicFriends.IPlayerIdFinder PlayerIds { get; }
     }
 }

@@ -35,9 +35,9 @@ namespace YachtDice.Server.Services
         /// client that cannot be reached; any other error is a bug and is not caught.
         /// </summary>
         /// <param name="callback">Callback channel of the client.</param>
-        /// <param name="notification">Call to make on the channel.</param>
+        /// <param name="sendNotification">Call to make on the channel.</param>
         /// <returns>True if the notification reached the client.</returns>
-        public bool TryDeliver(TCallback callback, Action<TCallback> notification)
+        public bool TryDeliver(TCallback callback, Action<TCallback> sendNotification)
         {
             var isDelivered = false;
 
@@ -45,7 +45,7 @@ namespace YachtDice.Server.Services
             {
                 try
                 {
-                    notification(callback);
+                    sendNotification(callback);
                     isDelivered = true;
                 }
                 catch (CommunicationException ex)

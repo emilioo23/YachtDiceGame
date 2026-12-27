@@ -13,7 +13,7 @@ namespace YachtDice.Server.Logic.Security
     /// that ended this way so the old client can be told why. A session that waits for the code of
     /// the two-step verification does not work until the code is confirmed.
     /// </summary>
-    public sealed class SessionRegistry
+    public sealed class SessionRegistry : ISessionRegistry
     {
         private const int TokenBytes = 32;
 
@@ -74,13 +74,13 @@ namespace YachtDice.Server.Logic.Security
             {
                 bool isPending = _pendingByChallenge.TryGetValue(
                     challengeId ?? string.Empty,
-                    out KeyValuePair<string, string> pending);
+                    out KeyValuePair<string, string> pendingSession);
 
                 if (isPending)
                 {
                     _pendingByChallenge.Remove(challengeId);
-                    ReplaceSessionsOf(pending.Value);
-                    _playerNamesByToken[pending.Key] = pending.Value;
+                    ReplaceSessionsOf(pendingSession.Value);
+                    _playerNamesByToken[pendingSession.Key] = pendingSession.Value;
                 }
             }
         }
@@ -99,8 +99,8 @@ namespace YachtDice.Server.Logic.Security
             {
                 isFound = _pendingByChallenge.TryGetValue(
                     challengeId ?? string.Empty,
-                    out KeyValuePair<string, string> pending);
-                playerName = isFound ? pending.Value : string.Empty;
+                    out KeyValuePair<string, string> pendingSession);
+                playerName = isFound ? pendingSession.Value : string.Empty;
             }
 
             return isFound;
@@ -183,14 +183,14 @@ namespace YachtDice.Server.Logic.Security
 
         private static string CreateToken()
         {
-            var bytes = new byte[TokenBytes];
+            var randomBytes = new byte[TokenBytes];
 
             using (RandomNumberGenerator generator = RandomNumberGenerator.Create())
             {
-                generator.GetBytes(bytes);
+                generator.GetBytes(randomBytes);
             }
 
-            return Convert.ToBase64String(bytes);
+            return Convert.ToBase64String(randomBytes);
         }
 
         private List<string> FindTokensOf(string playerName)

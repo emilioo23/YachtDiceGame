@@ -13,19 +13,19 @@ namespace YachtDice.Server.Services
     [ServiceBehavior(InstanceContextMode = InstanceContextMode.Single, ConcurrencyMode = ConcurrencyMode.Single)]
     public class AccountService : ServiceBase, Contracts.IAccountService
     {
-        private readonly LogicPlayers.ProfileService _profileService;
+        private readonly LogicPlayers.IPlayerAccountService _accountService;
 
         /// <summary>
         /// Initializes a new instance of the AccountService class.
         /// </summary>
-        /// <param name="profileService">Logic that builds and changes the profile of the players.</param>
+        /// <param name="accountService">Logic that changes the username of a player or deletes the account.</param>
         /// <param name="access">Sessions and accounts that every service shares.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
-        public AccountService(LogicPlayers.ProfileService profileService, SessionAccess access)
+        public AccountService(LogicPlayers.IPlayerAccountService accountService, SessionAccess access)
             : base(access)
         {
-            _profileService = profileService
-                ?? throw new ArgumentNullException(nameof(profileService), LogMessages.AccountNullDependencyMessage);
+            _accountService = accountService
+                ?? throw new ArgumentNullException(nameof(accountService), LogMessages.AccountNullDependencyMessage);
         }
 
         /// <inheritdoc />
@@ -53,7 +53,7 @@ namespace YachtDice.Server.Services
 
         private Contracts.UsernameChangeResultCode ProcessUsernameChange(string currentName, string newUsername)
         {
-            LogicPlayers.UsernameChangeStatus status = _profileService.ChangeUsername(currentName, newUsername);
+            LogicPlayers.UsernameChangeStatus status = _accountService.ChangeUsername(currentName, newUsername);
 
             if (status == LogicPlayers.UsernameChangeStatus.Success)
             {
@@ -66,7 +66,7 @@ namespace YachtDice.Server.Services
 
         private Contracts.AccountDeletionResultCode ProcessAccountDeletion(string playerName, string password)
         {
-            LogicPlayers.AccountDeletionStatus status = _profileService.DeleteAccount(playerName, password);
+            LogicPlayers.AccountDeletionStatus status = _accountService.DeleteAccount(playerName, password);
 
             if (status == LogicPlayers.AccountDeletionStatus.Success)
             {

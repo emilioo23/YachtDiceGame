@@ -73,32 +73,38 @@ namespace YachtDice.Server.Logic.Email
             }
         }
 
-        private static string ReadSetting(string key)
+        private static string ReadSetting(string settingKey)
         {
-            string value = ConfigurationManager.AppSettings[key];
+            string settingValue = ConfigurationManager.AppSettings[settingKey];
 
-            if (string.IsNullOrWhiteSpace(value))
+            if (string.IsNullOrWhiteSpace(settingValue))
             {
-                string message = string.Format(CultureInfo.InvariantCulture, LogMessages.MissingSettingMessage, key);
+                string message = string.Format(
+                    CultureInfo.InvariantCulture,
+                    LogMessages.MissingSettingMessage,
+                    settingKey);
 
                 throw new InvalidOperationException(message);
             }
 
-            return value;
+            return settingValue;
         }
 
-        private static string ReadVariable(string name)
+        private static string ReadVariable(string variableName)
         {
-            string value = Environment.GetEnvironmentVariable(name);
+            string variableValue = Environment.GetEnvironmentVariable(variableName);
 
-            if (string.IsNullOrWhiteSpace(value))
+            if (string.IsNullOrWhiteSpace(variableValue))
             {
-                string message = string.Format(CultureInfo.InvariantCulture, LogMessages.MissingVariableFormat, name);
+                string message = string.Format(
+                    CultureInfo.InvariantCulture,
+                    LogMessages.MissingVariableFormat,
+                    variableName);
 
                 throw new InvalidOperationException(message);
             }
 
-            return value;
+            return variableValue;
         }
 
         private static bool IsDeliveryFailure(Exception exception)

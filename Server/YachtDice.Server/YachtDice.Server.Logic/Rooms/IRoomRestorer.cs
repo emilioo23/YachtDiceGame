@@ -12,11 +12,11 @@ namespace YachtDice.Server.Logic.Rooms
         /// not lose starts absent, so the menu offers each one to go back to the game. The method gives each saved
         /// player the identifier that the room and the game use.
         /// </summary>
-        /// <param name="saved">Saved game.</param>
+        /// <param name="savedGame">Saved game.</param>
         /// <param name="details">State of the restored room; the details of an empty room if it was not
         /// restored.</param>
         /// <returns>True if the room was restored; false if a room with that code already exists.</returns>
         /// <exception cref="System.ArgumentNullException">The saved game is null.</exception>
-        bool TryRestoreRoom(GameSnapshot saved, out RoomDetails details);
+        bool TryRestoreRoom(GameSnapshot savedGame, out RoomDetails details);
     }
 }

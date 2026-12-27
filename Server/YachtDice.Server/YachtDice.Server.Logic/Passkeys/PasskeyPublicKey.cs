@@ -158,26 +158,26 @@ namespace YachtDice.Server.Logic.Passkeys
             return isRsa && hasModulus && hasExponent;
         }
 
-        private static bool IsNumber(object value, long expected)
+        private static bool IsNumber(object fieldValue, long expectedNumber)
         {
-            return value is long && (long)value == expected;
+            return fieldValue is long && (long)fieldValue == expectedNumber;
         }
 
-        private static bool HasContent(object value)
+        private static bool HasContent(object fieldValue)
         {
-            return value is byte[] && ((byte[])value).Length > 0;
+            return fieldValue is byte[] && ((byte[])fieldValue).Length > 0;
         }
 
-        private static bool HasLength(object value, int length)
+        private static bool HasLength(object fieldValue, int length)
         {
-            return value is byte[] && ((byte[])value).Length == length;
+            return fieldValue is byte[] && ((byte[])fieldValue).Length == length;
         }
 
         private static object GetValue(Dictionary<object, object> map, long label)
         {
-            map.TryGetValue(label, out object value);
+            map.TryGetValue(label, out object fieldValue);
 
-            return value;
+            return fieldValue;
         }
 
         private bool VerifyEcdsa(byte[] signedData, byte[] signature)
@@ -203,15 +203,17 @@ namespace YachtDice.Server.Logic.Passkeys
                     RSASignaturePadding.Pkcs1));
         }
 
-        private static bool VerifyWithAlgorithm(Func<IDisposable> create, Func<IDisposable, bool> verify)
+        private static bool VerifyWithAlgorithm(
+            Func<IDisposable> createAlgorithm,
+            Func<IDisposable, bool> verifySignature)
         {
             bool isValid;
 
             try
             {
-                using (IDisposable algorithm = create())
+                using (IDisposable algorithm = createAlgorithm())
                 {
-                    isValid = verify(algorithm);
+                    isValid = verifySignature(algorithm);
                 }
             }
             catch (CryptographicException)

@@ -119,20 +119,20 @@ namespace YachtDice.Server.Logic.Game
         }
 
         /// <inheritdoc />
-        public GameSnapshot Restore(GameSnapshot saved)
+        public GameSnapshot Restore(GameSnapshot savedGame)
         {
-            if (saved == null)
+            if (savedGame == null)
             {
-                throw new ArgumentNullException(nameof(saved), LogMessages.NullSavedGameMessage);
+                throw new ArgumentNullException(nameof(savedGame), LogMessages.NullSavedGameMessage);
             }
 
-            int turnSeconds = _turnDuration.GetSeconds(saved.Settings.Speed);
-            YachtGame game = YachtGame.Restore(saved, _dieRoller, turnSeconds);
+            int turnSeconds = _turnDuration.GetSeconds(savedGame.Settings.Speed);
+            YachtGame game = YachtGame.Restore(savedGame, _dieRoller, turnSeconds);
             GameSnapshot snapshot;
 
             lock (_syncRoot)
             {
-                _games[saved.RoomCode] = game;
+                _games[savedGame.RoomCode] = game;
                 snapshot = game.CreateSnapshot();
             }
 
@@ -167,13 +167,13 @@ namespace YachtDice.Server.Logic.Game
         private static GameActionStatus PlayIfSameTurn(
             YachtGame game,
             int turnNumber,
-            Func<GameActionStatus> play)
+            Func<GameActionStatus> playTurn)
         {
             GameActionStatus status;
 
             if (game.TurnNumber == turnNumber)
             {
-                status = play();
+                status = playTurn();
             }
             else
             {
@@ -230,25 +230,25 @@ namespace YachtDice.Server.Logic.Game
             return status;
         }
 
-        private GameActionResult Execute(string roomCode, Func<YachtGame, GameActionStatus> action)
+        private GameActionResult Execute(string roomCode, Func<YachtGame, GameActionStatus> gameAction)
         {
             GameActionResult result;
 
             lock (_syncRoot)
             {
-                result = RunAction(roomCode, action);
+                result = RunAction(roomCode, gameAction);
             }
 
             return result;
         }
 
-        private GameActionResult RunAction(string roomCode, Func<YachtGame, GameActionStatus> action)
+        private GameActionResult RunAction(string roomCode, Func<YachtGame, GameActionStatus> gameAction)
         {
             GameActionResult result;
 
             if (_games.TryGetValue(roomCode, out YachtGame game))
             {
-                GameActionStatus status = action(game);
+                GameActionStatus status = gameAction(game);
 
                 if (status == GameActionStatus.Success)
                 {

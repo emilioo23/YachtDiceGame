@@ -99,9 +99,11 @@ namespace YachtDice.Server.Logic.Configuration
         {
             var secondsBySpeed = new Dictionary<GameSpeed, int>();
 
-            foreach (XElement mode in gameModes.Elements(ModeElement))
+            foreach (XElement gameMode in gameModes.Elements(ModeElement))
             {
-                secondsBySpeed[ReadEnum<GameSpeed>(mode, SpeedAttribute)] = ReadNumber(mode, TurnSecondsAttribute);
+                GameSpeed speed = ReadEnum<GameSpeed>(gameMode, SpeedAttribute);
+
+                secondsBySpeed[speed] = ReadNumber(gameMode, TurnSecondsAttribute);
             }
 
             return new TurnDuration(secondsBySpeed);
@@ -146,9 +148,9 @@ namespace YachtDice.Server.Logic.Configuration
 
         private static bool ReadHasTitle(XElement achievement)
         {
-            string text = (string)achievement.Attribute(HasTitleAttribute);
+            string attributeText = (string)achievement.Attribute(HasTitleAttribute);
             var hasTitle = true;
-            bool isValid = text == null || bool.TryParse(text, out hasTitle);
+            bool isValid = attributeText == null || bool.TryParse(attributeText, out hasTitle);
 
             if (!isValid)
             {
@@ -161,8 +163,12 @@ namespace YachtDice.Server.Logic.Configuration
 
         private static int ReadNumber(XElement element, string attributeName)
         {
-            string text = (string)element.Attribute(attributeName);
-            bool isNumber = int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out int value);
+            string attributeText = (string)element.Attribute(attributeName);
+            bool isNumber = int.TryParse(
+                attributeText,
+                NumberStyles.None,
+                CultureInfo.InvariantCulture,
+                out int attributeNumber);
 
             if (!isNumber)
             {
@@ -170,15 +176,15 @@ namespace YachtDice.Server.Logic.Configuration
                     attributeName));
             }
 
-            return value;
+            return attributeNumber;
         }
 
         private static TEnum ReadEnum<TEnum>(XElement element, string attributeName)
             where TEnum : struct
         {
-            string text = (string)element.Attribute(attributeName);
-            bool isName = Enum.TryParse(text, false, out TEnum value);
-            bool isDefinedName = isName && Enum.IsDefined(typeof(TEnum), text);
+            string attributeText = (string)element.Attribute(attributeName);
+            bool isName = Enum.TryParse(attributeText, false, out TEnum attributeValue);
+            bool isDefinedName = isName && Enum.IsDefined(typeof(TEnum), attributeText);
 
             if (!isDefinedName)
             {
@@ -186,7 +192,7 @@ namespace YachtDice.Server.Logic.Configuration
                     attributeName));
             }
 
-            return value;
+            return attributeValue;
         }
 
         private static string FormatProblem(string format, XElement element, string attributeName)

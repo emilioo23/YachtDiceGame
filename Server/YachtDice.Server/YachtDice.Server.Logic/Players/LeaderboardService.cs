@@ -10,7 +10,7 @@ namespace YachtDice.Server.Logic.Players
     /// <summary>
     /// Puts the players in order for the leaderboard, with the level that each one has.
     /// </summary>
-    public class LeaderboardService
+    public class LeaderboardService : ILeaderboardService
     {
         private const int FirstPosition = 1;
         private const int MaxLeaderboardEntries = 100;
@@ -59,32 +59,33 @@ namespace YachtDice.Server.Logic.Players
 
         private List<LeaderboardEntry> AssignPositions(List<PlayerRankingRecord> records)
         {
-            List<PlayerRankingRecord> ordered = records
+            List<PlayerRankingRecord> orderedRecords = records
                 .OrderByDescending(record => record.TotalPoints)
                 .ThenByDescending(record => record.Wins)
                 .ThenBy(record => record.DisplayName, StringComparer.OrdinalIgnoreCase)
                 .ToList();
-            var entries = new List<LeaderboardEntry>();
+            var leaderboardEntries = new List<LeaderboardEntry>();
             int position = FirstPosition;
 
-            for (int index = 0; index < ordered.Count; index++)
+            for (int recordIndex = 0; recordIndex < orderedRecords.Count; recordIndex++)
             {
-                bool isTiedWithPrevious = index > 0 && IsTied(ordered[index - 1], ordered[index]);
+                bool isTiedWithPrevious = recordIndex > 0
+                    && IsTied(orderedRecords[recordIndex - 1], orderedRecords[recordIndex]);
 
                 if (!isTiedWithPrevious)
                 {
-                    position = index + FirstPosition;
+                    position = recordIndex + FirstPosition;
                 }
 
-                entries.Add(CreateLeaderboardEntry(ordered[index], position));
+                leaderboardEntries.Add(CreateLeaderboardEntry(orderedRecords[recordIndex], position));
             }
 
-            return entries;
+            return leaderboardEntries;
         }
 
-        private static bool IsTied(PlayerRankingRecord previous, PlayerRankingRecord current)
+        private static bool IsTied(PlayerRankingRecord previousRecord, PlayerRankingRecord currentRecord)
         {
-            return previous.TotalPoints == current.TotalPoints && previous.Wins == current.Wins;
+            return previousRecord.TotalPoints == currentRecord.TotalPoints && previousRecord.Wins == currentRecord.Wins;
         }
 
         private LeaderboardEntry CreateLeaderboardEntry(PlayerRankingRecord record, int position)

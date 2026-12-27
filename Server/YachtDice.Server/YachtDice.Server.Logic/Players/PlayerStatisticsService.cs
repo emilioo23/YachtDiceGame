@@ -11,7 +11,7 @@ namespace YachtDice.Server.Logic.Players
     /// <summary>
     /// Calculates the statistics of the players from their game history.
     /// </summary>
-    public class PlayerStatisticsService
+    public class PlayerStatisticsService : IPlayerStatisticsService
     {
         private const int EmptyCount = 0;
         private const int NoBonusPoints = 0;
@@ -51,8 +51,8 @@ namespace YachtDice.Server.Logic.Players
         /// <returns>The statistics; they are empty if the player does not exist.</returns>
         public PlayerStatistics GetStatistics(string playerName)
         {
-            List<Player> matches = _playerLookup.FindByName(playerName);
-            Player player = matches.FirstOrDefault();
+            List<Player> foundPlayers = _playerLookup.FindByName(playerName);
+            Player player = foundPlayers.FirstOrDefault();
             var statistics = new PlayerStatistics();
 
             if (player != null)
@@ -120,9 +120,9 @@ namespace YachtDice.Server.Logic.Players
         private static int CalculateComputerTotal(ScorecardRecord record)
         {
             int upperBonus = record.HasUpperBonus ? ScoreCard.UpperBonusPoints : NoBonusPoints;
-            int boxes = record.Scores.Sum(score => score.Points);
+            int boxPoints = record.Scores.Sum(score => score.Points);
 
-            return boxes + upperBonus + (record.YachtBonusCount * ScoreCard.YachtBonusPoints);
+            return boxPoints + upperBonus + (record.YachtBonusCount * ScoreCard.YachtBonusPoints);
         }
 
         private static SavedScorecard ToSavedScorecard(ScorecardRecord record)
@@ -133,17 +133,17 @@ namespace YachtDice.Server.Logic.Players
                 Points = score.Points,
                 IsUsed = score.IsUsed
             };
-            int total = record.Total;
+            int scorecardTotal = record.Total;
 
             if (record.PlayerName == null)
             {
-                total = CalculateComputerTotal(record);
+                scorecardTotal = CalculateComputerTotal(record);
             }
 
             return new SavedScorecard
             {
                 PlayerName = record.PlayerName ?? string.Empty,
-                Total = total,
+                Total = scorecardTotal,
                 HasUpperBonus = record.HasUpperBonus,
                 YachtBonusCount = record.YachtBonusCount,
                 Scores = record.Scores.Select(toSavedScore).ToList()
@@ -156,7 +156,7 @@ namespace YachtDice.Server.Logic.Players
             Func<PlayedGameRecord, bool> isOpponent = record => record.PlayerId != playerId;
             Func<PlayedGameRecord, string> readName = record => record.PlayerName;
             Func<PlayedGameRecord, int> readScore = record => record.FinalScore;
-            PlayedGameRecord own = game.First(isOwnRecord);
+            PlayedGameRecord ownRecord = game.First(isOwnRecord);
             List<PlayedGameRecord> opponents = game.Where(isOpponent).ToList();
 
             int bestOpponentScore = EmptyCount;
@@ -168,14 +168,14 @@ namespace YachtDice.Server.Logic.Players
 
             var summary = new PlayedGameSummary
             {
-                GameId = own.GameId,
-                PlayedAt = own.EndDate ?? DateTime.MinValue,
-                IsWin = own.IsWinner,
-                IsAnnulled = own.IsAnnulled,
-                OwnScore = own.FinalScore,
+                GameId = ownRecord.GameId,
+                PlayedAt = ownRecord.EndDate ?? DateTime.MinValue,
+                IsWin = ownRecord.IsWinner,
+                IsAnnulled = ownRecord.IsAnnulled,
+                OwnScore = ownRecord.FinalScore,
                 BestOpponentScore = bestOpponentScore,
                 Opponents = string.Join(OpponentSeparator, opponents.Select(readName)),
-                IsAgainstComputer = own.IsAgainstComputer
+                IsAgainstComputer = ownRecord.IsAgainstComputer
             };
 
             return summary;

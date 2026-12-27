@@ -52,7 +52,7 @@ namespace YachtDice.Server.Logic.Game
                 throw new ArgumentException(LogMessages.InvalidCountMessage, nameof(dice));
             }
 
-            Func<int, bool> isOutOfRange = value => value < MinimumFaceValue || value > MaximumFaceValue;
+            Func<int, bool> isOutOfRange = faceValue => faceValue < MinimumFaceValue || faceValue > MaximumFaceValue;
             bool hasInvalidValue = dice.Any(isOutOfRange);
 
             if (hasInvalidValue)
@@ -60,9 +60,9 @@ namespace YachtDice.Server.Logic.Game
                 throw new ArgumentOutOfRangeException(nameof(dice), LogMessages.InvalidValueMessage);
             }
 
-            foreach (int value in dice)
+            foreach (int faceValue in dice)
             {
-                _countsByFace[value]++;
+                _countsByFace[faceValue]++;
             }
 
             Sum = dice.Sum();
@@ -106,11 +106,11 @@ namespace YachtDice.Server.Logic.Game
         /// <summary>
         /// Tells whether some face appears an exact number of times.
         /// </summary>
-        /// <param name="count">Number of dice with the same face.</param>
+        /// <param name="diceCount">Number of dice with the same face.</param>
         /// <returns>True if at least one face appears exactly that number of times.</returns>
-        public bool HasFaceExactly(int count)
+        public bool HasFaceExactly(int diceCount)
         {
-            Func<int, bool> isSameCount = faceCount => faceCount == count;
+            Func<int, bool> isSameCount = faceCount => faceCount == diceCount;
 
             return _countsByFace.Any(isSameCount);
         }

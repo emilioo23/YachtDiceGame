@@ -116,11 +116,13 @@ namespace YachtDice.Server.Host.Composition
         {
             GameRules gameRules = LoadGameRules();
 
-            services.AddSingleton<SessionRegistry>();
+            services.AddSingleton<ISessionRegistry, SessionRegistry>();
+            services.AddSingleton<ISessionReader>(GetSessionRegistry);
             services.AddSingleton<LoginAttemptTracker>();
             services.AddSingleton(CreateTwoFactorCodeService);
             services.AddSingleton<PasskeyChallengeStore>();
             services.AddSingleton(CreateOffensiveWordFilter());
+            services.AddSingleton<IMessageCensor>(GetOffensiveWordFilter);
             services.AddSingleton(gameRules.LevelTable);
             services.AddSingleton(gameRules.TurnDuration);
             services.AddSingleton(gameRules.Achievements);
@@ -133,18 +135,20 @@ namespace YachtDice.Server.Host.Composition
             services.AddTransient<IPasswordRecoveryService>(CreatePasswordService);
             services.AddTransient<AccountLockNotifier>();
             services.AddTransient(CreateLoginService);
-            services.AddTransient(CreatePasswordService);
+            services.AddTransient<IPasswordChangeService>(CreatePasswordService);
             services.AddTransient<IPasskeyService, PasskeyService>();
             services.AddTransient<IPasskeyLoginService, PasskeyService>();
             services.AddTransient<ITwoFactorSettingsService, TwoFactorSettingsService>();
             services.AddTransient<ITwoFactorActivationService, TwoFactorSettingsService>();
             services.AddTransient<IRegistrationService, RegistrationService>();
-            services.AddTransient<AvatarService>();
+            services.AddTransient<IAvatarService, AvatarService>();
             services.AddTransient<IAvatarLookup, AvatarService>();
-            services.AddTransient<PlayerStatisticsService>();
-            services.AddTransient<LeaderboardService>();
+            services.AddTransient<IPlayerStatisticsService, PlayerStatisticsService>();
+            services.AddTransient<ILeaderboardService, LeaderboardService>();
             services.AddTransient<PlayerAchievements>();
-            services.AddTransient<ProfileService>();
+            services.AddTransient<IPlayerAccountService, ProfileService>();
+            services.AddTransient<IPlayerAchievementService, ProfileService>();
+            services.AddTransient<IPlayerFlagService, ProfileService>();
         }
 
         private static void AddGameComponents(IServiceCollection services)
@@ -156,7 +160,7 @@ namespace YachtDice.Server.Host.Composition
             services.AddSingleton<IRoomRestorer>(GetRoomManager);
             services.AddSingleton<IRoomSearch>(GetRoomManager);
             services.AddSingleton<IRoomCleanup>(GetRoomManager);
-            services.AddTransient<KickHistoryService>();
+            services.AddTransient<IKickHistoryService, KickHistoryService>();
             services.AddTransient<IDieRoller, RandomDieRoller>();
             services.AddTransient<IGameResultRecorder, GameResultRecorder>();
             services.AddSingleton<IGameManager, GameManager>();
@@ -247,6 +251,16 @@ namespace YachtDice.Server.Host.Composition
             return loginService;
         }
 
+        private static ISessionRegistry GetSessionRegistry(IServiceProvider provider)
+        {
+            return provider.GetRequiredService<ISessionRegistry>();
+        }
+
+        private static OffensiveWordFilter GetOffensiveWordFilter(IServiceProvider provider)
+        {
+            return provider.GetRequiredService<OffensiveWordFilter>();
+        }
+
         private static RoomManager CreateRoomManager(IServiceProvider provider)
         {
             RoomManager roomManager = ActivatorUtilities.CreateInstance<RoomManager>(provider);
@@ -286,24 +300,24 @@ namespace YachtDice.Server.Host.Composition
             return provider.GetRequiredService<PresenceService>();
         }
 
-        private static int ReadPositiveNumber(string key)
+        private static int ReadPositiveNumber(string settingKey)
         {
-            string configuredValue = ConfigurationManager.AppSettings[key];
+            string configuredValue = ConfigurationManager.AppSettings[settingKey];
             bool isNumber = int.TryParse(
                 configuredValue,
                 NumberStyles.None,
                 CultureInfo.InvariantCulture,
-                out int value);
+                out int configuredNumber);
 
-            if (!isNumber || value < SmallestAllowedNumber)
+            if (!isNumber || configuredNumber < SmallestAllowedNumber)
             {
                 string message = string.Format(CultureInfo.InvariantCulture,
-                    LogMessages.ServiceRegistrationInvalidNumberFormat, key);
+                    LogMessages.ServiceRegistrationInvalidNumberFormat, settingKey);
 
                 throw new InvalidOperationException(message);
             }
 
-            return value;
+            return configuredNumber;
         }
 
         private static GameRules LoadGameRules()

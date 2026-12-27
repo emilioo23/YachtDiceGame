@@ -67,20 +67,20 @@ namespace YachtDice.Server.Logic.Friends
         /// <returns>Outcome of the request and the name of the player who owns the username.</returns>
         public FriendRequestResult SendRequest(string displayName, string targetUsername)
         {
-            var result = new FriendRequestResult(FriendRequestStatus.InvalidUsername, string.Empty);
+            var requestResult = new FriendRequestResult(FriendRequestStatus.InvalidUsername, string.Empty);
 
             ForgetExpiredRequests();
 
             if (!string.IsNullOrWhiteSpace(targetUsername))
             {
                 Player requester = _playerRepository.FindByName(displayName).FirstOrDefault();
-                Player target = _playerRepository.FindByUsername(targetUsername.Trim()).FirstOrDefault();
-                FriendRequestStatus status = ResolveRequest(requester, target);
+                Player targetPlayer = _playerRepository.FindByUsername(targetUsername.Trim()).FirstOrDefault();
+                FriendRequestStatus status = ResolveRequest(requester, targetPlayer);
 
-                result = new FriendRequestResult(status, target?.DisplayName ?? string.Empty);
+                requestResult = new FriendRequestResult(status, targetPlayer?.DisplayName ?? string.Empty);
             }
 
-            return result;
+            return requestResult;
         }
 
         /// <summary>
@@ -126,7 +126,7 @@ namespace YachtDice.Server.Logic.Friends
 
             if (player != null && friend != null)
             {
-                Func<Friendship, bool> isAccepted = row => row.Status == FriendshipStatus.Accepted;
+                Func<Friendship, bool> isAccepted = candidate => candidate.Status == FriendshipStatus.Accepted;
                 Friendship friendship = _friendRepository.FindBetween(player.Id, friend.Id)
                     .FirstOrDefault(isAccepted);
 
@@ -280,17 +280,17 @@ namespace YachtDice.Server.Logic.Friends
 
         private static List<string> ToNames(List<Player> players)
         {
-            Func<string, bool> hasName = name => !string.IsNullOrWhiteSpace(name);
-            List<string> names = players
+            Func<string, bool> hasName = playerName => !string.IsNullOrWhiteSpace(playerName);
+            List<string> playerNames = players
                 .Select(player => player.DisplayName)
                 .Where(hasName)
-                .OrderBy(name => name)
+                .OrderBy(playerName => playerName)
                 .ToList();
 
-            return names;
+            return playerNames;
         }
 
-        private FriendRequestStatus ResolveRequest(Player requester, Player target)
+        private FriendRequestStatus ResolveRequest(Player requester, Player targetPlayer)
         {
             FriendRequestStatus status;
 
@@ -298,40 +298,42 @@ namespace YachtDice.Server.Logic.Friends
             {
                 status = FriendRequestStatus.PlayerNotFound;
             }
-            else if (target == null)
+            else if (targetPlayer == null)
             {
                 status = FriendRequestStatus.UsernameNotFound;
             }
-            else if (target.Id == requester.Id)
+            else if (targetPlayer.Id == requester.Id)
             {
                 status = FriendRequestStatus.SelfRequest;
             }
             else
             {
-                status = CreateRequest(requester, target);
+                status = CreateRequest(requester, targetPlayer);
             }
 
             return status;
         }
 
-        private FriendRequestStatus CreateRequest(Player requester, Player target)
+        private FriendRequestStatus CreateRequest(Player requester, Player targetPlayer)
         {
-            Friendship existing = _friendRepository.FindBetween(requester.Id, target.Id).FirstOrDefault();
+            Friendship existingFriendship = _friendRepository
+                .FindBetween(requester.Id, targetPlayer.Id)
+                .FirstOrDefault();
             FriendRequestStatus status;
 
-            if (existing == null)
+            if (existingFriendship == null)
             {
-                status = AddRequestIfAllowed(requester, target);
+                status = AddRequestIfAllowed(requester, targetPlayer);
             }
-            else if (existing.Status == FriendshipStatus.Blocked)
+            else if (existingFriendship.Status == FriendshipStatus.Blocked)
             {
                 status = FriendRequestStatus.Blocked;
             }
-            else if (existing.Status == FriendshipStatus.Accepted)
+            else if (existingFriendship.Status == FriendshipStatus.Accepted)
             {
                 status = FriendRequestStatus.AlreadyFriends;
             }
-            else if (existing.RequesterId == requester.Id)
+            else if (existingFriendship.RequesterId == requester.Id)
             {
                 status = FriendRequestStatus.AlreadyRequested;
             }
@@ -343,7 +345,7 @@ namespace YachtDice.Server.Logic.Friends
             return status;
         }
 
-        private FriendRequestStatus AddRequestIfAllowed(Player requester, Player target)
+        private FriendRequestStatus AddRequestIfAllowed(Player requester, Player targetPlayer)
         {
             FriendRequestStatus status;
 
@@ -351,7 +353,7 @@ namespace YachtDice.Server.Logic.Friends
             {
                 status = FriendRequestStatus.TooManyPendingRequests;
             }
-            else if (HasMaxFriends(requester.Id) || HasMaxFriends(target.Id))
+            else if (HasMaxFriends(requester.Id) || HasMaxFriends(targetPlayer.Id))
             {
                 status = FriendRequestStatus.FriendLimitReached;
             }
@@ -360,7 +362,7 @@ namespace YachtDice.Server.Logic.Friends
                 var pendingFriendship = new Friendship
                 {
                     RequesterId = requester.Id,
-                    AddresseeId = target.Id,
+                    AddresseeId = targetPlayer.Id,
                     Status = FriendshipStatus.Pending,
                     CreateDate = DateTime.UtcNow
                 };
@@ -415,12 +417,12 @@ namespace YachtDice.Server.Logic.Friends
 
         private void SaveBlock(Player player, Player blocked)
         {
-            Friendship existing = _friendRepository.FindBetween(player.Id, blocked.Id).FirstOrDefault();
-            bool isAlreadyBlocked = existing != null && existing.Status == FriendshipStatus.Blocked;
+            Friendship existingFriendship = _friendRepository.FindBetween(player.Id, blocked.Id).FirstOrDefault();
+            bool isAlreadyBlocked = existingFriendship != null && existingFriendship.Status == FriendshipStatus.Blocked;
 
-            if (existing != null && !isAlreadyBlocked)
+            if (existingFriendship != null && !isAlreadyBlocked)
             {
-                _friendRepository.Remove(existing);
+                _friendRepository.Remove(existingFriendship);
             }
 
             if (!isAlreadyBlocked)
@@ -437,7 +439,7 @@ namespace YachtDice.Server.Logic.Friends
         private Friendship FindBlockMadeBy(Player player, Player blocked)
         {
             Func<Friendship, bool> isBlockMadeByPlayer =
-                row => row.Status == FriendshipStatus.Blocked && row.RequesterId == player.Id;
+                friendship => friendship.Status == FriendshipStatus.Blocked && friendship.RequesterId == player.Id;
 
             return _friendRepository.FindBetween(player.Id, blocked.Id).FirstOrDefault(isBlockMadeByPlayer);
         }

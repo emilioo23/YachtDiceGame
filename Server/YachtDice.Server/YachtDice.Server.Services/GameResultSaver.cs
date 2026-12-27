@@ -97,7 +97,7 @@ namespace YachtDice.Server.Services
             {
                 int gameCount = CountWaitingGames();
 
-                for (int index = 0; index < gameCount; index++)
+                for (int gameIndex = 0; gameIndex < gameCount; gameIndex++)
                 {
                     Retry(TakeWaitingGame());
                 }

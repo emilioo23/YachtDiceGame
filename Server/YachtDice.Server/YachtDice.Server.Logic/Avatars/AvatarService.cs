@@ -9,9 +9,9 @@ using YachtDice.Server.Logic.Players;
 namespace YachtDice.Server.Logic.Avatars
 {
     /// <summary>
-    /// _avatars of the players: the catalog of unlockable avatars, the level of a player and the change of avatar.
+    /// Avatars of the players: the catalog of unlockable avatars, the level of a player and the change of avatar.
     /// </summary>
-    public class AvatarService : IAvatarLookup
+    public class AvatarService : IAvatarLookup, IAvatarService
     {
         /// <summary>
         /// Identifier of the avatar that every new player has.
@@ -66,7 +66,7 @@ namespace YachtDice.Server.Logic.Avatars
             MythicLevel
         };
         private static readonly List<UnlockableAvatar> _avatars = _requiredLevels
-            .Select((level, index) => new UnlockableAvatar(FirstAvatarId + index, level))
+            .Select((level, avatarIndex) => new UnlockableAvatar(FirstAvatarId + avatarIndex, level))
             .ToList();
 
         /// <summary>
@@ -219,14 +219,14 @@ namespace YachtDice.Server.Logic.Avatars
 
         private List<Player> FindPlayers(string displayName)
         {
-            var matches = new List<Player>();
+            var foundPlayers = new List<Player>();
 
             if (!string.IsNullOrWhiteSpace(displayName))
             {
-                matches = _playerRepository.FindByName(displayName);
+                foundPlayers = _playerRepository.FindByName(displayName);
             }
 
-            return matches;
+            return foundPlayers;
         }
     }
 }

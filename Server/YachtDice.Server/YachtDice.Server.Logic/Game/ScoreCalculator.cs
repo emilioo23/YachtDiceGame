@@ -146,9 +146,9 @@ namespace YachtDice.Server.Logic.Game
                 throw new ArgumentOutOfRangeException(nameof(category), LogMessages.UnknownCategoryMessage);
             }
 
-            int value = ScoreCalculator.GetFaceValue(category);
+            int faceValue = ScoreCalculator.GetFaceValue(category);
 
-            return hand.CountFace(value) * value;
+            return hand.CountFace(faceValue) * faceValue;
         }
 
         private static int ScoreFullHouse(DiceHand hand)

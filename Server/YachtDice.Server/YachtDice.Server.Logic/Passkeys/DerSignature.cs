@@ -76,19 +76,19 @@ namespace YachtDice.Server.Logic.Passkeys
                 return isValid;
             }
 
-            private bool TryReadInteger(int partSize, out byte[] value)
+            private bool TryReadInteger(int partSize, out byte[] integerBytes)
             {
                 var length = 0;
                 bool hasHeader = TryReadTag(IntegerTag) && TryReadLength(out length);
                 bool fitsInData = length > 0 && length <= _data.Length - _position;
                 bool isValid = hasHeader && fitsInData;
 
-                value = null;
+                integerBytes = null;
 
                 if (isValid)
                 {
-                    value = Pad(length, partSize);
-                    isValid = value != null;
+                    integerBytes = Pad(length, partSize);
+                    isValid = integerBytes != null;
                     _position += length;
                 }
 
@@ -115,15 +115,15 @@ namespace YachtDice.Server.Logic.Passkeys
 
                 if (isValid)
                 {
-                    int first = _data[_position];
+                    int firstByte = _data[_position];
 
                     _position++;
 
-                    if (first < LongFormFlag)
+                    if (firstByte < LongFormFlag)
                     {
-                        length = first;
+                        length = firstByte;
                     }
-                    else if (first == OneByteLongForm && _position < _data.Length)
+                    else if (firstByte == OneByteLongForm && _position < _data.Length)
                     {
                         length = _data[_position];
                         _position++;

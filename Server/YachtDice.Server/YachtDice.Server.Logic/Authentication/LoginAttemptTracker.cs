@@ -70,13 +70,6 @@ namespace YachtDice.Server.Logic.Authentication
         }
 
         /// <summary>
-        /// Counts a wrong password and locks the account when it reaches a limit.
-        /// </summary>
-        /// <param name="playerId">Identifier of the player.</param>
-        /// <param name="now">Current moment, in UTC.</param>
-        /// <returns>The lock that starts with this wrong password, or <see cref="LoginLock.None"/>.</returns>
-        /// <exception cref="Data.Exceptions.DataAccessException">The new lock could not be saved.</exception>
-        /// <summary>
         /// Looks for the last lock saved for the player, even if it already ended.
         /// </summary>
         /// <param name="playerId">Player whose lock is searched.</param>
@@ -86,6 +79,13 @@ namespace YachtDice.Server.Logic.Authentication
             return _playerRepository.FindLocks(playerId).FirstOrDefault();
         }
 
+        /// <summary>
+        /// Counts a wrong password and locks the account when it reaches a limit.
+        /// </summary>
+        /// <param name="playerId">Identifier of the player.</param>
+        /// <param name="now">Current moment, in UTC.</param>
+        /// <returns>The lock that starts with this wrong password, or <see cref="LoginLock.None"/>.</returns>
+        /// <exception cref="Data.Exceptions.DataAccessException">The new lock could not be saved.</exception>
         public LoginLock RegisterFailure(int playerId, DateTime now)
         {
             LoginLock newLock;

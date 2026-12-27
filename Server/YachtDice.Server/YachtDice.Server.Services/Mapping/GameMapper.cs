@@ -21,7 +21,7 @@ namespace YachtDice.Server.Services.Mapping
         /// <returns>The state of the game for the clients.</returns>
         public static Contracts.GameState ToContract(LogicGame.GameSnapshot snapshot, int turnSecondsLeft)
         {
-            var state = new Contracts.GameState
+            var gameState = new Contracts.GameState
             {
                 Status = snapshot.IsFinished ? Contracts.GameStatus.Finished : Contracts.GameStatus.InProgress,
                 Version = snapshot.Version,
@@ -40,10 +40,10 @@ namespace YachtDice.Server.Services.Mapping
 
             if (snapshot.HasResultSaveFailed)
             {
-                HideExperience(state);
+                HideExperience(gameState);
             }
 
-            return state;
+            return gameState;
         }
 
         /// <summary>

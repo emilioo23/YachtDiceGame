@@ -80,11 +80,11 @@ namespace YachtDice.Server.Services
         /// <summary>
         /// Tells the room that a player entered and, if the player came back to a game, continues it.
         /// </summary>
-        /// <param name="entered">Outcome of the entry of the player.</param>
-        public void AnnounceEntry(LogicRooms.RoomResult entered)
+        /// <param name="entryResult">Outcome of the entry of the player.</param>
+        public void AnnounceEntry(LogicRooms.RoomResult entryResult)
         {
-            ResumeGameIfReturned(entered);
-            _notifier.Broadcast(entered.Room, GetJoinEventType(entered));
+            ResumeGameIfReturned(entryResult);
+            _notifier.Broadcast(entryResult.Room, GetJoinEventType(entryResult));
         }
 
         /// <summary>

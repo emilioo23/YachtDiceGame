@@ -48,6 +48,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Authentication\ILoginService.cs" />
+    <Compile Include="Authentication\IPasswordChangeService.cs" />
     <Compile Include="Authentication\IPasswordRecoveryService.cs" />
     <Compile Include="Authentication\IRegistrationService.cs" />
     <Compile Include="Authentication\IVerificationService.cs" />
@@ -68,6 +69,7 @@
     <Compile Include="Authentication\RegistrationService.cs" />
     <Compile Include="Authentication\RegistrationVerification.cs" />
     <Compile Include="Avatars\AvatarChangeStatus.cs" />
+    <Compile Include="Avatars\IAvatarService.cs" />
     <Compile Include="Avatars\UnlockableAvatar.cs" />
     <Compile Include="Avatars\AvatarService.cs" />
     <Compile Include="Avatars\IAvatarLookup.cs" />
@@ -128,6 +130,7 @@
     <Compile Include="Game\YachtGame.cs" />
     <Compile Include="Logging\AppLogger.cs" />
     <Compile Include="Logging\SqlErrorDescription.cs" />
+    <Compile Include="Moderation\IMessageCensor.cs" />
     <Compile Include="Moderation\OffensiveWordFilter.cs" />
     <Compile Include="Passkeys\AuthenticatorData.cs" />
     <Compile Include="Passkeys\Base64Url.cs" />
@@ -156,6 +159,11 @@
     <Compile Include="Players\AchievementRules.cs" />
     <Compile Include="Players\AchievementCatalog.cs" />
     <Compile Include="Players\AchievementStatus.cs" />
+    <Compile Include="Players\ILeaderboardService.cs" />
+    <Compile Include="Players\IPlayerAccountService.cs" />
+    <Compile Include="Players\IPlayerAchievementService.cs" />
+    <Compile Include="Players\IPlayerFlagService.cs" />
+    <Compile Include="Players\IPlayerStatisticsService.cs" />
     <Compile Include="Players\TitleChangeStatus.cs" />
     <Compile Include="Players\FlagChangeStatus.cs" />
     <Compile Include="Players\LeaderboardEntry.cs" />
@@ -178,6 +186,7 @@
       <DependentUpon>EmailStrings.resx</DependentUpon>
     </Compile>
     <Compile Include="Rooms\GameRoom.cs" />
+    <Compile Include="Rooms\IKickHistoryService.cs" />
     <Compile Include="Rooms\KickHistoryEntry.cs" />
     <Compile Include="Rooms\KickHistoryService.cs" />
     <Compile Include="Rooms\ComputerDifficulty.cs" />
@@ -207,6 +216,10 @@
     <Compile Include="Rooms\RoomStatus.cs" />
     <Compile Include="Rooms\RoomSummary.cs" />
     <Compile Include="Security\CredentialRules.cs" />
+    <Compile Include="Security\ISessionReader.cs" />
+    <Compile Include="Security\ISessionRegistry.cs" />
+    <Compile Include="Security\ISessionStarter.cs" />
+    <Compile Include="Security\ISessionUpdater.cs" />
     <Compile Include="Security\PasswordHasher.cs" />
     <Compile Include="Security\SessionRegistry.cs" />
     <Compile Include="TwoFactor\BackupCodeCreation.cs" />

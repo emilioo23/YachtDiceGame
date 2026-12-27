@@ -92,18 +92,18 @@ namespace YachtDice.Server.Logic.Game
         /// game waits until someone comes back. The player who had the turn keeps the dice and the rolls made if
         /// that player is the first to come back.
         /// </summary>
-        /// <param name="saved">Saved game, with the identifiers that the room gave to the players.</param>
+        /// <param name="savedGame">Saved game, with the identifiers that the room gave to the players.</param>
         /// <param name="dieRoller">Rolls the dice of the game.</param>
         /// <param name="turnSeconds">Seconds that a player has to play a turn.</param>
         /// <returns>The restored game.</returns>
-        public static YachtGame Restore(GameSnapshot saved, IDieRoller dieRoller, int turnSeconds)
+        public static YachtGame Restore(GameSnapshot savedGame, IDieRoller dieRoller, int turnSeconds)
         {
             IEnumerable<GameParticipant> participants =
-                saved.Players.Select(player => new GameParticipant(player.PlayerId, player.Name));
+                savedGame.Players.Select(player => new GameParticipant(player.PlayerId, player.Name));
             var game = new YachtGame(participants, dieRoller, turnSeconds);
 
-            game.LoadPlayers(saved.Players);
-            game.LoadTurn(saved);
+            game.LoadPlayers(savedGame.Players);
+            game.LoadTurn(savedGame);
 
             return game;
         }
@@ -254,11 +254,11 @@ namespace YachtDice.Server.Logic.Game
         public void Remove(string playerId)
         {
             Predicate<GamePlayer> isSamePlayerId = player => player.PlayerId == playerId;
-            int index = _players.FindIndex(isSamePlayerId);
+            int playerIndex = _players.FindIndex(isSamePlayerId);
 
-            if (index != NoPlayerIndex)
+            if (playerIndex != NoPlayerIndex)
             {
-                RemoveAt(index);
+                RemoveAt(playerIndex);
                 FinishIfOnePlayerIsLeft();
             }
         }
@@ -339,31 +339,33 @@ namespace YachtDice.Server.Logic.Game
 
         private void LoadPlayers(IList<PlayerSnapshot> savedPlayers)
         {
-            for (var index = 0; index < _players.Count; index++)
+            for (var playerIndex = 0; playerIndex < _players.Count; playerIndex++)
             {
-                PlayerSnapshot saved = savedPlayers[index];
+                PlayerSnapshot savedPlayer = savedPlayers[playerIndex];
 
-                _players[index].Card.Restore(saved.Scores, saved.YachtBonus / ScoreCard.YachtBonusPoints);
-                _players[index].HasForfeited = saved.HasForfeited;
-                _players[index].IsPresent = false;
-                TurnNumber += saved.Scores.Count;
+                _players[playerIndex].Card.Restore(
+                    savedPlayer.Scores,
+                    savedPlayer.YachtBonus / ScoreCard.YachtBonusPoints);
+                _players[playerIndex].HasForfeited = savedPlayer.HasForfeited;
+                _players[playerIndex].IsPresent = false;
+                TurnNumber += savedPlayer.Scores.Count;
             }
         }
 
-        private void LoadTurn(GameSnapshot saved)
+        private void LoadTurn(GameSnapshot savedGame)
         {
-            int rollsMade = RollsPerTurn - saved.RollsLeft;
-            Predicate<GamePlayer> isCurrentPlayer = player => player.PlayerId == saved.CurrentPlayerId;
+            int rollsMade = RollsPerTurn - savedGame.RollsLeft;
+            Predicate<GamePlayer> isCurrentPlayer = player => player.PlayerId == savedGame.CurrentPlayerId;
             _turnIndex = _players.FindIndex(isCurrentPlayer);
             bool hasDice = _turnIndex != NoPlayerIndex
                 && rollsMade > NoRolls
-                && saved.Dice.Count == DiceHand.DiceCount;
+                && savedGame.Dice.Count == DiceHand.DiceCount;
 
             if (hasDice)
             {
                 _rollsMade = Math.Min(rollsMade, RollsPerTurn);
-                saved.Dice.CopyTo(_dice, 0);
-                saved.HeldDice.CopyTo(_heldDice, 0);
+                savedGame.Dice.CopyTo(_dice, 0);
+                savedGame.HeldDice.CopyTo(_heldDice, 0);
             }
         }
 
@@ -457,13 +459,13 @@ namespace YachtDice.Server.Logic.Game
 
         private void RollFree(IReadOnlyList<bool> heldDice)
         {
-            for (var index = 0; index < DiceHand.DiceCount; index++)
+            for (var dieIndex = 0; dieIndex < DiceHand.DiceCount; dieIndex++)
             {
-                _heldDice[index] = heldDice[index];
+                _heldDice[dieIndex] = heldDice[dieIndex];
 
-                if (!heldDice[index])
+                if (!heldDice[dieIndex])
                 {
-                    _dice[index] = _dieRoller.Roll();
+                    _dice[dieIndex] = _dieRoller.Roll();
                 }
             }
 
@@ -550,13 +552,13 @@ namespace YachtDice.Server.Logic.Game
             }
         }
 
-        private void RemoveAt(int index)
+        private void RemoveAt(int playerIndex)
         {
-            bool isCurrentPlayer = index == _turnIndex;
+            bool isCurrentPlayer = playerIndex == _turnIndex;
 
-            _players.RemoveAt(index);
+            _players.RemoveAt(playerIndex);
 
-            if (index <= _turnIndex)
+            if (playerIndex <= _turnIndex)
             {
                 _turnIndex--;
             }
@@ -615,9 +617,9 @@ namespace YachtDice.Server.Logic.Game
                     snapshot.Dice.Add(die);
                 }
 
-                foreach (bool held in _heldDice)
+                foreach (bool isHeld in _heldDice)
                 {
-                    snapshot.HeldDice.Add(held);
+                    snapshot.HeldDice.Add(isHeld);
                 }
 
                 foreach (ScoreEntry option in _players[_turnIndex].Card.GetOptions(_dice))

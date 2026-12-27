@@ -121,20 +121,20 @@ namespace YachtDice.Server.Logic.Players
         /// <summary>
         /// Calculates the experience that a player earns for completing a game.
         /// </summary>
-        /// <param name="total">Total of the scorecard of the player when the game finished.</param>
+        /// <param name="scorecardTotal">Total of the scorecard of the player when the game finished.</param>
         /// <param name="isWinner">True if the player won the game.</param>
         /// <returns>The experience earned in the game.</returns>
         /// <exception cref="ArgumentOutOfRangeException">The total is negative.</exception>
-        public static int CalculateGain(int total, bool isWinner)
+        public static int CalculateGain(int scorecardTotal, bool isWinner)
         {
-            if (total < NoPoints)
+            if (scorecardTotal < NoPoints)
             {
-                throw new ArgumentOutOfRangeException(nameof(total), LogMessages.NegativeTotalMessage);
+                throw new ArgumentOutOfRangeException(nameof(scorecardTotal), LogMessages.NegativeTotalMessage);
             }
 
             int baseExperience = isWinner ? WinnerBaseExperience : LoserBaseExperience;
 
-            return baseExperience + total;
+            return baseExperience + scorecardTotal;
         }
 
         private static bool IsAscending(List<int> thresholds)

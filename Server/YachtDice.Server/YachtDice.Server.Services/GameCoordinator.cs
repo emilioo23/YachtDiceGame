@@ -242,12 +242,12 @@ namespace YachtDice.Server.Services
 
             try
             {
-                foreach (LogicGame.GameSnapshot saved in _savedGames.LoadAll())
+                foreach (LogicGame.GameSnapshot savedGame in _savedGames.LoadAll())
                 {
-                    if (roomRestorer.TryRestoreRoom(saved, out LogicRooms.RoomDetails room))
+                    if (roomRestorer.TryRestoreRoom(savedGame, out LogicRooms.RoomDetails room))
                     {
                         _saver.Resume(room);
-                        ResumeSavedGame(saved);
+                        ResumeSavedGame(savedGame);
                         restoredCount++;
                     }
                 }
@@ -267,18 +267,18 @@ namespace YachtDice.Server.Services
             LogicGame.GameSnapshot snapshot,
             Contracts.GameEventType eventType)
         {
-            Contracts.GameEventType chosen = eventType;
+            Contracts.GameEventType chosenEventType = eventType;
 
             if (snapshot.IsAnnulled)
             {
-                chosen = Contracts.GameEventType.GameAnnulled;
+                chosenEventType = Contracts.GameEventType.GameAnnulled;
             }
             else if (snapshot.IsFinished)
             {
-                chosen = Contracts.GameEventType.GameFinished;
+                chosenEventType = Contracts.GameEventType.GameFinished;
             }
 
-            return chosen;
+            return chosenEventType;
         }
 
         private void MarkAbsent(LogicRooms.RoomMember member, Action<LogicRooms.RoomMember> onExpired)
@@ -314,15 +314,15 @@ namespace YachtDice.Server.Services
             LogicGame.GameActionResult result,
             Contracts.GameEventType eventType)
         {
-            Contracts.GameEventType chosen = eventType;
+            Contracts.GameEventType chosenEventType = eventType;
 
             if (result.Status == LogicGame.GameActionStatus.Success)
             {
-                chosen = ChooseTurnEvent(result.Snapshot, eventType);
+                chosenEventType = ChooseTurnEvent(result.Snapshot, eventType);
             }
 
-            bool isOver = chosen == Contracts.GameEventType.GameFinished
-                || chosen == Contracts.GameEventType.GameAnnulled;
+            bool isOver = chosenEventType == Contracts.GameEventType.GameFinished
+                || chosenEventType == Contracts.GameEventType.GameAnnulled;
 
             if (isOver)
             {
@@ -330,7 +330,7 @@ namespace YachtDice.Server.Services
                 _saver.SaveResult(roomCode, result.Snapshot);
             }
 
-            return Complete(roomCode, result, chosen);
+            return Complete(roomCode, result, chosenEventType);
         }
 
         private void Publish(string roomCode, LogicGame.GameSnapshot snapshot, Contracts.GameEventType eventType)
@@ -348,15 +348,15 @@ namespace YachtDice.Server.Services
             }
         }
 
-        private void ResumeSavedGame(LogicGame.GameSnapshot saved)
+        private void ResumeSavedGame(LogicGame.GameSnapshot savedGame)
         {
             Func<LogicGame.PlayerSnapshot, bool> isStillPlaying = player => !player.HasForfeited;
 
-            _gameManager.Restore(saved);
+            _gameManager.Restore(savedGame);
 
-            foreach (LogicGame.PlayerSnapshot player in saved.Players.Where(isStillPlaying))
+            foreach (LogicGame.PlayerSnapshot player in savedGame.Players.Where(isStillPlaying))
             {
-                var member = new LogicRooms.RoomMember(saved.RoomCode, player.PlayerId);
+                var member = new LogicRooms.RoomMember(savedGame.RoomCode, player.PlayerId);
 
                 _timers.StartReconnect(member, RestartReconnectSeconds, () => HandleDisconnectExpired(member));
             }

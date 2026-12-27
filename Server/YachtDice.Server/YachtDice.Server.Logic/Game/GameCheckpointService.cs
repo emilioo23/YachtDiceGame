@@ -174,13 +174,13 @@ namespace YachtDice.Server.Logic.Game
         {
             var dice = new List<RolledDieRecord>();
 
-            for (int index = 0; index < snapshot.Dice.Count; index++)
+            for (int dieIndex = 0; dieIndex < snapshot.Dice.Count; dieIndex++)
             {
                 dice.Add(new RolledDieRecord
                 {
-                    Position = index + FirstDiePosition,
-                    Value = snapshot.Dice[index],
-                    IsHeld = snapshot.HeldDice[index]
+                    Position = dieIndex + FirstDiePosition,
+                    Value = snapshot.Dice[dieIndex],
+                    IsHeld = snapshot.HeldDice[dieIndex]
                 });
             }
 
@@ -189,7 +189,7 @@ namespace YachtDice.Server.Logic.Game
 
         private static CheckpointPlayerRecord ToPlayerRecord(PlayerSnapshot player)
         {
-            Func<ScoreEntry, bool> isFilled = entry => entry.IsFilled;
+            Func<ScoreEntry, bool> isFilled = scoreEntry => scoreEntry.IsFilled;
 
             return new CheckpointPlayerRecord
             {
@@ -201,12 +201,12 @@ namespace YachtDice.Server.Logic.Game
             };
         }
 
-        private static ScoreRecord ToScoreRecord(ScoreEntry entry)
+        private static ScoreRecord ToScoreRecord(ScoreEntry scoreEntry)
         {
             return new ScoreRecord
             {
-                CategoryName = entry.Category.ToString(),
-                Points = entry.Points,
+                CategoryName = scoreEntry.Category.ToString(),
+                Points = scoreEntry.Points,
                 IsUsed = true
             };
         }

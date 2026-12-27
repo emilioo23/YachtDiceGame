@@ -11,7 +11,7 @@ namespace YachtDice.Server.Logic.Players
     /// </summary>
     public sealed class PlayerAchievements
     {
-        private readonly PlayerStatisticsService _statisticsService;
+        private readonly IPlayerStatisticsService _statisticsService;
         private readonly AchievementCatalog _catalog;
 
         /// <summary>
@@ -20,7 +20,7 @@ namespace YachtDice.Server.Logic.Players
         /// <param name="statisticsService">Service that calculates the statistics that unlock achievements.</param>
         /// <param name="catalog">Achievements of the game.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
-        public PlayerAchievements(PlayerStatisticsService statisticsService, AchievementCatalog catalog)
+        public PlayerAchievements(IPlayerStatisticsService statisticsService, AchievementCatalog catalog)
         {
             _statisticsService = statisticsService
                 ?? throw new ArgumentNullException(nameof(statisticsService),

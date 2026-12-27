@@ -64,13 +64,15 @@ namespace YachtDice.Server.Logic.Security
         /// single spaces, hyphens or apostrophes between the words (for example "Mary Jane", "Anne-Marie" or
         /// "O'Brien"). Digits and symbols are not allowed.
         /// </summary>
-        /// <param name="name">Name already trimmed.</param>
+        /// <param name="personName">Name already trimmed.</param>
         /// <returns>True if the name can be used.</returns>
-        public static bool IsValidPersonName(string name)
+        public static bool IsValidPersonName(string personName)
         {
-            bool hasValidLength = name != null && name.Length >= NameMinLength && name.Length <= NameMaxLength;
+            bool hasValidLength = personName != null
+                && personName.Length >= NameMinLength
+                && personName.Length <= NameMaxLength;
 
-            return hasValidLength && _personNameCharacters.IsMatch(name);
+            return hasValidLength && _personNameCharacters.IsMatch(personName);
         }
 
         /// <summary>

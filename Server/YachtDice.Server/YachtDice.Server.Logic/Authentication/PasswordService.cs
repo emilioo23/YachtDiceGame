@@ -14,7 +14,7 @@ namespace YachtDice.Server.Logic.Authentication
     /// <summary>
     /// Recovers and changes the passwords of the accounts.
     /// </summary>
-    public class PasswordService : IPasswordRecoveryService
+    public class PasswordService : IPasswordRecoveryService, IPasswordChangeService
     {
         private const int RecentLockDays = 7;
 
@@ -28,7 +28,7 @@ namespace YachtDice.Server.Logic.Authentication
         /// Initializes the service with the components it needs.
         /// </summary>
         /// <param name="resetRepository">Repository that keeps the recovery codes and finds the players.</param>
-        /// <param name="emailSender">Sender of the email with the recovery code, with the template of this service.</param>
+        /// <param name="emailSender">Sender of the email with the recovery code and its template.</param>
         /// <param name="attemptTracker">Counter of wrong passwords, shared by all the logins of the server.</param>
         public PasswordService(
             IPasswordResetRepository resetRepository,
@@ -78,14 +78,14 @@ namespace YachtDice.Server.Logic.Authentication
         /// Checks the recovery code and, if it is correct, saves the new password.
         /// </summary>
         /// <param name="email">Email of the account to recover.</param>
-        /// <param name="code">Recovery code written by the player.</param>
+        /// <param name="resetCode">Recovery code written by the player.</param>
         /// <param name="newPassword">Password that the player wants.</param>
         /// <returns>Outcome of the confirmation.</returns>
-        public PasswordResetStatus ConfirmReset(string email, string code, string newPassword)
+        public PasswordResetStatus ConfirmReset(string email, string resetCode, string newPassword)
         {
             PasswordResetStatus status;
 
-            if (!HasAllFields(email, code, newPassword))
+            if (!HasAllFields(email, resetCode, newPassword))
             {
                 status = PasswordResetStatus.MissingRequiredField;
             }
@@ -95,7 +95,7 @@ namespace YachtDice.Server.Logic.Authentication
             }
             else
             {
-                status = CheckPlayerCode(email, code, newPassword);
+                status = CheckPlayerCode(email, resetCode, newPassword);
             }
 
             return status;
@@ -145,10 +145,10 @@ namespace YachtDice.Server.Logic.Authentication
             return summary;
         }
 
-        private static bool HasAllFields(string email, string code, string newPassword)
+        private static bool HasAllFields(string email, string resetCode, string newPassword)
         {
             return !string.IsNullOrWhiteSpace(email)
-                && !string.IsNullOrWhiteSpace(code)
+                && !string.IsNullOrWhiteSpace(resetCode)
                 && !string.IsNullOrWhiteSpace(newPassword);
         }
 
@@ -168,8 +168,8 @@ namespace YachtDice.Server.Logic.Authentication
 
         private void CreateAndSendCode(Player player, CultureInfo culture)
         {
-            string code = SecureCodes.Generate(SecureCodes.CodeLength);
-            string codeHash = PasswordHasher.ComputeResetCodeHash(player.Id, code);
+            string resetCode = SecureCodes.Generate(SecureCodes.CodeLength);
+            string codeHash = PasswordHasher.ComputeResetCodeHash(player.Id, resetCode);
 
             var token = new PwdResetToken
             {
@@ -181,7 +181,7 @@ namespace YachtDice.Server.Logic.Authentication
             _resetRepository.Save(token);
             _attempts.Reset(player.Id);
 
-            bool isSent = _emailSender.Send(player, code, culture);
+            bool isSent = _emailSender.Send(player, resetCode, culture);
 
             if (!isSent)
             {
@@ -190,20 +190,20 @@ namespace YachtDice.Server.Logic.Authentication
 
         }
 
-        private PasswordResetStatus CheckPlayerCode(string email, string code, string newPassword)
+        private PasswordResetStatus CheckPlayerCode(string email, string resetCode, string newPassword)
         {
             Player player = _resetRepository.FindByEmail(email.Trim()).FirstOrDefault();
             PasswordResetStatus status = PasswordResetStatus.CodeExpired;
 
             if (player != null)
             {
-                status = CheckSavedCode(player, code, newPassword);
+                status = CheckSavedCode(player, resetCode, newPassword);
             }
 
             return status;
         }
 
-        private PasswordResetStatus CheckSavedCode(Player player, string code, string newPassword)
+        private PasswordResetStatus CheckSavedCode(Player player, string resetCode, string newPassword)
         {
             PwdResetToken token = _resetRepository.FindByPlayerId(player.Id).FirstOrDefault();
             PasswordResetStatus status = PasswordResetStatus.CodeExpired;
@@ -214,16 +214,16 @@ namespace YachtDice.Server.Logic.Authentication
             }
             else if (token != null)
             {
-                status = CheckCodeMatch(token, code, newPassword);
+                status = CheckCodeMatch(token, resetCode, newPassword);
             }
 
             return status;
         }
 
-        private PasswordResetStatus CheckCodeMatch(PwdResetToken token, string code, string newPassword)
+        private PasswordResetStatus CheckCodeMatch(PwdResetToken token, string resetCode, string newPassword)
         {
             int playerId = token.PlayerId;
-            string enteredHash = PasswordHasher.ComputeResetCodeHash(playerId, code.Trim());
+            string enteredHash = PasswordHasher.ComputeResetCodeHash(playerId, resetCode.Trim());
             bool isCorrect = string.Equals(enteredHash, token.Token, StringComparison.OrdinalIgnoreCase);
             PasswordResetStatus status;
 

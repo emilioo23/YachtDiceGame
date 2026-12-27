@@ -36,11 +36,11 @@ namespace YachtDice.Server.Logic.Email
         /// Sends the code to the email of the player.
         /// </summary>
         /// <param name="player">Player who receives the code.</param>
-        /// <param name="code">Code to send.</param>
+        /// <param name="emailedCode">Code to send.</param>
         /// <param name="culture">Language of the email.</param>
         /// <returns>True if the email was delivered to the mail server.</returns>
         /// <exception cref="ArgumentNullException">The player or the culture is null.</exception>
-        public bool Send(Player player, string code, CultureInfo culture)
+        public bool Send(Player player, string emailedCode, CultureInfo culture)
         {
             if (player == null)
             {
@@ -57,7 +57,7 @@ namespace YachtDice.Server.Logic.Email
             {
                 ToAddress = player.Email,
                 Subject = subject,
-                Body = BuildBody(player.DisplayName, code, culture)
+                Body = BuildBody(player.DisplayName, emailedCode, culture)
             };
 
             bool isSent = _emailService.TrySend(message);
@@ -68,11 +68,11 @@ namespace YachtDice.Server.Logic.Email
             return isSent;
         }
 
-        private string BuildBody(string playerDisplayName, string code, CultureInfo culture)
+        private string BuildBody(string playerDisplayName, string emailedCode, CultureInfo culture)
         {
             string template = EmailStrings.ResourceManager.GetString(_template.BodyResourceKey, culture);
 
-            return string.Format(culture, template, playerDisplayName, code, _template.ExpirationMinutes);
+            return string.Format(culture, template, playerDisplayName, emailedCode, _template.ExpirationMinutes);
         }
 
         private string DescribeEmail(string logFormat)

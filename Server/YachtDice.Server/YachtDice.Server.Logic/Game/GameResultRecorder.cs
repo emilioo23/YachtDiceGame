@@ -51,7 +51,7 @@ namespace YachtDice.Server.Logic.Game
                 throw new ArgumentNullException(nameof(snapshot), LogMessages.NullSnapshotMessage);
             }
 
-            var result = new GameResultRecord
+            var gameResult = new GameResultRecord
             {
                 MaxPlayers = settings.MaxPlayers,
                 IsPrivate = settings.IsPrivate,
@@ -64,30 +64,30 @@ namespace YachtDice.Server.Logic.Game
 
             foreach (PlayerSnapshot player in snapshot.Players.Where(isPerson))
             {
-                AddIfRegistered(result, savedPlayerIds, player);
+                AddIfRegistered(gameResult, savedPlayerIds, player);
             }
 
             Func<PlayerSnapshot, bool> isComputer = candidate => candidate.IsComputer;
 
             foreach (PlayerSnapshot computer in snapshot.Players.Where(isComputer))
             {
-                result.ComputerPlayers.Add(CreateComputerResult(computer));
+                gameResult.ComputerPlayers.Add(CreateComputerResult(computer));
             }
 
-            if (result.Players.Count > 0)
+            if (gameResult.Players.Count > 0)
             {
-                result.HostPlayerId = result.Players.First().PlayerId;
-                _resultRepository.Save(result);
+                gameResult.HostPlayerId = gameResult.Players.First().PlayerId;
+                _resultRepository.Save(gameResult);
             }
         }
 
-        private void AddIfRegistered(GameResultRecord result, ISet<int> savedPlayerIds, PlayerSnapshot player)
+        private void AddIfRegistered(GameResultRecord gameResult, ISet<int> savedPlayerIds, PlayerSnapshot player)
         {
             Player account = _playerLookup.FindByName(player.Name).FirstOrDefault();
 
             if (account != null && savedPlayerIds.Add(account.Id))
             {
-                result.Players.Add(CreatePlayerResult(account, player, result.IsAnnulled));
+                gameResult.Players.Add(CreatePlayerResult(account, player, gameResult.IsAnnulled));
             }
         }
 
@@ -104,13 +104,13 @@ namespace YachtDice.Server.Logic.Game
             };
         }
 
-        private static ScoreRecord ToScoreRecord(ScoreEntry entry)
+        private static ScoreRecord ToScoreRecord(ScoreEntry scoreEntry)
         {
             return new ScoreRecord
             {
-                CategoryName = entry.Category.ToString(),
-                Points = entry.Points,
-                IsUsed = entry.IsFilled
+                CategoryName = scoreEntry.Category.ToString(),
+                Points = scoreEntry.Points,
+                IsUsed = scoreEntry.IsFilled
             };
         }
 

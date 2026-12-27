@@ -12,7 +12,7 @@ namespace YachtDice.Server.Logic.Moderation
     /// Finds the offensive words of a list, in Spanish and in English, inside the names and the chat messages.
     /// The list comes from a file of the server, so it can grow without compiling the server again.
     /// </summary>
-    public sealed class OffensiveWordFilter
+    public sealed class OffensiveWordFilter : IMessageCensor
     {
         private const char PartSeparator = ' ';
         private const int ShortWordLength = 4;
@@ -138,10 +138,10 @@ namespace YachtDice.Server.Logic.Moderation
                 spacedLetters.Append(letterOrSpace);
             }
 
-            string[] parts = spacedLetters.ToString()
+            string[] letterParts = spacedLetters.ToString()
                 .Split(new[] { PartSeparator }, StringSplitOptions.RemoveEmptyEntries);
 
-            return new HashSet<string>(parts);
+            return new HashSet<string>(letterParts);
         }
 
         private static string ToPlainLetters(string username)

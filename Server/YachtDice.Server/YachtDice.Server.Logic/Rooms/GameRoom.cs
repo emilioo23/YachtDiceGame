@@ -171,11 +171,11 @@ namespace YachtDice.Server.Logic.Rooms
         /// <summary>
         /// Indicates whether the text is the code of the room. The case does not matter.
         /// </summary>
-        /// <param name="code">Code to compare, without spaces around it.</param>
+        /// <param name="roomCode">Code to compare, without spaces around it.</param>
         /// <returns>True if it is the code of the room.</returns>
-        public bool HasCode(string code)
+        public bool HasCode(string roomCode)
         {
-            return string.Equals(Code, code, StringComparison.OrdinalIgnoreCase);
+            return string.Equals(Code, roomCode, StringComparison.OrdinalIgnoreCase);
         }
 
         /// <summary>
@@ -252,10 +252,10 @@ namespace YachtDice.Server.Logic.Rooms
         /// <returns>True if a person with that name is inside the room.</returns>
         public bool TryFindPerson(string displayName, out RoomPlayer player)
         {
-            string name = displayName.Trim();
+            string trimmedName = displayName.Trim();
 
             Func<RoomPlayer, bool> isPersonWithName = candidate => !candidate.IsComputer
-                && string.Equals(candidate.DisplayName, name, StringComparison.OrdinalIgnoreCase);
+                && string.Equals(candidate.DisplayName, trimmedName, StringComparison.OrdinalIgnoreCase);
 
             player = _players.FirstOrDefault(isPersonWithName);
 
@@ -311,10 +311,10 @@ namespace YachtDice.Server.Logic.Rooms
         /// <returns><c>true</c> if an absent player had the name; otherwise, <c>false</c>.</returns>
         public bool TryReturnPlayer(string displayName, out RoomPlayer player)
         {
-            string name = displayName.Trim();
+            string trimmedName = displayName.Trim();
 
             player = _absentPlayers.FirstOrDefault(
-                candidate => string.Equals(candidate.DisplayName, name, StringComparison.OrdinalIgnoreCase));
+                candidate => string.Equals(candidate.DisplayName, trimmedName, StringComparison.OrdinalIgnoreCase));
 
             if (player != null)
             {
@@ -333,10 +333,10 @@ namespace YachtDice.Server.Logic.Rooms
         /// <returns><c>true</c> if the player left the game and can return; otherwise, <c>false</c>.</returns>
         public bool HasAbsentPlayer(string displayName)
         {
-            string name = displayName.Trim();
+            string trimmedName = displayName.Trim();
 
             return _absentPlayers.Any(
-                player => string.Equals(player.DisplayName, name, StringComparison.OrdinalIgnoreCase));
+                player => string.Equals(player.DisplayName, trimmedName, StringComparison.OrdinalIgnoreCase));
         }
 
         /// <summary>

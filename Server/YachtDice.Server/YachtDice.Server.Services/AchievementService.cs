@@ -15,19 +15,19 @@ namespace YachtDice.Server.Services
     [ServiceBehavior(InstanceContextMode = InstanceContextMode.Single, ConcurrencyMode = ConcurrencyMode.Single)]
     public class AchievementService : ServiceBase, Contracts.IAchievementService
     {
-        private readonly LogicPlayers.ProfileService _profileService;
+        private readonly LogicPlayers.IPlayerAchievementService _achievementService;
 
         /// <summary>
         /// Initializes a new instance of the AchievementService class.
         /// </summary>
-        /// <param name="profileService">Logic that builds and changes the profile of the players.</param>
+        /// <param name="achievementService">Logic that tells the achievements of a player and changes the title.</param>
         /// <param name="access">Sessions and accounts that every service shares.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
-        public AchievementService(LogicPlayers.ProfileService profileService, SessionAccess access)
+        public AchievementService(LogicPlayers.IPlayerAchievementService achievementService, SessionAccess access)
             : base(access)
         {
-            _profileService = profileService
-                ?? throw new ArgumentNullException(nameof(profileService),
+            _achievementService = achievementService
+                ?? throw new ArgumentNullException(nameof(achievementService),
                     LogMessages.AchievementNullDependencyMessage);
         }
 
@@ -51,14 +51,14 @@ namespace YachtDice.Server.Services
 
         private List<Contracts.Achievement> ProcessAchievements(string playerName)
         {
-            List<LogicPlayers.AchievementStatus> achievements = _profileService.GetAchievements(playerName);
+            List<LogicPlayers.AchievementStatus> achievements = _achievementService.GetAchievements(playerName);
 
             return achievements.Select(ToAchievementContract).ToList();
         }
 
         private Contracts.TitleChangeResultCode ProcessTitleChange(string playerName, int titleId)
         {
-            LogicPlayers.TitleChangeStatus status = _profileService.ChangeTitle(playerName, titleId);
+            LogicPlayers.TitleChangeStatus status = _achievementService.ChangeTitle(playerName, titleId);
 
             return Mapping.EnumMapper.Map<LogicPlayers.TitleChangeStatus, Contracts.TitleChangeResultCode>(status);
         }

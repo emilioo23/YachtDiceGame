@@ -18,7 +18,7 @@ namespace YachtDice.Server.Services
     public class RoomModerationService : ServiceBase, Contracts.IRoomModerationService
     {
         private readonly RoomModerator _moderator;
-        private readonly LogicRooms.KickHistoryService _kickHistoryService;
+        private readonly LogicRooms.IKickHistoryService _kickHistoryService;
 
         /// <summary>
         /// Initializes a new instance of the RoomModerationService class.
@@ -29,7 +29,7 @@ namespace YachtDice.Server.Services
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
         public RoomModerationService(
             RoomModerator moderator,
-            LogicRooms.KickHistoryService kickHistoryService,
+            LogicRooms.IKickHistoryService kickHistoryService,
             SessionAccess access)
             : base(access)
         {
@@ -113,13 +113,13 @@ namespace YachtDice.Server.Services
 
         private List<Contracts.KickHistoryEntry> ProcessKickHistory(string displayName)
         {
-            Func<LogicRooms.KickHistoryEntry, Contracts.KickHistoryEntry> toContract = entry =>
+            Func<LogicRooms.KickHistoryEntry, Contracts.KickHistoryEntry> toContract = kickHistoryEntry =>
                 new Contracts.KickHistoryEntry
                 {
-                    HostName = entry.HostName,
-                    TargetName = entry.TargetName,
-                    RoomCode = entry.RoomCode,
-                    Date = entry.Date
+                    HostName = kickHistoryEntry.HostName,
+                    TargetName = kickHistoryEntry.TargetName,
+                    RoomCode = kickHistoryEntry.RoomCode,
+                    Date = kickHistoryEntry.Date
                 };
 
             return _kickHistoryService.GetHistory(displayName).Select(toContract).ToList();

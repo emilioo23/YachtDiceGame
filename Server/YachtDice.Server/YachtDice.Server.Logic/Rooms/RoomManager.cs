@@ -121,20 +121,20 @@ namespace YachtDice.Server.Logic.Rooms
         public string FindPendingRoomCode(string playerName)
         {
             RejectBlankName(playerName);
-            string code = string.Empty;
+            string roomCode = string.Empty;
 
             lock (_syncRoot)
             {
                 Func<GameRoom, bool> isPendingForPlayer = room => room.IsStarted && room.HasAbsentPlayer(playerName);
-                GameRoom pending = _rooms.Values.FirstOrDefault(isPendingForPlayer);
+                GameRoom pendingRoom = _rooms.Values.FirstOrDefault(isPendingForPlayer);
 
-                if (pending != null)
+                if (pendingRoom != null)
                 {
-                    code = pending.Code;
+                    roomCode = pendingRoom.Code;
                 }
             }
 
-            return code;
+            return roomCode;
         }
 
         /// <inheritdoc />
@@ -178,25 +178,25 @@ namespace YachtDice.Server.Logic.Rooms
         }
 
         /// <inheritdoc />
-        public bool TryRestoreRoom(GameSnapshot saved, out RoomDetails details)
+        public bool TryRestoreRoom(GameSnapshot savedGame, out RoomDetails details)
         {
-            if (saved == null)
+            if (savedGame == null)
             {
-                throw new ArgumentNullException(nameof(saved), LogMessages.NullSavedGameMessage);
+                throw new ArgumentNullException(nameof(savedGame), LogMessages.NullSavedGameMessage);
             }
 
-            GameRoom room = CreateRestoredRoom(saved);
+            GameRoom room = CreateRestoredRoom(savedGame);
             bool isRestored;
 
             details = RoomDetails.CreateEmpty();
 
             lock (_syncRoot)
             {
-                isRestored = !_rooms.ContainsKey(saved.RoomCode);
+                isRestored = !_rooms.ContainsKey(savedGame.RoomCode);
 
                 if (isRestored)
                 {
-                    _rooms[saved.RoomCode] = room;
+                    _rooms[savedGame.RoomCode] = room;
                     details = room.ToDetails();
                 }
             }
@@ -428,11 +428,11 @@ namespace YachtDice.Server.Logic.Rooms
             }
         }
 
-        private GameRoom CreateRestoredRoom(GameSnapshot saved)
+        private GameRoom CreateRestoredRoom(GameSnapshot savedGame)
         {
-            var room = new GameRoom(saved.RoomCode, saved.Settings, DateTime.UtcNow) { IsStarted = true };
+            var room = new GameRoom(savedGame.RoomCode, savedGame.Settings, DateTime.UtcNow) { IsStarted = true };
 
-            foreach (PlayerSnapshot player in saved.Players)
+            foreach (PlayerSnapshot player in savedGame.Players)
             {
                 if (!player.HasForfeited)
                 {
@@ -453,7 +453,7 @@ namespace YachtDice.Server.Logic.Rooms
             return new RoomApplicant(playerName, avatarId, level);
         }
 
-        private RoomResult ExecuteInRoom(string roomCode, Func<GameRoom, RoomResult> operation)
+        private RoomResult ExecuteInRoom(string roomCode, Func<GameRoom, RoomResult> roomAction)
         {
             RoomResult result = RoomResult.CreateFailed(RoomStatus.RoomNotFound);
 
@@ -461,7 +461,7 @@ namespace YachtDice.Server.Logic.Rooms
             {
                 if (TryGetRoom(roomCode, out GameRoom room))
                 {
-                    result = operation(room);
+                    result = roomAction(room);
                 }
             }
 
@@ -512,15 +512,15 @@ namespace YachtDice.Server.Logic.Rooms
 
         private string CreateUniqueCode()
         {
-            string code;
+            string roomCode;
 
             do
             {
-                code = RoomCodeGenerator.Create();
+                roomCode = RoomCodeGenerator.Create();
             }
-            while (_rooms.ContainsKey(code));
+            while (_rooms.ContainsKey(roomCode));
 
-            return code;
+            return roomCode;
         }
     }
 }

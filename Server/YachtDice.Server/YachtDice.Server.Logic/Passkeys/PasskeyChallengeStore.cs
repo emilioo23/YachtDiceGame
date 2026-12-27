@@ -12,7 +12,7 @@ namespace YachtDice.Server.Logic.Passkeys
     /// </summary>
     public sealed class PasskeyChallengeStore
     {
-        private readonly ConcurrentDictionary<string, PendingChallenge> _pending =
+        private readonly ConcurrentDictionary<string, PendingChallenge> _pendingChallenges =
             new ConcurrentDictionary<string, PendingChallenge>();
 
         private readonly Func<DateTime> _clock;
@@ -43,13 +43,13 @@ namespace YachtDice.Server.Logic.Passkeys
         /// <returns>The challenge, or null if too many challenges are waiting.</returns>
         public PendingChallenge Issue(PasskeyPurpose purpose, int playerId)
         {
-            PendingChallenge pending = null;
+            PendingChallenge pendingChallenge = null;
 
             RemoveExpired();
 
-            if (_pending.Count < PasskeyRules.MaxPendingChallenges)
+            if (_pendingChallenges.Count < PasskeyRules.MaxPendingChallenges)
             {
-                pending = new PendingChallenge(
+                pendingChallenge = new PendingChallenge(
                     Base64Url.Encode(CreateRandom()),
                     CreateRandom(),
                     _clock().AddMinutes(PasskeyRules.ChallengeMinutes))
@@ -57,10 +57,10 @@ namespace YachtDice.Server.Logic.Passkeys
                     Purpose = purpose,
                     PlayerId = playerId
                 };
-                _pending[pending.Id] = pending;
+                _pendingChallenges[pendingChallenge.Id] = pendingChallenge;
             }
 
-            return pending;
+            return pendingChallenge;
         }
 
         /// <summary>
@@ -68,21 +68,22 @@ namespace YachtDice.Server.Logic.Passkeys
         /// </summary>
         /// <param name="challengeId">Identifier that the client sent.</param>
         /// <param name="purpose">Purpose that the challenge must have.</param>
-        /// <param name="pending">The challenge; null if it was not found, expired or has another purpose.</param>
+        /// <param name="pendingChallenge">The challenge; null if it was not found, expired or has other purpose.</param>
         /// <returns>True if the challenge can be used.</returns>
-        public bool TryTake(string challengeId, PasskeyPurpose purpose, out PendingChallenge pending)
+        public bool TryTake(string challengeId, PasskeyPurpose purpose, out PendingChallenge pendingChallenge)
         {
             var isUsable = false;
 
-            pending = null;
+            pendingChallenge = null;
 
-            if (!string.IsNullOrEmpty(challengeId) && _pending.TryRemove(challengeId, out PendingChallenge found))
+            if (!string.IsNullOrEmpty(challengeId)
+                && _pendingChallenges.TryRemove(challengeId, out PendingChallenge takenChallenge))
             {
-                isUsable = found.Purpose == purpose && found.ExpiresAt > _clock();
+                isUsable = takenChallenge.Purpose == purpose && takenChallenge.ExpiresAt > _clock();
 
                 if (isUsable)
                 {
-                    pending = found;
+                    pendingChallenge = takenChallenge;
                 }
             }
 
@@ -92,28 +93,28 @@ namespace YachtDice.Server.Logic.Passkeys
         private void RemoveExpired()
         {
             DateTime now = _clock();
-            Func<PendingChallenge, bool> hasExpired = item => item.ExpiresAt <= now;
-            string[] expiredIds = _pending.Values
+            Func<PendingChallenge, bool> hasExpired = pendingChallenge => pendingChallenge.ExpiresAt <= now;
+            string[] expiredIds = _pendingChallenges.Values
                 .Where(hasExpired)
-                .Select(item => item.Id)
+                .Select(pendingChallenge => pendingChallenge.Id)
                 .ToArray();
 
             foreach (string expiredId in expiredIds)
             {
-                _pending.TryRemove(expiredId, out PendingChallenge removed);
+                _pendingChallenges.TryRemove(expiredId, out PendingChallenge removedChallenge);
             }
         }
 
         private static byte[] CreateRandom()
         {
-            var bytes = new byte[PasskeyRules.ChallengeSize];
+            var randomBytes = new byte[PasskeyRules.ChallengeSize];
 
             using (RandomNumberGenerator generator = RandomNumberGenerator.Create())
             {
-                generator.GetBytes(bytes);
+                generator.GetBytes(randomBytes);
             }
 
-            return bytes;
+            return randomBytes;
         }
     }
 }

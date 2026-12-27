@@ -77,32 +77,32 @@ namespace YachtDice.Server.Logic.Passkeys
             return ReadMajorType(initial >> MajorShift, initial & AdditionalMask, depth);
         }
 
-        private object ReadMajorType(int major, int additional, int depth)
+        private object ReadMajorType(int majorType, int additionalInformation, int depth)
         {
             object item;
 
-            switch (major)
+            switch (majorType)
             {
                 case MajorUnsigned:
-                    item = ReadArgument(additional);
+                    item = ReadArgument(additionalInformation);
                     break;
                 case MajorNegative:
-                    item = NegativeBase - ReadArgument(additional);
+                    item = NegativeBase - ReadArgument(additionalInformation);
                     break;
                 case MajorBytes:
-                    item = ReadBytes(ReadLength(additional));
+                    item = ReadBytes(ReadLength(additionalInformation));
                     break;
                 case MajorText:
-                    item = Encoding.UTF8.GetString(ReadBytes(ReadLength(additional)));
+                    item = Encoding.UTF8.GetString(ReadBytes(ReadLength(additionalInformation)));
                     break;
                 case MajorArray:
-                    item = ReadArray(ReadLength(additional), depth);
+                    item = ReadArray(ReadLength(additionalInformation), depth);
                     break;
                 case MajorMap:
-                    item = ReadMap(ReadLength(additional), depth);
+                    item = ReadMap(ReadLength(additionalInformation), depth);
                     break;
                 case MajorSimple:
-                    item = ReadSimple(additional);
+                    item = ReadSimple(additionalInformation);
                     break;
                 default:
                     throw new FormatException(LogMessages.CborReaderInvalidDataMessage);
@@ -118,11 +118,11 @@ namespace YachtDice.Server.Logic.Passkeys
                 throw new FormatException(LogMessages.CborReaderInvalidDataMessage);
             }
 
-            int value = _data[_position];
+            int nextByte = _data[_position];
 
             _position++;
 
-            return value;
+            return nextByte;
         }
 
         private byte[] ReadBytes(int length)
@@ -140,9 +140,9 @@ namespace YachtDice.Server.Logic.Passkeys
             return bytes;
         }
 
-        private int ReadLength(int additional)
+        private int ReadLength(int additionalInformation)
         {
-            long length = ReadArgument(additional);
+            long length = ReadArgument(additionalInformation);
 
             if (length > _data.Length)
             {
@@ -152,27 +152,27 @@ namespace YachtDice.Server.Logic.Passkeys
             return (int)length;
         }
 
-        private long ReadArgument(int additional)
+        private long ReadArgument(int additionalInformation)
         {
             long argument;
 
-            if (additional < OneByteLength)
+            if (additionalInformation < OneByteLength)
             {
-                argument = additional;
+                argument = additionalInformation;
             }
-            else if (additional == OneByteLength)
+            else if (additionalInformation == OneByteLength)
             {
                 argument = ReadNumber(OneByteCount);
             }
-            else if (additional == TwoBytesLength)
+            else if (additionalInformation == TwoBytesLength)
             {
                 argument = ReadNumber(TwoByteCount);
             }
-            else if (additional == FourBytesLength)
+            else if (additionalInformation == FourBytesLength)
             {
                 argument = ReadNumber(FourByteCount);
             }
-            else if (additional == EightBytesLength)
+            else if (additionalInformation == EightBytesLength)
             {
                 argument = ReadNumber(BitsPerByte);
             }
@@ -188,7 +188,7 @@ namespace YachtDice.Server.Logic.Passkeys
         {
             ulong number = 0;
 
-            for (int index = 0; index < byteCount; index++)
+            for (int byteIndex = 0; byteIndex < byteCount; byteIndex++)
             {
                 number = (number << BitsPerByte) | (uint)ReadByte();
             }
@@ -201,16 +201,16 @@ namespace YachtDice.Server.Logic.Passkeys
             return (long)number;
         }
 
-        private List<object> ReadArray(int count, int depth)
+        private List<object> ReadArray(int itemCount, int depth)
         {
-            if (count > MaxItems)
+            if (itemCount > MaxItems)
             {
                 throw new FormatException(LogMessages.CborReaderInvalidDataMessage);
             }
 
             var items = new List<object>();
 
-            for (int index = 0; index < count; index++)
+            for (int itemIndex = 0; itemIndex < itemCount; itemIndex++)
             {
                 items.Add(ReadItem(depth + 1));
             }
@@ -218,19 +218,19 @@ namespace YachtDice.Server.Logic.Passkeys
             return items;
         }
 
-        private Dictionary<object, object> ReadMap(int count, int depth)
+        private Dictionary<object, object> ReadMap(int pairCount, int depth)
         {
-            if (count > MaxItems)
+            if (pairCount > MaxItems)
             {
                 throw new FormatException(LogMessages.CborReaderInvalidDataMessage);
             }
 
             var map = new Dictionary<object, object>();
 
-            var index = 0;
+            var pairIndex = 0;
             var hasInvalidKey = false;
 
-            while (index < count && !hasInvalidKey)
+            while (pairIndex < pairCount && !hasInvalidKey)
             {
                 object key = ReadItem(depth + 1);
 
@@ -241,7 +241,7 @@ namespace YachtDice.Server.Logic.Passkeys
                     map[key] = ReadItem(depth + 1);
                 }
 
-                index++;
+                pairIndex++;
             }
 
             if (hasInvalidKey)
@@ -252,26 +252,26 @@ namespace YachtDice.Server.Logic.Passkeys
             return map;
         }
 
-        private static object ReadSimple(int additional)
+        private static object ReadSimple(int additionalInformation)
         {
-            object value;
+            object simpleValue;
 
-            switch (additional)
+            switch (additionalInformation)
             {
                 case SimpleFalse:
-                    value = false;
+                    simpleValue = false;
                     break;
                 case SimpleTrue:
-                    value = true;
+                    simpleValue = true;
                     break;
                 case SimpleNull:
-                    value = null;
+                    simpleValue = null;
                     break;
                 default:
                     throw new FormatException(LogMessages.CborReaderInvalidDataMessage);
             }
 
-            return value;
+            return simpleValue;
         }
     }
 }

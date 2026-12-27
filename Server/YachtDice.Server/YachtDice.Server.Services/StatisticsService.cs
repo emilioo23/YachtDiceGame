@@ -15,8 +15,8 @@ namespace YachtDice.Server.Services
     [ServiceBehavior(InstanceContextMode = InstanceContextMode.Single, ConcurrencyMode = ConcurrencyMode.Single)]
     public class StatisticsService : ServiceBase, Contracts.IStatisticsService
     {
-        private readonly LogicPlayers.PlayerStatisticsService _statisticsService;
-        private readonly LogicPlayers.LeaderboardService _leaderboardService;
+        private readonly LogicPlayers.IPlayerStatisticsService _statisticsService;
+        private readonly LogicPlayers.ILeaderboardService _leaderboardService;
 
         /// <summary>
         /// Initializes a new instance of the StatisticsService class.
@@ -26,8 +26,8 @@ namespace YachtDice.Server.Services
         /// <param name="access">Sessions and accounts that every service shares.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
         public StatisticsService(
-            LogicPlayers.PlayerStatisticsService statisticsService,
-            LogicPlayers.LeaderboardService leaderboardService,
+            LogicPlayers.IPlayerStatisticsService statisticsService,
+            LogicPlayers.ILeaderboardService leaderboardService,
             SessionAccess access)
             : base(access)
         {
@@ -96,22 +96,22 @@ namespace YachtDice.Server.Services
 
         private List<Contracts.LeaderboardEntry> ProcessLeaderboard(string displayName)
         {
-            List<LogicPlayers.LeaderboardEntry> entries = _leaderboardService.GetTopPlayers(displayName);
+            List<LogicPlayers.LeaderboardEntry> leaderboardEntries = _leaderboardService.GetTopPlayers(displayName);
 
-            return entries.Select(ToLeaderboardContract).ToList();
+            return leaderboardEntries.Select(ToLeaderboardContract).ToList();
         }
 
-        private static Contracts.LeaderboardEntry ToLeaderboardContract(LogicPlayers.LeaderboardEntry entry)
+        private static Contracts.LeaderboardEntry ToLeaderboardContract(LogicPlayers.LeaderboardEntry leaderboardEntry)
         {
             var contract = new Contracts.LeaderboardEntry
             {
-                Position = entry.Position,
-                DisplayName = entry.DisplayName,
-                AvatarId = entry.AvatarId,
-                TotalPoints = entry.TotalPoints,
-                Wins = entry.Wins,
-                GamesPlayed = entry.GamesPlayed,
-                Level = entry.Level
+                Position = leaderboardEntry.Position,
+                DisplayName = leaderboardEntry.DisplayName,
+                AvatarId = leaderboardEntry.AvatarId,
+                TotalPoints = leaderboardEntry.TotalPoints,
+                Wins = leaderboardEntry.Wins,
+                GamesPlayed = leaderboardEntry.GamesPlayed,
+                Level = leaderboardEntry.Level
             };
 
             return contract;

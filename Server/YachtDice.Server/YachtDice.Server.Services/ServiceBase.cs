@@ -36,7 +36,7 @@ namespace YachtDice.Server.Services
         /// <summary>
         /// Gets the sessions of the players, for the services that start or end them.
         /// </summary>
-        protected LogicSecurity.SessionRegistry Sessions => _access.Sessions;
+        protected LogicSecurity.ISessionRegistry Sessions => _access.Sessions;
 
         /// <summary>
         /// Runs a synchronous operation and converts any failure into a fault for the client.
@@ -194,11 +194,11 @@ namespace YachtDice.Server.Services
 
         private TResult Run<TResult>(Func<TResult> operation, string operationName)
         {
-            TResult result;
+            TResult operationResult;
 
             try
             {
-                result = operation();
+                operationResult = operation();
             }
             catch (FaultException)
             {
@@ -217,7 +217,7 @@ namespace YachtDice.Server.Services
                 throw CreateUnexpectedFault(ex, operationName);
             }
 
-            return result;
+            return operationResult;
         }
 
         private static string DescribeOperation(string logFormat, string operationName)

@@ -16,26 +16,26 @@ namespace YachtDice.Server.Services
     [ServiceBehavior(InstanceContextMode = InstanceContextMode.Single, ConcurrencyMode = ConcurrencyMode.Single)]
     public class PlayerService : ServiceBase, Contracts.IPlayerService
     {
-        private readonly LogicAvatars.AvatarService _avatarService;
-        private readonly LogicPlayers.ProfileService _profileService;
+        private readonly LogicAvatars.IAvatarService _avatarService;
+        private readonly LogicPlayers.IPlayerFlagService _flagService;
 
         /// <summary>
         /// Initializes a new instance of the PlayerService class.
         /// </summary>
         /// <param name="avatarService">Logic that tells which avatars a player has unlocked.</param>
-        /// <param name="profileService">Logic that builds and changes the profile of the players.</param>
+        /// <param name="flagService">Logic that saves the flag of a player.</param>
         /// <param name="access">Sessions and accounts that every service shares.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
         public PlayerService(
-            LogicAvatars.AvatarService avatarService,
-            LogicPlayers.ProfileService profileService,
+            LogicAvatars.IAvatarService avatarService,
+            LogicPlayers.IPlayerFlagService flagService,
             SessionAccess access)
             : base(access)
         {
             _avatarService = avatarService
                 ?? throw new ArgumentNullException(nameof(avatarService), LogMessages.PlayerNullDependencyMessage);
-            _profileService = profileService
-                ?? throw new ArgumentNullException(nameof(profileService), LogMessages.PlayerNullDependencyMessage);
+            _flagService = flagService
+                ?? throw new ArgumentNullException(nameof(flagService), LogMessages.PlayerNullDependencyMessage);
         }
 
         /// <summary>
@@ -105,7 +105,7 @@ namespace YachtDice.Server.Services
 
         private Contracts.FlagChangeResultCode ProcessFlagChange(string playerName, string flagCode)
         {
-            LogicPlayers.FlagChangeStatus status = _profileService.ChangeFlag(playerName, flagCode);
+            LogicPlayers.FlagChangeStatus status = _flagService.ChangeFlag(playerName, flagCode);
 
             return Mapping.EnumMapper.Map<LogicPlayers.FlagChangeStatus, Contracts.FlagChangeResultCode>(status);
         }

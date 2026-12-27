@@ -22,7 +22,7 @@ namespace YachtDice.Server.Services
         private const int FirstCharacterIndex = 0;
 
         private readonly LogicRooms.IRoomChatRules _roomRules;
-        private readonly LogicModeration.OffensiveWordFilter _wordFilter;
+        private readonly LogicModeration.IMessageCensor _messageCensor;
 
         private readonly CallbackRegistry<Contracts.IChatCallback> _callbacks =
             new CallbackRegistry<Contracts.IChatCallback>(new WcfChannelState<Contracts.IChatCallback>());
@@ -33,17 +33,17 @@ namespace YachtDice.Server.Services
         /// Initializes a new instance of the ChatService class.
         /// </summary>
         /// <param name="roomRules">The rules and the state of the rooms. It is shared with the room service.</param>
-        /// <param name="wordFilter">Filter that finds the offensive words of the messages.</param>
+        /// <param name="messageCensor">Hides the offensive words of the messages.</param>
         /// <param name="access">Sessions and accounts that every service shares.</param>
         public ChatService(
             LogicRooms.IRoomChatRules roomRules,
-            LogicModeration.OffensiveWordFilter wordFilter,
+            LogicModeration.IMessageCensor messageCensor,
             SessionAccess access)
             : base(access)
         {
             _roomRules = roomRules
                 ?? throw new ArgumentNullException(nameof(roomRules), LogMessages.ChatNullDependencyMessage);
-            _wordFilter = wordFilter ?? throw new ArgumentNullException(nameof(wordFilter),
+            _messageCensor = messageCensor ?? throw new ArgumentNullException(nameof(messageCensor),
                 LogMessages.NullWordFilterMessage);
             _logger = new LogicLogging.AppLogger(GetType());
         }
@@ -100,7 +100,7 @@ namespace YachtDice.Server.Services
 
         private void RegisterInfraction(LogicRooms.RoomMember member, LogicRooms.RoomPlayer writer, string content)
         {
-            bool hasOffensiveWord = _wordFilter.Censor(content) != content;
+            bool hasOffensiveWord = _messageCensor.Censor(content) != content;
 
             if (hasOffensiveWord)
             {
@@ -136,24 +136,24 @@ namespace YachtDice.Server.Services
 
         private Contracts.ChatMessage CreateDeliveredMessage(LogicRooms.RoomPlayer author, string content)
         {
-            string text = LogicModeration.TextSpacing.Collapse(content);
+            string collapsedContent = LogicModeration.TextSpacing.Collapse(content);
 
-            if (text.Length > MaxMessageLength)
+            if (collapsedContent.Length > MaxMessageLength)
             {
-                text = text.Substring(FirstCharacterIndex, MaxMessageLength);
+                collapsedContent = collapsedContent.Substring(FirstCharacterIndex, MaxMessageLength);
             }
 
-            var delivered = new Contracts.ChatMessage
+            var deliveredMessage = new Contracts.ChatMessage
             {
                 AuthorId = author.Id,
                 Author = author.DisplayName,
                 AvatarId = author.AvatarId,
                 AuthorLevel = author.Level,
-                Content = LogicModeration.ChatCensor.Censor(_wordFilter.Censor(text)),
+                Content = LogicModeration.ChatCensor.Censor(_messageCensor.Censor(collapsedContent)),
                 Timestamp = DateTime.UtcNow
             };
 
-            return delivered;
+            return deliveredMessage;
         }
 
         private void ProcessJoin(LogicRooms.RoomMember member)

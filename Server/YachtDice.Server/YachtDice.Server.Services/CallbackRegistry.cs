@@ -79,7 +79,7 @@ namespace YachtDice.Server.Services
 
             lock (_syncRoot)
             {
-                if (TryGetCallback(member, out TCallback current) && ReferenceEquals(current, callback))
+                if (TryGetCallback(member, out TCallback currentCallback) && ReferenceEquals(currentCallback, callback))
                 {
                     DeleteCallback(member);
                     isRemoved = true;
@@ -94,12 +94,12 @@ namespace YachtDice.Server.Services
         /// unsubscribed.
         /// </summary>
         /// <param name="roomCode">Code of the room.</param>
-        /// <param name="notification">Call to make on each callback channel.</param>
-        public void Notify(string roomCode, Action<TCallback> notification)
+        /// <param name="sendNotification">Call to make on each callback channel.</param>
+        public void Notify(string roomCode, Action<TCallback> sendNotification)
         {
             foreach (KeyValuePair<string, TCallback> recipient in CopyRecipients(roomCode))
             {
-                if (!_delivery.TryDeliver(recipient.Value, notification))
+                if (!_delivery.TryDeliver(recipient.Value, sendNotification))
                 {
                     RemoveIfCurrent(new LogicRooms.RoomMember(roomCode, recipient.Key), recipient.Value);
                 }
@@ -111,8 +111,8 @@ namespace YachtDice.Server.Services
         /// is unsubscribed.
         /// </summary>
         /// <param name="member">Room and identifier of the player to notify.</param>
-        /// <param name="notification">Call to make on the callback channel.</param>
-        public void NotifyPlayer(LogicRooms.RoomMember member, Action<TCallback> notification)
+        /// <param name="sendNotification">Call to make on the callback channel.</param>
+        public void NotifyPlayer(LogicRooms.RoomMember member, Action<TCallback> sendNotification)
         {
             TCallback callback = null;
             var isSubscribed = false;
@@ -122,7 +122,7 @@ namespace YachtDice.Server.Services
                 isSubscribed = TryGetCallback(member, out callback);
             }
 
-            if (isSubscribed && !_delivery.TryDeliver(callback, notification))
+            if (isSubscribed && !_delivery.TryDeliver(callback, sendNotification))
             {
                 RemoveIfCurrent(member, callback);
             }

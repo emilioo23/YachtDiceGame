@@ -44,34 +44,34 @@ namespace YachtDice.Server.Logic.Passkeys
         /// <summary>
         /// Reads a base64url text, with or without padding.
         /// </summary>
-        /// <param name="text">Text to read.</param>
+        /// <param name="encodedText">Text to read.</param>
         /// <param name="data">Bytes of the text; null if the text is not valid.</param>
         /// <returns>True if the text is valid base64url.</returns>
-        public static bool TryDecode(string text, out byte[] data)
+        public static bool TryDecode(string encodedText, out byte[] data)
         {
             var isValid = false;
 
             data = null;
 
-            if (!string.IsNullOrEmpty(text) && text.Length <= MaxEncodedLength)
+            if (!string.IsNullOrEmpty(encodedText) && encodedText.Length <= MaxEncodedLength)
             {
-                string standard = text.Replace(UrlMinus, StandardPlus).Replace(UrlUnderscore, StandardSlash);
-                int missing = (GroupSize - standard.Length % GroupSize) % GroupSize;
-                string padded = standard.PadRight(standard.Length + missing, Padding);
+                string standard = encodedText.Replace(UrlMinus, StandardPlus).Replace(UrlUnderscore, StandardSlash);
+                int missingPadding = (GroupSize - standard.Length % GroupSize) % GroupSize;
+                string paddedText = standard.PadRight(standard.Length + missingPadding, Padding);
 
-                isValid = TryConvert(padded, out data);
+                isValid = TryConvert(paddedText, out data);
             }
 
             return isValid;
         }
 
-        private static bool TryConvert(string padded, out byte[] data)
+        private static bool TryConvert(string paddedText, out byte[] data)
         {
             bool isValid;
 
             try
             {
-                data = Convert.FromBase64String(padded);
+                data = Convert.FromBase64String(paddedText);
                 isValid = true;
             }
             catch (FormatException)

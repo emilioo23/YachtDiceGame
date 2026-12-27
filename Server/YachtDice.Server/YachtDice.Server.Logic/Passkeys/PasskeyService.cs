@@ -96,14 +96,14 @@ namespace YachtDice.Server.Logic.Passkeys
             {
                 status = PasskeyRegistrationStatus.PlayerNotFound;
             }
-            else if (!TryTakeRegistrationChallenge(attestation, player, out PendingChallenge pending))
+            else if (!TryTakeRegistrationChallenge(attestation, player, out PendingChallenge pendingChallenge))
             {
                 _logger.Warning(LogMessages.PasskeyExpiredLogMessage);
                 status = PasskeyRegistrationStatus.ChallengeExpired;
             }
             else
             {
-                status = SaveNewPasskey(player, attestation, pending);
+                status = SaveNewPasskey(player, attestation, pendingChallenge);
             }
 
             return status;
@@ -166,10 +166,10 @@ namespace YachtDice.Server.Logic.Passkeys
         /// <returns>The challenge.</returns>
         public PasskeyChallenge BeginLogin()
         {
-            PendingChallenge pending = _challengeStore.Issue(PasskeyPurpose.Login, 0);
+            PendingChallenge pendingChallenge = _challengeStore.Issue(PasskeyPurpose.Login, 0);
             PasskeyChallenge challenge;
 
-            if (pending == null)
+            if (pendingChallenge == null)
             {
                 challenge = new PasskeyChallenge(PasskeyStartStatus.Busy);
             }
@@ -177,8 +177,8 @@ namespace YachtDice.Server.Logic.Passkeys
             {
                 challenge = new PasskeyChallenge(PasskeyStartStatus.Created)
                 {
-                    ChallengeId = pending.Id,
-                    Challenge = Base64Url.Encode(pending.Challenge)
+                    ChallengeId = pendingChallenge.Id,
+                    Challenge = Base64Url.Encode(pendingChallenge.Challenge)
                 };
             }
 
@@ -198,15 +198,19 @@ namespace YachtDice.Server.Logic.Passkeys
                 throw new ArgumentNullException(nameof(assertion), LogMessages.NullAttestationMessage);
             }
 
+            bool isUsable = _challengeStore.TryTake(
+                assertion.ChallengeId,
+                PasskeyPurpose.Login,
+                out PendingChallenge pendingChallenge);
             LoginResult result;
 
-            if (!_challengeStore.TryTake(assertion.ChallengeId, PasskeyPurpose.Login, out PendingChallenge pending))
+            if (isUsable)
             {
-                result = Reject(LogMessages.PasskeyExpiredLogMessage);
+                result = CheckAssertion(assertion, pendingChallenge);
             }
             else
             {
-                result = CheckAssertion(assertion, pending);
+                result = Reject(LogMessages.PasskeyExpiredLogMessage);
             }
 
             return result;
@@ -215,12 +219,14 @@ namespace YachtDice.Server.Logic.Passkeys
         private bool TryTakeRegistrationChallenge(
             PasskeyAttestation attestation,
             Player player,
-            out PendingChallenge pending)
+            out PendingChallenge pendingChallenge)
         {
-            bool isUsable = _challengeStore.TryTake(attestation.ChallengeId, PasskeyPurpose.Registration, out pending)
-                && pending.PlayerId == player.Id;
+            bool isUsable = _challengeStore.TryTake(
+                attestation.ChallengeId,
+                PasskeyPurpose.Registration,
+                out pendingChallenge);
 
-            return isUsable;
+            return isUsable && pendingChallenge.PlayerId == player.Id;
         }
 
         private void LogRemoval(PasskeyRemovalStatus status, Player player)
@@ -233,7 +239,7 @@ namespace YachtDice.Server.Logic.Passkeys
 
         private PasskeyRemovalStatus DeletePasskeyOf(Player player, int passkeyId)
         {
-            Func<PasskeyRecord, bool> isPasskeyToRemove = key => key.Id == passkeyId;
+            Func<PasskeyRecord, bool> isPasskeyToRemove = passkey => passkey.Id == passkeyId;
             PasskeyRecord record = _passkeyRepository
                 .FindByPlayer(player.Id)
                 .FirstOrDefault(isPasskeyToRemove);
@@ -262,24 +268,24 @@ namespace YachtDice.Server.Logic.Passkeys
 
         private PasskeyChallenge CreateRegistrationChallenge(Player player)
         {
-            List<PasskeyRecord> existing = _passkeyRepository.FindByPlayer(player.Id);
+            List<PasskeyRecord> playerPasskeys = _passkeyRepository.FindByPlayer(player.Id);
             PasskeyChallenge challenge;
 
-            if (existing.Count >= PasskeyRules.MaxPasskeysPerPlayer)
+            if (playerPasskeys.Count >= PasskeyRules.MaxPasskeysPerPlayer)
             {
                 challenge = new PasskeyChallenge(PasskeyStartStatus.TooManyPasskeys);
             }
             else
             {
-                PendingChallenge pending = _challengeStore.Issue(PasskeyPurpose.Registration, player.Id);
+                PendingChallenge pendingChallenge = _challengeStore.Issue(PasskeyPurpose.Registration, player.Id);
 
-                if (pending == null)
+                if (pendingChallenge == null)
                 {
                     challenge = new PasskeyChallenge(PasskeyStartStatus.Busy);
                 }
                 else
                 {
-                    challenge = DescribeRegistration(player, pending, existing);
+                    challenge = DescribeRegistration(player, pendingChallenge, playerPasskeys);
                 }
             }
 
@@ -288,36 +294,37 @@ namespace YachtDice.Server.Logic.Passkeys
 
         private static PasskeyChallenge DescribeRegistration(
             Player player,
-            PendingChallenge pending,
-            List<PasskeyRecord> existing)
+            PendingChallenge pendingChallenge,
+            List<PasskeyRecord> playerPasskeys)
         {
             return new PasskeyChallenge(PasskeyStartStatus.Created)
             {
-                ChallengeId = pending.Id,
-                Challenge = Base64Url.Encode(pending.Challenge),
+                ChallengeId = pendingChallenge.Id,
+                Challenge = Base64Url.Encode(pendingChallenge.Challenge),
                 UserHandle = EncodeHandle(player.Id),
                 UserName = player.DisplayName,
-                ExcludedCredentialIds = existing.Select(record => record.CredentialId).ToList()
+                ExcludedCredentialIds = playerPasskeys.Select(record => record.CredentialId).ToList()
             };
         }
 
         private PasskeyRegistrationStatus SaveNewPasskey(
             Player player,
             PasskeyAttestation attestation,
-            PendingChallenge pending)
+            PendingChallenge pendingChallenge)
         {
-            AuthenticatorData data = ReadAttestation(attestation, pending);
-            PasskeyPublicKey key = null;
+            AuthenticatorData authenticatorData = ReadAttestation(attestation, pendingChallenge);
+            PasskeyPublicKey publicKey = null;
             PasskeyRegistrationStatus status;
 
-            if (data == null || !PasskeyPublicKey.TryParse(data.CredentialPublicKey, out key))
+            if (authenticatorData == null
+                || !PasskeyPublicKey.TryParse(authenticatorData.CredentialPublicKey, out publicKey))
             {
                 _logger.Warning(LogMessages.BadRegistrationLogMessage);
                 status = PasskeyRegistrationStatus.InvalidResponse;
             }
             else
             {
-                PasskeyRecord record = BuildRecord(player, data, key);
+                PasskeyRecord record = BuildRecord(player, authenticatorData, publicKey);
 
                 record.DeviceName = BuildDeviceName(attestation.Transport);
                 status = Store(player, record);
@@ -326,14 +333,17 @@ namespace YachtDice.Server.Logic.Passkeys
             return status;
         }
 
-        private static PasskeyRecord BuildRecord(Player player, AuthenticatorData data, PasskeyPublicKey key)
+        private static PasskeyRecord BuildRecord(
+            Player player,
+            AuthenticatorData authenticatorData,
+            PasskeyPublicKey publicKey)
         {
             return new PasskeyRecord
             {
                 PlayerId = player.Id,
-                CredentialId = Base64Url.Encode(data.CredentialId),
-                PublicKey = Base64Url.Encode(key.ToBytes()),
-                SignCount = data.SignCount
+                CredentialId = Base64Url.Encode(authenticatorData.CredentialId),
+                PublicKey = Base64Url.Encode(publicKey.ToBytes()),
+                SignCount = authenticatorData.SignCount
             };
         }
 
@@ -368,32 +378,37 @@ namespace YachtDice.Server.Logic.Passkeys
             return status;
         }
 
-        private static AuthenticatorData ReadAttestation(PasskeyAttestation attestation, PendingChallenge pending)
+        private static AuthenticatorData ReadAttestation(
+            PasskeyAttestation attestation,
+            PendingChallenge pendingChallenge)
         {
-            AuthenticatorData data = null;
+            AuthenticatorData authenticatorData = null;
             byte[] clientData = null;
             byte[] attestationObject = null;
-            AuthenticatorData parsed = null;
+            AuthenticatorData parsedData = null;
 
             bool isDecoded = Base64Url.TryDecode(attestation.ClientDataJson, out clientData)
                 && Base64Url.TryDecode(attestation.AttestationObject, out attestationObject);
             bool isClientDataValid = isDecoded
-                && ClientDataValidator.IsValid(clientData, ClientDataValidator.CreateClientDataType, pending.Challenge);
-            bool isReadable = isClientDataValid && TryReadAuthenticatorData(attestationObject, out parsed);
+                && ClientDataValidator.IsValid(
+                    clientData,
+                    ClientDataValidator.CreateClientDataType,
+                    pendingChallenge.Challenge);
+            bool isReadable = isClientDataValid && TryReadAuthenticatorData(attestationObject, out parsedData);
 
-            if (isReadable && IsAcceptable(parsed) && parsed.CredentialId != null)
+            if (isReadable && IsAcceptable(parsedData) && parsedData.CredentialId != null)
             {
-                data = parsed;
+                authenticatorData = parsedData;
             }
 
-            return data;
+            return authenticatorData;
         }
 
-        private static bool TryReadAuthenticatorData(byte[] attestationObject, out AuthenticatorData data)
+        private static bool TryReadAuthenticatorData(byte[] attestationObject, out AuthenticatorData authenticatorData)
         {
             var isValid = false;
 
-            data = null;
+            authenticatorData = null;
 
             try
             {
@@ -404,7 +419,7 @@ namespace YachtDice.Server.Logic.Passkeys
                     && map.TryGetValue(AttestationAuthDataKey, out authData)
                     && authData is byte[];
 
-                isValid = hasAuthData && AuthenticatorData.TryParse((byte[])authData, out data);
+                isValid = hasAuthData && AuthenticatorData.TryParse((byte[])authData, out authenticatorData);
             }
             catch (FormatException)
             {
@@ -414,11 +429,13 @@ namespace YachtDice.Server.Logic.Passkeys
             return isValid;
         }
 
-        private static bool IsAcceptable(AuthenticatorData data)
+        private static bool IsAcceptable(AuthenticatorData authenticatorData)
         {
             byte[] expectedHash = ComputeHash(Encoding.UTF8.GetBytes(PasskeyRules.RelyingPartyId));
 
-            return data.RelyingPartyHash.SequenceEqual(expectedHash) && data.IsUserPresent && data.IsUserVerified;
+            return authenticatorData.RelyingPartyHash.SequenceEqual(expectedHash)
+                && authenticatorData.IsUserPresent
+                && authenticatorData.IsUserVerified;
         }
 
         private static byte[] ComputeHash(byte[] data)
@@ -433,23 +450,23 @@ namespace YachtDice.Server.Logic.Passkeys
             return hash;
         }
 
-        private LoginResult CheckAssertion(PasskeyAssertion assertion, PendingChallenge pending)
+        private LoginResult CheckAssertion(PasskeyAssertion assertion, PendingChallenge pendingChallenge)
         {
             PasskeyRecord record = FindRecord(assertion);
-            ParsedAssertion parsed = ParseAssertion(assertion, pending);
+            ParsedAssertion parsedAssertion = ParseAssertion(assertion, pendingChallenge);
             LoginResult result;
 
             if (record == null)
             {
                 result = Reject(LogMessages.UnknownCredentialLogMessage);
             }
-            else if (parsed == null || !IsSignatureValid(parsed, record))
+            else if (parsedAssertion == null || !IsSignatureValid(parsedAssertion, record))
             {
                 result = Reject(LogMessages.BadAssertionLogMessage);
             }
             else
             {
-                result = CompleteWith(record, parsed.Data);
+                result = CompleteWith(record, parsedAssertion.Data);
             }
 
             return result;
@@ -467,44 +484,48 @@ namespace YachtDice.Server.Logic.Passkeys
             return record;
         }
 
-        private static ParsedAssertion ParseAssertion(PasskeyAssertion assertion, PendingChallenge pending)
+        private static ParsedAssertion ParseAssertion(PasskeyAssertion assertion, PendingChallenge pendingChallenge)
         {
-            ParsedAssertion parsed = null;
+            ParsedAssertion parsedAssertion = null;
             byte[] clientData = null;
             byte[] authenticatorBytes = null;
             byte[] signature = null;
-            AuthenticatorData data = null;
+            AuthenticatorData authenticatorData = null;
 
             bool isDecoded = Base64Url.TryDecode(assertion.ClientDataJson, out clientData)
                 && Base64Url.TryDecode(assertion.AuthenticatorData, out authenticatorBytes)
                 && Base64Url.TryDecode(assertion.Signature, out signature);
             bool isClientDataValid = isDecoded
-                && ClientDataValidator.IsValid(clientData, ClientDataValidator.GetClientDataType, pending.Challenge);
-            bool isReadable = isClientDataValid && AuthenticatorData.TryParse(authenticatorBytes, out data);
+                && ClientDataValidator.IsValid(
+                    clientData,
+                    ClientDataValidator.GetClientDataType,
+                    pendingChallenge.Challenge);
+            bool isReadable = isClientDataValid
+                && AuthenticatorData.TryParse(authenticatorBytes, out authenticatorData);
 
-            if (isReadable && IsAcceptable(data))
+            if (isReadable && IsAcceptable(authenticatorData))
             {
-                parsed = new ParsedAssertion
+                parsedAssertion = new ParsedAssertion
                 {
-                    Data = data,
+                    Data = authenticatorData,
                     UserHandle = assertion.UserHandle,
                     Signature = signature,
                     SignedData = BuildSignedData(authenticatorBytes, clientData)
                 };
             }
 
-            return parsed;
+            return parsedAssertion;
         }
 
-        private static bool IsSignatureValid(ParsedAssertion parsed, PasskeyRecord record)
+        private static bool IsSignatureValid(ParsedAssertion parsedAssertion, PasskeyRecord record)
         {
             byte[] coseKey = null;
-            PasskeyPublicKey key = null;
-            bool hasKey = IsHandleValid(parsed.UserHandle, record.PlayerId)
+            PasskeyPublicKey publicKey = null;
+            bool hasKey = IsHandleValid(parsedAssertion.UserHandle, record.PlayerId)
                 && Base64Url.TryDecode(record.PublicKey, out coseKey)
-                && PasskeyPublicKey.TryParse(coseKey, out key);
+                && PasskeyPublicKey.TryParse(coseKey, out publicKey);
 
-            return hasKey && key.Verify(parsed.SignedData, parsed.Signature);
+            return hasKey && publicKey.Verify(parsedAssertion.SignedData, parsedAssertion.Signature);
         }
 
         private static byte[] BuildSignedData(byte[] authenticatorBytes, byte[] clientData)
@@ -534,18 +555,19 @@ namespace YachtDice.Server.Logic.Passkeys
         {
             var handle = new byte[HandleSize];
 
-            for (int index = 0; index < HandleSize; index++)
+            for (int byteIndex = 0; byteIndex < HandleSize; byteIndex++)
             {
-                handle[HandleSize - 1 - index] = (byte)((playerId >> (index * BitsPerByte)) & ByteMask);
+                handle[HandleSize - 1 - byteIndex] = (byte)((playerId >> (byteIndex * BitsPerByte)) & ByteMask);
             }
 
             return Base64Url.Encode(handle);
         }
 
-        private LoginResult CompleteWith(PasskeyRecord record, AuthenticatorData data)
+        private LoginResult CompleteWith(PasskeyRecord record, AuthenticatorData authenticatorData)
         {
             LoginLock currentLock = _attemptTracker.GetLock(record.PlayerId, DateTime.UtcNow);
-            bool isCounterBack = (record.SignCount > 0 || data.SignCount > 0) && data.SignCount <= record.SignCount;
+            bool usesCounter = record.SignCount > 0 || authenticatorData.SignCount > 0;
+            bool isCounterBack = usesCounter && authenticatorData.SignCount <= record.SignCount;
             LoginResult result;
 
             if (isCounterBack)
@@ -558,7 +580,7 @@ namespace YachtDice.Server.Logic.Passkeys
             }
             else
             {
-                _passkeyRepository.SaveSignCount(record.Id, data.SignCount);
+                _passkeyRepository.SaveSignCount(record.Id, authenticatorData.SignCount);
                 _logger.Info(string.Format(CultureInfo.InvariantCulture, LogMessages.PasskeyLoggedInLogFormat,
                     record.PlayerId));
                 result = new LoginResult(

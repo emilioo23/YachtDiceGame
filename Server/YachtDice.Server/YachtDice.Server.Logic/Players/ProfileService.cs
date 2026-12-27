@@ -15,7 +15,7 @@ namespace YachtDice.Server.Logic.Players
     /// <summary>
     /// Changes the data of the profile that the players choose themselves.
     /// </summary>
-    public class ProfileService
+    public class ProfileService : IPlayerAccountService, IPlayerAchievementService, IPlayerFlagService
     {
         private const int DaysBetweenUsernameChanges = 30;
         private const int FlagCodeLength = 2;
@@ -119,17 +119,17 @@ namespace YachtDice.Server.Logic.Players
         public FlagChangeStatus ChangeFlag(string playerName, string flagCode)
         {
             Player player = FindPlayers(playerName).FirstOrDefault();
-            string code = flagCode?.Trim().ToLowerInvariant() ?? string.Empty;
+            string normalizedCode = flagCode?.Trim().ToLowerInvariant() ?? string.Empty;
             FlagChangeStatus status = FlagChangeStatus.PlayerNotFound;
 
             if (player != null)
             {
-                status = IsValidFlagCode(code) ? FlagChangeStatus.Success : FlagChangeStatus.InvalidFlag;
+                status = IsValidFlagCode(normalizedCode) ? FlagChangeStatus.Success : FlagChangeStatus.InvalidFlag;
             }
 
             if (status == FlagChangeStatus.Success)
             {
-                _playerRepository.SaveFlagCode(player.Id, code);
+                _playerRepository.SaveFlagCode(player.Id, normalizedCode);
             }
 
             return status;
@@ -164,11 +164,11 @@ namespace YachtDice.Server.Logic.Players
             return status;
         }
 
-        private static bool IsValidFlagCode(string code)
+        private static bool IsValidFlagCode(string flagCode)
         {
             Func<char, bool> isLetter = letter => letter >= FirstLetter && letter <= LastLetter;
 
-            return code.Length == 0 || (code.Length == FlagCodeLength && code.All(isLetter));
+            return flagCode.Length == 0 || (flagCode.Length == FlagCodeLength && flagCode.All(isLetter));
         }
 
         private UsernameChangeStatus FindUsernameProblem(Player player, string username)
@@ -211,16 +211,16 @@ namespace YachtDice.Server.Logic.Players
             return owners.Any(isAnotherPlayer);
         }
 
-        private List<Player> FindPlayers(string name)
+        private List<Player> FindPlayers(string playerName)
         {
-            var matches = new List<Player>();
+            var foundPlayers = new List<Player>();
 
-            if (!string.IsNullOrWhiteSpace(name))
+            if (!string.IsNullOrWhiteSpace(playerName))
             {
-                matches = _playerRepository.FindByName(name);
+                foundPlayers = _playerRepository.FindByName(playerName);
             }
 
-            return matches;
+            return foundPlayers;
         }
     }
 }

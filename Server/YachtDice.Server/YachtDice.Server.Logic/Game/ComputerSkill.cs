@@ -120,13 +120,13 @@ namespace YachtDice.Server.Logic.Game
         public static bool[] ChooseMostRepeatedDice(IReadOnlyList<int> dice)
         {
             int keptValue = dice
-                .GroupBy(value => value)
+                .GroupBy(faceValue => faceValue)
                 .OrderByDescending(sameValues => sameValues.Count())
                 .ThenByDescending(sameValues => sameValues.Key)
                 .First()
                 .Key;
 
-            Func<int, bool> isKeptValue = value => value == keptValue;
+            Func<int, bool> isKeptValue = faceValue => faceValue == keptValue;
 
             return dice.Select(isKeptValue).ToArray();
         }
@@ -139,28 +139,28 @@ namespace YachtDice.Server.Logic.Game
         /// <returns>True if the player should write the points now.</returns>
         public static bool IsWorthKeeping(IReadOnlyList<ScoreEntry> options)
         {
-            ScoreCategory best = Choose(options);
-            Func<ScoreEntry, bool> isBest = option => option.Category == best;
+            ScoreCategory bestCategory = Choose(options);
+            Func<ScoreEntry, bool> isBest = option => option.Category == bestCategory;
 
-            return _fixedPointCategories.Contains(best) && options.First(isBest).Points > NoPoints;
+            return _fixedPointCategories.Contains(bestCategory) && options.First(isBest).Points > NoPoints;
         }
 
         private static List<int> FindLongestRun(IReadOnlyList<int> dice)
         {
-            List<int> values = dice.Distinct().OrderBy(value => value).ToList();
+            List<int> faceValues = dice.Distinct().OrderBy(faceValue => faceValue).ToList();
             var longestRun = new List<int>();
             var currentRun = new List<int>();
 
-            foreach (int value in values)
+            foreach (int faceValue in faceValues)
             {
-                bool isRunContinuing = currentRun.Count > 0 && currentRun.Last() + NextValue == value;
+                bool isRunContinuing = currentRun.Count > 0 && currentRun.Last() + NextValue == faceValue;
 
                 if (!isRunContinuing)
                 {
                     currentRun = new List<int>();
                 }
 
-                currentRun.Add(value);
+                currentRun.Add(faceValue);
 
                 if (currentRun.Count > longestRun.Count)
                 {
@@ -171,14 +171,14 @@ namespace YachtDice.Server.Logic.Game
             return longestRun;
         }
 
-        private static bool[] HoldOneOfEach(IReadOnlyList<int> dice, List<int> run)
+        private static bool[] HoldOneOfEach(IReadOnlyList<int> dice, List<int> straightDraw)
         {
-            var pendingValues = new HashSet<int>(run);
+            var pendingValues = new HashSet<int>(straightDraw);
             var heldDice = new bool[dice.Count];
 
-            for (int index = 0; index < dice.Count; index++)
+            for (int dieIndex = 0; dieIndex < dice.Count; dieIndex++)
             {
-                heldDice[index] = pendingValues.Remove(dice[index]);
+                heldDice[dieIndex] = pendingValues.Remove(dice[dieIndex]);
             }
 
             return heldDice;

@@ -62,22 +62,22 @@
         /// <returns>The name of the kind; the unknown name if the code is not recognized.</returns>
         public static string GetName(int transport)
         {
-            string name = UnknownName;
+            string authenticatorName = UnknownName;
 
             if (transport == InternalTransport)
             {
-                name = WindowsHelloName;
+                authenticatorName = WindowsHelloName;
             }
             else if (transport == HybridTransport)
             {
-                name = PhoneName;
+                authenticatorName = PhoneName;
             }
             else if (transport == UsbTransport || transport == NfcTransport || transport == BluetoothTransport)
             {
-                name = SecurityKeyName;
+                authenticatorName = SecurityKeyName;
             }
 
-            return name;
+            return authenticatorName;
         }
     }
 }

@@ -12,13 +12,13 @@ namespace YachtDice.Server.Services.Mapping
         /// </summary>
         /// <typeparam name="TSource">Enumeration of the logic layer.</typeparam>
         /// <typeparam name="TTarget">Enumeration of the contract.</typeparam>
-        /// <param name="value">Value to convert.</param>
+        /// <param name="sourceValue">Value to convert.</param>
         /// <returns>The member of the target enumeration with the same name.</returns>
-        public static TTarget Map<TSource, TTarget>(TSource value)
+        public static TTarget Map<TSource, TTarget>(TSource sourceValue)
             where TSource : struct, Enum
             where TTarget : struct, Enum
         {
-            return (TTarget)Enum.Parse(typeof(TTarget), value.ToString());
+            return (TTarget)Enum.Parse(typeof(TTarget), sourceValue.ToString());
         }
     }
 }

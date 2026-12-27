@@ -48,40 +48,40 @@ namespace YachtDice.Server.Logic.Players
 
         private static int Measure(AchievementMetric metric, PlayerStatistics statistics)
         {
-            int value;
+            int measuredValue;
 
             switch (metric)
             {
                 case AchievementMetric.GamesPlayed:
-                    value = statistics.GamesPlayed;
+                    measuredValue = statistics.GamesPlayed;
                     break;
                 case AchievementMetric.Wins:
-                    value = statistics.Wins;
+                    measuredValue = statistics.Wins;
                     break;
                 case AchievementMetric.BestScore:
-                    value = statistics.BestScore;
+                    measuredValue = statistics.BestScore;
                     break;
                 case AchievementMetric.WinRatePercentage:
-                    value = statistics.WinRatePercentage;
+                    measuredValue = statistics.WinRatePercentage;
                     break;
                 case AchievementMetric.Level:
-                    value = statistics.Level;
+                    measuredValue = statistics.Level;
                     break;
                 case AchievementMetric.Experience:
-                    value = statistics.Experience;
+                    measuredValue = statistics.Experience;
                     break;
                 case AchievementMetric.GamesAgainstComputer:
-                    value = statistics.GamesAgainstComputer;
+                    measuredValue = statistics.GamesAgainstComputer;
                     break;
                 case AchievementMetric.WinsAgainstComputer:
-                    value = statistics.WinsAgainstComputer;
+                    measuredValue = statistics.WinsAgainstComputer;
                     break;
                 default:
-                    value = NoMeasuredValue;
+                    measuredValue = NoMeasuredValue;
                     break;
             }
 
-            return value;
+            return measuredValue;
         }
     }
 }

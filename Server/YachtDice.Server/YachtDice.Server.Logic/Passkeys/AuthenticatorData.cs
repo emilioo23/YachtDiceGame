@@ -58,18 +58,20 @@ namespace YachtDice.Server.Logic.Passkeys
         /// <summary>
         /// Reads the authenticator data.
         /// </summary>
-        /// <param name="data">Bytes sent by the authenticator.</param>
+        /// <param name="authenticatorBytes">Bytes sent by the authenticator.</param>
         /// <param name="authenticatorData">The data that was read; null if the bytes are not valid.</param>
         /// <returns>True if the bytes are valid.</returns>
-        public static bool TryParse(byte[] data, out AuthenticatorData authenticatorData)
+        public static bool TryParse(byte[] authenticatorBytes, out AuthenticatorData authenticatorData)
         {
             authenticatorData = null;
 
-            if (data != null && data.Length >= FixedPartSize)
+            if (authenticatorBytes != null && authenticatorBytes.Length >= FixedPartSize)
             {
-                authenticatorData = ReadFixedPart(data);
+                bool hasCredential = (authenticatorBytes[FlagsOffset] & AttestedCredentialFlag) != 0;
 
-                if ((data[FlagsOffset] & AttestedCredentialFlag) != 0 && !TryReadCredential(data, authenticatorData))
+                authenticatorData = ReadFixedPart(authenticatorBytes);
+
+                if (hasCredential && !TryReadCredential(authenticatorBytes, authenticatorData))
                 {
                     authenticatorData = null;
                 }
@@ -78,19 +80,19 @@ namespace YachtDice.Server.Logic.Passkeys
             return authenticatorData != null;
         }
 
-        private static AuthenticatorData ReadFixedPart(byte[] data)
+        private static AuthenticatorData ReadFixedPart(byte[] authenticatorBytes)
         {
-            byte flags = data[FlagsOffset];
+            byte flags = authenticatorBytes[FlagsOffset];
             long counter = 0;
 
-            for (int index = 0; index < CounterSize; index++)
+            for (int byteIndex = 0; byteIndex < CounterSize; byteIndex++)
             {
-                counter = (counter << BitsPerByte) | (uint)(data[CounterOffset + index] & ByteMask);
+                counter = (counter << BitsPerByte) | (uint)(authenticatorBytes[CounterOffset + byteIndex] & ByteMask);
             }
 
             var relyingPartyHash = new byte[RelyingPartyHashSize];
 
-            Array.Copy(data, 0, relyingPartyHash, 0, RelyingPartyHashSize);
+            Array.Copy(authenticatorBytes, 0, relyingPartyHash, 0, RelyingPartyHashSize);
 
             return new AuthenticatorData
             {
@@ -101,45 +103,51 @@ namespace YachtDice.Server.Logic.Passkeys
             };
         }
 
-        private static bool TryReadCredential(byte[] data, AuthenticatorData target)
+        private static bool TryReadCredential(byte[] authenticatorBytes, AuthenticatorData authenticatorData)
         {
             int lengthOffset = FixedPartSize + AaguidSize;
-            bool isValid = data.Length >= lengthOffset + CredentialLengthSize;
+            bool isValid = authenticatorBytes.Length >= lengthOffset + CredentialLengthSize;
 
             if (isValid)
             {
-                int credentialLength = (data[lengthOffset] << BitsPerByte) | data[lengthOffset + 1];
+                int credentialLength = (authenticatorBytes[lengthOffset] << BitsPerByte)
+                    | authenticatorBytes[lengthOffset + 1];
                 int credentialOffset = lengthOffset + CredentialLengthSize;
 
                 isValid = credentialLength > 0
                     && credentialLength <= PasskeyRules.MaxCredentialIdSize
-                    && credentialOffset + credentialLength < data.Length;
+                    && credentialOffset + credentialLength < authenticatorBytes.Length;
 
                 if (isValid)
                 {
-                    target.CredentialId = new byte[credentialLength];
-                    Array.Copy(data, credentialOffset, target.CredentialId, 0, credentialLength);
-                    isValid = TryReadKey(data, credentialOffset + credentialLength, target);
+                    authenticatorData.CredentialId = new byte[credentialLength];
+                    Array.Copy(
+                        authenticatorBytes,
+                        credentialOffset,
+                        authenticatorData.CredentialId,
+                        0,
+                        credentialLength);
+                    isValid = TryReadKey(authenticatorBytes, credentialOffset + credentialLength, authenticatorData);
                 }
             }
 
             return isValid;
         }
 
-        private static bool TryReadKey(byte[] data, int keyOffset, AuthenticatorData target)
+        private static bool TryReadKey(byte[] authenticatorBytes, int keyOffset, AuthenticatorData authenticatorData)
         {
-            var keyBytes = new byte[data.Length - keyOffset];
+            var keyBytes = new byte[authenticatorBytes.Length - keyOffset];
             bool isValid;
 
-            Array.Copy(data, keyOffset, keyBytes, 0, keyBytes.Length);
+            Array.Copy(authenticatorBytes, keyOffset, keyBytes, 0, keyBytes.Length);
 
             try
             {
                 var reader = new CborReader(keyBytes);
 
                 reader.ReadItem();
-                target.CredentialPublicKey = new byte[reader.Position];
-                Array.Copy(keyBytes, 0, target.CredentialPublicKey, 0, reader.Position);
+                authenticatorData.CredentialPublicKey = new byte[reader.Position];
+                Array.Copy(keyBytes, 0, authenticatorData.CredentialPublicKey, 0, reader.Position);
                 isValid = true;
             }
             catch (FormatException)

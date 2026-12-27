@@ -75,17 +75,17 @@ namespace YachtDice.Server.Services
         /// Sends the state of the room to a player who is no longer inside and forgets the channel.
         /// </summary>
         /// <param name="room">State of the room.</param>
-        /// <param name="removed">Room and identifier of the player who is no longer inside.</param>
+        /// <param name="removedMember">Room and identifier of the player who is no longer inside.</param>
         /// <param name="eventType">Why the player is no longer inside.</param>
         public void TellRemovedPlayer(
             LogicRooms.RoomDetails room,
-            LogicRooms.RoomMember removed,
+            LogicRooms.RoomMember removedMember,
             Contracts.RoomEventType eventType)
         {
             Contracts.RoomState roomState = Mapping.RoomMapper.ToContract(room);
 
-            _callbacks.NotifyPlayer(removed, callback => callback.RoomChanged(roomState, eventType));
-            _callbacks.Remove(removed);
+            _callbacks.NotifyPlayer(removedMember, callback => callback.RoomChanged(roomState, eventType));
+            _callbacks.Remove(removedMember);
         }
     }
 }

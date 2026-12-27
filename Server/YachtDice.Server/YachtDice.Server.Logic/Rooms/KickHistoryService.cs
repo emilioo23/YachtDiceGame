@@ -11,7 +11,7 @@ namespace YachtDice.Server.Logic.Rooms
     /// Saves the expulsions that the hosts make and shows each player the expulsions where they took part. An
     /// expulsion is only saved when both players have an account, because a guest has no history.
     /// </summary>
-    public class KickHistoryService
+    public class KickHistoryService : IKickHistoryService
     {
         private const int MaxHistoryEntries = 20;
 
@@ -44,15 +44,15 @@ namespace YachtDice.Server.Logic.Rooms
         public bool Record(string roomCode, string hostName, string targetName)
         {
             Player host = FindAccount(hostName);
-            Player target = FindAccount(targetName);
-            bool areRegistered = host != null && target != null;
+            Player targetPlayer = FindAccount(targetName);
+            bool areRegistered = host != null && targetPlayer != null;
 
             if (areRegistered)
             {
                 _kickLogRepository.Add(new KickLog
                 {
                     HostId = host.Id,
-                    TargetId = target.Id,
+                    TargetId = targetPlayer.Id,
                     RoomCode = roomCode,
                     Date = DateTime.UtcNow
                 });

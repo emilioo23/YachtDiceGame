@@ -45,7 +45,7 @@ namespace YachtDice.Server.Logic.Security
                 generator.GetBytes(salt);
             }
 
-            byte[] key = DeriveKey(plainPassword, salt, Iterations);
+            byte[] derivedKey = DeriveKey(plainPassword, salt, Iterations);
 
             return string.Format(
                 CultureInfo.InvariantCulture,
@@ -54,7 +54,7 @@ namespace YachtDice.Server.Logic.Security
                 Separator,
                 Iterations,
                 Convert.ToBase64String(salt),
-                Convert.ToBase64String(key));
+                Convert.ToBase64String(derivedKey));
         }
 
         /// <summary>
@@ -85,11 +85,11 @@ namespace YachtDice.Server.Logic.Security
         /// same player and code, because the server compares it with the one saved when the code was sent.
         /// </summary>
         /// <param name="playerId">Identifier of the player, mixed in so equal codes give different hashes.</param>
-        /// <param name="code">Code that was sent by email.</param>
+        /// <param name="resetCode">Code that was sent by email.</param>
         /// <returns>The hash as a lowercase hexadecimal string.</returns>
-        public static string ComputeResetCodeHash(int playerId, string code)
+        public static string ComputeResetCodeHash(int playerId, string resetCode)
         {
-            string saltedCode = string.Format(CultureInfo.InvariantCulture, SaltedCodeFormat, playerId, code);
+            string saltedCode = string.Format(CultureInfo.InvariantCulture, SaltedCodeFormat, playerId, resetCode);
 
             return ComputeSha256(saltedCode);
         }
@@ -101,32 +101,36 @@ namespace YachtDice.Server.Logic.Security
 
         private static bool VerifySalted(string plainPassword, string storedHash)
         {
-            string[] parts = storedHash.Split(Separator);
+            string[] hashParts = storedHash.Split(Separator);
             var isValid = false;
 
-            if (parts.Length == PartsCount && TryReadIterations(parts[IterationsPart], out int iterations))
+            if (hashParts.Length == PartsCount && TryReadIterations(hashParts[IterationsPart], out int iterations))
             {
-                isValid = MatchesSaltedKey(plainPassword, parts, iterations);
+                isValid = MatchesSaltedKey(plainPassword, hashParts, iterations);
             }
 
             return isValid;
         }
 
-        private static bool TryReadIterations(string text, out int iterations)
+        private static bool TryReadIterations(string iterationsText, out int iterations)
         {
-            bool isNumber = int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out iterations);
+            bool isNumber = int.TryParse(
+                iterationsText,
+                NumberStyles.None,
+                CultureInfo.InvariantCulture,
+                out iterations);
 
             return isNumber && iterations > NoIterations;
         }
 
-        private static bool MatchesSaltedKey(string plainPassword, string[] parts, int iterations)
+        private static bool MatchesSaltedKey(string plainPassword, string[] hashParts, int iterations)
         {
             bool isValid;
 
             try
             {
-                byte[] salt = Convert.FromBase64String(parts[SaltPart]);
-                byte[] expectedKey = Convert.FromBase64String(parts[KeyPart]);
+                byte[] salt = Convert.FromBase64String(hashParts[SaltPart]);
+                byte[] expectedKey = Convert.FromBase64String(hashParts[KeyPart]);
 
                 isValid = AreEqual(DeriveKey(plainPassword, salt, iterations), expectedKey);
             }
@@ -140,23 +144,23 @@ namespace YachtDice.Server.Logic.Security
 
         private static byte[] DeriveKey(string plainPassword, byte[] salt, int iterations)
         {
-            byte[] key;
+            byte[] derivedKey;
 
             using (var derivation = new Rfc2898DeriveBytes(plainPassword, salt, iterations, HashAlgorithmName.SHA256))
             {
-                key = derivation.GetBytes(KeyBytes);
+                derivedKey = derivation.GetBytes(KeyBytes);
             }
 
-            return key;
+            return derivedKey;
         }
 
-        private static bool AreEqual(byte[] first, byte[] second)
+        private static bool AreEqual(byte[] firstKey, byte[] secondKey)
         {
-            int difference = first.Length ^ second.Length;
+            int difference = firstKey.Length ^ secondKey.Length;
 
-            for (int index = 0; index < first.Length && index < second.Length; index++)
+            for (int byteIndex = 0; byteIndex < firstKey.Length && byteIndex < secondKey.Length; byteIndex++)
             {
-                difference |= first[index] ^ second[index];
+                difference |= firstKey[byteIndex] ^ secondKey[byteIndex];
             }
 
             return difference == 0;

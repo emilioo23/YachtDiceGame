@@ -27,14 +27,14 @@ namespace YachtDice.Server.Services
         private readonly CallbackDelivery<Contracts.IPresenceCallback> _delivery;
         private readonly LogicLogging.AppLogger _logger;
         private readonly LogicFriends.IPlayerIdFinder _playerIds;
-        private readonly LogicSecurity.SessionRegistry _sessions;
+        private readonly LogicSecurity.ISessionReader _sessions;
 
         /// <summary>
         /// Initializes a new instance of the PresenceService class.
         /// </summary>
         /// <param name="playerIds">Finds the identifier of the account of a name, to write it in the log.</param>
         /// <param name="sessions">Sessions of the players who logged in, to know who connects.</param>
-        public PresenceService(LogicFriends.IPlayerIdFinder playerIds, LogicSecurity.SessionRegistry sessions)
+        public PresenceService(LogicFriends.IPlayerIdFinder playerIds, LogicSecurity.ISessionReader sessions)
         {
             _playerIds = playerIds ?? throw new ArgumentNullException(nameof(playerIds), LogMessages.NullFinderMessage);
             _sessions = sessions ?? throw new ArgumentNullException(nameof(sessions), LogMessages.NullSessionsMessage);

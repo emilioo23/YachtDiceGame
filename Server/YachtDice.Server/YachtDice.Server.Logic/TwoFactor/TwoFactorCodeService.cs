@@ -30,7 +30,7 @@ namespace YachtDice.Server.Logic.TwoFactor
         private const int NoFailedAttempts = 0;
         private const string GuidFormat = "N";
 
-        private readonly ConcurrentDictionary<string, TwoFactorCode> _entries =
+        private readonly ConcurrentDictionary<string, TwoFactorCode> _codesByEmail =
             new ConcurrentDictionary<string, TwoFactorCode>(StringComparer.OrdinalIgnoreCase);
         private readonly IBackupCodeRepository _backupCodeRepository;
         private readonly CodeEmailSender _emailSender;
@@ -57,18 +57,18 @@ namespace YachtDice.Server.Logic.TwoFactor
         /// <returns>Numeric code of <see cref="SecureCodes.CodeLength"/> digits.</returns>
         public string GenerateCode(string email, string challengeId)
         {
-            string code = SecureCodes.Generate(SecureCodes.CodeLength);
+            string verificationCode = SecureCodes.Generate(SecureCodes.CodeLength);
             DateTime now = DateTime.UtcNow;
             DateTime lockedUntil = DateTime.MinValue;
 
-            if (_entries.TryGetValue(email, out TwoFactorCode previousEntry))
+            if (_codesByEmail.TryGetValue(email, out TwoFactorCode previousCode))
             {
-                lockedUntil = previousEntry.LockedUntil;
+                lockedUntil = previousCode.LockedUntil;
             }
 
-            _entries[email] = new TwoFactorCode
+            _codesByEmail[email] = new TwoFactorCode
             {
-                Code = code,
+                Code = verificationCode,
                 ChallengeId = challengeId,
                 CreatedAt = now,
                 ExpiresAt = now.AddMinutes(SecureCodes.ExpirationMinutes),
@@ -76,7 +76,7 @@ namespace YachtDice.Server.Logic.TwoFactor
                 LockedUntil = lockedUntil
             };
 
-            return code;
+            return verificationCode;
         }
 
         /// <summary>
@@ -133,13 +133,13 @@ namespace YachtDice.Server.Logic.TwoFactor
         /// <summary>
         /// Indicates whether a code has the shape of a backup code: only digits, with the length of a backup code.
         /// </summary>
-        /// <param name="code">Code written by the player.</param>
+        /// <param name="backupCode">Code written by the player.</param>
         /// <returns>True if the code must be checked as a backup code.</returns>
-        public static bool IsBackupCodeFormat(string code)
+        public static bool IsBackupCodeFormat(string backupCode)
         {
-            bool hasBackupLength = code != null && code.Length == BackupCodeLength;
+            bool hasBackupLength = backupCode != null && backupCode.Length == BackupCodeLength;
 
-            return hasBackupLength && code.All(char.IsDigit);
+            return hasBackupLength && backupCode.All(char.IsDigit);
         }
 
         /// <summary>
@@ -150,18 +150,18 @@ namespace YachtDice.Server.Logic.TwoFactor
         /// <returns>The new codes, to show them to the player only once.</returns>
         public List<string> CreateBackupCodes(int playerId)
         {
-            var codes = new List<string>();
+            var backupCodes = new List<string>();
 
             for (int codeIndex = 0; codeIndex < BackupCodeCount; codeIndex++)
             {
-                codes.Add(SecureCodes.Generate(BackupCodeLength));
+                backupCodes.Add(SecureCodes.Generate(BackupCodeLength));
             }
 
-            Func<string, string> hashCode = code => PasswordHasher.ComputeResetCodeHash(playerId, code);
+            Func<string, string> hashCode = backupCode => PasswordHasher.ComputeResetCodeHash(playerId, backupCode);
 
-            _backupCodeRepository.Replace(playerId, codes.Select(hashCode).ToList());
+            _backupCodeRepository.Replace(playerId, backupCodes.Select(hashCode).ToList());
 
-            return codes;
+            return backupCodes;
         }
 
         /// <summary>
@@ -192,7 +192,7 @@ namespace YachtDice.Server.Logic.TwoFactor
         {
             var isLocked = false;
 
-            if (_entries.TryGetValue(email, out TwoFactorCode issuedCode))
+            if (_codesByEmail.TryGetValue(email, out TwoFactorCode issuedCode))
             {
                 isLocked = issuedCode.LockedUntil > DateTime.UtcNow;
             }
@@ -210,7 +210,7 @@ namespace YachtDice.Server.Logic.TwoFactor
         {
             var isAllowed = true;
 
-            if (_entries.TryGetValue(email, out TwoFactorCode issuedCode) && issuedCode.ChallengeId == challengeId)
+            if (_codesByEmail.TryGetValue(email, out TwoFactorCode issuedCode) && issuedCode.ChallengeId == challengeId)
             {
                 DateTime allowedAt = issuedCode.CreatedAt.AddSeconds(SecureCodes.ResendCooldownSeconds);
 
@@ -235,9 +235,9 @@ namespace YachtDice.Server.Logic.TwoFactor
                 throw new ArgumentNullException(nameof(player), LogMessages.NullArgumentMessage);
             }
 
-            string code = GenerateCode(player.Email, challengeId);
+            string verificationCode = GenerateCode(player.Email, challengeId);
 
-            return _emailSender.Send(player, code, culture);
+            return _emailSender.Send(player, verificationCode, culture);
         }
 
         private TwoFactorValidationStatus ResolveChallengeStatus(
@@ -247,7 +247,7 @@ namespace YachtDice.Server.Logic.TwoFactor
         {
             TwoFactorValidationStatus status = TwoFactorValidationStatus.Expired;
 
-            bool isIssued = _entries.TryGetValue(email, out TwoFactorCode issuedCode);
+            bool isIssued = _codesByEmail.TryGetValue(email, out TwoFactorCode issuedCode);
 
             if (isIssued && issuedCode.ChallengeId == challengeId)
             {
@@ -255,16 +255,16 @@ namespace YachtDice.Server.Logic.TwoFactor
 
                 if (status == TwoFactorValidationStatus.Valid || status == TwoFactorValidationStatus.Expired)
                 {
-                    _entries.TryRemove(email, out _);
+                    _codesByEmail.TryRemove(email, out _);
                 }
             }
 
             return status;
         }
 
-        private bool TryUseBackupCode(int playerId, string code)
+        private bool TryUseBackupCode(int playerId, string backupCode)
         {
-            string codeHash = PasswordHasher.ComputeResetCodeHash(playerId, code);
+            string codeHash = PasswordHasher.ComputeResetCodeHash(playerId, backupCode);
 
             return _backupCodeRepository.TryUse(playerId, codeHash);
         }

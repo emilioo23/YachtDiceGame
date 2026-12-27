@@ -13,7 +13,7 @@ namespace YachtDice.Server.Services
     [ServiceBehavior(InstanceContextMode = InstanceContextMode.Single, ConcurrencyMode = ConcurrencyMode.Single)]
     public class AccountSecurityService : ServiceBase, Contracts.IAccountSecurityService
     {
-        private readonly LogicAuthentication.PasswordService _passwordService;
+        private readonly LogicAuthentication.IPasswordChangeService _passwordService;
 
         /// <summary>
         /// Initializes a new instance of the AccountSecurityService class.
@@ -21,7 +21,7 @@ namespace YachtDice.Server.Services
         /// <param name="passwordService">The service that changes the password of a player who is logged in.</param>
         /// <param name="access">Sessions and accounts that every service shares.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
-        public AccountSecurityService(LogicAuthentication.PasswordService passwordService, SessionAccess access)
+        public AccountSecurityService(LogicAuthentication.IPasswordChangeService passwordService, SessionAccess access)
             : base(access)
         {
             _passwordService = passwordService

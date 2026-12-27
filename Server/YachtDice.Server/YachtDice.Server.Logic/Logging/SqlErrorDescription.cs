@@ -50,18 +50,18 @@ namespace YachtDice.Server.Logic.Logging
         /// Builds the text that explains the error of SQL Server and writes its number, which is a public code of
         /// Microsoft and does not reveal users, tables or columns.
         /// </summary>
-        /// <param name="number">Number of the SQL Server error.</param>
+        /// <param name="errorNumber">Number of the SQL Server error.</param>
         /// <returns>The cause of the error and its number.</returns>
-        public static string Describe(int number)
+        public static string Describe(int errorNumber)
         {
             string cause;
 
-            if (!_causes.TryGetValue(number, out cause))
+            if (!_causes.TryGetValue(errorNumber, out cause))
             {
                 cause = LogMessages.SqlOtherErrorText;
             }
 
-            return string.Format(CultureInfo.InvariantCulture, LogMessages.SqlErrorFormat, cause, number);
+            return string.Format(CultureInfo.InvariantCulture, LogMessages.SqlErrorFormat, cause, errorNumber);
         }
 
         /// <summary>
@@ -73,14 +73,14 @@ namespace YachtDice.Server.Logic.Logging
         /// <returns>The explanation, or an empty text when no error of SQL Server caused the failure.</returns>
         public static string DescribeCause(Exception cause)
         {
-            Exception current = cause;
+            Exception currentCause = cause;
 
-            while (current != null && !(current is SqlException))
+            while (currentCause != null && !(currentCause is SqlException))
             {
-                current = current.InnerException;
+                currentCause = currentCause.InnerException;
             }
 
-            var sqlException = current as SqlException;
+            var sqlException = currentCause as SqlException;
             string description = string.Empty;
 
             if (sqlException != null)

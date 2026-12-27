@@ -20,7 +20,7 @@ namespace YachtDice.Server.Services.Mapping
         /// <returns>The state of the room for the clients.</returns>
         public static Contracts.RoomState ToContract(Logic.Rooms.RoomDetails room)
         {
-            var state = new Contracts.RoomState
+            var roomState = new Contracts.RoomState
             {
                 Code = room.Code,
                 HostId = room.HostId,
@@ -30,7 +30,7 @@ namespace YachtDice.Server.Services.Mapping
                 Settings = ToContract(room.Settings)
             };
 
-            return state;
+            return roomState;
         }
 
         /// <summary>
