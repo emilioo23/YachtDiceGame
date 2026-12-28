@@ -8,7 +8,7 @@ namespace YachtDice.Gateway
     /// <summary>
     /// Single entry point of the client to the blocks between players.
     /// </summary>
-    public class BlockGateway : FriendGatewayBase<BlockServiceClient, IBlockService>
+    public class BlockGateway : GatewayBase<BlockServiceClient, IBlockService>
     {
         /// <summary>
         /// Blocks another player: they stop being friends and cannot send requests to each other again.

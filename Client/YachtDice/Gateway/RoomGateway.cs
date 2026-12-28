@@ -5,7 +5,6 @@ using YachtDice.Callbacks;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Models;
 using YachtDice.RoomServiceReference;
-using RoomFault = YachtDice.RoomServiceReference.ServiceFault;
 
 namespace YachtDice.Gateway
 {
@@ -139,14 +138,6 @@ namespace YachtDice.Gateway
             ServerAddress.Apply(client.Endpoint);
 
             return client;
-        }
-
-        /// <inheritdoc />
-        protected override GatewayErrorCode GetErrorCode(FaultException fault)
-        {
-            var typedFault = fault as FaultException<RoomFault>;
-
-            return GatewayErrorCodeParser.Parse(typedFault?.Detail.Code);
         }
 
         private static RoomState CreateEmptyRoom()

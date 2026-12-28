@@ -7,7 +7,7 @@ namespace YachtDice.Gateway
     /// Single entry point of the client to the state of the two-step verification and the backup codes.
     /// </summary>
     public class TwoFactorManagementGateway
-        : TwoFactorGatewayBase<TwoFactorManagementServiceClient, ITwoFactorManagementService>
+        : GatewayBase<TwoFactorManagementServiceClient, ITwoFactorManagementService>
     {
         /// <summary>
         /// Asks the server whether the player has the two-step verification turned on.

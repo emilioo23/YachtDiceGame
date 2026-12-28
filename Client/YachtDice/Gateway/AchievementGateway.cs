@@ -8,7 +8,7 @@ namespace YachtDice.Gateway
     /// <summary>
     /// Single entry point of the client to the achievements and titles of a player.
     /// </summary>
-    public class AchievementGateway : PlayerGatewayBase<AchievementServiceClient, IAchievementService>
+    public class AchievementGateway : GatewayBase<AchievementServiceClient, IAchievementService>
     {
         /// <summary>
         /// Gets every achievement and whether the player has unlocked it.

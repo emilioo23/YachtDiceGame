@@ -5,7 +5,6 @@ using YachtDice.Callbacks;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Client.Logic.Rooms;
 using YachtDice.GameServiceReference;
-using GameFault = YachtDice.GameServiceReference.ServiceFault;
 
 namespace YachtDice.Gateway
 {
@@ -96,14 +95,6 @@ namespace YachtDice.Gateway
             ServerAddress.Apply(client.Endpoint);
 
             return client;
-        }
-
-        /// <inheritdoc />
-        protected override GatewayErrorCode GetErrorCode(FaultException fault)
-        {
-            var typedFault = fault as FaultException<GameFault>;
-
-            return GatewayErrorCodeParser.Parse(typedFault?.Detail.Code);
         }
 
         private void HandleGameChanged(GameState state, GameEventType eventType)

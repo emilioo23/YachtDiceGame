@@ -8,7 +8,7 @@ namespace YachtDice.Gateway
     /// <summary>
     /// Single entry point of the client to the invitations to a room.
     /// </summary>
-    public class InvitationGateway : FriendGatewayBase<InvitationServiceClient, IInvitationService>
+    public class InvitationGateway : GatewayBase<InvitationServiceClient, IInvitationService>
     {
         /// <summary>
         /// Invites a friend who is online to join the room where the player is.

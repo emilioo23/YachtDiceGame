@@ -8,7 +8,7 @@ namespace YachtDice.Gateway
     /// <summary>
     /// Single entry point of the client to what the other players see of a player.
     /// </summary>
-    public class PlayerGateway : PlayerGatewayBase<PlayerServiceClient, IPlayerService>
+    public class PlayerGateway : GatewayBase<PlayerServiceClient, IPlayerService>
     {
         /// <summary>
         /// Gets the avatar, level and experience of a player.

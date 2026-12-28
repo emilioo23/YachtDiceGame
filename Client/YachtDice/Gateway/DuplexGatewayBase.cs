@@ -79,13 +79,6 @@ namespace YachtDice.Gateway
         protected abstract TClient CreateClient();
 
         /// <summary>
-        /// Translates a fault sent by the server into the error code that the interface understands.
-        /// </summary>
-        /// <param name="fault">Fault received from the server.</param>
-        /// <returns>The error code that matches the fault.</returns>
-        protected abstract GatewayErrorCode GetErrorCode(FaultException fault);
-
-        /// <summary>
         /// Opens a new connection and makes the first call on it. If the call fails, the connection is closed.
         /// </summary>
         /// <typeparam name="TResult">Type of the answer of the call.</typeparam>
@@ -141,7 +134,7 @@ namespace YachtDice.Gateway
             catch (FaultException ex)
             {
                 _logger.Error(ex, LogMessages.ServerFaultLogMessage);
-                throw new GatewayException(GetErrorCode(ex), LogMessages.ServerFaultMessage, ex);
+                throw new GatewayException(GatewayErrorCodeParser.Parse(ex), LogMessages.ServerFaultMessage, ex);
             }
             catch (EndpointNotFoundException ex)
             {

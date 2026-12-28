@@ -7,7 +7,7 @@ namespace YachtDice.Gateway
     /// Single entry point of the client to the steps that turn on the two-step verification.
     /// </summary>
     public class TwoFactorActivationGateway
-        : TwoFactorGatewayBase<TwoFactorActivationServiceClient, ITwoFactorActivationService>
+        : GatewayBase<TwoFactorActivationServiceClient, ITwoFactorActivationService>
     {
         /// <summary>
         /// Asks the server to send the code that confirms the activation of the two-step verification.

@@ -6,7 +6,7 @@ namespace YachtDice.Gateway
     /// <summary>
     /// Single entry point of the client to the login with a password and a verification code.
     /// </summary>
-    public class AuthenticationGateway : AuthenticationGatewayBase<AuthenticationServiceClient, IAuthenticationService>
+    public class AuthenticationGateway : GatewayBase<AuthenticationServiceClient, IAuthenticationService>
     {
         /// <summary>
         /// Opens and closes a connection to the server so the first real call does not pay for the start-up.

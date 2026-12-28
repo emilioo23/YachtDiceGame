@@ -6,7 +6,7 @@ namespace YachtDice.Gateway
     /// <summary>
     /// Single entry point of the client to the changes that a room allows before its game.
     /// </summary>
-    public class RoomPreparationGateway : RoomGatewayBase<RoomPreparationServiceClient, IRoomPreparationService>
+    public class RoomPreparationGateway : GatewayBase<RoomPreparationServiceClient, IRoomPreparationService>
     {
         /// <summary>
         /// Asks the server to change the options of the room. Only the host can do it.

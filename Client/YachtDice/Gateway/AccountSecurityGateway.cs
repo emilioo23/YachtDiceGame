@@ -6,7 +6,7 @@ namespace YachtDice.Gateway
     /// <summary>
     /// Single entry point of the client to the password of the account and its last changes.
     /// </summary>
-    public class AccountSecurityGateway : TwoFactorGatewayBase<AccountSecurityServiceClient, IAccountSecurityService>
+    public class AccountSecurityGateway : GatewayBase<AccountSecurityServiceClient, IAccountSecurityService>
     {
         /// <summary>
         /// Asks the server to change the password of the player who is logged in.

@@ -7,7 +7,7 @@ namespace YachtDice.Gateway
     /// Single entry point of the client to the passkeys of a player who is logged in.
     /// </summary>
     public class PasskeyManagementGateway
-        : TwoFactorGatewayBase<PasskeyManagementServiceClient, IPasskeyManagementService>
+        : GatewayBase<PasskeyManagementServiceClient, IPasskeyManagementService>
     {
         /// <summary>
         /// Asks the server for the challenge to create a passkey for the player who is logged in.

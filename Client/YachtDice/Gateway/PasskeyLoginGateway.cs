@@ -6,7 +6,7 @@ namespace YachtDice.Gateway
     /// <summary>
     /// Single entry point of the client to the login with a passkey.
     /// </summary>
-    public class PasskeyLoginGateway : TwoFactorGatewayBase<PasskeyLoginServiceClient, IPasskeyLoginService>
+    public class PasskeyLoginGateway : GatewayBase<PasskeyLoginServiceClient, IPasskeyLoginService>
     {
         /// <summary>
         /// Asks the server for the challenge to log in with a passkey.

@@ -8,7 +8,7 @@ namespace YachtDice.Gateway
     /// <summary>
     /// Single entry point of the client to the results of the players.
     /// </summary>
-    public class StatisticsGateway : PlayerGatewayBase<StatisticsServiceClient, IStatisticsService>
+    public class StatisticsGateway : GatewayBase<StatisticsServiceClient, IStatisticsService>
     {
         /// <summary>
         /// Gets the game statistics of a player.

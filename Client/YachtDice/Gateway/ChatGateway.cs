@@ -7,7 +7,6 @@ using YachtDice.ChatServiceReference;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Client.Logic.Rooms;
 using YachtDice.Utils;
-using ChatFault = YachtDice.ChatServiceReference.ServiceFault;
 
 namespace YachtDice.Gateway
 {
@@ -149,14 +148,6 @@ namespace YachtDice.Gateway
             ServerAddress.Apply(client.Endpoint);
 
             return client;
-        }
-
-        /// <inheritdoc />
-        protected override GatewayErrorCode GetErrorCode(FaultException fault)
-        {
-            var typedFault = fault as FaultException<ChatFault>;
-
-            return GatewayErrorCodeParser.Parse(typedFault?.Detail.Code);
         }
 
         private void HandleMessageReceived(ChatMessage message)

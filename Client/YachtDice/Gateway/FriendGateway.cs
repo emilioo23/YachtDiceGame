@@ -8,7 +8,7 @@ namespace YachtDice.Gateway
     /// <summary>
     /// Single entry point of the client to the friend requests of the server.
     /// </summary>
-    public class FriendGateway : FriendGatewayBase<FriendServiceClient, IFriendService>
+    public class FriendGateway : GatewayBase<FriendServiceClient, IFriendService>
     {
         /// <summary>
         /// Sends a friend request to the player who owns the username.

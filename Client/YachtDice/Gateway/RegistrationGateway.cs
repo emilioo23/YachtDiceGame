@@ -1,5 +1,4 @@
-﻿using System.ServiceModel;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using YachtDice.RegistrationServiceReference;
 
 namespace YachtDice.Gateway
@@ -19,14 +18,6 @@ namespace YachtDice.Gateway
             RegistrationData result = await ExecuteAsync(client => client.RegisterPlayer(newPlayer));
 
             return result;
-        }
-
-        /// <inheritdoc />
-        protected override GatewayErrorCode GetErrorCode(FaultException fault)
-        {
-            var typedFault = fault as FaultException<ServiceFault>;
-
-            return GatewayErrorCodeParser.Parse(typedFault?.Detail.Code);
         }
     }
 }

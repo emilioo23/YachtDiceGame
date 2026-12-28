@@ -6,7 +6,7 @@ namespace YachtDice.Gateway
     /// <summary>
     /// Single entry point of the client to the account of the player.
     /// </summary>
-    public class AccountGateway : PlayerGatewayBase<AccountServiceClient, IAccountService>
+    public class AccountGateway : GatewayBase<AccountServiceClient, IAccountService>
     {
         /// <inheritdoc />
         public async Task<UsernameChangeResultCode> ChangeUsernameAsync(string sessionToken, string newUsername)

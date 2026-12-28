@@ -8,7 +8,7 @@ namespace YachtDice.Gateway
     /// <summary>
     /// Single entry point of the client to the friends and the username of the player.
     /// </summary>
-    public class FriendListGateway : FriendGatewayBase<FriendListServiceClient, IFriendListService>
+    public class FriendListGateway : GatewayBase<FriendListServiceClient, IFriendListService>
     {
         /// <summary>
         /// Gets the friends of the player with the avatar that each one shows.

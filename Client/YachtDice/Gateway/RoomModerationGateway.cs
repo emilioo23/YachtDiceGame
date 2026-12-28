@@ -9,7 +9,7 @@ namespace YachtDice.Gateway
     /// Single entry point of the client to what the host decides about the players and to the history of the
     /// expulsions.
     /// </summary>
-    public class RoomModerationGateway : RoomGatewayBase<RoomModerationServiceClient, IRoomModerationService>
+    public class RoomModerationGateway : GatewayBase<RoomModerationServiceClient, IRoomModerationService>
     {
         /// <summary>
         /// Asks the server to expel another player from the room. Only the host can do it, and only before the

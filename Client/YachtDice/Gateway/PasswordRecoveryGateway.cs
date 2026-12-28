@@ -7,7 +7,7 @@ namespace YachtDice.Gateway
     /// Single entry point of the client to the recovery of a forgotten password.
     /// </summary>
     public class PasswordRecoveryGateway
-        : AuthenticationGatewayBase<PasswordRecoveryServiceClient, IPasswordRecoveryService>
+        : GatewayBase<PasswordRecoveryServiceClient, IPasswordRecoveryService>
     {
         /// <summary>
         /// Asks the server to send a password recovery code to the email of the account.

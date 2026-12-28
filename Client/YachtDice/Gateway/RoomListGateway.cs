@@ -8,7 +8,7 @@ namespace YachtDice.Gateway
     /// <summary>
     /// Single entry point of the client to the rooms that wait for players and to the pending game of a player.
     /// </summary>
-    public class RoomListGateway : RoomGatewayBase<RoomSearchServiceClient, IRoomSearchService>
+    public class RoomListGateway : GatewayBase<RoomSearchServiceClient, IRoomSearchService>
     {
         /// <summary>
         /// Gets the rooms whose game did not start, public and private.

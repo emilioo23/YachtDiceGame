@@ -249,14 +249,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
     <Compile Include="Gateway\AuthenticationGateway.cs" />
-    <Compile Include="Gateway\AuthenticationGatewayBase.cs" />
     <Compile Include="Gateway\PasswordRecoveryGateway.cs" />
     <Compile Include="Gateway\ChatGateway.cs" />
     <Compile Include="Gateway\ConnectionFailureHandler.cs" />
     <Compile Include="Gateway\DuplexGatewayBase.cs" />
     <Compile Include="Gateway\FriendGateway.cs" />
     <Compile Include="Gateway\BlockGateway.cs" />
-    <Compile Include="Gateway\FriendGatewayBase.cs" />
     <Compile Include="Gateway\FriendListGateway.cs" />
     <Compile Include="Gateway\InvitationGateway.cs" />
     <Compile Include="Gateway\ReportGateway.cs" />
@@ -269,19 +267,17 @@
     <Compile Include="Gateway\PlayerGateway.cs" />
     <Compile Include="Gateway\AccountGateway.cs" />
     <Compile Include="Gateway\AchievementGateway.cs" />
-    <Compile Include="Gateway\PlayerGatewayBase.cs" />
     <Compile Include="Gateway\StatisticsGateway.cs" />
     <Compile Include="Gateway\PresenceGateway.cs" />
     <Compile Include="Gateway\RegistrationGateway.cs" />
     <Compile Include="Gateway\RoomGateway.cs" />
     <Compile Include="Gateway\RoomListGateway.cs" />
-    <Compile Include="Gateway\RoomGatewayBase.cs" />
     <Compile Include="Gateway\RoomModerationGateway.cs" />
     <Compile Include="Gateway\RoomPreparationGateway.cs" />
     <Compile Include="Gateway\ServerAddress.cs" />
+    <Compile Include="Gateway\ServerFault.cs" />
     <Compile Include="Gateway\TwoFactorManagementGateway.cs" />
     <Compile Include="Gateway\TwoFactorActivationGateway.cs" />
-    <Compile Include="Gateway\TwoFactorGatewayBase.cs" />
     <Compile Include="Gateway\AccountSecurityGateway.cs" />
     <Compile Include="Gateway\PasskeyManagementGateway.cs" />
     <Compile Include="Gateway\PasskeyLoginGateway.cs" />

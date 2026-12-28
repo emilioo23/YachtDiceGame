@@ -6,7 +6,7 @@ namespace YachtDice.Gateway
     /// <summary>
     /// Single entry point of the client to the reports of players.
     /// </summary>
-    public class ReportGateway : FriendGatewayBase<ReportServiceClient, IReportService>
+    public class ReportGateway : GatewayBase<ReportServiceClient, IReportService>
     {
         /// <summary>
         /// Reports another player who finished a game with the player in the last day.
