@@ -51,6 +51,7 @@
     <Compile Include="Callbacks\WcfChannelState.cs" />
     <Compile Include="Chat\ChatService.cs" />
     <Compile Include="Common\ServiceBase.cs" />
+    <Compile Include="Common\ServiceFaultFactory.cs" />
     <Compile Include="Common\SessionAccess.cs" />
     <Compile Include="Friends\BlockService.cs" />
     <Compile Include="Friends\FriendListService.cs" />

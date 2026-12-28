@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.ServiceModel;
 using YachtDice.Server.Data.Logging;
@@ -20,6 +19,7 @@ namespace YachtDice.Server.Services.Common
     {
         private readonly LogicLogging.AppLogger _logger;
         private readonly SessionAccess _access;
+        private readonly ServiceFaultFactory _faults;
 
         /// <summary>
         /// Initializes the service with the sessions and its logger with the type that inherits from this class.
@@ -31,6 +31,7 @@ namespace YachtDice.Server.Services.Common
             _access = access
                 ?? throw new ArgumentNullException(nameof(access), LogMessages.ServiceNullSessionsMessage);
             _logger = new LogicLogging.AppLogger(GetType());
+            _faults = new ServiceFaultFactory(_logger);
         }
 
         /// <summary>
@@ -124,9 +125,7 @@ namespace YachtDice.Server.Services.Common
             }
             else if (_access.PlayerIds.FindPlayerId(guestName) != LogicFriends.FriendshipService.NoPlayerId)
             {
-                _logger.Warning(DescribeOperation(LogMessages.AccountNameLogFormat, operationName));
-
-                throw CreateFault(Contracts.ServiceErrorCode.ValidationFailed, LogMessages.AccountNameMessage);
+                throw _faults.CreateAccountName(operationName);
             }
 
             return playerName;
@@ -173,23 +172,8 @@ namespace YachtDice.Server.Services.Common
         {
             if (data == null)
             {
-                _logger.Warning(DescribeOperation(LogMessages.NullDataLogFormat, operationName));
-
-                throw CreateFault(Contracts.ServiceErrorCode.ValidationFailed, LogMessages.ServiceNullDataMessage);
+                throw _faults.CreateMissingData(operationName);
             }
-        }
-
-        private static FaultException<Contracts.ServiceFault> CreateFault(
-            Contracts.ServiceErrorCode code,
-            string message)
-        {
-            var fault = new Contracts.ServiceFault
-            {
-                Code = code,
-                Message = message
-            };
-
-            return new FaultException<Contracts.ServiceFault>(fault, new FaultReason(message));
         }
 
         private TResult Run<TResult>(Func<TResult> operation, string operationName)
@@ -206,56 +190,31 @@ namespace YachtDice.Server.Services.Common
             }
             catch (DataExceptions.DataAccessException ex)
             {
-                throw CreateDatabaseFault(ex, operationName);
+                throw _faults.CreateDatabase(ex, operationName);
             }
             catch (ArgumentException ex)
             {
-                throw CreateInvalidDataFault(ex, operationName);
+                throw _faults.CreateInvalidData(ex, operationName);
             }
             catch (Exception ex)
             {
-                throw CreateUnexpectedFault(ex, operationName);
+                throw _faults.CreateUnexpected(ex, operationName);
             }
 
             return operationResult;
         }
 
-        private static string DescribeOperation(string logFormat, string operationName)
-        {
-            return string.Format(CultureInfo.InvariantCulture, logFormat, operationName);
-        }
-
-        private FaultException<Contracts.ServiceFault> CreateDatabaseFault(Exception exception, string operationName)
-        {
-            _logger.Error(exception, DescribeOperation(LogMessages.DatabaseLogFormat, operationName));
-
-            return CreateFault(Contracts.ServiceErrorCode.DatabaseUnavailable, LogMessages.DatabaseFaultMessage);
-        }
-
-        private FaultException<Contracts.ServiceFault> CreateInvalidDataFault(Exception exception, string operationName)
-        {
-            _logger.Error(exception, DescribeOperation(LogMessages.InvalidDataLogFormat, operationName));
-
-            return CreateFault(Contracts.ServiceErrorCode.ValidationFailed, LogMessages.ServiceInvalidDataMessage);
-        }
-
-        private FaultException<Contracts.ServiceFault> CreateUnexpectedFault(Exception exception, string operationName)
-        {
-            _logger.Error(exception, DescribeOperation(LogMessages.UnexpectedLogFormat, operationName));
-
-            return CreateFault(Contracts.ServiceErrorCode.UnexpectedError, LogMessages.UnexpectedFaultMessage);
-        }
-
         private FaultException<Contracts.ServiceFault> CreateSessionFault(string sessionToken, string operationName)
         {
-            _logger.Warning(DescribeOperation(LogMessages.RejectedSessionLogFormat, operationName));
-
-            FaultException<Contracts.ServiceFault> fault =
-                CreateFault(Contracts.ServiceErrorCode.SessionExpired, LogMessages.SessionExpiredMessage);
+            FaultException<Contracts.ServiceFault> fault;
 
             if (Sessions.WasReplaced(sessionToken))
             {
-                fault = CreateFault(Contracts.ServiceErrorCode.SessionReplaced, LogMessages.SessionReplacedMessage);
+                fault = _faults.CreateSessionReplaced(operationName);
+            }
+            else
+            {
+                fault = _faults.CreateSessionExpired(operationName);
             }
 
             return fault;
