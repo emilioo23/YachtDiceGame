@@ -1530,6 +1530,9 @@
   <data name="History_Empty" xml:space="preserve">
     <value>You have not played any games yet.</value>
   </data>
+  <data name="History_EmptyGuest" xml:space="preserve">
+    <value>There are no recorded games because you are playing as a guest. Sign in with an account to keep your history.</value>
+  </data>
   <data name="History_Victory" xml:space="preserve">
     <value>VICTORY</value>
   </data>

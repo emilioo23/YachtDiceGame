@@ -42,6 +42,11 @@ namespace YachtDice.Views
             LanguageSwitcherControl.ReopenWindowFunc =
                 () => session.Services.Windows.Create<HistoryWindow, PlayerSession>(session);
 
+            if (_session.IsGuest)
+            {
+                EmptyTextBlock.Text = Strings.History_EmptyGuest;
+            }
+
             _ = GatewayCallRunner.RunAsync(this, _logger, LoadHistoryAsync);
         }
 

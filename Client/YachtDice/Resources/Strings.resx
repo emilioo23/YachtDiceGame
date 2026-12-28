@@ -1530,6 +1530,9 @@
   <data name="History_Empty" xml:space="preserve">
     <value>Todavía no has jugado partidas.</value>
   </data>
+  <data name="History_EmptyGuest" xml:space="preserve">
+    <value>No hay partidas registradas porque estás jugando como invitado. Inicia sesión con una cuenta para guardar tu historial.</value>
+  </data>
   <data name="History_Victory" xml:space="preserve">
     <value>VICTORIA</value>
   </data>

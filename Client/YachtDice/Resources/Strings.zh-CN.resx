@@ -1509,6 +1509,9 @@
   <data name="History_Empty" xml:space="preserve">
     <value>你还没有进行过对局。</value>
   </data>
+  <data name="History_EmptyGuest" xml:space="preserve">
+    <value>你正以游客身份游玩，因此没有已记录的对局。登录账号即可保存你的历史记录。</value>
+  </data>
   <data name="History_Victory" xml:space="preserve">
     <value>胜利</value>
   </data>

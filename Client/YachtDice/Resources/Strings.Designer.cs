@@ -3022,6 +3022,15 @@ namespace YachtDice.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a No hay partidas registradas porque estás jugando como invitado. Inicia sesión con una cuenta para guardar tu historial..
+        /// </summary>
+        public static string History_EmptyGuest {
+            get {
+                return ResourceManager.GetString("History_EmptyGuest", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a VICTORIA.
         /// </summary>
         public static string History_Victory {
