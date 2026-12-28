@@ -68,6 +68,7 @@
     <Compile Include="Mapping\GameMapper.cs" />
     <Compile Include="Mapping\RoomMapper.cs" />
     <Compile Include="Mapping\PasskeyMapper.cs" />
+    <Compile Include="Mapping\PlayerMapper.cs" />
     <Compile Include="PlayerRegistrationService.cs" />
     <Compile Include="PlayerService.cs" />
     <Compile Include="AccountService.cs" />

@@ -11,6 +11,6 @@
         /// </summary>
         /// <param name="callback">Callback channel of the client.</param>
         /// <returns>True if the channel is open.</returns>
-        bool IsOpen(TCallback callback);
+        bool IsChannelOpen(TCallback callback);
     }
 }

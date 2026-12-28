@@ -1,7 +1,9 @@
-﻿namespace YachtDice.Server.Logic.Avatars
+﻿using System.Collections.Generic;
+
+namespace YachtDice.Server.Logic.Avatars
 {
     /// <summary>
-    /// Reads the profile of a player and changes the avatar.
+    /// Reads the profile of a player, lists the avatars of the game and changes the avatar of a player.
     /// </summary>
     public interface IAvatarService
     {
@@ -12,6 +14,12 @@
         /// <param name="displayName">Name of the player.</param>
         /// <returns>The profile; a profile with the default values if the player does not exist.</returns>
         PlayerProfile GetProfile(string displayName);
+
+        /// <summary>
+        /// Gets every avatar of the game, ordered by identifier.
+        /// </summary>
+        /// <returns>A copy of the list of avatars.</returns>
+        List<UnlockableAvatar> GetAll();
 
         /// <summary>
         /// Changes the avatar of a player, only if the avatar exists and the player has unlocked it.

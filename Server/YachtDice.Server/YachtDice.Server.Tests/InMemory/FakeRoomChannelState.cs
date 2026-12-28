@@ -9,7 +9,7 @@ namespace YachtDice.Server.Tests.InMemory
     internal sealed class FakeRoomChannelState : IChannelState<IRoomCallback>
     {
         /// <inheritdoc />
-        public bool IsOpen(IRoomCallback callback)
+        public bool IsChannelOpen(IRoomCallback callback)
         {
             return true;
         }

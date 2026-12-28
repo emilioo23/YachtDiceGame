@@ -173,7 +173,7 @@ namespace YachtDice.Server.Logic.Avatars
         /// Gets every avatar of the game, ordered by identifier.
         /// </summary>
         /// <returns>A copy of the list of avatars.</returns>
-        public static List<UnlockableAvatar> GetAll()
+        public List<UnlockableAvatar> GetAll()
         {
             return new List<UnlockableAvatar>(_avatars);
         }

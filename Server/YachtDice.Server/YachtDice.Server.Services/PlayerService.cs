@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.ServiceModel;
 using YachtDice.Server.Data.Logging;
 
@@ -84,23 +83,25 @@ namespace YachtDice.Server.Services
             return result;
         }
 
-        private static List<Contracts.UnlockableAvatar> ProcessCatalog()
+        private List<Contracts.UnlockableAvatar> ProcessCatalog()
         {
-            return ToContracts(LogicAvatars.AvatarService.GetAll());
+            List<LogicAvatars.UnlockableAvatar> avatars = _avatarService.GetAll();
+
+            return Mapping.PlayerMapper.ToContract(avatars);
         }
 
         private Contracts.PlayerProfile ProcessProfile(string displayName)
         {
             LogicAvatars.PlayerProfile profile = _avatarService.GetProfile(displayName);
 
-            return ToContract(profile);
+            return Mapping.PlayerMapper.ToContract(profile);
         }
 
         private Contracts.AvatarChangeResultCode ProcessAvatarChange(string displayName, int avatarId)
         {
             LogicAvatars.AvatarChangeStatus status = _avatarService.ChangeAvatar(displayName, avatarId);
 
-            return ToResultCode(status);
+            return Mapping.EnumMapper.Map<LogicAvatars.AvatarChangeStatus, Contracts.AvatarChangeResultCode>(status);
         }
 
         private Contracts.FlagChangeResultCode ProcessFlagChange(string playerName, string flagCode)
@@ -108,48 +109,6 @@ namespace YachtDice.Server.Services
             LogicPlayers.FlagChangeStatus status = _flagService.ChangeFlag(playerName, flagCode);
 
             return Mapping.EnumMapper.Map<LogicPlayers.FlagChangeStatus, Contracts.FlagChangeResultCode>(status);
-        }
-
-        private static Contracts.PlayerProfile ToContract(LogicAvatars.PlayerProfile profile)
-        {
-            var contract = new Contracts.PlayerProfile
-            {
-                AvatarId = profile.AvatarId,
-                Level = profile.Level,
-                Experience = profile.Experience,
-                LevelStartExperience = profile.LevelStartExperience,
-                NextLevelExperience = profile.NextLevelExperience,
-                TitleId = profile.TitleId,
-                FlagCode = profile.FlagCode
-            };
-
-            return contract;
-        }
-
-        private static List<Contracts.UnlockableAvatar> ToContracts(List<LogicAvatars.UnlockableAvatar> avatars)
-        {
-            Func<LogicAvatars.UnlockableAvatar, Contracts.UnlockableAvatar> createUnlockableAvatar = ToContract;
-            List<Contracts.UnlockableAvatar> contracts = avatars
-                .Select(createUnlockableAvatar)
-                .ToList();
-
-            return contracts;
-        }
-
-        private static Contracts.AvatarChangeResultCode ToResultCode(LogicAvatars.AvatarChangeStatus status)
-        {
-            return Mapping.EnumMapper.Map<LogicAvatars.AvatarChangeStatus, Contracts.AvatarChangeResultCode>(status);
-        }
-
-        private static Contracts.UnlockableAvatar ToContract(LogicAvatars.UnlockableAvatar avatar)
-        {
-            var contract = new Contracts.UnlockableAvatar
-            {
-                Id = avatar.Id,
-                RequiredLevel = avatar.RequiredLevel
-            };
-
-            return contract;
         }
     }
 }

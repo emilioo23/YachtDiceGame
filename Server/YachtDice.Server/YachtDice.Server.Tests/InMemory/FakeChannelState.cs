@@ -8,7 +8,7 @@ namespace YachtDice.Server.Tests.InMemory
     internal sealed class FakeChannelState : IChannelState<FakeCallbackChannel>
     {
         /// <inheritdoc />
-        public bool IsOpen(FakeCallbackChannel callback)
+        public bool IsChannelOpen(FakeCallbackChannel callback)
         {
             return callback.IsOpen;
         }

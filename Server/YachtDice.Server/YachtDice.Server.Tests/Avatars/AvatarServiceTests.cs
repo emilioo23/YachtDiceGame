@@ -242,7 +242,7 @@ namespace YachtDice.Server.Tests.Avatars
         public void GetAll_Always_HasSeveralAvatarsThatAreFreeForANewPlayer()
         {
             Func<UnlockableAvatar, bool> isAvailableForNewPlayer = avatar => avatar.RequiredLevel <= NewPlayerLevel;
-            int freeAvatars = AvatarService.GetAll().Count(isAvailableForNewPlayer);
+            int freeAvatars = _service.GetAll().Count(isAvailableForNewPlayer);
 
             Assert.True(freeAvatars >= MinimumFreeAvatars);
         }
@@ -251,13 +251,13 @@ namespace YachtDice.Server.Tests.Avatars
         public void GetAll_Always_HasAvatarsThatNeedALevel()
         {
             Predicate<UnlockableAvatar> isLockedForNewPlayer = avatar => avatar.RequiredLevel > NewPlayerLevel;
-            Assert.Contains(AvatarService.GetAll(), isLockedForNewPlayer);
+            Assert.Contains(_service.GetAll(), isLockedForNewPlayer);
         }
 
         [Fact]
         public void GetAll_Always_HasDifferentIdentifiers()
         {
-            List<int> identifiers = AvatarService.GetAll().Select(avatar => avatar.Id).ToList();
+            List<int> identifiers = _service.GetAll().Select(avatar => avatar.Id).ToList();
 
             Assert.Equal(identifiers.Count, identifiers.Distinct().Count());
         }
@@ -265,7 +265,7 @@ namespace YachtDice.Server.Tests.Avatars
         [Fact]
         public void GetAll_Always_StartsAtTheDefaultAvatar()
         {
-            List<int> identifiers = AvatarService.GetAll().Select(avatar => avatar.Id).ToList();
+            List<int> identifiers = _service.GetAll().Select(avatar => avatar.Id).ToList();
 
             Assert.Equal(AvatarService.DefaultAvatarId, identifiers[FirstAvatarPosition]);
         }
@@ -275,10 +275,10 @@ namespace YachtDice.Server.Tests.Avatars
         {
             Func<UnlockableAvatar, int> readId = avatar => avatar.Id;
             List<int> identifiersExpected = Enumerable
-                .Range(AvatarService.DefaultAvatarId, AvatarService.GetAll().Count)
+                .Range(AvatarService.DefaultAvatarId, _service.GetAll().Count)
                 .ToList();
 
-            List<int> identifiersResult = AvatarService.GetAll().Select(readId).ToList();
+            List<int> identifiersResult = _service.GetAll().Select(readId).ToList();
 
             Assert.Equal(identifiersExpected, identifiersResult);
         }
@@ -288,7 +288,7 @@ namespace YachtDice.Server.Tests.Avatars
         {
             Func<UnlockableAvatar, int> readLevel = avatar => avatar.RequiredLevel;
 
-            int highestRequiredLevel = AvatarService.GetAll().Max(readLevel);
+            int highestRequiredLevel = _service.GetAll().Max(readLevel);
 
             Assert.True(highestRequiredLevel <= LastLevelOfTheGame);
         }
@@ -296,12 +296,12 @@ namespace YachtDice.Server.Tests.Avatars
         [Fact]
         public void GetAll_ChangingTheReturnedList_DoesNotChangeTheCatalog()
         {
-            List<UnlockableAvatar> firstCopy = AvatarService.GetAll();
+            List<UnlockableAvatar> firstCopy = _service.GetAll();
             int countExpected = firstCopy.Count;
 
             firstCopy.Clear();
 
-            Assert.Equal(countExpected, AvatarService.GetAll().Count);
+            Assert.Equal(countExpected, _service.GetAll().Count);
         }
 
         private static Player CreatePlayer(int avatarId)

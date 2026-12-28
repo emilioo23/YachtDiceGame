@@ -41,7 +41,7 @@ namespace YachtDice.Server.Services
         {
             var isDelivered = false;
 
-            if (_channelState.IsOpen(callback))
+            if (_channelState.IsChannelOpen(callback))
             {
                 try
                 {

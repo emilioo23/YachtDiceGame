@@ -10,9 +10,11 @@ namespace YachtDice.Server.Services
         where TCallback : class
     {
         /// <inheritdoc />
-        public bool IsOpen(TCallback callback)
+        public bool IsChannelOpen(TCallback callback)
         {
-            return ((ICommunicationObject)callback).State == CommunicationState.Opened;
+            var channel = (ICommunicationObject)callback;
+
+            return channel.State == CommunicationState.Opened;
         }
     }
 }
