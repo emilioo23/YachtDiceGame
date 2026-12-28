@@ -88,15 +88,7 @@ namespace YachtDice.Server.Services.TwoFactor
         {
             LogicTwoFactor.BackupCodeCreation creation = _settingsService.CreateBackupCodes(displayName, password);
 
-            var codesData = new Contracts.BackupCodesData
-            {
-                Code = Mapping.EnumMapper.Map<
-                    LogicTwoFactor.BackupCodeCreationStatus,
-                    Contracts.BackupCodesResultCode>(creation.Status),
-                Codes = creation.Codes
-            };
-
-            return codesData;
+            return Mapping.TwoFactorMapper.ToContract(creation);
         }
 
         private Contracts.TwoFactorChangeResultCode ProcessDisable(string displayName, string password)

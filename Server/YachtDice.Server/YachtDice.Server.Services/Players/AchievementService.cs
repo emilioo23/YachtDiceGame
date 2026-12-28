@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.ServiceModel;
 using YachtDice.Server.Data.Logging;
 using YachtDice.Server.Services.Common;
@@ -52,9 +51,7 @@ namespace YachtDice.Server.Services.Players
 
         private List<Contracts.Achievement> ProcessAchievements(string playerName)
         {
-            List<LogicPlayers.AchievementStatus> achievements = _achievementService.GetAchievements(playerName);
-
-            return achievements.Select(ToAchievementContract).ToList();
+            return Mapping.PlayerMapper.ToContract(_achievementService.GetAchievements(playerName));
         }
 
         private Contracts.TitleChangeResultCode ProcessTitleChange(string playerName, int titleId)
@@ -62,18 +59,6 @@ namespace YachtDice.Server.Services.Players
             LogicPlayers.TitleChangeStatus status = _achievementService.ChangeTitle(playerName, titleId);
 
             return Mapping.EnumMapper.Map<LogicPlayers.TitleChangeStatus, Contracts.TitleChangeResultCode>(status);
-        }
-
-        private static Contracts.Achievement ToAchievementContract(LogicPlayers.AchievementStatus achievement)
-        {
-            var contract = new Contracts.Achievement
-            {
-                Id = achievement.Id,
-                IsUnlocked = achievement.IsUnlocked,
-                HasTitle = achievement.HasTitle
-            };
-
-            return contract;
         }
     }
 }

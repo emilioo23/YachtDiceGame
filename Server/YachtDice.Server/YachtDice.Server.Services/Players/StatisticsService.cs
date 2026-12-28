@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.ServiceModel;
 using YachtDice.Server.Data.Logging;
 using YachtDice.Server.Services.Common;
@@ -76,115 +75,25 @@ namespace YachtDice.Server.Services.Players
         {
             List<Contracts.SavedScorecard> scorecards = ExecuteForPlayer(
                 sessionToken,
-                playerName => ToScorecardContracts(_statisticsService.GetScorecards(playerName, gameId)));
+                playerName => Mapping.StatisticsMapper.ToContract(
+                    _statisticsService.GetScorecards(playerName, gameId)));
 
             return scorecards;
         }
 
         private Contracts.PlayerStatistics ProcessPlayerStatistics(Contracts.Player player)
         {
-            LogicPlayers.PlayerStatistics statistics = _statisticsService.GetStatistics(player.Username);
-
-            return ToContract(statistics);
+            return Mapping.StatisticsMapper.ToContract(_statisticsService.GetStatistics(player.Username));
         }
 
         private List<Contracts.GameHistoryEntry> ProcessGameHistory(string playerName)
         {
-            List<LogicPlayers.PlayedGameSummary> games = _statisticsService.GetRecentGames(playerName);
-
-            return ToHistoryContracts(games);
+            return Mapping.StatisticsMapper.ToContract(_statisticsService.GetRecentGames(playerName));
         }
 
         private List<Contracts.LeaderboardEntry> ProcessLeaderboard(string displayName)
         {
-            List<LogicPlayers.LeaderboardEntry> leaderboardEntries = _leaderboardService.GetTopPlayers(displayName);
-
-            return leaderboardEntries.Select(ToLeaderboardContract).ToList();
-        }
-
-        private static Contracts.LeaderboardEntry ToLeaderboardContract(LogicPlayers.LeaderboardEntry leaderboardEntry)
-        {
-            var contract = new Contracts.LeaderboardEntry
-            {
-                Position = leaderboardEntry.Position,
-                DisplayName = leaderboardEntry.DisplayName,
-                AvatarId = leaderboardEntry.AvatarId,
-                TotalPoints = leaderboardEntry.TotalPoints,
-                Wins = leaderboardEntry.Wins,
-                GamesPlayed = leaderboardEntry.GamesPlayed,
-                Level = leaderboardEntry.Level
-            };
-
-            return contract;
-        }
-
-        private static Contracts.PlayerStatistics ToContract(LogicPlayers.PlayerStatistics statistics)
-        {
-            var contract = new Contracts.PlayerStatistics
-            {
-                GamesPlayed = statistics.GamesPlayed,
-                Wins = statistics.Wins,
-                BestScore = statistics.BestScore,
-                WinRatePercentage = statistics.WinRatePercentage,
-                Level = statistics.Level,
-                Experience = statistics.Experience,
-                GamesAgainstComputer = statistics.GamesAgainstComputer,
-                WinsAgainstComputer = statistics.WinsAgainstComputer
-            };
-
-            return contract;
-        }
-
-        private static List<Contracts.GameHistoryEntry> ToHistoryContracts(List<LogicPlayers.PlayedGameSummary> games)
-        {
-            Func<LogicPlayers.PlayedGameSummary, Contracts.GameHistoryEntry> createEntry = ToHistoryContract;
-
-            return games.Select(createEntry).ToList();
-        }
-
-        private static List<Contracts.SavedScorecard> ToScorecardContracts(List<LogicPlayers.SavedScorecard> scorecards)
-        {
-            Func<LogicPlayers.SavedScorecard, Contracts.SavedScorecard> createScorecard = ToScorecardContract;
-
-            return scorecards.Select(createScorecard).ToList();
-        }
-
-        private static Contracts.SavedScorecard ToScorecardContract(LogicPlayers.SavedScorecard scorecard)
-        {
-            Func<LogicPlayers.SavedScore, Contracts.SavedScore> createScore = score => new Contracts.SavedScore
-            {
-                Category = score.Category,
-                Points = score.Points,
-                IsUsed = score.IsUsed
-            };
-
-            var contract = new Contracts.SavedScorecard
-            {
-                PlayerName = scorecard.PlayerName,
-                Total = scorecard.Total,
-                HasUpperBonus = scorecard.HasUpperBonus,
-                YachtBonusCount = scorecard.YachtBonusCount,
-                Scores = scorecard.Scores.Select(createScore).ToList()
-            };
-
-            return contract;
-        }
-
-        private static Contracts.GameHistoryEntry ToHistoryContract(LogicPlayers.PlayedGameSummary game)
-        {
-            var contract = new Contracts.GameHistoryEntry
-            {
-                PlayedAt = game.PlayedAt,
-                GameId = game.GameId,
-                IsWin = game.IsWin,
-                IsAnnulled = game.IsAnnulled,
-                OwnScore = game.OwnScore,
-                BestOpponentScore = game.BestOpponentScore,
-                Opponents = game.Opponents,
-                IsAgainstComputer = game.IsAgainstComputer
-            };
-
-            return contract;
+            return Mapping.StatisticsMapper.ToContract(_leaderboardService.GetTopPlayers(displayName));
         }
     }
 }

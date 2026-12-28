@@ -59,18 +59,7 @@ namespace YachtDice.Server.Services.TwoFactor
 
         private Contracts.SecuritySummary ProcessSecuritySummary(string displayName)
         {
-            LogicAuthentication.SecuritySummary summary = _passwordService.GetSecuritySummary(displayName);
-
-            var contract = new Contracts.SecuritySummary
-            {
-                HasPasswordChange = summary.HasPasswordChange,
-                LastPasswordChange = summary.LastPasswordChange,
-                HasRecentLock = summary.HasRecentLock,
-                LockedUntil = summary.LockedUntil,
-                LockReason = summary.LockReason
-            };
-
-            return contract;
+            return Mapping.TwoFactorMapper.ToContract(_passwordService.GetSecuritySummary(displayName));
         }
 
         private Contracts.PasswordChangeResultCode ProcessPasswordChange(

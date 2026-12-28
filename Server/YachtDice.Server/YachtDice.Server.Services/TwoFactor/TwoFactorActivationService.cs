@@ -82,49 +82,27 @@ namespace YachtDice.Server.Services.TwoFactor
             LogicTwoFactor.TwoFactorActivationResult logicResult =
                 _activationService.StartActivation(displayName, Mapping.CultureParser.Parse(culture));
 
-            var activation = new Contracts.TwoFactorActivationData
-            {
-                Code = Mapping.EnumMapper.Map<
-                    LogicTwoFactor.TwoFactorActivationStatus,
-                    Contracts.TwoFactorActivationResultCode>(logicResult.Status),
-                ChallengeId = logicResult.ChallengeId,
-                MaskedEmail = logicResult.MaskedEmail
-            };
-
-            return activation;
+            return Mapping.TwoFactorMapper.ToContract(logicResult);
         }
 
         private Contracts.VerificationResultCode ProcessActivationConfirmation(
             string displayName,
             Contracts.VerificationCode verificationCode)
         {
-            var logicCode = new LogicTwoFactor.VerificationCode
-            {
-                Code = verificationCode.Code,
-                ChallengeId = verificationCode.ChallengeId
-            };
-
             LogicTwoFactor.TwoFactorValidationStatus logicResult =
-                _activationService.ConfirmActivation(displayName, logicCode);
+                _activationService.ConfirmActivation(displayName, Mapping.TwoFactorMapper.ToLogic(verificationCode));
 
-            return Mapping.EnumMapper.Map<LogicTwoFactor.TwoFactorValidationStatus, Contracts.VerificationResultCode>(
-                logicResult);
+            return Mapping.TwoFactorMapper.ToResultCode(logicResult);
         }
 
         private Contracts.ResendResultCode ProcessActivationResend(
             string displayName,
             Contracts.CodeDelivery delivery)
         {
-            var logicDelivery = new LogicTwoFactor.CodeDelivery
-            {
-                ChallengeId = delivery.ChallengeId,
-                CultureName = delivery.Culture
-            };
-
             LogicTwoFactor.ResendCodeStatus logicResult =
-                _activationService.ResendActivationCode(displayName, logicDelivery);
+                _activationService.ResendActivationCode(displayName, Mapping.TwoFactorMapper.ToLogic(delivery));
 
-            return Mapping.EnumMapper.Map<LogicTwoFactor.ResendCodeStatus, Contracts.ResendResultCode>(logicResult);
+            return Mapping.TwoFactorMapper.ToResultCode(logicResult);
         }
     }
 }

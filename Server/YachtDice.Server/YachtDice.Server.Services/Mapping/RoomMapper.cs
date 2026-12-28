@@ -131,6 +131,16 @@ namespace YachtDice.Server.Services.Mapping
             return EnumMapper.Map<Logic.Rooms.RoomStatus, Contracts.RoomResultCode>(status);
         }
 
+        /// <summary>
+        /// Creates the data contracts of the last expulsions of a player.
+        /// </summary>
+        /// <param name="kicks">Expulsions of the logic layer.</param>
+        /// <returns>The expulsions for the client.</returns>
+        public static List<Contracts.KickHistoryEntry> ToKickHistory(List<Logic.Rooms.KickHistoryEntry> kicks)
+        {
+            return kicks.Select(ToContract).ToList();
+        }
+
         private static Contracts.RoomSettings ToContract(Logic.Rooms.RoomSettings settings)
         {
             var contract = new Contracts.RoomSettings
@@ -172,6 +182,19 @@ namespace YachtDice.Server.Services.Mapping
                 IsRegistered = player.Level > GuestLevel,
                 Difficulty = EnumMapper.Map<Logic.Rooms.ComputerDifficulty, Contracts.ComputerDifficulty>(
                     player.Difficulty)
+            };
+
+            return contract;
+        }
+
+        private static Contracts.KickHistoryEntry ToContract(Logic.Rooms.KickHistoryEntry kick)
+        {
+            var contract = new Contracts.KickHistoryEntry
+            {
+                HostName = kick.HostName,
+                TargetName = kick.TargetName,
+                RoomCode = kick.RoomCode,
+                Date = kick.Date
             };
 
             return contract;

@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.ServiceModel;
 using YachtDice.Server.Data.Logging;
 using YachtDice.Server.Services.Common;
@@ -77,11 +76,8 @@ namespace YachtDice.Server.Services.Friends
 
             if (result.Status == LogicFriends.InvitationStatus.Allowed)
             {
-                var invitation = new PresenceContracts.RoomInvitation
-                {
-                    SenderName = result.SenderName,
-                    RoomCode = sender.RoomCode
-                };
+                PresenceContracts.RoomInvitation invitation =
+                    Mapping.InvitationMapper.ToRoomInvitation(result.SenderName, sender.RoomCode);
 
                 code = Deliver(friendName, invitation);
 
@@ -101,16 +97,7 @@ namespace YachtDice.Server.Services.Friends
 
         private List<Contracts.ReceivedInvitation> ProcessReceivedInvitations(string displayName)
         {
-            Func<LogicFriends.ReceivedInvitation, Contracts.ReceivedInvitation> toContract = invitation =>
-                new Contracts.ReceivedInvitation
-                {
-                    SenderName = invitation.SenderName,
-                    RoomCode = invitation.RoomCode,
-                    SentAt = invitation.SentAt,
-                    IsRoomOpen = invitation.IsRoomOpen
-                };
-
-            return _invitationService.GetReceivedInvitations(displayName).Select(toContract).ToList();
+            return Mapping.InvitationMapper.ToContract(_invitationService.GetReceivedInvitations(displayName));
         }
 
         private Contracts.InvitationResultCode Deliver(string friendName, PresenceContracts.RoomInvitation invitation)

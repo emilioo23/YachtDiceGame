@@ -74,22 +74,9 @@ namespace YachtDice.Server.Services.Players
             }
         }
 
-        private static Data.Player ToEntity(Contracts.Player player)
-        {
-            var entity = new Data.Player
-            {
-                FirstName = player.FirstName,
-                LastName = player.LastName,
-                Username = player.Username,
-                Email = player.Email
-            };
-
-            return entity;
-        }
-
         private Contracts.RegistrationData ProcessRegistration(Contracts.Player newPlayer)
         {
-            Data.Player logicPlayer = ToEntity(newPlayer);
+            Data.Player logicPlayer = Mapping.RegistrationMapper.ToEntity(newPlayer);
             LogicAuth.RegistrationResult logicResult =
                 _registrationLogic.RegisterPlayer(logicPlayer, newPlayer.Password);
             Contracts.RegistrationData registrationData;
@@ -100,12 +87,7 @@ namespace YachtDice.Server.Services.Players
             }
             else
             {
-                registrationData = new Contracts.RegistrationData
-                {
-                    Code = Mapping.EnumMapper.Map<LogicAuth.RegistrationResult, Contracts.RegisterResultCode>(
-                        logicResult),
-                    ChallengeId = string.Empty
-                };
+                registrationData = Mapping.RegistrationMapper.ToContract(logicResult);
             }
 
             return registrationData;
@@ -118,15 +100,7 @@ namespace YachtDice.Server.Services.Players
 
             Sessions.StartPending(player.DisplayName, verification.ChallengeId);
 
-            var contract = new Contracts.RegistrationData
-            {
-                Code = verification.IsCodeSent
-                    ? Contracts.RegisterResultCode.Success
-                    : Contracts.RegisterResultCode.CodeSendFailed,
-                ChallengeId = verification.ChallengeId
-            };
-
-            return contract;
+            return Mapping.RegistrationMapper.ToContract(verification);
         }
     }
 }

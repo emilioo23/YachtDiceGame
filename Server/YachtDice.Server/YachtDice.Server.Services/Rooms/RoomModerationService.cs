@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
 using System.Runtime.CompilerServices;
 using System.ServiceModel;
 using YachtDice.Server.Data.Logging;
@@ -114,16 +113,7 @@ namespace YachtDice.Server.Services.Rooms
 
         private List<Contracts.KickHistoryEntry> ProcessKickHistory(string displayName)
         {
-            Func<LogicRooms.KickHistoryEntry, Contracts.KickHistoryEntry> toContract = kickHistoryEntry =>
-                new Contracts.KickHistoryEntry
-                {
-                    HostName = kickHistoryEntry.HostName,
-                    TargetName = kickHistoryEntry.TargetName,
-                    RoomCode = kickHistoryEntry.RoomCode,
-                    Date = kickHistoryEntry.Date
-                };
-
-            return _kickHistoryService.GetHistory(displayName).Select(toContract).ToList();
+            return Mapping.RoomMapper.ToKickHistory(_kickHistoryService.GetHistory(displayName));
         }
     }
 }

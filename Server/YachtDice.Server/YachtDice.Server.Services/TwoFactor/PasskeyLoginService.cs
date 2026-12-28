@@ -5,8 +5,8 @@ using YachtDice.Server.Services.Common;
 
 namespace YachtDice.Server.Services.TwoFactor
 {
-    using Contracts = YachtDice.Server.Contracts.TwoFactor;
     using AuthenticationContracts = YachtDice.Server.Contracts.Authentication;
+    using Contracts = YachtDice.Server.Contracts.TwoFactor;
     using LogicAuthentication = YachtDice.Server.Logic.Authentication;
     using LogicPasskeys = YachtDice.Server.Logic.Passkeys;
 
@@ -60,23 +60,14 @@ namespace YachtDice.Server.Services.TwoFactor
         {
             LogicAuthentication.LoginResult logicResult =
                 _passkeyLoginService.CompleteLogin(Mapping.PasskeyMapper.ToLogic(assertion));
-            var loginData = new AuthenticationContracts.LoginData
-            {
-                Code = Mapping.EnumMapper.Map<
-                    LogicAuthentication.LoginStatus,
-                    AuthenticationContracts.LoginResultCode>(logicResult.Status),
-                DisplayName = logicResult.DisplayName,
-                FirstName = logicResult.FirstName,
-                ChallengeId = logicResult.ChallengeId,
-                SessionToken = string.Empty
-            };
+            string sessionToken = string.Empty;
 
             if (logicResult.Status == LogicAuthentication.LoginStatus.LoggedIn)
             {
-                loginData.SessionToken = Sessions.Start(logicResult.DisplayName);
+                sessionToken = Sessions.Start(logicResult.DisplayName);
             }
 
-            return loginData;
+            return Mapping.LoginMapper.ToContract(logicResult, sessionToken);
         }
     }
 }

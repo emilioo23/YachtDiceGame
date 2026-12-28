@@ -86,26 +86,11 @@ namespace YachtDice.Server.Services.Authentication
 
         private Contracts.LoginData ProcessLogin(Contracts.LoginCredentials credentials)
         {
-            var logicCredentials = new LogicAuth.LoginCredentials
-            {
-                Identifier = credentials.Identifier,
-                Password = credentials.Password,
-                Culture = Mapping.CultureParser.Parse(credentials.CultureName)
-            };
+            LogicAuth.LoginResult logicResult =
+                _loginService.LoginPlayer(Mapping.LoginMapper.ToLogic(credentials));
+            string sessionToken = StartSession(logicResult);
 
-            LogicAuth.LoginResult logicResult = _loginService.LoginPlayer(logicCredentials);
-
-            var loginData = new Contracts.LoginData
-            {
-                ChallengeId = logicResult.ChallengeId,
-                DisplayName = logicResult.DisplayName,
-                Email = logicResult.Email,
-                FirstName = logicResult.FirstName,
-                Code = Mapping.EnumMapper.Map<LogicAuth.LoginStatus, Contracts.LoginResultCode>(logicResult.Status),
-                SessionToken = StartSession(logicResult)
-            };
-
-            return loginData;
+            return Mapping.LoginMapper.ToContract(logicResult, sessionToken);
         }
 
         private string StartSession(LogicAuth.LoginResult logicResult)
@@ -128,24 +113,15 @@ namespace YachtDice.Server.Services.Authentication
             string email,
             TwoFactorContracts.VerificationCode verificationCode)
         {
-            var logicCode = new LogicTwoFactor.VerificationCode
-            {
-                Code = verificationCode.Code,
-                ChallengeId = verificationCode.ChallengeId
-            };
-
             LogicTwoFactor.TwoFactorValidationStatus logicResult =
-                _verificationService.VerifyPlayerCode(email, logicCode);
+                _verificationService.VerifyPlayerCode(email, Mapping.TwoFactorMapper.ToLogic(verificationCode));
 
             if (logicResult == LogicTwoFactor.TwoFactorValidationStatus.Valid)
             {
                 Sessions.Activate(verificationCode.ChallengeId);
             }
 
-            return Mapping.EnumMapper.Map<
-                LogicTwoFactor.TwoFactorValidationStatus,
-                TwoFactorContracts.VerificationResultCode>(
-                logicResult);
+            return Mapping.TwoFactorMapper.ToResultCode(logicResult);
         }
 
         private TwoFactorContracts.ResendResultCode ProcessCodeResend(
@@ -154,18 +130,14 @@ namespace YachtDice.Server.Services.Authentication
         {
             Sessions.TryGetPendingPlayerName(delivery.ChallengeId, out string ownerName);
 
-            var logicDelivery = new LogicTwoFactor.CodeDelivery
-            {
-                ChallengeId = delivery.ChallengeId,
-                CultureName = delivery.Culture,
-                OwnerName = ownerName
-            };
+            LogicTwoFactor.CodeDelivery logicDelivery = Mapping.TwoFactorMapper.ToLogic(delivery);
+
+            logicDelivery.OwnerName = ownerName;
 
             LogicTwoFactor.ResendCodeStatus logicResult =
                 _verificationService.ResendPlayerCode(email, logicDelivery);
 
-            return Mapping.EnumMapper.Map<LogicTwoFactor.ResendCodeStatus, TwoFactorContracts.ResendResultCode>(
-                logicResult);
+            return Mapping.TwoFactorMapper.ToResultCode(logicResult);
         }
     }
 }
