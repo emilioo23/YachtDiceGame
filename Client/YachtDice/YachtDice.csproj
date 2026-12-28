@@ -345,7 +345,7 @@
     <Compile Include="Utils\TurnTexts.cs" />
     <Compile Include="Utils\FriendRequestMessages.cs" />
     <Compile Include="Utils\InvitationResultMessages.cs" />
-    <Compile Include="Passkeys\NativeScope.cs" />
+    <Compile Include="Passkeys\UnmanagedMemory.cs" />
     <Compile Include="Passkeys\PasskeyException.cs" />
     <Compile Include="Passkeys\WebAuthnNative.cs" />
     <Compile Include="Passkeys\WindowsPasskeyAuthenticator.cs" />

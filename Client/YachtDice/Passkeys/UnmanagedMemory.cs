@@ -7,8 +7,11 @@ namespace YachtDice.Passkeys
     /// <summary>
     /// Keeps the unmanaged memory that a call to Windows needs and frees all of it when the call ends.
     /// </summary>
-    internal sealed class NativeScope : IDisposable
+    internal sealed class UnmanagedMemory : IDisposable
     {
+        private const int MinimumBlockSize = 1;
+        private const int FirstByteIndex = 0;
+
         private readonly List<IntPtr> _blocks = new List<IntPtr>();
 
         /// <summary>
@@ -16,11 +19,11 @@ namespace YachtDice.Passkeys
         /// </summary>
         /// <param name="data">Bytes to copy.</param>
         /// <returns>Pointer to the copy.</returns>
-        public IntPtr Bytes(byte[] data)
+        public IntPtr CopyBytes(byte[] data)
         {
-            IntPtr block = Marshal.AllocHGlobal(Math.Max(data.Length, 1));
+            IntPtr block = Marshal.AllocHGlobal(Math.Max(data.Length, MinimumBlockSize));
 
-            Marshal.Copy(data, 0, block, data.Length);
+            Marshal.Copy(data, FirstByteIndex, block, data.Length);
             _blocks.Add(block);
 
             return block;
@@ -31,7 +34,7 @@ namespace YachtDice.Passkeys
         /// </summary>
         /// <param name="text">Text to copy.</param>
         /// <returns>Pointer to the copy.</returns>
-        public IntPtr Text(string text)
+        public IntPtr CopyText(string text)
         {
             IntPtr block = Marshal.StringToHGlobalUni(text);
 
@@ -43,14 +46,14 @@ namespace YachtDice.Passkeys
         /// <summary>
         /// Copies the items to unmanaged memory, one after the other, as the array of structures that Windows reads.
         /// </summary>
-        /// <typeparam name="T">Type of the structure.</typeparam>
+        /// <typeparam name="TStructure">Type of the structure.</typeparam>
         /// <param name="items">Items to copy.</param>
         /// <returns>Pointer to the first item.</returns>
-        public IntPtr Array<T>(IList<T> items)
-            where T : struct
+        public IntPtr CopyStructures<TStructure>(IList<TStructure> items)
+            where TStructure : struct
         {
-            int itemSize = Marshal.SizeOf(typeof(T));
-            IntPtr block = Marshal.AllocHGlobal(Math.Max(itemSize * items.Count, 1));
+            int itemSize = Marshal.SizeOf(typeof(TStructure));
+            IntPtr block = Marshal.AllocHGlobal(Math.Max(itemSize * items.Count, MinimumBlockSize));
 
             _blocks.Add(block);
 
@@ -63,7 +66,7 @@ namespace YachtDice.Passkeys
         }
 
         /// <summary>
-        /// Frees all the memory that the scope reserved.
+        /// Frees all the memory that was reserved.
         /// </summary>
         public void Dispose()
         {

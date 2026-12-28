@@ -76,13 +76,13 @@ namespace YachtDice.Passkeys
             PasskeyAttestationData attestation = null;
             int resultCode;
 
-            using (var scope = new NativeScope())
+            using (var memory = new UnmanagedMemory())
             {
-                RelyingParty relyingParty = BuildRelyingParty(scope);
-                NativeUser user = BuildUser(scope, challenge);
-                CoseParameters parameters = BuildParameters(scope);
-                NativeClientData clientData = BuildClientData(scope, clientDataJson);
-                MakeOptions options = BuildMakeOptions(scope, challenge);
+                RelyingParty relyingParty = BuildRelyingParty(memory);
+                NativeUser user = BuildUser(memory, challenge);
+                CoseParameters parameters = BuildParameters(memory);
+                NativeClientData clientData = BuildClientData(memory, clientDataJson);
+                MakeOptions options = BuildMakeOptions(memory, challenge);
 
                 resultCode = WebAuthNAuthenticatorMakeCredential(
                     windowHandle,
@@ -122,9 +122,9 @@ namespace YachtDice.Passkeys
             PasskeyAssertionData assertion = null;
             int resultCode;
 
-            using (var scope = new NativeScope())
+            using (var memory = new UnmanagedMemory())
             {
-                NativeClientData clientData = BuildClientData(scope, clientDataJson);
+                NativeClientData clientData = BuildClientData(memory, clientDataJson);
                 GetOptions options = BuildGetOptions();
 
                 resultCode = WebAuthNAuthenticatorGetAssertion(
@@ -144,19 +144,19 @@ namespace YachtDice.Passkeys
             return assertion;
         }
 
-        private static RelyingParty BuildRelyingParty(NativeScope scope)
+        private static RelyingParty BuildRelyingParty(UnmanagedMemory memory)
         {
             var relyingParty = new RelyingParty
             {
                 Version = StructureVersion,
-                Id = scope.Text(PasskeyRules.RelyingPartyId),
-                Name = scope.Text(PasskeyRules.RelyingPartyName)
+                Id = memory.CopyText(PasskeyRules.RelyingPartyId),
+                Name = memory.CopyText(PasskeyRules.RelyingPartyName)
             };
 
             return relyingParty;
         }
 
-        private static NativeUser BuildUser(NativeScope scope, PasskeyChallengeData challenge)
+        private static NativeUser BuildUser(UnmanagedMemory memory, PasskeyChallengeData challenge)
         {
             byte[] handle = DecodeOrThrow(challenge.UserHandle);
 
@@ -164,17 +164,17 @@ namespace YachtDice.Passkeys
             {
                 Version = StructureVersion,
                 IdSize = (uint)handle.Length,
-                Id = scope.Bytes(handle),
-                Name = scope.Text(challenge.UserName),
-                DisplayName = scope.Text(challenge.UserName)
+                Id = memory.CopyBytes(handle),
+                Name = memory.CopyText(challenge.UserName),
+                DisplayName = memory.CopyText(challenge.UserName)
             };
 
             return nativeUser;
         }
 
-        private static CoseParameters BuildParameters(NativeScope scope)
+        private static CoseParameters BuildParameters(UnmanagedMemory memory)
         {
-            IntPtr credentialType = scope.Text(PublicKeyType);
+            IntPtr credentialType = memory.CopyText(PublicKeyType);
             var coseParameters = new List<CoseParameter>
             {
                 new CoseParameter
@@ -194,29 +194,29 @@ namespace YachtDice.Passkeys
             var nativeParameters = new CoseParameters
             {
                 Count = (uint)coseParameters.Count,
-                Items = scope.Array(coseParameters)
+                Items = memory.CopyStructures(coseParameters)
             };
 
             return nativeParameters;
         }
 
-        private static NativeClientData BuildClientData(NativeScope scope, byte[] clientDataJson)
+        private static NativeClientData BuildClientData(UnmanagedMemory memory, byte[] clientDataJson)
         {
             var clientData = new NativeClientData
             {
                 Version = StructureVersion,
                 JsonSize = (uint)clientDataJson.Length,
-                Json = scope.Bytes(clientDataJson),
-                HashAlgorithm = scope.Text(HashAlgorithm)
+                Json = memory.CopyBytes(clientDataJson),
+                HashAlgorithm = memory.CopyText(HashAlgorithm)
             };
 
             return clientData;
         }
 
-        private static MakeOptions BuildMakeOptions(NativeScope scope, PasskeyChallengeData challenge)
+        private static MakeOptions BuildMakeOptions(UnmanagedMemory memory, PasskeyChallengeData challenge)
         {
             var excludedCredentials = new List<NativeCredential>();
-            IntPtr credentialType = scope.Text(PublicKeyType);
+            IntPtr credentialType = memory.CopyText(PublicKeyType);
 
             foreach (string credentialId in challenge.ExcludedCredentialIds ?? new string[0])
             {
@@ -226,7 +226,7 @@ namespace YachtDice.Passkeys
                 {
                     Version = StructureVersion,
                     IdSize = (uint)credentialIdBytes.Length,
-                    Id = scope.Bytes(credentialIdBytes),
+                    Id = memory.CopyBytes(credentialIdBytes),
                     CredentialType = credentialType
                 });
             }
@@ -238,7 +238,7 @@ namespace YachtDice.Passkeys
                 ExcludedCredentials = new CredentialList
                 {
                     Count = (uint)excludedCredentials.Count,
-                    Items = scope.Array(excludedCredentials)
+                    Items = memory.CopyStructures(excludedCredentials)
                 },
                 Attachment = AttachmentAny,
                 RequireResidentKey = NativeTrue,
