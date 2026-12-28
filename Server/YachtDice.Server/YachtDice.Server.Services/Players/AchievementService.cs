@@ -35,7 +35,7 @@ namespace YachtDice.Server.Services.Players
         public List<Contracts.Achievement> GetAchievements(string sessionToken, string playerName)
         {
             List<Contracts.Achievement> achievements =
-                Execute(playerName, () => ProcessAchievements(ResolvePlayerName(sessionToken, playerName)));
+                Execute(playerName, () => LoadAchievements(ResolvePlayerName(sessionToken, playerName)));
 
             return achievements;
         }
@@ -49,7 +49,7 @@ namespace YachtDice.Server.Services.Players
             return result;
         }
 
-        private List<Contracts.Achievement> ProcessAchievements(string playerName)
+        private List<Contracts.Achievement> LoadAchievements(string playerName)
         {
             return Mapping.PlayerMapper.ToContract(_achievementService.GetAchievements(playerName));
         }

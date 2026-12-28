@@ -52,12 +52,12 @@ namespace YachtDice.Server.Services.TwoFactor
         public Contracts.SecuritySummary GetSecuritySummary(string sessionToken)
         {
             Contracts.SecuritySummary summary =
-                ExecuteForPlayer(sessionToken, playerName => ProcessSecuritySummary(playerName));
+                ExecuteForPlayer(sessionToken, playerName => LoadSecuritySummary(playerName));
 
             return summary;
         }
 
-        private Contracts.SecuritySummary ProcessSecuritySummary(string displayName)
+        private Contracts.SecuritySummary LoadSecuritySummary(string displayName)
         {
             return Mapping.TwoFactorMapper.ToContract(_passwordService.GetSecuritySummary(displayName));
         }

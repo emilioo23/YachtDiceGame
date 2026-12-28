@@ -45,7 +45,7 @@ namespace YachtDice.Server.Services.Players
         /// <returns>The profile of the player.</returns>
         public Contracts.PlayerProfile GetProfile(string displayName)
         {
-            Contracts.PlayerProfile profile = Execute(displayName, () => ProcessProfile(displayName));
+            Contracts.PlayerProfile profile = Execute(displayName, () => LoadProfile(displayName));
 
             return profile;
         }
@@ -56,7 +56,7 @@ namespace YachtDice.Server.Services.Players
         /// <returns>The avatars, ordered by identifier.</returns>
         public List<Contracts.UnlockableAvatar> GetAvatarCatalog()
         {
-            List<Contracts.UnlockableAvatar> catalog = Execute(ProcessCatalog);
+            List<Contracts.UnlockableAvatar> catalog = Execute(LoadCatalog);
 
             return catalog;
         }
@@ -84,14 +84,14 @@ namespace YachtDice.Server.Services.Players
             return result;
         }
 
-        private List<Contracts.UnlockableAvatar> ProcessCatalog()
+        private List<Contracts.UnlockableAvatar> LoadCatalog()
         {
             List<LogicAvatars.UnlockableAvatar> avatars = _avatarService.GetAll();
 
             return Mapping.PlayerMapper.ToContract(avatars);
         }
 
-        private Contracts.PlayerProfile ProcessProfile(string displayName)
+        private Contracts.PlayerProfile LoadProfile(string displayName)
         {
             LogicAvatars.PlayerProfile profile = _avatarService.GetProfile(displayName);
 

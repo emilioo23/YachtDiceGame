@@ -15,7 +15,7 @@ namespace YachtDice.Server.Logic.Friends
         /// <param name="sender">Room and identifier that the room gave to the player who invites.</param>
         /// <param name="friendName">Name of the friend to invite.</param>
         /// <returns>The outcome of the check and the name that the room shows for the player who invites.</returns>
-        InvitationResult CheckInvitation(RoomMember sender, string friendName);
+        InvitationCheckResult CheckInvitation(RoomMember sender, string friendName);
 
         /// <summary>
         /// Saves an invitation that reached a friend, if both players have an account.

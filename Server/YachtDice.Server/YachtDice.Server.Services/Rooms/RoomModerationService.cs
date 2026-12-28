@@ -77,7 +77,7 @@ namespace YachtDice.Server.Services.Rooms
         public List<Contracts.KickHistoryEntry> GetKickHistory(string sessionToken)
         {
             List<Contracts.KickHistoryEntry> history =
-                ExecuteForPlayer(sessionToken, playerName => ProcessKickHistory(playerName));
+                ExecuteForPlayer(sessionToken, playerName => LoadKickHistory(playerName));
 
             return history;
         }
@@ -111,7 +111,7 @@ namespace YachtDice.Server.Services.Rooms
             return Mapping.RoomMapper.ToResultCode(result.Status);
         }
 
-        private List<Contracts.KickHistoryEntry> ProcessKickHistory(string displayName)
+        private List<Contracts.KickHistoryEntry> LoadKickHistory(string displayName)
         {
             return Mapping.RoomMapper.ToKickHistory(_kickHistoryService.GetHistory(displayName));
         }

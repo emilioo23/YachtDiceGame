@@ -64,17 +64,17 @@ namespace YachtDice.Server.Services.Friends
         public List<Contracts.ReceivedInvitation> GetReceivedInvitations(string sessionToken)
         {
             List<Contracts.ReceivedInvitation> invitations =
-                ExecuteForPlayer(sessionToken, playerName => ProcessReceivedInvitations(playerName));
+                ExecuteForPlayer(sessionToken, playerName => LoadReceivedInvitations(playerName));
 
             return invitations;
         }
 
         private Contracts.InvitationResultCode ProcessInvitation(LogicRooms.RoomMember sender, string friendName)
         {
-            LogicFriends.InvitationResult result = _invitationService.CheckInvitation(sender, friendName);
+            LogicFriends.InvitationCheckResult result = _invitationService.CheckInvitation(sender, friendName);
             Contracts.InvitationResultCode code;
 
-            if (result.Status == LogicFriends.InvitationStatus.Allowed)
+            if (result.Status == LogicFriends.InvitationCheckStatus.Allowed)
             {
                 PresenceContracts.RoomInvitation invitation =
                     Mapping.InvitationMapper.ToRoomInvitation(result.SenderName, sender.RoomCode);
@@ -88,14 +88,14 @@ namespace YachtDice.Server.Services.Friends
             }
             else
             {
-                code = Mapping.EnumMapper.Map<LogicFriends.InvitationStatus, Contracts.InvitationResultCode>(
+                code = Mapping.EnumMapper.Map<LogicFriends.InvitationCheckStatus, Contracts.InvitationResultCode>(
                     result.Status);
             }
 
             return code;
         }
 
-        private List<Contracts.ReceivedInvitation> ProcessReceivedInvitations(string displayName)
+        private List<Contracts.ReceivedInvitation> LoadReceivedInvitations(string displayName)
         {
             return Mapping.InvitationMapper.ToContract(_invitationService.GetReceivedInvitations(displayName));
         }

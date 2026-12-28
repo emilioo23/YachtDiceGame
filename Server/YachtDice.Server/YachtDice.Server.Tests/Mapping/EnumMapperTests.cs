@@ -121,10 +121,10 @@ namespace YachtDice.Server.Tests.Mapping
         [Fact]
         public void Map_EveryInvitationStatus_OnlyMissesAllowedBecauseTheServiceDecidesIt()
         {
-            var namesExpected = new List<string> { nameof(Logic.Friends.InvitationStatus.Allowed) };
+            var namesExpected = new List<string> { nameof(Logic.Friends.InvitationCheckStatus.Allowed) };
 
             List<string> missingNamesResult = FindMissingNames<
-                Logic.Friends.InvitationStatus,
+                Logic.Friends.InvitationCheckStatus,
                 Contracts.Friends.InvitationResultCode>();
 
             Assert.Equal(namesExpected, missingNamesResult);

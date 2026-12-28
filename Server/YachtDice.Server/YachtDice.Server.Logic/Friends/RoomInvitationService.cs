@@ -44,9 +44,9 @@ namespace YachtDice.Server.Logic.Friends
         }
 
         /// <inheritdoc />
-        public InvitationResult CheckInvitation(RoomMember sender, string friendName)
+        public InvitationCheckResult CheckInvitation(RoomMember sender, string friendName)
         {
-            InvitationResult result;
+            InvitationCheckResult result;
 
             if (_roomQueries.TryGetPlayer(sender, out RoomPlayer senderPlayer))
             {
@@ -54,7 +54,7 @@ namespace YachtDice.Server.Logic.Friends
             }
             else
             {
-                result = new InvitationResult(InvitationStatus.NotInRoom, string.Empty);
+                result = new InvitationCheckResult(InvitationCheckStatus.NotInRoom, string.Empty);
             }
 
             return result;
@@ -118,16 +118,16 @@ namespace YachtDice.Server.Logic.Friends
             return invitation;
         }
 
-        private InvitationResult CheckFriendship(string senderName, string friendName)
+        private InvitationCheckResult CheckFriendship(string senderName, string friendName)
         {
-            InvitationStatus status = InvitationStatus.NotFriends;
+            InvitationCheckStatus status = InvitationCheckStatus.NotFriends;
 
             if (_friendLookup.GetFriendNames(senderName).Contains(friendName, StringComparer.OrdinalIgnoreCase))
             {
-                status = InvitationStatus.Allowed;
+                status = InvitationCheckStatus.Allowed;
             }
 
-            return new InvitationResult(status, senderName);
+            return new InvitationCheckResult(status, senderName);
         }
     }
 }

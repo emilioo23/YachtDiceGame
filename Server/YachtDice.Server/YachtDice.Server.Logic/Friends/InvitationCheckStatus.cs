@@ -3,7 +3,7 @@
     /// <summary>
     /// Outcome of checking whether a player can invite a friend to a room.
     /// </summary>
-    public enum InvitationStatus
+    public enum InvitationCheckStatus
     {
         /// <summary>The player can invite the friend.</summary>
         Allowed,

@@ -46,7 +46,7 @@ namespace YachtDice.Server.Services.Players
         /// <returns>The statistics of the player.</returns>
         public Contracts.PlayerStatistics GetPlayerStatistics(Contracts.Player player)
         {
-            Contracts.PlayerStatistics statistics = Execute(player, () => ProcessPlayerStatistics(player));
+            Contracts.PlayerStatistics statistics = Execute(player, () => LoadPlayerStatistics(player));
 
             return statistics;
         }
@@ -58,14 +58,14 @@ namespace YachtDice.Server.Services.Players
         /// <returns>The ranking, from the player with most points to the one with least.</returns>
         public List<Contracts.LeaderboardEntry> GetLeaderboard(string displayName)
         {
-            return Execute(displayName, () => ProcessLeaderboard(displayName));
+            return Execute(displayName, () => LoadLeaderboard(displayName));
         }
 
         /// <inheritdoc />
         public List<Contracts.GameHistoryEntry> GetGameHistory(string sessionToken, string playerName)
         {
             List<Contracts.GameHistoryEntry> history =
-                Execute(playerName, () => ProcessGameHistory(ResolvePlayerName(sessionToken, playerName)));
+                Execute(playerName, () => LoadGameHistory(ResolvePlayerName(sessionToken, playerName)));
 
             return history;
         }
@@ -81,17 +81,17 @@ namespace YachtDice.Server.Services.Players
             return scorecards;
         }
 
-        private Contracts.PlayerStatistics ProcessPlayerStatistics(Contracts.Player player)
+        private Contracts.PlayerStatistics LoadPlayerStatistics(Contracts.Player player)
         {
             return Mapping.StatisticsMapper.ToContract(_statisticsService.GetStatistics(player.Username));
         }
 
-        private List<Contracts.GameHistoryEntry> ProcessGameHistory(string playerName)
+        private List<Contracts.GameHistoryEntry> LoadGameHistory(string playerName)
         {
             return Mapping.StatisticsMapper.ToContract(_statisticsService.GetRecentGames(playerName));
         }
 
-        private List<Contracts.LeaderboardEntry> ProcessLeaderboard(string displayName)
+        private List<Contracts.LeaderboardEntry> LoadLeaderboard(string displayName)
         {
             return Mapping.StatisticsMapper.ToContract(_leaderboardService.GetTopPlayers(displayName));
         }

@@ -108,9 +108,9 @@ namespace YachtDice.Server.Tests.Friends
         {
             RoomResult host = _roomManager.CreateRoom(HostName);
 
-            var invitationResultExpected = new InvitationResult(InvitationStatus.Allowed, HostName);
+            var invitationResultExpected = new InvitationCheckResult(InvitationCheckStatus.Allowed, HostName);
 
-            InvitationResult invitationResult =
+            InvitationCheckResult invitationResult =
                 _service.CheckInvitation(new RoomMember(host.Room.Code, host.PlayerId), FriendName);
 
             Assert.Equivalent(invitationResultExpected, invitationResult);
@@ -121,10 +121,10 @@ namespace YachtDice.Server.Tests.Friends
         {
             RoomResult host = _roomManager.CreateRoom(HostName);
 
-            InvitationResult invitationResult =
+            InvitationCheckResult invitationResult =
                 _service.CheckInvitation(new RoomMember(host.Room.Code, host.PlayerId), FriendName.ToUpperInvariant());
 
-            Assert.Equal(InvitationStatus.Allowed, invitationResult.Status);
+            Assert.Equal(InvitationCheckStatus.Allowed, invitationResult.Status);
         }
 
         [Fact]
@@ -134,9 +134,9 @@ namespace YachtDice.Server.Tests.Friends
             RoomResult guest = _roomManager.Join(host.Room.Code, StrangerName);
             _friendships.AddFriends(StrangerName, FriendName);
 
-            var invitationResultExpected = new InvitationResult(InvitationStatus.Allowed, StrangerName);
+            var invitationResultExpected = new InvitationCheckResult(InvitationCheckStatus.Allowed, StrangerName);
 
-            InvitationResult invitationResult =
+            InvitationCheckResult invitationResult =
                 _service.CheckInvitation(new RoomMember(host.Room.Code, guest.PlayerId), FriendName);
 
             Assert.Equivalent(invitationResultExpected, invitationResult);
@@ -147,10 +147,10 @@ namespace YachtDice.Server.Tests.Friends
         {
             RoomResult host = _roomManager.CreateRoom(HostName);
 
-            InvitationResult invitationResult =
+            InvitationCheckResult invitationResult =
                 _service.CheckInvitation(new RoomMember(host.Room.Code, host.PlayerId), StrangerName);
 
-            Assert.Equal(InvitationStatus.NotFriends, invitationResult.Status);
+            Assert.Equal(InvitationCheckStatus.NotFriends, invitationResult.Status);
         }
 
         [Fact]
@@ -158,9 +158,9 @@ namespace YachtDice.Server.Tests.Friends
         {
             RoomResult host = _roomManager.CreateRoom(HostName);
 
-            var invitationResultExpected = new InvitationResult(InvitationStatus.NotInRoom, string.Empty);
+            var invitationResultExpected = new InvitationCheckResult(InvitationCheckStatus.NotInRoom, string.Empty);
 
-            InvitationResult invitationResult =
+            InvitationCheckResult invitationResult =
                 _service.CheckInvitation(new RoomMember(host.Room.Code, UnknownPlayerId), FriendName);
 
             Assert.Equivalent(invitationResultExpected, invitationResult);
@@ -182,10 +182,10 @@ namespace YachtDice.Server.Tests.Friends
         {
             RoomResult host = _roomManager.CreateRoom(HostName);
 
-            InvitationResult invitationResult =
+            InvitationCheckResult invitationResult =
                 _service.CheckInvitation(new RoomMember(UnknownRoomCode, host.PlayerId), FriendName);
 
-            Assert.Equal(InvitationStatus.NotInRoom, invitationResult.Status);
+            Assert.Equal(InvitationCheckStatus.NotInRoom, invitationResult.Status);
         }
     }
 }
