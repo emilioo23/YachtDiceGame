@@ -39,6 +39,8 @@ namespace YachtDice.Views
 
         private readonly TextBox[] _digitTextBoxes;
 
+        private bool _isVerifying;
+
         /// <summary>
         /// Initializes the verification window for a pending login.
         /// </summary>
@@ -138,7 +140,7 @@ namespace YachtDice.Views
             }
             else if (IsCodeComplete())
             {
-                await VerifyCodeAsync(ReadDigits());
+                await SubmitCodeAsync(ReadDigits());
             }
         }
 
@@ -146,7 +148,7 @@ namespace YachtDice.Views
         {
             if (IsCodeComplete())
             {
-                await VerifyCodeAsync(ReadDigits());
+                await SubmitCodeAsync(ReadDigits());
             }
             else
             {
@@ -196,7 +198,7 @@ namespace YachtDice.Views
             if (BackupCodeValidator.IsValid(backupCode))
             {
                 UseBackupCodeButton.IsEnabled = false;
-                await VerifyCodeAsync(backupCode);
+                await SubmitCodeAsync(backupCode);
                 UseBackupCodeButton.IsEnabled = true;
             }
             else
@@ -228,6 +230,16 @@ namespace YachtDice.Views
         private string ReadDigits()
         {
             return string.Concat(_digitTextBoxes.Select(digitTextBox => digitTextBox.Text));
+        }
+
+        private async Task SubmitCodeAsync(string typedCode)
+        {
+            if (!_isVerifying)
+            {
+                _isVerifying = true;
+                await VerifyCodeAsync(typedCode);
+                _isVerifying = false;
+            }
         }
 
         private async Task VerifyCodeAsync(string typedCode)
