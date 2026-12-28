@@ -12,18 +12,18 @@ namespace YachtDice.Server.Services.Rooms
     /// </summary>
     public class RoomPreparer
     {
-        private readonly LogicRooms.IRoomOperations _rooms;
+        private readonly LogicRooms.IRoomPreparation _rooms;
         private readonly GameCoordinator _gameCoordinator;
         private readonly RoomNotifier _notifier;
 
         /// <summary>
         /// Initializes a new instance of the RoomPreparer class.
         /// </summary>
-        /// <param name="rooms">The rules and the state of the rooms.</param>
+        /// <param name="rooms">Steps of the rooms before their game.</param>
         /// <param name="gameCoordinator">The games of the rooms.</param>
         /// <param name="notifier">Tells the players of a room when something changes in it.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
-        public RoomPreparer(LogicRooms.IRoomOperations rooms, GameCoordinator gameCoordinator, RoomNotifier notifier)
+        public RoomPreparer(LogicRooms.IRoomPreparation rooms, GameCoordinator gameCoordinator, RoomNotifier notifier)
         {
             _rooms = rooms
                 ?? throw new ArgumentNullException(nameof(rooms), LogMessages.RoomPreparerNullDependencyMessage);

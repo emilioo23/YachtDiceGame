@@ -171,6 +171,7 @@ namespace YachtDice.Server.Host.Composition
             services.AddSingleton<IRoomRestorer>(GetRoomManager);
             services.AddSingleton<IRoomSearch>(GetRoomManager);
             services.AddSingleton<IRoomCleanup>(GetRoomManager);
+            services.AddSingleton<IRoomPreparation>(GetRoomManager);
             services.AddTransient<IKickHistoryService, KickHistoryService>();
             services.AddTransient<IDieRoller, RandomDieRoller>();
             services.AddTransient<IGameResultRecorder, GameResultRecorder>();
