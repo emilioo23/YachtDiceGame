@@ -214,6 +214,7 @@ namespace YachtDice.Server.Host.Composition
             services.AddSingleton<PasskeyManagementService>();
             services.AddSingleton<PasskeyLoginService>();
             services.AddSingleton<PlayerRegistrationService>();
+            services.AddSingleton<UnverifiedAccountCleaner>();
             services.AddSingleton<PlayerService>();
             services.AddSingleton<StatisticsService>();
             services.AddSingleton<AchievementService>();

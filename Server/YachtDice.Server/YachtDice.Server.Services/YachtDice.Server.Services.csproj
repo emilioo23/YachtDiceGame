@@ -75,6 +75,7 @@
     <Compile Include="Players\AccountService.cs" />
     <Compile Include="Players\AchievementService.cs" />
     <Compile Include="Players\PlayerRegistrationService.cs" />
+    <Compile Include="Players\UnverifiedAccountCleaner.cs" />
     <Compile Include="Players\PlayerService.cs" />
     <Compile Include="Players\StatisticsService.cs" />
     <Compile Include="Presence\IPlayerNotifier.cs" />

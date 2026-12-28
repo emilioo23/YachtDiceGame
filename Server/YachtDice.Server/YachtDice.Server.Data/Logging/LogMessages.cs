@@ -583,6 +583,12 @@
         public const string RoomNullDependencyMessage = "A dependency of the room manager cannot be null.";
 
         /// <summary>
+        /// Exception message: A dependency of the cleaner of unverified accounts cannot be null.
+        /// </summary>
+        public const string AccountCleanerNullDependencyMessage =
+            "A dependency of the cleaner of unverified accounts cannot be null.";
+
+        /// <summary>
         /// Exception message: A dependency of the room cleaner cannot be null.
         /// </summary>
         public const string RoomCleanerNullDependencyMessage = "A dependency of the room cleaner cannot be null.";

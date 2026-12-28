@@ -9,7 +9,6 @@ namespace YachtDice.Server.Services.Players
     using Contracts = YachtDice.Server.Contracts.Players;
     using Data = YachtDice.Server.Data;
     using LogicAuth = YachtDice.Server.Logic.Authentication;
-    using LogicGame = YachtDice.Server.Logic.Game;
 
     /// <summary>
     /// Implements the player registration service contract for the server.
@@ -17,10 +16,7 @@ namespace YachtDice.Server.Services.Players
     [ServiceBehavior(InstanceContextMode = InstanceContextMode.Single, ConcurrencyMode = ConcurrencyMode.Single)]
     public class PlayerRegistrationService : ServiceBase, Contracts.IPlayerRegistrationService
     {
-        private const int CleanupIntervalSeconds = 3600;
-
         private readonly LogicAuth.IRegistrationService _registrationLogic;
-        private LogicGame.TurnClock _cleanupClock;
 
         /// <summary>
         /// Initializes a new instance of the PlayerRegistrationService class.
@@ -33,7 +29,6 @@ namespace YachtDice.Server.Services.Players
             _registrationLogic = registrationLogic
                 ?? throw new ArgumentNullException(nameof(registrationLogic),
                     LogMessages.PlayerRegistrationNullDependencyMessage);
-            _cleanupClock = StartCleanupClock();
         }
 
         /// <summary>
@@ -46,32 +41,6 @@ namespace YachtDice.Server.Services.Players
             Contracts.RegistrationData result = Execute(newPlayer, () => CreateAccount(newPlayer));
 
             return result;
-        }
-
-        private LogicGame.TurnClock StartCleanupClock()
-        {
-            return new LogicGame.TurnClock(
-                LogicGame.TurnClock.NoTurnNumber,
-                CleanupIntervalSeconds,
-                RemoveUnverifiedAccounts);
-        }
-
-        private void RemoveUnverifiedAccounts()
-        {
-            try
-            {
-                int removedCount = _registrationLogic.RemoveUnverifiedAccounts(DateTime.UtcNow);
-
-                if (removedCount > 0)
-                {
-                    LogInfo(LogMessages.RemovedAccountsLogMessage);
-                }
-            }
-            finally
-            {
-                _cleanupClock.Dispose();
-                _cleanupClock = StartCleanupClock();
-            }
         }
 
         private Contracts.RegistrationData CreateAccount(Contracts.Player newPlayer)

@@ -12,6 +12,7 @@ using YachtDice.Server.Host.Composition;
 using YachtDice.Server.Logic.Logging;
 using YachtDice.Server.Logic.Rooms;
 using YachtDice.Server.Services.Game;
+using YachtDice.Server.Services.Players;
 using YachtDice.Server.Services.Rooms;
 
 namespace YachtDice.Server.Host
@@ -107,6 +108,7 @@ namespace YachtDice.Server.Host
             }
 
             provider.GetRequiredService<RoomCleaner>().Start();
+            provider.GetRequiredService<UnverifiedAccountCleaner>().Start();
             gameCoordinator.RestoreSavedGames(provider.GetRequiredService<IRoomRestorer>());
             serviceHosts.ForEach(serviceHost => serviceHost.Open());
 
