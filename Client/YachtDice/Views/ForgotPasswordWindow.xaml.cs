@@ -2,6 +2,7 @@
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using YachtDice.Actions;
 using YachtDice.AuthenticationServiceReference;
 using YachtDice.Client.Logic.Authentication;
 using YachtDice.Client.Logic.Logging;

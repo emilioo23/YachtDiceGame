@@ -6,6 +6,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using YachtDice.Actions;
 using YachtDice.Client.Logic.Game;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Client.Logic.Players;

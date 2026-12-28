@@ -1,10 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using YachtDice.Audio;
 using YachtDice.Client.Logic.Game;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.GameServiceReference;
+using YachtDice.Mapping;
 using YachtDice.Resources;
-using YachtDice.Utils;
 
 namespace YachtDice.Views
 {

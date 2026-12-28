@@ -8,6 +8,8 @@ using System.Windows.Threading;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Client.Logic.Rooms;
 using YachtDice.Gateway;
+using YachtDice.Mapping;
+using YachtDice.Messages;
 using YachtDice.Models;
 using YachtDice.Navigation;
 using YachtDice.Resources;

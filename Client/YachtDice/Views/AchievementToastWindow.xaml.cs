@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Windows;
 using System.Windows.Threading;
+using YachtDice.Messages;
 using YachtDice.Resources;
-using YachtDice.Utils;
 
 namespace YachtDice.Views
 {

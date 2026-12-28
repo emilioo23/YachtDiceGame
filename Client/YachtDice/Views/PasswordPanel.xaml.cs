@@ -2,9 +2,11 @@
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using YachtDice.Actions;
 using YachtDice.Client.Logic.Authentication;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Gateway;
+using YachtDice.Messages;
 using YachtDice.Models;
 using YachtDice.Resources;
 using YachtDice.TwoFactorManagementServiceReference;

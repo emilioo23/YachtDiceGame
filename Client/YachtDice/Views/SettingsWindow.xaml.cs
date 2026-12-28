@@ -2,9 +2,12 @@
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using YachtDice.Actions;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Client.Logic.Settings;
+using YachtDice.Drawings;
 using YachtDice.Gateway;
+using YachtDice.Messages;
 using YachtDice.Models;
 using YachtDice.Navigation;
 using YachtDice.PlayerServiceReference;

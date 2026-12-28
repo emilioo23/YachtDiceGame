@@ -5,11 +5,11 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using YachtDice.Actions;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Models;
 using YachtDice.Resources;
 using YachtDice.RoomServiceReference;
-using YachtDice.Utils;
 
 namespace YachtDice.Views
 {

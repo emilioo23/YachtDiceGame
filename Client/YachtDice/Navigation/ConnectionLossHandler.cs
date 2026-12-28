@@ -6,8 +6,8 @@ using YachtDice.Client.Logic.Connection;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Composition;
 using YachtDice.Gateway;
+using YachtDice.Messages;
 using YachtDice.Resources;
-using YachtDice.Utils;
 using YachtDice.Views;
 
 namespace YachtDice.Navigation

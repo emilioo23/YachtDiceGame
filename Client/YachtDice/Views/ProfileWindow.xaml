@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:properties="clr-namespace:YachtDice.Resources"
         xmlns:views="clr-namespace:YachtDice.Views"
+        xmlns:drawings="clr-namespace:YachtDice.Drawings"
         xmlns:utils="clr-namespace:YachtDice.Utils"
         mc:Ignorable="d"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -191,7 +192,7 @@
                                    Foreground="{StaticResource BrushText}"/>
 
                         <Button Content="{x:Static properties:Strings.Global_ButtonBack}"
-                                utils:ButtonIcon.Key="Back"
+                                drawings:ButtonIcon.Key="Back"
                                 Style="{StaticResource BtnOutline}"
                                 HorizontalAlignment="Right"
                                 Padding="14,6"
@@ -362,7 +363,7 @@
                     <Button x:Name="SaveChangesButton"
                             Grid.Row="2"
                             Content="{x:Static properties:Strings.Profile_ButtonSaveChanges}"
-                            utils:ButtonIcon.Key="Save"
+                            drawings:ButtonIcon.Key="Save"
                             Style="{StaticResource BtnPrimary}"
                             HorizontalAlignment="Stretch"
                             FontSize="18"

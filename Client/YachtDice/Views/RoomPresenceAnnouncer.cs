@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Client.Logic.Rooms;
+using YachtDice.Messages;
 using YachtDice.Resources;
 using YachtDice.RoomServiceReference;
-using YachtDice.Utils;
 
 namespace YachtDice.Views
 {

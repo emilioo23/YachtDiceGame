@@ -1,6 +1,6 @@
 ﻿using System;
-using log4net;
 using YachtDice.Client.Logic.Logging;
+using log4net;
 
 namespace YachtDice.Utils
 {

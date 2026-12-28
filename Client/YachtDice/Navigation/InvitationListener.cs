@@ -4,10 +4,10 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using YachtDice.Client.Logic.Logging;
+using YachtDice.Messages;
 using YachtDice.Models;
 using YachtDice.PresenceServiceReference;
 using YachtDice.Resources;
-using YachtDice.Utils;
 using YachtDice.Views;
 
 namespace YachtDice.Navigation

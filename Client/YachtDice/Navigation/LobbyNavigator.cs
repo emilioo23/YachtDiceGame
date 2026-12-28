@@ -4,9 +4,9 @@ using System.Threading.Tasks;
 using System.Windows;
 using YachtDice.Client.Logic.Rooms;
 using YachtDice.Gateway;
+using YachtDice.Messages;
 using YachtDice.Models;
 using YachtDice.RoomServiceReference;
-using YachtDice.Utils;
 using YachtDice.Views;
 
 namespace YachtDice.Navigation

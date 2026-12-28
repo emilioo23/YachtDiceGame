@@ -5,10 +5,11 @@ using System.Windows.Media;
 using System.Windows.Media.Animation;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Client.Logic.Players;
+using YachtDice.Drawings;
+using YachtDice.Messages;
 using YachtDice.Models;
 using YachtDice.PlayerServiceReference;
 using YachtDice.Resources;
-using YachtDice.Utils;
 
 namespace YachtDice.Views
 {

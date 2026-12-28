@@ -2,6 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:views="clr-namespace:YachtDice.Views"
+        xmlns:drawings="clr-namespace:YachtDice.Drawings"
         xmlns:utils="clr-namespace:YachtDice.Utils"
         xmlns:res="clr-namespace:YachtDice.Resources"
         xmlns:rooms="clr-namespace:YachtDice.Client.Logic.Rooms;assembly=YachtDice.Client.Logic"
@@ -56,7 +57,7 @@
 
                         <Button Grid.Column="0"
                                 Content="{x:Static res:Strings.Global_ButtonBack}"
-                                utils:ButtonIcon.Key="Back"
+                                drawings:ButtonIcon.Key="Back"
                                 Style="{StaticResource BtnBack}"
                                 VerticalAlignment="Center"
                                 IsCancel="True"

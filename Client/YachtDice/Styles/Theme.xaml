@@ -1,6 +1,6 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:utils="clr-namespace:YachtDice.Utils">
+                    xmlns:drawings="clr-namespace:YachtDice.Drawings">
 
     
     <Color x:Key="ColFeltLight">#357A5C</Color>
@@ -90,7 +90,7 @@
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center">
                             <Path x:Name="icon"
-                                  Data="{Binding Path=(utils:ButtonIcon.Geometry),
+                                  Data="{Binding Path=(drawings:ButtonIcon.Geometry),
                                                  RelativeSource={RelativeSource TemplatedParent}}"
                                   Fill="{TemplateBinding Foreground}"
                                   Width="{TemplateBinding FontSize}"
@@ -102,7 +102,7 @@
                         </StackPanel>
                     </Border>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="utils:ButtonIcon.Geometry" Value="{x:Null}">
+                        <Trigger Property="drawings:ButtonIcon.Geometry" Value="{x:Null}">
                             <Setter TargetName="icon" Property="Visibility" Value="Collapsed"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
@@ -143,7 +143,7 @@
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center">
                             <Path x:Name="icon"
-                                  Data="{Binding Path=(utils:ButtonIcon.Geometry),
+                                  Data="{Binding Path=(drawings:ButtonIcon.Geometry),
                                                  RelativeSource={RelativeSource TemplatedParent}}"
                                   Fill="{TemplateBinding Foreground}"
                                   Width="{TemplateBinding FontSize}"
@@ -155,7 +155,7 @@
                         </StackPanel>
                     </Border>
                     <ControlTemplate.Triggers>
-                        <Trigger Property="utils:ButtonIcon.Geometry" Value="{x:Null}">
+                        <Trigger Property="drawings:ButtonIcon.Geometry" Value="{x:Null}">
                             <Setter TargetName="icon" Property="Visibility" Value="Collapsed"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">

@@ -1,6 +1,6 @@
 ﻿<Window x:Class="YachtDice.Views.GameWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:utils="clr-namespace:YachtDice.Utils"
+        xmlns:drawings="clr-namespace:YachtDice.Drawings"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:properties="clr-namespace:YachtDice.Resources"
         xmlns:views="clr-namespace:YachtDice.Views"
@@ -127,7 +127,7 @@
                             </Border>
 
                             <Button Content="{x:Static properties:Strings.Lobby_ButtonCopyCode}"
-                                    utils:ButtonIcon.Key="Copy"
+                                    drawings:ButtonIcon.Key="Copy"
                                     Style="{StaticResource BtnOutline}"
                                     FontSize="12"
                                     Padding="8,3"
@@ -225,7 +225,7 @@
                         <Button
                             Grid.Column="1"
                             Content="{x:Static properties:Strings.Game_Sidebar_ButtonLeave}"
-                            utils:ButtonIcon.Key="Logout"
+                            drawings:ButtonIcon.Key="Logout"
                             Style="{StaticResource BtnOutline}"
                             Foreground="{StaticResource BrushDanger}"
                             FontSize="14"
@@ -242,7 +242,7 @@
 
                         <Button
                             Content="{x:Static properties:Strings.Game_Sidebar_ButtonHowToPlay}"
-                            utils:ButtonIcon.Key="HowToPlay"
+                            drawings:ButtonIcon.Key="HowToPlay"
                             Style="{StaticResource BtnOutline}"
                             FontSize="14"
                             Padding="12,6"

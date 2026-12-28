@@ -9,9 +9,9 @@ using System.Windows.Media;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Client.Logic.Settings;
 using YachtDice.GameServiceReference;
+using YachtDice.Messages;
 using YachtDice.Models;
 using YachtDice.Resources;
-using YachtDice.Utils;
 
 namespace YachtDice.Views
 {

@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:properties="clr-namespace:YachtDice.Resources"
         xmlns:views="clr-namespace:YachtDice.Views"
+        xmlns:drawings="clr-namespace:YachtDice.Drawings"
         xmlns:utils="clr-namespace:YachtDice.Utils"
         mc:Ignorable="d"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -51,7 +52,7 @@
 
                     <Button
                             Content="{x:Static properties:Strings.MainMenu_Nav_Rooms}"
-                            utils:ButtonIcon.Key="Rooms"
+                            drawings:ButtonIcon.Key="Rooms"
                             Style="{StaticResource BtnOutline}"
                             Margin="0,0,0,8"
                             Click="RoomsNavButton_Click"
@@ -59,7 +60,7 @@
 
                     <Button
                             Content="{x:Static properties:Strings.MainMenu_Nav_Leaderboard}"
-                            utils:ButtonIcon.Key="Leaderboard"
+                            drawings:ButtonIcon.Key="Leaderboard"
                             Style="{StaticResource BtnOutline}"
                             Margin="0,0,0,8"
                             Click="LeaderboardNavButton_Click"
@@ -67,7 +68,7 @@
 
                     <Button
                             Content="{x:Static properties:Strings.MainMenu_Nav_History}"
-                            utils:ButtonIcon.Key="History"
+                            drawings:ButtonIcon.Key="History"
                             Style="{StaticResource BtnOutline}"
                             Margin="0,0,0,8"
                             Click="HistoryNavButton_Click"
@@ -75,7 +76,7 @@
 
                     <Button
                             Content="{x:Static properties:Strings.MainMenu_Nav_HowToPlay}"
-                            utils:ButtonIcon.Key="HowToPlay"
+                            drawings:ButtonIcon.Key="HowToPlay"
                             Style="{StaticResource BtnOutline}"
                             Margin="0,0,0,8"
                             Click="HowToPlayNavButton_Click"
@@ -83,7 +84,7 @@
 
                     <Button
                             Content="{x:Static properties:Strings.MainMenu_Nav_Settings}"
-                            utils:ButtonIcon.Key="Settings"
+                            drawings:ButtonIcon.Key="Settings"
                             Style="{StaticResource BtnOutline}"
                             Margin="0,0,0,8"
                             Click="SettingsNavButton_Click"
@@ -94,7 +95,7 @@
                             Margin="0,20,0,20"/>
 
                     <Button Content="{x:Static properties:Strings.MainMenu_ButtonLogout}"
-                            utils:ButtonIcon.Key="Logout"
+                            drawings:ButtonIcon.Key="Logout"
                             Style="{StaticResource BtnOutline}"
                             Foreground="{StaticResource BrushDanger}"
                             Click="LogoutButton_Click"
@@ -148,7 +149,7 @@
                                            Margin="0,0,0,16"/>
 
                                 <Button Content="{x:Static properties:Strings.MainMenu_Play_CreateRoomTitle}"
-                                        utils:ButtonIcon.Key="Create"
+                                        drawings:ButtonIcon.Key="Create"
                                         Style="{StaticResource BtnPrimary}"
                                         HorizontalAlignment="Stretch"
                                         Click="CreateRoomButton_Click"
@@ -194,7 +195,7 @@
                                     <Button x:Name="JoinRoomButton"
                                             Grid.Column="1"
                                             Content="{x:Static properties:Strings.MainMenu_Play_ButtonJoin}"
-                                            utils:ButtonIcon.Key="Join"
+                                            drawings:ButtonIcon.Key="Join"
                                             Style="{StaticResource BtnPrimary}"
                                             Click="JoinRoomButton_Click"
                                             FontSize="17"/>

@@ -8,10 +8,10 @@ using YachtDice.Client.Logic.Logging;
 using YachtDice.Client.Logic.Players;
 using YachtDice.FriendServiceReference;
 using YachtDice.Gateway;
+using YachtDice.Messages;
 using YachtDice.Models;
 using YachtDice.Navigation;
 using YachtDice.Resources;
-using YachtDice.Utils;
 
 namespace YachtDice.Views
 {

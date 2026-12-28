@@ -4,10 +4,11 @@ using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
+using YachtDice.Actions;
 using YachtDice.Client.Logic.Chat;
+using YachtDice.Drawings;
 using YachtDice.Models;
 using YachtDice.Resources;
-using YachtDice.Utils;
 
 namespace YachtDice.Views
 {

@@ -1,7 +1,8 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using YachtDice.Actions;
+using YachtDice.Audio;
 using YachtDice.Client.Logic.Audio;
 using YachtDice.Gateway;
-using YachtDice.Utils;
 
 namespace YachtDice.Composition
 {

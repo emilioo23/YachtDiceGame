@@ -1,9 +1,9 @@
 ﻿using System;
+using YachtDice.Audio;
 using YachtDice.Client.Logic.Audio;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Client.Logic.Settings;
 using YachtDice.Navigation;
-using YachtDice.Utils;
 
 namespace YachtDice.Composition
 {

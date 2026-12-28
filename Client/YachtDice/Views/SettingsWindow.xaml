@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:views="clr-namespace:YachtDice.Views"
         xmlns:properties="clr-namespace:YachtDice.Resources"
-        xmlns:utils="clr-namespace:YachtDice.Utils"
+        xmlns:drawings="clr-namespace:YachtDice.Drawings"
         mc:Ignorable="d"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -43,7 +43,7 @@
 
                     <Button x:Name="AccountNavButton"
                             Content="{x:Static properties:Strings.Settings_Nav_Account}"
-                            utils:ButtonIcon.Key="Account"
+                            drawings:ButtonIcon.Key="Account"
                             Style="{StaticResource TabButtonActive}"
                             Margin="0,0,0,8"
                             Click="AccountNavButton_Click"
@@ -52,7 +52,7 @@
 
                     <Button x:Name="AppearanceNavButton"
                             Content="{x:Static properties:Strings.Settings_Nav_Appearance}"
-                            utils:ButtonIcon.Key="Appearance"
+                            drawings:ButtonIcon.Key="Appearance"
                             Style="{StaticResource BtnOutline}"
                             Margin="0,0,0,8"
                             Click="AppearanceNavButton_Click"
@@ -61,7 +61,7 @@
 
                     <Button x:Name="SecurityNavButton"
                             Content="{x:Static properties:Strings.Settings_Nav_Security}"
-                            utils:ButtonIcon.Key="Security"
+                            drawings:ButtonIcon.Key="Security"
                             Style="{StaticResource BtnOutline}"
                             Margin="0,0,0,8"
                             Click="SecurityNavButton_Click"
@@ -70,7 +70,7 @@
 
                     <Button x:Name="NotificationsNavButton"
                             Content="{x:Static properties:Strings.Settings_Nav_Notifications}"
-                            utils:ButtonIcon.Key="Notifications"
+                            drawings:ButtonIcon.Key="Notifications"
                             Style="{StaticResource BtnOutline}"
                             Margin="0,0,0,8"
                             Click="NotificationsNavButton_Click"
@@ -79,7 +79,7 @@
 
                     <Button x:Name="PreferencesNavButton"
                             Content="{x:Static properties:Strings.Settings_Nav_Preferences}"
-                            utils:ButtonIcon.Key="Preferences"
+                            drawings:ButtonIcon.Key="Preferences"
                             Style="{StaticResource BtnOutline}"
                             Margin="0,0,0,8"
                             Click="PreferencesNavButton_Click"
@@ -88,7 +88,7 @@
 
                     <Button x:Name="PrivacyNavButton"
                             Content="{x:Static properties:Strings.Settings_Nav_Privacy}"
-                            utils:ButtonIcon.Key="Privacy"
+                            drawings:ButtonIcon.Key="Privacy"
                             Style="{StaticResource BtnOutline}"
                             Margin="0,0,0,20"
                             Click="PrivacyNavButton_Click"
@@ -100,7 +100,7 @@
                             Margin="0,0,0,20"/>
 
                     <Button Content="{x:Static properties:Strings.Global_ButtonBack}"
-                            utils:ButtonIcon.Key="Back"
+                            drawings:ButtonIcon.Key="Back"
                             Style="{StaticResource BtnBack}"
                             HorizontalAlignment="Stretch"
                             IsCancel="True"

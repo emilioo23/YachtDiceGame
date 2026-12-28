@@ -7,6 +7,7 @@ using System.Windows;
 using System.Windows.Controls.Primitives;
 using System.Windows.Threading;
 using Microsoft.Extensions.DependencyInjection;
+using YachtDice.Audio;
 using YachtDice.Client.Logic.Audio;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Client.Logic.Settings;

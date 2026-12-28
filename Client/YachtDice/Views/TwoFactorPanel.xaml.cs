@@ -5,11 +5,11 @@ using System.Windows.Controls;
 using YachtDice.Client.Logic.Authentication;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Gateway;
+using YachtDice.Messages;
 using YachtDice.Models;
 using YachtDice.Navigation;
 using YachtDice.Resources;
 using YachtDice.TwoFactorManagementServiceReference;
-using YachtDice.Utils;
 
 namespace YachtDice.Views
 {

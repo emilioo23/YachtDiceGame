@@ -4,12 +4,14 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using YachtDice.Actions;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.FriendServiceReference;
 using YachtDice.Gateway;
+using YachtDice.Mapping;
+using YachtDice.Messages;
 using YachtDice.Models;
 using YachtDice.Resources;
-using YachtDice.Utils;
 
 namespace YachtDice.Views
 {

@@ -1,7 +1,7 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
 using YachtDice.Client.Logic.Avatars;
-using YachtDice.Utils;
+using YachtDice.Drawings;
 
 namespace YachtDice.Views
 {

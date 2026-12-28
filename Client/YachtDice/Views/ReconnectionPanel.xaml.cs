@@ -7,9 +7,9 @@ using System.Windows.Controls;
 using YachtDice.Client.Logic.Game;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.GameServiceReference;
+using YachtDice.Mapping;
 using YachtDice.Navigation;
 using YachtDice.Resources;
-using YachtDice.Utils;
 
 namespace YachtDice.Views
 {

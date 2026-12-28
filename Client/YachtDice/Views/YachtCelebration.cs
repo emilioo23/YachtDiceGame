@@ -6,6 +6,7 @@ using System.Windows.Media.Animation;
 using System.Windows.Media.Effects;
 using System.Windows.Shapes;
 using YachtDice.Client.Logic.Logging;
+using YachtDice.Drawings;
 using YachtDice.Resources;
 using YachtDice.Utils;
 

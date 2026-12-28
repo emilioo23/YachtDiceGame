@@ -2,8 +2,8 @@
 using System.Windows;
 using System.Windows.Controls;
 using YachtDice.Client.Logic.Settings;
+using YachtDice.Drawings;
 using YachtDice.Navigation;
-using YachtDice.Utils;
 
 namespace YachtDice.Views
 {

@@ -3,8 +3,8 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 using YachtDice.Client.Logic.Logging;
+using YachtDice.Messages;
 using YachtDice.Resources;
-using YachtDice.Utils;
 
 namespace YachtDice.Views
 {

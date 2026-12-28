@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Windows;
 using YachtDice.Client.Logic.Logging;
+using YachtDice.Messages;
 using YachtDice.Models;
 using YachtDice.Navigation;
-using YachtDice.Utils;
 
 namespace YachtDice.Views
 {

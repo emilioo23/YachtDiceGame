@@ -4,9 +4,9 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 using YachtDice.Client.Logic.Logging;
+using YachtDice.Messages;
 using YachtDice.Models;
 using YachtDice.PlayerServiceReference;
-using YachtDice.Utils;
 
 namespace YachtDice.Views
 {
