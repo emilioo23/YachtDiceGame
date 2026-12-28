@@ -49,8 +49,8 @@ namespace YachtDice.Server.Services.Rooms
         /// <returns>Outcome of the expulsion.</returns>
         public Contracts.RoomResultCode KickPlayer(Contracts.RoomMember host, string targetPlayerId)
         {
-            LogicRooms.RoomMember member = Mapping.RoomMapper.ToLogic(host);
-            Contracts.RoomResultCode result = Execute(host, () => ExpelPlayer(member, targetPlayerId));
+            Contracts.RoomResultCode result =
+                Execute(host, () => ExpelPlayer(Mapping.RoomMapper.ToLogic(host), targetPlayerId));
 
             return result;
         }
@@ -63,8 +63,8 @@ namespace YachtDice.Server.Services.Rooms
         /// <returns>Outcome of the change.</returns>
         public Contracts.RoomResultCode TransferHost(Contracts.RoomMember host, string newHostId)
         {
-            LogicRooms.RoomMember member = Mapping.RoomMapper.ToLogic(host);
-            Contracts.RoomResultCode result = Execute(host, () => ChangeHost(member, newHostId));
+            Contracts.RoomResultCode result =
+                Execute(host, () => ChangeHost(Mapping.RoomMapper.ToLogic(host), newHostId));
 
             return result;
         }

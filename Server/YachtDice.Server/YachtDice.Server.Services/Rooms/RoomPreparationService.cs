@@ -38,8 +38,8 @@ namespace YachtDice.Server.Services.Rooms
         /// <returns>Outcome of the change.</returns>
         public Contracts.RoomResultCode UpdateRoomSettings(Contracts.RoomMember host, Contracts.RoomSettings settings)
         {
-            LogicRooms.RoomMember member = Mapping.RoomMapper.ToLogic(host);
-            Contracts.RoomResultCode result = Execute(settings, () => ChangeSettings(member, settings));
+            Contracts.RoomResultCode result =
+                Execute(settings, () => ChangeSettings(Mapping.RoomMapper.ToLogic(host), settings));
 
             return result;
         }
@@ -52,9 +52,10 @@ namespace YachtDice.Server.Services.Rooms
         /// <returns>Outcome of the change.</returns>
         public Contracts.RoomResultCode SetReady(Contracts.RoomMember player, bool isReady)
         {
-            LogicRooms.RoomMember member = Mapping.RoomMapper.ToLogic(player);
-            Contracts.RoomResultCode result =
-                Execute(player, () => Mapping.RoomMapper.ToResultCode(_preparer.SetReady(member, isReady)));
+            Contracts.RoomResultCode result = Execute(
+                player,
+                () => Mapping.RoomMapper.ToResultCode(
+                    _preparer.SetReady(Mapping.RoomMapper.ToLogic(player), isReady)));
 
             return result;
         }
@@ -67,11 +68,12 @@ namespace YachtDice.Server.Services.Rooms
         /// <returns>Outcome of the change.</returns>
         public Contracts.RoomResultCode AddComputer(Contracts.RoomMember host, Contracts.ComputerDifficulty difficulty)
         {
-            LogicRooms.RoomMember member = Mapping.RoomMapper.ToLogic(host);
             LogicRooms.ComputerDifficulty logicDifficulty =
                 Mapping.EnumMapper.Map<Contracts.ComputerDifficulty, LogicRooms.ComputerDifficulty>(difficulty);
-            Contracts.RoomResultCode result =
-                Execute(host, () => Mapping.RoomMapper.ToResultCode(_preparer.AddComputer(member, logicDifficulty)));
+            Contracts.RoomResultCode result = Execute(
+                host,
+                () => Mapping.RoomMapper.ToResultCode(
+                    _preparer.AddComputer(Mapping.RoomMapper.ToLogic(host), logicDifficulty)));
 
             return result;
         }
@@ -83,9 +85,9 @@ namespace YachtDice.Server.Services.Rooms
         /// <returns>Outcome of the start.</returns>
         public Contracts.RoomResultCode StartGame(Contracts.RoomMember host)
         {
-            LogicRooms.RoomMember member = Mapping.RoomMapper.ToLogic(host);
-            Contracts.RoomResultCode result =
-                Execute(host, () => Mapping.RoomMapper.ToResultCode(_preparer.StartGame(member)));
+            Contracts.RoomResultCode result = Execute(
+                host,
+                () => Mapping.RoomMapper.ToResultCode(_preparer.StartGame(Mapping.RoomMapper.ToLogic(host))));
 
             return result;
         }

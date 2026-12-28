@@ -37,8 +37,8 @@ namespace YachtDice.Server.Services.Game
         /// <returns>Whether the player joined and the state of the game.</returns>
         public Contracts.JoinGameResult JoinGame(RoomContracts.RoomMember player)
         {
-            LogicRooms.RoomMember member = Mapping.RoomMapper.ToLogic(player);
-            Contracts.JoinGameResult result = Execute(player, () => ConnectMember(member));
+            Contracts.JoinGameResult result =
+                Execute(player, () => ConnectMember(Mapping.RoomMapper.ToLogic(player)));
 
             return result;
         }
@@ -51,8 +51,8 @@ namespace YachtDice.Server.Services.Game
         /// <returns>Outcome of the roll.</returns>
         public Contracts.GameResultCode RollDice(RoomContracts.RoomMember player, bool[] heldDice)
         {
-            LogicRooms.RoomMember member = Mapping.RoomMapper.ToLogic(player);
-            Contracts.GameResultCode result = Execute(heldDice, () => _coordinator.Roll(member, heldDice));
+            Contracts.GameResultCode result =
+                Execute(heldDice, () => _coordinator.Roll(Mapping.RoomMapper.ToLogic(player), heldDice));
 
             return result;
         }
@@ -67,8 +67,8 @@ namespace YachtDice.Server.Services.Game
             RoomContracts.RoomMember player,
             Contracts.ScoreCategory category)
         {
-            LogicRooms.RoomMember member = Mapping.RoomMapper.ToLogic(player);
-            Contracts.GameResultCode result = Execute(player, () => _coordinator.Score(member, category));
+            Contracts.GameResultCode result =
+                Execute(player, () => _coordinator.Score(Mapping.RoomMapper.ToLogic(player), category));
 
             return result;
         }

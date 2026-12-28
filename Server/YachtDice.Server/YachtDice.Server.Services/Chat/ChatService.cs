@@ -53,9 +53,7 @@ namespace YachtDice.Server.Services.Chat
         /// <param name="member">Room and identifier of the player who joins the chat.</param>
         public void JoinChat(RoomContracts.RoomMember member)
         {
-            LogicRooms.RoomMember joining = Mapping.RoomMapper.ToLogic(member);
-
-            Execute(member, () => SubscribeMember(joining));
+            Execute(member, () => SubscribeMember(Mapping.RoomMapper.ToLogic(member)));
         }
 
         /// <summary>
@@ -66,7 +64,20 @@ namespace YachtDice.Server.Services.Chat
         /// <param name="content">Text of the message.</param>
         public void SendChatMessage(RoomContracts.RoomMember author, string content)
         {
-            LogicRooms.RoomMember member = Mapping.RoomMapper.ToLogic(author);
+            Execute(author, () => DeliverMessage(Mapping.RoomMapper.ToLogic(author), content));
+        }
+
+        /// <summary>
+        /// Stops sending the messages of the room to the player.
+        /// </summary>
+        /// <param name="member">Room and identifier of the player who leaves the chat.</param>
+        public void LeaveChat(RoomContracts.RoomMember member)
+        {
+            Execute(member, () => UnsubscribeMember(Mapping.RoomMapper.ToLogic(member)));
+        }
+
+        private void DeliverMessage(LogicRooms.RoomMember member, string content)
+        {
             bool hasContent = !string.IsNullOrWhiteSpace(content);
 
             if (hasContent && _chatRules.TryGetWriter(member, out LogicRooms.RoomPlayer writer))
@@ -87,18 +98,13 @@ namespace YachtDice.Server.Services.Chat
             }
         }
 
-        /// <summary>
-        /// Stops sending the messages of the room to the player.
-        /// </summary>
-        /// <param name="member">Room and identifier of the player who leaves the chat.</param>
-        public void LeaveChat(RoomContracts.RoomMember member)
+        private void UnsubscribeMember(LogicRooms.RoomMember member)
         {
-            LogicRooms.RoomMember leaving = Mapping.RoomMapper.ToLogic(member);
-            bool hasPlayer = !string.IsNullOrWhiteSpace(leaving.PlayerId);
+            bool hasPlayer = !string.IsNullOrWhiteSpace(member.PlayerId);
 
-            if (hasPlayer && !string.IsNullOrWhiteSpace(leaving.RoomCode))
+            if (hasPlayer && !string.IsNullOrWhiteSpace(member.RoomCode))
             {
-                _callbacks.Remove(leaving);
+                _callbacks.Remove(member);
             }
         }
 

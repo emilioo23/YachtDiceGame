@@ -88,9 +88,7 @@ namespace YachtDice.Server.Services.Rooms
         /// <param name="member">Room and identifier of the player who leaves.</param>
         public void LeaveRoom(Contracts.RoomMember member)
         {
-            LogicRooms.RoomMember leaving = Mapping.RoomMapper.ToLogic(member);
-
-            Execute(member, () => RemoveMember(leaving));
+            Execute(member, () => RemoveMember(Mapping.RoomMapper.ToLogic(member)));
         }
 
         private static string Describe(string logFormat, params string[] values)

@@ -50,8 +50,8 @@ namespace YachtDice.Server.Services.Friends
         /// <returns>Whether the invitation reached the friend or why not.</returns>
         public Contracts.InvitationResultCode InviteToRoom(RoomContracts.RoomMember sender, string friendName)
         {
-            LogicRooms.RoomMember member = Mapping.RoomMapper.ToLogic(sender);
-            Contracts.InvitationResultCode result = Execute(sender, () => SendInvitation(member, friendName));
+            Contracts.InvitationResultCode result =
+                Execute(sender, () => SendInvitation(Mapping.RoomMapper.ToLogic(sender), friendName));
 
             return result;
         }
