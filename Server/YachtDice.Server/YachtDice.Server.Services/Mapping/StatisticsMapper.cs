@@ -38,7 +38,8 @@ namespace YachtDice.Server.Services.Mapping
         /// </summary>
         /// <param name="leaderboardEntries">Places of the logic layer.</param>
         /// <returns>The places for the client.</returns>
-        public static List<Contracts.LeaderboardEntry> ToContract(List<LogicPlayers.LeaderboardEntry> leaderboardEntries)
+        public static List<Contracts.LeaderboardEntry> ToContract(
+            List<LogicPlayers.LeaderboardEntry> leaderboardEntries)
         {
             return leaderboardEntries.Select(ToContract).ToList();
         }

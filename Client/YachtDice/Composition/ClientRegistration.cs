@@ -12,43 +12,55 @@ namespace YachtDice.Composition
     public static class ClientRegistration
     {
         /// <summary>
-        /// Builds the container with the shared components, which are created once, and the gateways, which are
-        /// created again for each window.
+        /// Builds the container with the shared components, which are created once, and the ones of the windows,
+        /// which are created again for each window.
         /// </summary>
         /// <returns>The container; whoever asks for it must release it.</returns>
         public static ServiceProvider CreateProvider()
         {
-            return new ServiceCollection()
-                .AddSingleton<AudioSettings>()
-                .AddSingleton<MusicPlayer>()
-                .AddSingleton<WindowFactory>()
-                .AddSingleton<ClientServices>()
-                .AddTransient<AuthenticationGateway>()
-                .AddTransient<PasswordRecoveryGateway>()
-                .AddTransient<TwoFactorManagementGateway>()
-                .AddTransient<TwoFactorActivationGateway>()
-                .AddTransient<AccountSecurityGateway>()
-                .AddTransient<PasskeyManagementGateway>()
-                .AddTransient<PasskeyLoginGateway>()
-                .AddTransient<RegistrationGateway>()
-                .AddTransient<PlayerGateway>()
-                .AddTransient<StatisticsGateway>()
-                .AddTransient<AchievementGateway>()
-                .AddTransient<AccountGateway>()
-                .AddTransient<FriendGateway>()
-                .AddTransient<FriendListGateway>()
-                .AddTransient<BlockGateway>()
-                .AddTransient<InvitationGateway>()
-                .AddTransient<ReportGateway>()
-                .AddTransient<FriendInviter>()
-                .AddTransient<RoomListGateway>()
-                .AddTransient<RoomPreparationGateway>()
-                .AddTransient<RoomModerationGateway>()
-                .AddTransient<RoomActions>()
-                .AddTransient<PlayerLogin>()
-                .AddTransient<PlayerOverview>()
-                .AddTransient<ProfileEditor>()
-                .BuildServiceProvider();
+            var services = new ServiceCollection();
+
+            AddSharedComponents(services);
+            AddWindowComponents(services);
+
+            return services.BuildServiceProvider();
+        }
+
+        private static void AddSharedComponents(IServiceCollection services)
+        {
+            services.AddSingleton<AudioSettings>();
+            services.AddSingleton<MusicPlayer>();
+            services.AddSingleton<WindowFactory>();
+            services.AddSingleton<ClientServices>();
+        }
+
+        private static void AddWindowComponents(IServiceCollection services)
+        {
+            services.AddTransient<AuthenticationGateway>();
+            services.AddTransient<PasswordRecoveryGateway>();
+            services.AddTransient<TwoFactorManagementGateway>();
+            services.AddTransient<TwoFactorActivationGateway>();
+            services.AddTransient<AccountSecurityGateway>();
+            services.AddTransient<PasskeyManagementGateway>();
+            services.AddTransient<PasskeyLoginGateway>();
+            services.AddTransient<RegistrationGateway>();
+            services.AddTransient<PlayerGateway>();
+            services.AddTransient<StatisticsGateway>();
+            services.AddTransient<AchievementGateway>();
+            services.AddTransient<AccountGateway>();
+            services.AddTransient<FriendGateway>();
+            services.AddTransient<FriendListGateway>();
+            services.AddTransient<BlockGateway>();
+            services.AddTransient<InvitationGateway>();
+            services.AddTransient<ReportGateway>();
+            services.AddTransient<RoomListGateway>();
+            services.AddTransient<RoomPreparationGateway>();
+            services.AddTransient<RoomModerationGateway>();
+            services.AddTransient<FriendInviter>();
+            services.AddTransient<RoomActions>();
+            services.AddTransient<PlayerLogin>();
+            services.AddTransient<PlayerOverview>();
+            services.AddTransient<ProfileEditor>();
         }
     }
 }
