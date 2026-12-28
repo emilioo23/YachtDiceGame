@@ -202,7 +202,7 @@ namespace YachtDice.Views
 
         private TextBlock CreateTitleText(string titleText, double fontSize, string brushKey)
         {
-            return new TextBlock
+            var titleTextBlock = new TextBlock
             {
                 Text = titleText,
                 FontSize = fontSize,
@@ -217,6 +217,8 @@ namespace YachtDice.Views
                     Opacity = FullOpacity
                 }
             };
+
+            return titleTextBlock;
         }
 
         private void AddConfetti()

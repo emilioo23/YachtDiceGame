@@ -140,7 +140,7 @@ namespace YachtDice.Server.Logic.Players
                 scorecardTotal = CalculateComputerTotal(record);
             }
 
-            return new SavedScorecard
+            var savedScorecard = new SavedScorecard
             {
                 PlayerName = record.PlayerName ?? string.Empty,
                 Total = scorecardTotal,
@@ -148,6 +148,8 @@ namespace YachtDice.Server.Logic.Players
                 YachtBonusCount = record.YachtBonusCount,
                 Scores = record.Scores.Select(toSavedScore).ToList()
             };
+
+            return savedScorecard;
         }
 
         private static PlayedGameSummary SummarizeGame(int playerId, List<PlayedGameRecord> game)

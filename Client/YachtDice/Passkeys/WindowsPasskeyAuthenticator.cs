@@ -146,19 +146,21 @@ namespace YachtDice.Passkeys
 
         private static RelyingParty BuildRelyingParty(NativeScope scope)
         {
-            return new RelyingParty
+            var relyingParty = new RelyingParty
             {
                 Version = StructureVersion,
                 Id = scope.Text(PasskeyRules.RelyingPartyId),
                 Name = scope.Text(PasskeyRules.RelyingPartyName)
             };
+
+            return relyingParty;
         }
 
         private static NativeUser BuildUser(NativeScope scope, PasskeyChallengeData challenge)
         {
             byte[] handle = DecodeOrThrow(challenge.UserHandle);
 
-            return new NativeUser
+            var nativeUser = new NativeUser
             {
                 Version = StructureVersion,
                 IdSize = (uint)handle.Length,
@@ -166,6 +168,8 @@ namespace YachtDice.Passkeys
                 Name = scope.Text(challenge.UserName),
                 DisplayName = scope.Text(challenge.UserName)
             };
+
+            return nativeUser;
         }
 
         private static CoseParameters BuildParameters(NativeScope scope)
@@ -187,18 +191,26 @@ namespace YachtDice.Passkeys
                 }
             };
 
-            return new CoseParameters { Count = (uint)coseParameters.Count, Items = scope.Array(coseParameters) };
+            var nativeParameters = new CoseParameters
+            {
+                Count = (uint)coseParameters.Count,
+                Items = scope.Array(coseParameters)
+            };
+
+            return nativeParameters;
         }
 
         private static NativeClientData BuildClientData(NativeScope scope, byte[] clientDataJson)
         {
-            return new NativeClientData
+            var clientData = new NativeClientData
             {
                 Version = StructureVersion,
                 JsonSize = (uint)clientDataJson.Length,
                 Json = scope.Bytes(clientDataJson),
                 HashAlgorithm = scope.Text(HashAlgorithm)
             };
+
+            return clientData;
         }
 
         private static MakeOptions BuildMakeOptions(NativeScope scope, PasskeyChallengeData challenge)
@@ -219,7 +231,7 @@ namespace YachtDice.Passkeys
                 });
             }
 
-            return new MakeOptions
+            var registrationOptions = new MakeOptions
             {
                 Version = StructureVersion,
                 TimeoutMilliseconds = PasskeyRules.TimeoutMilliseconds,
@@ -233,17 +245,21 @@ namespace YachtDice.Passkeys
                 UserVerification = UserVerificationRequired,
                 Attestation = AttestationNone
             };
+
+            return registrationOptions;
         }
 
         private static GetOptions BuildGetOptions()
         {
-            return new GetOptions
+            var loginOptions = new GetOptions
             {
                 Version = StructureVersion,
                 TimeoutMilliseconds = PasskeyRules.TimeoutMilliseconds,
                 Attachment = AttachmentAny,
                 UserVerification = UserVerificationRequired
             };
+
+            return loginOptions;
         }
 
         private static PasskeyAttestationData ReadAttestation(int resultCode, IntPtr pointer, Ceremony ceremony)

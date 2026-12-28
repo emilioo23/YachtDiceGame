@@ -60,7 +60,7 @@ namespace YachtDice.Server.Services
         {
             LogicAuthentication.SecuritySummary summary = _passwordService.GetSecuritySummary(displayName);
 
-            return new Contracts.SecuritySummary
+            var contract = new Contracts.SecuritySummary
             {
                 HasPasswordChange = summary.HasPasswordChange,
                 LastPasswordChange = summary.LastPasswordChange,
@@ -68,6 +68,8 @@ namespace YachtDice.Server.Services
                 LockedUntil = summary.LockedUntil,
                 LockReason = summary.LockReason
             };
+
+            return contract;
         }
 
         private Contracts.PasswordChangeResultCode ProcessPasswordChange(

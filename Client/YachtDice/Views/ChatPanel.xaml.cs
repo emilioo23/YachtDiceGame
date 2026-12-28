@@ -204,7 +204,9 @@ namespace YachtDice.Views
                 Margin = new Thickness(EmptyLength, EmptyLength, AvatarGap, EmptyLength)
             };
 
-            return new InlineUIContainer(avatarImage) { BaselineAlignment = BaselineAlignment.Center };
+            var avatarContainer = new InlineUIContainer(avatarImage) { BaselineAlignment = BaselineAlignment.Center };
+
+            return avatarContainer;
         }
 
         private static string GetContentBrushKey(ChatMessageKind kind)

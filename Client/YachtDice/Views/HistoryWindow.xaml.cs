@@ -76,16 +76,18 @@ namespace YachtDice.Views
 
         private KickRow CreateKickRow(KickHistoryEntry kick)
         {
-            return new KickRow
+            var kickRow = new KickRow
             {
                 Text = KickHistoryTexts.Describe(kick, _session.DisplayName),
                 DateText = kick.Date.ToLocalTime().ToString(DisplayFormats.ShortDateTime)
             };
+
+            return kickRow;
         }
 
         private static HistoryRow CreateRow(GameHistoryEntry game)
         {
-            return new HistoryRow
+            var historyRow = new HistoryRow
             {
                 IsWin = game.IsWin,
                 IsAnnulled = game.IsAnnulled,
@@ -95,6 +97,8 @@ namespace YachtDice.Views
                 ScoreText = ReadScore(game),
                 DateText = game.PlayedAt.ToLocalTime().ToString(DisplayFormats.ShortDateTime)
             };
+
+            return historyRow;
         }
 
         private static string ReadResultText(GameHistoryEntry game)

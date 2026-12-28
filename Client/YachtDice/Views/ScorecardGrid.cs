@@ -226,7 +226,7 @@ namespace YachtDice.Views
 
         private static TextBlock CreateLabel(string text, Brush foreground, FontWeight weight)
         {
-            return new TextBlock
+            var labelTextBlock = new TextBlock
             {
                 Text = text,
                 FontSize = FontSizeNormal,
@@ -235,6 +235,8 @@ namespace YachtDice.Views
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center
             };
+
+            return labelTextBlock;
         }
 
         private static void AddCell(Grid rowGrid, TextBlock cellTextBlock, int playerIndex)

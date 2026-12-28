@@ -157,7 +157,7 @@ namespace YachtDice.Server.Services
                 IsUsed = score.IsUsed
             };
 
-            return new Contracts.SavedScorecard
+            var contract = new Contracts.SavedScorecard
             {
                 PlayerName = scorecard.PlayerName,
                 Total = scorecard.Total,
@@ -165,6 +165,8 @@ namespace YachtDice.Server.Services
                 YachtBonusCount = scorecard.YachtBonusCount,
                 Scores = scorecard.Scores.Select(createScore).ToList()
             };
+
+            return contract;
         }
 
         private static Contracts.GameHistoryEntry ToHistoryContract(LogicPlayers.PlayedGameSummary game)

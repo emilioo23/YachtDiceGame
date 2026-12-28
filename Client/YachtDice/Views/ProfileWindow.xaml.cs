@@ -100,7 +100,9 @@ namespace YachtDice.Views
 
         private static AvatarRequirement ToRequirement(UnlockableAvatar avatar)
         {
-            return new AvatarRequirement { Id = avatar.Id, RequiredLevel = avatar.RequiredLevel };
+            var requirement = new AvatarRequirement { Id = avatar.Id, RequiredLevel = avatar.RequiredLevel };
+
+            return requirement;
         }
 
         private async Task LoadAvatarsAsync()
@@ -158,12 +160,14 @@ namespace YachtDice.Views
                 titleText = string.Format(Strings.Profile_TitleLocked, titleName);
             }
 
-            return new ComboBoxItem
+            var titleComboBoxItem = new ComboBoxItem
             {
                 Tag = titleId,
                 IsEnabled = isUnlocked,
                 Content = titleText
             };
+
+            return titleComboBoxItem;
         }
 
         private void ShowAchievementBadges(List<Achievement> achievements)
@@ -195,7 +199,7 @@ namespace YachtDice.Views
                 Foreground = (Brush)FindResource(textBrushKey)
             };
 
-            return new Border
+            var achievementBorder = new Border
             {
                 Child = nameTextBlock,
                 CornerRadius = new CornerRadius(BadgeCornerRadius),
@@ -209,6 +213,8 @@ namespace YachtDice.Views
                 ToolTip = ProgressTexts.GetAchievementDescription(achievement.Id),
                 Background = (Brush)FindResource(backgroundBrushKey)
             };
+
+            return achievementBorder;
         }
 
         private void ShowFlags()
@@ -243,7 +249,9 @@ namespace YachtDice.Views
             });
             flagStackPanel.Children.Add(new TextBlock { Text = ProgressTexts.GetFlagName(flagCode) });
 
-            return new ComboBoxItem { Tag = flagCode, Content = flagStackPanel };
+            var flagComboBoxItem = new ComboBoxItem { Tag = flagCode, Content = flagStackPanel };
+
+            return flagComboBoxItem;
         }
 
         private string GetSelectedFlagCode()

@@ -107,13 +107,15 @@ namespace YachtDice.Server.Logic.Friends
 
         private ReceivedInvitation ToReceivedInvitation(RoomInviteRecord record)
         {
-            return new ReceivedInvitation
+            var invitation = new ReceivedInvitation
             {
                 SenderName = record.InviterName,
                 RoomCode = record.RoomCode,
                 SentAt = record.SendDate,
                 IsRoomOpen = _roomQueries.TryGetHost(record.RoomCode, out _)
             };
+
+            return invitation;
         }
 
         private InvitationResult CheckFriendship(string senderName, string friendName)

@@ -144,7 +144,7 @@ namespace YachtDice.Views
 
         private static LeaderboardEntry CreateEntry(ServerLeaderboardEntry serverEntry)
         {
-            return new LeaderboardEntry
+            var leaderboardEntry = new LeaderboardEntry
             {
                 Position = serverEntry.Position,
                 Medal = GetMedalForRank(serverEntry.Position),
@@ -155,6 +155,8 @@ namespace YachtDice.Views
                 GamesPlayed = serverEntry.GamesPlayed,
                 Level = serverEntry.Level
             };
+
+            return leaderboardEntry;
         }
 
         private async Task LoadRankingAsync()
@@ -256,13 +258,15 @@ namespace YachtDice.Views
 
         private TextBlock CreateMedalLabel(LeaderboardEntry leaderboardEntry, Brush textBrush)
         {
-            return new TextBlock
+            var medalTextBlock = new TextBlock
             {
                 Text = leaderboardEntry.Medal,
                 FontSize = MedalFontSize,
                 Foreground = textBrush,
                 Padding = new Thickness(MedalLeftPadding, CellVerticalPadding, NoSpacing, CellVerticalPadding)
             };
+
+            return medalTextBlock;
         }
     }
 }

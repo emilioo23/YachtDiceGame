@@ -104,21 +104,25 @@ namespace YachtDice.Server.Services.Mapping
 
         private static Contracts.CategoryScore ToContract(LogicGame.ScoreEntry scoreEntry)
         {
-            return new Contracts.CategoryScore
+            var contract = new Contracts.CategoryScore
             {
                 Category = EnumMapper.Map<LogicGame.ScoreCategory, Contracts.ScoreCategory>(scoreEntry.Category),
                 IsFilled = scoreEntry.IsFilled,
                 Points = scoreEntry.Points
             };
+
+            return contract;
         }
 
         private static Contracts.ScoreChoice ToChoice(LogicGame.ScoreEntry option)
         {
-            return new Contracts.ScoreChoice
+            var choice = new Contracts.ScoreChoice
             {
                 Category = EnumMapper.Map<LogicGame.ScoreCategory, Contracts.ScoreCategory>(option.Category),
                 Points = option.Points
             };
+
+            return choice;
         }
     }
 }

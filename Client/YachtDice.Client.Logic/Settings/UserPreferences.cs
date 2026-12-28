@@ -51,7 +51,7 @@ namespace YachtDice.Client.Logic.Settings
                 ? CultureCode
                 : LanguageCatalog.DefaultCultureCode;
 
-            return new UserPreferences
+            var normalizedPreferences = new UserPreferences
             {
                 CultureCode = cultureCode,
                 IsDarkTheme = IsDarkTheme,
@@ -60,6 +60,8 @@ namespace YachtDice.Client.Logic.Settings
                 MusicVolume = Math.Max(AudioSettings.MinVolume, Math.Min(AudioSettings.MaxVolume, MusicVolume)),
                 ShowsPotentialPoints = ShowsPotentialPoints
             };
+
+            return normalizedPreferences;
         }
     }
 }

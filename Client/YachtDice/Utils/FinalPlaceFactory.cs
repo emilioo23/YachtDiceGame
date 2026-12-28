@@ -35,7 +35,7 @@ namespace YachtDice.Utils
 
         private static FinalPlace CreateFinalPlace(PlayerScorecard card, bool isRegistered)
         {
-            return new FinalPlace(card.PlayerId, card.Name, card.Total)
+            var finalPlace = new FinalPlace(card.PlayerId, card.Name, card.Total)
             {
                 IsRegistered = isRegistered,
                 ExperienceGained = card.ExperienceGained,
@@ -43,6 +43,8 @@ namespace YachtDice.Utils
                 UpperBonus = card.UpperBonus,
                 YachtBonus = card.YachtBonus
             };
+
+            return finalPlace;
         }
     }
 }

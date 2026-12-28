@@ -107,7 +107,7 @@ namespace YachtDice.Utils
 
         private ChatEntry CreateEntry(ChatMessage message)
         {
-            return new ChatEntry
+            var chatEntry = new ChatEntry
             {
                 Author = message.Author,
                 Content = message.Content,
@@ -115,6 +115,8 @@ namespace YachtDice.Utils
                 AvatarId = message.AvatarId,
                 Level = message.AuthorLevel
             };
+
+            return chatEntry;
         }
     }
 }

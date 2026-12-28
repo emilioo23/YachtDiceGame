@@ -95,7 +95,9 @@ namespace YachtDice.Server.Logic.Rooms
         /// <returns>A successful result that tells whether the host changed.</returns>
         public static RoomResult CreateLeft(RoomDetails room, bool hasHostChanged)
         {
-            return new RoomResult(RoomStatus.Success, room, string.Empty) { HasHostChanged = hasHostChanged };
+            var leftResult = new RoomResult(RoomStatus.Success, room, string.Empty) { HasHostChanged = hasHostChanged };
+
+            return leftResult;
         }
 
         /// <summary>
@@ -117,7 +119,12 @@ namespace YachtDice.Server.Logic.Rooms
         /// <returns>The result.</returns>
         public static RoomResult CreateStarted(RoomDetails room, IReadOnlyList<string> leftOutPlayerIds)
         {
-            return new RoomResult(RoomStatus.Success, room, string.Empty) { LeftOutPlayerIds = leftOutPlayerIds };
+            var startedResult = new RoomResult(RoomStatus.Success, room, string.Empty)
+            {
+                LeftOutPlayerIds = leftOutPlayerIds
+            };
+
+            return startedResult;
         }
 
         /// <summary>
@@ -128,7 +135,9 @@ namespace YachtDice.Server.Logic.Rooms
         /// <returns>A successful result that carries the identifier of the player.</returns>
         public static RoomResult CreateReturned(RoomDetails room, string playerId)
         {
-            return new RoomResult(RoomStatus.Success, room, playerId) { HasReturned = true };
+            var returnedResult = new RoomResult(RoomStatus.Success, room, playerId) { HasReturned = true };
+
+            return returnedResult;
         }
     }
 }

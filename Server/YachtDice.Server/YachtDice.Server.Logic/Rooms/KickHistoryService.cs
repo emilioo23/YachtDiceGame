@@ -81,13 +81,15 @@ namespace YachtDice.Server.Logic.Rooms
 
         private static KickHistoryEntry ToEntry(KickLogRecord record)
         {
-            return new KickHistoryEntry
+            var kickEntry = new KickHistoryEntry
             {
                 HostName = record.HostName,
                 TargetName = record.TargetName,
                 RoomCode = record.RoomCode,
                 Date = record.Date
             };
+
+            return kickEntry;
         }
 
         private Player FindAccount(string displayName)

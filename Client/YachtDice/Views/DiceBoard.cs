@@ -142,7 +142,7 @@ namespace YachtDice.Views
 
         private static DieMotion CreateGlide(DiceSlot endSlot, DiceLocation location, double delayMilliseconds)
         {
-            return new DieMotion
+            var glide = new DieMotion
             {
                 IsThrow = false,
                 End = endSlot,
@@ -150,6 +150,8 @@ namespace YachtDice.Views
                 DelayMilliseconds = delayMilliseconds,
                 DurationMilliseconds = GlideMilliseconds
             };
+
+            return glide;
         }
 
         private void MoveDice(Func<int, bool> isHeld, Func<int, double> moveFreeDie)

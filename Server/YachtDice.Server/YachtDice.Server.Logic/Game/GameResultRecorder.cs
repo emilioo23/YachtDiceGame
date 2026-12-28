@@ -93,7 +93,7 @@ namespace YachtDice.Server.Logic.Game
 
         private static PlayerResultRecord CreateComputerResult(PlayerSnapshot computer)
         {
-            return new PlayerResultRecord
+            var computerResult = new PlayerResultRecord
             {
                 FinalScore = computer.Total,
                 IsWinner = computer.IsWinner,
@@ -102,16 +102,20 @@ namespace YachtDice.Server.Logic.Game
                 YachtBonusCount = computer.YachtBonus / ScoreCard.YachtBonusPoints,
                 Scores = computer.Scores.Select(ToScoreRecord).ToList()
             };
+
+            return computerResult;
         }
 
         private static ScoreRecord ToScoreRecord(ScoreEntry scoreEntry)
         {
-            return new ScoreRecord
+            var scoreRecord = new ScoreRecord
             {
                 CategoryName = scoreEntry.Category.ToString(),
                 Points = scoreEntry.Points,
                 IsUsed = scoreEntry.IsFilled
             };
+
+            return scoreRecord;
         }
 
         private static PlayerResultStatus ChooseStatus(PlayerSnapshot player, bool isAnnulled)
@@ -131,7 +135,7 @@ namespace YachtDice.Server.Logic.Game
             PlayerResultStatus status = ChooseStatus(player, isAnnulled);
             int experience = (account.XP ?? NoExperience) + player.ExperienceGained;
 
-            return new PlayerResultRecord
+            var playerResult = new PlayerResultRecord
             {
                 PlayerId = account.Id,
                 FinalScore = player.Total,
@@ -142,6 +146,8 @@ namespace YachtDice.Server.Logic.Game
                 YachtBonusCount = player.YachtBonus / ScoreCard.YachtBonusPoints,
                 Scores = player.Scores.Select(ToScoreRecord).ToList()
             };
+
+            return playerResult;
         }
     }
 }

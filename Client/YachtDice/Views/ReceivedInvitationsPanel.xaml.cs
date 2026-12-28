@@ -53,7 +53,7 @@ namespace YachtDice.Views
 
         private static ReceivedInvitationRow ToInvitationRow(ReceivedInvitation invitation)
         {
-            return new ReceivedInvitationRow
+            var invitationRow = new ReceivedInvitationRow
             {
                 SenderName = invitation.SenderName,
                 Initial = InitialLetter.From(invitation.SenderName, Strings.Global_UnknownInitial),
@@ -61,6 +61,8 @@ namespace YachtDice.Views
                 RoomCode = invitation.RoomCode,
                 CanJoin = invitation.IsRoomOpen
             };
+
+            return invitationRow;
         }
 
         private async void JoinInvitationButton_Click(object sender, RoutedEventArgs e)

@@ -20,7 +20,7 @@ namespace YachtDice.Server.Services.Mapping
         /// <returns>The challenge for the client.</returns>
         public static Contracts.PasskeyChallengeData ToContract(LogicPasskeys.PasskeyChallenge challenge)
         {
-            return new Contracts.PasskeyChallengeData
+            var contract = new Contracts.PasskeyChallengeData
             {
                 Code = EnumMapper.Map<LogicPasskeys.PasskeyStartStatus, Contracts.PasskeyStartResultCode>(
                     challenge.Status),
@@ -30,6 +30,8 @@ namespace YachtDice.Server.Services.Mapping
                 UserName = challenge.UserName,
                 ExcludedCredentialIds = challenge.ExcludedCredentialIds.ToList()
             };
+
+            return contract;
         }
 
         /// <summary>
@@ -57,13 +59,15 @@ namespace YachtDice.Server.Services.Mapping
                 throw new ArgumentNullException(nameof(attestation), LogMessages.NullAttestationMessage);
             }
 
-            return new LogicPasskeys.PasskeyAttestation
+            var logicAttestation = new LogicPasskeys.PasskeyAttestation
             {
                 ChallengeId = attestation.ChallengeId,
                 ClientDataJson = attestation.ClientDataJson,
                 AttestationObject = attestation.AttestationObject,
                 Transport = attestation.Transport
             };
+
+            return logicAttestation;
         }
 
         /// <summary>
@@ -79,7 +83,7 @@ namespace YachtDice.Server.Services.Mapping
                 throw new ArgumentNullException(nameof(assertion), LogMessages.NullAttestationMessage);
             }
 
-            return new LogicPasskeys.PasskeyAssertion
+            var logicAssertion = new LogicPasskeys.PasskeyAssertion
             {
                 ChallengeId = assertion.ChallengeId,
                 CredentialId = assertion.CredentialId,
@@ -88,6 +92,8 @@ namespace YachtDice.Server.Services.Mapping
                 Signature = assertion.Signature,
                 UserHandle = assertion.UserHandle
             };
+
+            return logicAssertion;
         }
     }
 }

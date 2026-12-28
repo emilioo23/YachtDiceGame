@@ -42,11 +42,13 @@ namespace YachtDice.Utils
         /// <returns>The rules of the numbers and of the bonus.</returns>
         public static List<CategoryRule> GetUpperRules()
         {
-            return new List<CategoryRule>
+            var upperRules = new List<CategoryRule>
             {
                 CreateRule(Strings.HowToPlay_UpperRuleTitle, Strings.HowToPlay_UpperRuleText, UpperExample),
                 CreateImageRule(Strings.Game_Category_Bonus, Strings.HowToPlay_BonusText, UpperBonusImage)
             };
+
+            return upperRules;
         }
 
         /// <summary>
@@ -64,7 +66,7 @@ namespace YachtDice.Utils
 
         private static List<CategoryRule> GetSameNumberRules()
         {
-            return new List<CategoryRule>
+            var sameNumberRules = new List<CategoryRule>
             {
                 CreateRule(
                     Strings.Game_Category_FourOfAKind,
@@ -75,11 +77,13 @@ namespace YachtDice.Utils
                     Strings.HowToPlay_FullHouseText,
                     FullHouseExample)
             };
+
+            return sameNumberRules;
         }
 
         private static List<CategoryRule> GetStraightAndFreeRules()
         {
-            return new List<CategoryRule>
+            var straightAndFreeRules = new List<CategoryRule>
             {
                 CreateRule(
                     Strings.Game_Category_LittleStraight,
@@ -94,27 +98,35 @@ namespace YachtDice.Utils
                 CreateRule(Strings.Game_Category_YachtBonus, Strings.HowToPlay_YachtBonusText, YachtExample),
                 CreateImageRule(Strings.HowToPlay_JokerTitle, Strings.HowToPlay_JokerText, JokerImage)
             };
+
+            return straightAndFreeRules;
         }
 
         private static CategoryRule CreateRule(string title, string description, string dice)
         {
-            return new CategoryRule { Title = title, Description = description, Dice = dice };
+            var rule = new CategoryRule { Title = title, Description = description, Dice = dice };
+
+            return rule;
         }
 
         private static CategoryRule CreateImageRule(string title, string description, string imageSource)
         {
-            return new CategoryRule
+            var imageRule = new CategoryRule
             {
                 Title = title,
                 Description = description,
                 Dice = NoExample,
                 ImageSource = imageSource
             };
+
+            return imageRule;
         }
 
         private static RuleStep CreateStep(string text, int stepIndex)
         {
-            return new RuleStep { Number = stepIndex + 1, Text = text };
+            var step = new RuleStep { Number = stepIndex + 1, Text = text };
+
+            return step;
         }
     }
 }

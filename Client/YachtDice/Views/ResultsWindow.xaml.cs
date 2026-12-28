@@ -69,7 +69,7 @@ namespace YachtDice.Views
         {
             bool isOpponent = standing.PlayerId != playerId;
 
-            return new StandingRow
+            var standingRow = new StandingRow
             {
                 PlaceText = GetPlaceText(standing),
                 Name = standing.Name,
@@ -84,6 +84,8 @@ namespace YachtDice.Views
                 IsWinner = standing.IsWinner,
                 CanReport = isOpponent && standing.IsRegistered && !_session.IsGuest
             };
+
+            return standingRow;
         }
 
         private static int FindExperienceGained(IReadOnlyList<FinalPlace> standings, string playerId)

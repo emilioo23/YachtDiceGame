@@ -94,13 +94,15 @@ namespace YachtDice.Server.Logic.Passkeys
 
             Array.Copy(authenticatorBytes, 0, relyingPartyHash, 0, RelyingPartyHashSize);
 
-            return new AuthenticatorData
+            var authenticatorData = new AuthenticatorData
             {
                 RelyingPartyHash = relyingPartyHash,
                 IsUserPresent = (flags & UserPresentFlag) != 0,
                 IsUserVerified = (flags & UserVerifiedFlag) != 0,
                 SignCount = counter
             };
+
+            return authenticatorData;
         }
 
         private static bool TryReadCredential(byte[] authenticatorBytes, AuthenticatorData authenticatorData)

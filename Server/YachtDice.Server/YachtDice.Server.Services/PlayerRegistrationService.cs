@@ -113,13 +113,15 @@ namespace YachtDice.Server.Services
 
             Sessions.StartPending(player.DisplayName, verification.ChallengeId);
 
-            return new Contracts.RegistrationData
+            var contract = new Contracts.RegistrationData
             {
                 Code = verification.IsCodeSent
                     ? Contracts.RegisterResultCode.Success
                     : Contracts.RegisterResultCode.CodeSendFailed,
                 ChallengeId = verification.ChallengeId
             };
+
+            return contract;
         }
     }
 }

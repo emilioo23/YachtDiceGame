@@ -151,7 +151,7 @@ namespace YachtDice
 
         private UserPreferences CreateCurrentPreferences()
         {
-            return new UserPreferences
+            var currentPreferences = new UserPreferences
             {
                 CultureCode = CurrentCultureCode,
                 IsDarkTheme = IsDarkTheme,
@@ -160,6 +160,8 @@ namespace YachtDice
                 MusicVolume = _services.Audio.MusicVolume,
                 ShowsPotentialPoints = _services.Gameplay.ShowsPotentialPoints
             };
+
+            return currentPreferences;
         }
 
         private void HandleButtonClick(object sender, RoutedEventArgs e)

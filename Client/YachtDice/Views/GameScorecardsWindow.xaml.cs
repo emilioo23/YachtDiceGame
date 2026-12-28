@@ -36,11 +36,13 @@ namespace YachtDice.Views
 
         private static ScorecardView CreateView(SavedScorecard scorecard)
         {
-            return new ScorecardView
+            var scorecardView = new ScorecardView
             {
                 Title = SavedScorecardTexts.CreateTitle(scorecard),
                 Lines = SavedScorecardTexts.CreateLines(scorecard)
             };
+
+            return scorecardView;
         }
 
         private void CloseButton_Click(object sender, RoutedEventArgs e)
