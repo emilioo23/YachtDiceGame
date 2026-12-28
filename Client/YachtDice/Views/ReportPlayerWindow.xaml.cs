@@ -19,6 +19,7 @@ namespace YachtDice.Views
     public partial class ReportPlayerWindow : Window
     {
         private const int CommentMaxLength = 300;
+        private const int FirstReasonIndex = 0;
 
         private readonly PlayerSession _session;
         private readonly string _reportedName;
@@ -43,7 +44,7 @@ namespace YachtDice.Views
             TitleTextBlock.Text = string.Format(Strings.Report_TitleFormat, reportedName);
             CommentTextBox.MaxLength = CommentMaxLength;
             ReasonComboBox.ItemsSource = CreateReasonOptions();
-            ReasonComboBox.SelectedIndex = 0;
+            ReasonComboBox.SelectedIndex = FirstReasonIndex;
         }
 
         private static List<KeyValuePair<ReportReason, string>> CreateReasonOptions()

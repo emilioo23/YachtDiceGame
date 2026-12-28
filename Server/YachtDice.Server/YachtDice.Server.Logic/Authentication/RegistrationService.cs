@@ -20,6 +20,7 @@ namespace YachtDice.Server.Logic.Authentication
         private const int DefaultAvatarId = 1;
         private const int HoursToVerifyEmail = 48;
         private const int InitialExperience = 0;
+        private const int EmptyLength = 0;
 
         private readonly AppLogger _logger;
         private readonly IPlayerRegistrationRepository _playerRepository;
@@ -183,7 +184,7 @@ namespace YachtDice.Server.Logic.Authentication
 
         private static int GetTrimmedLength(string text)
         {
-            return text?.Trim().Length ?? 0;
+            return text?.Trim().Length ?? EmptyLength;
         }
 
         private RegistrationResult SavePlayer(Player player, string plainPassword)

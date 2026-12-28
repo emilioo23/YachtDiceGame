@@ -11,6 +11,7 @@ namespace YachtDice.Server.Services.Mapping
     internal static class GameMapper
     {
         private const int NoExperience = 0;
+        private const int NoSecondsLeft = 0;
 
         /// <summary>
         /// Creates the data contract that is sent to the clients. If the result of the game is not saved yet, the
@@ -52,7 +53,7 @@ namespace YachtDice.Server.Services.Mapping
         /// <returns>A state without players.</returns>
         public static Contracts.GameState CreateEmptyState()
         {
-            return ToContract(new LogicGame.GameSnapshot(), 0);
+            return ToContract(new LogicGame.GameSnapshot(), NoSecondsLeft);
         }
 
         /// <summary>
