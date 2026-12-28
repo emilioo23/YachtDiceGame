@@ -44,7 +44,7 @@ namespace YachtDice.Server.Services.Players
         public Contracts.TitleChangeResultCode ChangeTitle(string sessionToken, int titleId)
         {
             Contracts.TitleChangeResultCode result =
-                ExecuteForPlayer(sessionToken, playerName => ProcessTitleChange(playerName, titleId));
+                ExecuteForPlayer(sessionToken, playerName => SaveTitle(playerName, titleId));
 
             return result;
         }
@@ -54,7 +54,7 @@ namespace YachtDice.Server.Services.Players
             return Mapping.PlayerMapper.ToContract(_achievementService.GetAchievements(playerName));
         }
 
-        private Contracts.TitleChangeResultCode ProcessTitleChange(string playerName, int titleId)
+        private Contracts.TitleChangeResultCode SaveTitle(string playerName, int titleId)
         {
             LogicPlayers.TitleChangeStatus status = _achievementService.ChangeTitle(playerName, titleId);
 

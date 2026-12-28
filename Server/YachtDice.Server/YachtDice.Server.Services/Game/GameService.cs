@@ -38,7 +38,7 @@ namespace YachtDice.Server.Services.Game
         public Contracts.JoinGameResult JoinGame(RoomContracts.RoomMember player)
         {
             LogicRooms.RoomMember member = Mapping.RoomMapper.ToLogic(player);
-            Contracts.JoinGameResult result = Execute(player, () => ProcessJoin(member));
+            Contracts.JoinGameResult result = Execute(player, () => ConnectMember(member));
 
             return result;
         }
@@ -73,7 +73,7 @@ namespace YachtDice.Server.Services.Game
             return result;
         }
 
-        private Contracts.JoinGameResult ProcessJoin(LogicRooms.RoomMember member)
+        private Contracts.JoinGameResult ConnectMember(LogicRooms.RoomMember member)
         {
             Contracts.IGameCallback callback = OperationContext.Current.GetCallbackChannel<Contracts.IGameCallback>();
             Contracts.JoinGameResult result = _coordinator.Join(member, callback);

@@ -57,7 +57,7 @@ namespace YachtDice.Server.Services.TwoFactor
         {
             Contracts.PasskeyRegistrationResultCode result = ExecuteForPlayer(
                 sessionToken,
-                playerName => ProcessPasskeyRegistration(playerName, attestation));
+                playerName => SavePasskey(playerName, attestation));
 
             return result;
         }
@@ -95,7 +95,7 @@ namespace YachtDice.Server.Services.TwoFactor
             return result;
         }
 
-        private Contracts.PasskeyRegistrationResultCode ProcessPasskeyRegistration(
+        private Contracts.PasskeyRegistrationResultCode SavePasskey(
             string displayName,
             Contracts.PasskeyAttestationData attestation)
         {

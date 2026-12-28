@@ -47,7 +47,7 @@ namespace YachtDice.Server.Services.Authentication
         /// <returns>Outcome and initial session data of the login attempt.</returns>
         public Contracts.LoginData LoginPlayer(Contracts.LoginCredentials credentials)
         {
-            Contracts.LoginData loginData = Execute(credentials, () => ProcessLogin(credentials));
+            Contracts.LoginData loginData = Execute(credentials, () => Authenticate(credentials));
 
             return loginData;
         }
@@ -63,7 +63,7 @@ namespace YachtDice.Server.Services.Authentication
             TwoFactorContracts.VerificationCode verificationCode)
         {
             TwoFactorContracts.VerificationResultCode result =
-                Execute(verificationCode, () => ProcessCodeVerification(email, verificationCode));
+                Execute(verificationCode, () => CheckCode(email, verificationCode));
 
             return result;
         }
@@ -79,12 +79,12 @@ namespace YachtDice.Server.Services.Authentication
             TwoFactorContracts.CodeDelivery delivery)
         {
             TwoFactorContracts.ResendResultCode result =
-                Execute(delivery, () => ProcessCodeResend(email, delivery));
+                Execute(delivery, () => SendCodeAgain(email, delivery));
 
             return result;
         }
 
-        private Contracts.LoginData ProcessLogin(Contracts.LoginCredentials credentials)
+        private Contracts.LoginData Authenticate(Contracts.LoginCredentials credentials)
         {
             LogicAuth.LoginResult logicResult =
                 _loginService.LoginPlayer(Mapping.LoginMapper.ToLogic(credentials));
@@ -109,7 +109,7 @@ namespace YachtDice.Server.Services.Authentication
             return sessionToken;
         }
 
-        private TwoFactorContracts.VerificationResultCode ProcessCodeVerification(
+        private TwoFactorContracts.VerificationResultCode CheckCode(
             string email,
             TwoFactorContracts.VerificationCode verificationCode)
         {
@@ -124,7 +124,7 @@ namespace YachtDice.Server.Services.Authentication
             return Mapping.TwoFactorMapper.ToResultCode(logicResult);
         }
 
-        private TwoFactorContracts.ResendResultCode ProcessCodeResend(
+        private TwoFactorContracts.ResendResultCode SendCodeAgain(
             string email,
             TwoFactorContracts.CodeDelivery delivery)
         {

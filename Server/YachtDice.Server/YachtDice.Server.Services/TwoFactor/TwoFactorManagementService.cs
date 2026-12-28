@@ -53,7 +53,7 @@ namespace YachtDice.Server.Services.TwoFactor
         public Contracts.TwoFactorChangeResultCode DisableTwoFactor(string sessionToken, string password)
         {
             Contracts.TwoFactorChangeResultCode result =
-                ExecuteForPlayer(sessionToken, playerName => ProcessDisable(playerName, password));
+                ExecuteForPlayer(sessionToken, playerName => TurnOffTwoFactor(playerName, password));
 
             return result;
         }
@@ -67,7 +67,7 @@ namespace YachtDice.Server.Services.TwoFactor
         public Contracts.BackupCodesData CreateBackupCodes(string sessionToken, string password)
         {
             Contracts.BackupCodesData codesData =
-                ExecuteForPlayer(sessionToken, playerName => ProcessBackupCodeCreation(playerName, password));
+                ExecuteForPlayer(sessionToken, playerName => GenerateBackupCodes(playerName, password));
 
             return codesData;
         }
@@ -84,14 +84,14 @@ namespace YachtDice.Server.Services.TwoFactor
             return codeCount;
         }
 
-        private Contracts.BackupCodesData ProcessBackupCodeCreation(string displayName, string password)
+        private Contracts.BackupCodesData GenerateBackupCodes(string displayName, string password)
         {
             LogicTwoFactor.BackupCodeCreation creation = _settingsService.CreateBackupCodes(displayName, password);
 
             return Mapping.TwoFactorMapper.ToContract(creation);
         }
 
-        private Contracts.TwoFactorChangeResultCode ProcessDisable(string displayName, string password)
+        private Contracts.TwoFactorChangeResultCode TurnOffTwoFactor(string displayName, string password)
         {
             LogicTwoFactor.TwoFactorChangeStatus logicResult = _settingsService.Disable(displayName, password);
 

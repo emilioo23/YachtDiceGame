@@ -40,7 +40,7 @@ namespace YachtDice.Server.Services.Rooms
         public Contracts.CreateRoomResult CreateRoom(string sessionToken, string displayName)
         {
             Contracts.CreateRoomResult result =
-                Execute(displayName, () => ProcessCreation(ClaimPlayerName(sessionToken, displayName)));
+                Execute(displayName, () => OpenRoom(ClaimPlayerName(sessionToken, displayName)));
 
             return result;
         }
@@ -76,7 +76,7 @@ namespace YachtDice.Server.Services.Rooms
         {
             Contracts.JoinRoomResult result = Execute(
                 roomAccess,
-                () => ProcessJoinListed(ClaimPlayerName(sessionToken, displayName), roomAccess));
+                () => EnterListedRoom(ClaimPlayerName(sessionToken, displayName), roomAccess));
 
             return result;
         }
@@ -90,7 +90,7 @@ namespace YachtDice.Server.Services.Rooms
         {
             LogicRooms.RoomMember leaving = Mapping.RoomMapper.ToLogic(member);
 
-            Execute(member, () => ProcessLeave(leaving));
+            Execute(member, () => RemoveMember(leaving));
         }
 
         private static string Describe(string logFormat, params string[] values)
@@ -98,7 +98,7 @@ namespace YachtDice.Server.Services.Rooms
             return string.Format(CultureInfo.InvariantCulture, logFormat, values);
         }
 
-        private Contracts.CreateRoomResult ProcessCreation(string displayName)
+        private Contracts.CreateRoomResult OpenRoom(string displayName)
         {
             LogicRooms.RoomResult result = _membership.Create(displayName);
 
@@ -122,7 +122,7 @@ namespace YachtDice.Server.Services.Rooms
             return Mapping.RoomMapper.ToJoinResult(result);
         }
 
-        private Contracts.JoinRoomResult ProcessJoinListed(string displayName, Contracts.RoomAccess roomAccess)
+        private Contracts.JoinRoomResult EnterListedRoom(string displayName, Contracts.RoomAccess roomAccess)
         {
             LogicRooms.RoomResult result = _membership.JoinListed(displayName, Mapping.RoomMapper.ToLogic(roomAccess));
 
@@ -140,14 +140,14 @@ namespace YachtDice.Server.Services.Rooms
             {
                 foreach (LogicRooms.RoomMember staleSeat in _membership.FindWaitingSeats(playerName))
                 {
-                    ProcessLeave(staleSeat);
+                    RemoveMember(staleSeat);
                 }
             }
 
             return playerName;
         }
 
-        private void ProcessLeave(LogicRooms.RoomMember member)
+        private void RemoveMember(LogicRooms.RoomMember member)
         {
             string playerDescription = DescribeMember(member);
             LogicRooms.RoomResult result = _membership.Leave(member);

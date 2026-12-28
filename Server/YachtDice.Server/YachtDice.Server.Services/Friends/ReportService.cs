@@ -47,12 +47,12 @@ namespace YachtDice.Server.Services.Friends
         public Contracts.ReportResultCode ReportPlayer(string sessionToken, Contracts.PlayerReport report)
         {
             Contracts.ReportResultCode result =
-                ExecuteForPlayer(sessionToken, playerName => ProcessReport(playerName, report));
+                ExecuteForPlayer(sessionToken, playerName => SaveReport(playerName, report));
 
             return result;
         }
 
-        private Contracts.ReportResultCode ProcessReport(string displayName, Contracts.PlayerReport report)
+        private Contracts.ReportResultCode SaveReport(string displayName, Contracts.PlayerReport report)
         {
             var details = new LogicFriends.ReportDetails
             {

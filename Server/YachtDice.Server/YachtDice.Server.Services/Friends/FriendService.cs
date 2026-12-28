@@ -48,7 +48,7 @@ namespace YachtDice.Server.Services.Friends
         public Contracts.FriendRequestResultCode SendFriendRequest(string sessionToken, string targetUsername)
         {
             Contracts.FriendRequestResultCode result =
-                ExecuteForPlayer(sessionToken, playerName => ProcessRequest(playerName, targetUsername));
+                ExecuteForPlayer(sessionToken, playerName => SendRequest(playerName, targetUsername));
 
             return result;
         }
@@ -64,7 +64,7 @@ namespace YachtDice.Server.Services.Friends
             Contracts.FriendRequestAnswer answer)
         {
             Contracts.FriendActionResultCode result =
-                ExecuteForPlayer(sessionToken, playerName => ProcessResponse(playerName, answer));
+                ExecuteForPlayer(sessionToken, playerName => AnswerRequest(playerName, answer));
 
             return result;
         }
@@ -78,7 +78,7 @@ namespace YachtDice.Server.Services.Friends
         public Contracts.FriendActionResultCode RemoveFriend(string sessionToken, string friendName)
         {
             Contracts.FriendActionResultCode result =
-                ExecuteForPlayer(sessionToken, playerName => ProcessRemoval(playerName, friendName));
+                ExecuteForPlayer(sessionToken, playerName => EndFriendship(playerName, friendName));
 
             return result;
         }
@@ -95,7 +95,7 @@ namespace YachtDice.Server.Services.Friends
             return requesterNames;
         }
 
-        private Contracts.FriendRequestResultCode ProcessRequest(string displayName, string targetUsername)
+        private Contracts.FriendRequestResultCode SendRequest(string displayName, string targetUsername)
         {
             LogicFriends.FriendRequestResult result = _requestService.SendRequest(displayName, targetUsername);
 
@@ -111,7 +111,7 @@ namespace YachtDice.Server.Services.Friends
                 result.Status);
         }
 
-        private Contracts.FriendActionResultCode ProcessResponse(
+        private Contracts.FriendActionResultCode AnswerRequest(
             string displayName,
             Contracts.FriendRequestAnswer answer)
         {
@@ -129,7 +129,7 @@ namespace YachtDice.Server.Services.Friends
             return Mapping.EnumMapper.Map<LogicFriends.FriendActionStatus, Contracts.FriendActionResultCode>(status);
         }
 
-        private Contracts.FriendActionResultCode ProcessRemoval(string displayName, string friendName)
+        private Contracts.FriendActionResultCode EndFriendship(string displayName, string friendName)
         {
             LogicFriends.FriendActionStatus status = _requestService.RemoveFriend(displayName, friendName);
 

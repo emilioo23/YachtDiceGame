@@ -48,7 +48,7 @@ namespace YachtDice.Server.Services.Friends
         public Contracts.FriendActionResultCode BlockPlayer(string sessionToken, string blockedName)
         {
             Contracts.FriendActionResultCode result =
-                ExecuteForPlayer(sessionToken, playerName => ProcessBlock(playerName, blockedName));
+                ExecuteForPlayer(sessionToken, playerName => SaveBlock(playerName, blockedName));
 
             return result;
         }
@@ -62,7 +62,7 @@ namespace YachtDice.Server.Services.Friends
         public Contracts.FriendActionResultCode UnblockPlayer(string sessionToken, string blockedName)
         {
             Contracts.FriendActionResultCode result =
-                ExecuteForPlayer(sessionToken, playerName => ProcessUnblock(playerName, blockedName));
+                ExecuteForPlayer(sessionToken, playerName => RemoveBlock(playerName, blockedName));
 
             return result;
         }
@@ -80,7 +80,7 @@ namespace YachtDice.Server.Services.Friends
             return blockedNames;
         }
 
-        private Contracts.FriendActionResultCode ProcessBlock(string displayName, string blockedName)
+        private Contracts.FriendActionResultCode SaveBlock(string displayName, string blockedName)
         {
             LogicFriends.FriendActionStatus status = _blockService.BlockPlayer(displayName, blockedName);
 
@@ -92,7 +92,7 @@ namespace YachtDice.Server.Services.Friends
             return Mapping.EnumMapper.Map<LogicFriends.FriendActionStatus, Contracts.FriendActionResultCode>(status);
         }
 
-        private Contracts.FriendActionResultCode ProcessUnblock(string displayName, string blockedName)
+        private Contracts.FriendActionResultCode RemoveBlock(string displayName, string blockedName)
         {
             LogicFriends.FriendActionStatus status = _blockService.UnblockPlayer(displayName, blockedName);
 

@@ -39,7 +39,7 @@ namespace YachtDice.Server.Services.Authentication
         public Contracts.PasswordResetRequestResultCode RequestPasswordReset(string email, string culture)
         {
             Contracts.PasswordResetRequestResultCode result =
-                Execute(email, () => ProcessPasswordResetRequest(email, culture));
+                Execute(email, () => SendResetCode(email, culture));
 
             return result;
         }
@@ -51,12 +51,12 @@ namespace YachtDice.Server.Services.Authentication
         /// <returns>Outcome of the confirmation.</returns>
         public Contracts.PasswordResetResultCode ConfirmPasswordReset(Contracts.PasswordResetData data)
         {
-            Contracts.PasswordResetResultCode result = Execute(data, () => ProcessPasswordResetConfirmation(data));
+            Contracts.PasswordResetResultCode result = Execute(data, () => SaveNewPassword(data));
 
             return result;
         }
 
-        private Contracts.PasswordResetRequestResultCode ProcessPasswordResetRequest(string email, string culture)
+        private Contracts.PasswordResetRequestResultCode SendResetCode(string email, string culture)
         {
             LogicAuth.PasswordResetRequestStatus logicResult =
                 _passwordRecoveryService.RequestReset(email, Mapping.CultureParser.Parse(culture));
@@ -67,7 +67,7 @@ namespace YachtDice.Server.Services.Authentication
                 logicResult);
         }
 
-        private Contracts.PasswordResetResultCode ProcessPasswordResetConfirmation(Contracts.PasswordResetData data)
+        private Contracts.PasswordResetResultCode SaveNewPassword(Contracts.PasswordResetData data)
         {
             LogicAuth.PasswordResetStatus logicResult =
                 _passwordRecoveryService.ConfirmReset(data.Email, data.Code, data.NewPassword);

@@ -55,7 +55,7 @@ namespace YachtDice.Server.Services.Chat
         {
             LogicRooms.RoomMember joining = Mapping.RoomMapper.ToLogic(member);
 
-            Execute(member, () => ProcessJoin(joining));
+            Execute(member, () => SubscribeMember(joining));
         }
 
         /// <summary>
@@ -114,7 +114,7 @@ namespace YachtDice.Server.Services.Chat
             }
         }
 
-        private void ProcessJoin(LogicRooms.RoomMember member)
+        private void SubscribeMember(LogicRooms.RoomMember member)
         {
             if (_chatRules.TryGetWriter(member, out _))
             {

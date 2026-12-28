@@ -70,7 +70,7 @@ namespace YachtDice.Server.Services.Players
         public Contracts.AvatarChangeResultCode ChangeAvatar(string sessionToken, int avatarId)
         {
             Contracts.AvatarChangeResultCode result =
-                ExecuteForPlayer(sessionToken, playerName => ProcessAvatarChange(playerName, avatarId));
+                ExecuteForPlayer(sessionToken, playerName => SaveAvatar(playerName, avatarId));
 
             return result;
         }
@@ -79,7 +79,7 @@ namespace YachtDice.Server.Services.Players
         public Contracts.FlagChangeResultCode ChangeFlag(string sessionToken, string flagCode)
         {
             Contracts.FlagChangeResultCode result =
-                ExecuteForPlayer(sessionToken, playerName => ProcessFlagChange(playerName, flagCode));
+                ExecuteForPlayer(sessionToken, playerName => SaveFlag(playerName, flagCode));
 
             return result;
         }
@@ -98,14 +98,14 @@ namespace YachtDice.Server.Services.Players
             return Mapping.PlayerMapper.ToContract(profile);
         }
 
-        private Contracts.AvatarChangeResultCode ProcessAvatarChange(string displayName, int avatarId)
+        private Contracts.AvatarChangeResultCode SaveAvatar(string displayName, int avatarId)
         {
             LogicAvatars.AvatarChangeStatus status = _avatarService.ChangeAvatar(displayName, avatarId);
 
             return Mapping.EnumMapper.Map<LogicAvatars.AvatarChangeStatus, Contracts.AvatarChangeResultCode>(status);
         }
 
-        private Contracts.FlagChangeResultCode ProcessFlagChange(string playerName, string flagCode)
+        private Contracts.FlagChangeResultCode SaveFlag(string playerName, string flagCode)
         {
             LogicPlayers.FlagChangeStatus status = _flagService.ChangeFlag(playerName, flagCode);
 

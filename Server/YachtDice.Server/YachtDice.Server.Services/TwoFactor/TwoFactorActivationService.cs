@@ -41,7 +41,7 @@ namespace YachtDice.Server.Services.TwoFactor
         public Contracts.TwoFactorActivationData StartTwoFactorActivation(string sessionToken, string culture)
         {
             Contracts.TwoFactorActivationData activation =
-                ExecuteForPlayer(sessionToken, playerName => ProcessActivationStart(playerName, culture));
+                ExecuteForPlayer(sessionToken, playerName => StartActivation(playerName, culture));
 
             return activation;
         }
@@ -58,7 +58,7 @@ namespace YachtDice.Server.Services.TwoFactor
         {
             Contracts.VerificationResultCode result = ExecuteForPlayer(
                 sessionToken,
-                playerName => ProcessActivationConfirmation(playerName, verificationCode));
+                playerName => ConfirmActivation(playerName, verificationCode));
 
             return result;
         }
@@ -72,12 +72,12 @@ namespace YachtDice.Server.Services.TwoFactor
         public Contracts.ResendResultCode ResendActivationCode(string sessionToken, Contracts.CodeDelivery delivery)
         {
             Contracts.ResendResultCode result =
-                ExecuteForPlayer(sessionToken, playerName => ProcessActivationResend(playerName, delivery));
+                ExecuteForPlayer(sessionToken, playerName => SendActivationCodeAgain(playerName, delivery));
 
             return result;
         }
 
-        private Contracts.TwoFactorActivationData ProcessActivationStart(string displayName, string culture)
+        private Contracts.TwoFactorActivationData StartActivation(string displayName, string culture)
         {
             LogicTwoFactor.TwoFactorActivationResult logicResult =
                 _activationService.StartActivation(displayName, Mapping.CultureParser.Parse(culture));
@@ -85,7 +85,7 @@ namespace YachtDice.Server.Services.TwoFactor
             return Mapping.TwoFactorMapper.ToContract(logicResult);
         }
 
-        private Contracts.VerificationResultCode ProcessActivationConfirmation(
+        private Contracts.VerificationResultCode ConfirmActivation(
             string displayName,
             Contracts.VerificationCode verificationCode)
         {
@@ -95,7 +95,7 @@ namespace YachtDice.Server.Services.TwoFactor
             return Mapping.TwoFactorMapper.ToResultCode(logicResult);
         }
 
-        private Contracts.ResendResultCode ProcessActivationResend(
+        private Contracts.ResendResultCode SendActivationCodeAgain(
             string displayName,
             Contracts.CodeDelivery delivery)
         {

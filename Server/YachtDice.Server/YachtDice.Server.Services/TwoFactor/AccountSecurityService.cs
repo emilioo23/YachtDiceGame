@@ -39,7 +39,7 @@ namespace YachtDice.Server.Services.TwoFactor
         public Contracts.PasswordChangeResultCode ChangePassword(string sessionToken, Contracts.PasswordChange change)
         {
             Contracts.PasswordChangeResultCode result =
-                ExecuteForPlayer(sessionToken, playerName => ProcessPasswordChange(playerName, change));
+                ExecuteForPlayer(sessionToken, playerName => SavePassword(playerName, change));
 
             return result;
         }
@@ -62,7 +62,7 @@ namespace YachtDice.Server.Services.TwoFactor
             return Mapping.TwoFactorMapper.ToContract(_passwordService.GetSecuritySummary(displayName));
         }
 
-        private Contracts.PasswordChangeResultCode ProcessPasswordChange(
+        private Contracts.PasswordChangeResultCode SavePassword(
             string displayName,
             Contracts.PasswordChange change)
         {

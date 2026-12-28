@@ -51,12 +51,12 @@ namespace YachtDice.Server.Services.TwoFactor
         /// <returns>Outcome of the login and the data of the new session.</returns>
         public AuthenticationContracts.LoginData CompletePasskeyLogin(Contracts.PasskeyAssertionData assertion)
         {
-            AuthenticationContracts.LoginData loginData = Execute(assertion, () => ProcessPasskeyLogin(assertion));
+            AuthenticationContracts.LoginData loginData = Execute(assertion, () => AuthenticateWithPasskey(assertion));
 
             return loginData;
         }
 
-        private AuthenticationContracts.LoginData ProcessPasskeyLogin(Contracts.PasskeyAssertionData assertion)
+        private AuthenticationContracts.LoginData AuthenticateWithPasskey(Contracts.PasskeyAssertionData assertion)
         {
             LogicAuthentication.LoginResult logicResult =
                 _passkeyLoginService.CompleteLogin(Mapping.PasskeyMapper.ToLogic(assertion));

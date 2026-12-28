@@ -43,7 +43,7 @@ namespace YachtDice.Server.Services.Players
         /// <returns>A code indicating the result of the registration attempt and the challenge of the code.</returns>
         public Contracts.RegistrationData RegisterPlayer(Contracts.Player newPlayer)
         {
-            Contracts.RegistrationData result = Execute(newPlayer, () => ProcessRegistration(newPlayer));
+            Contracts.RegistrationData result = Execute(newPlayer, () => CreateAccount(newPlayer));
 
             return result;
         }
@@ -74,7 +74,7 @@ namespace YachtDice.Server.Services.Players
             }
         }
 
-        private Contracts.RegistrationData ProcessRegistration(Contracts.Player newPlayer)
+        private Contracts.RegistrationData CreateAccount(Contracts.Player newPlayer)
         {
             Data.Player logicPlayer = Mapping.RegistrationMapper.ToEntity(newPlayer);
             LogicAuth.RegistrationResult logicResult =

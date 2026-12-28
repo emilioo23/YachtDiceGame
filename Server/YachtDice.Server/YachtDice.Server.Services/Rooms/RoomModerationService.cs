@@ -50,7 +50,7 @@ namespace YachtDice.Server.Services.Rooms
         public Contracts.RoomResultCode KickPlayer(Contracts.RoomMember host, string targetPlayerId)
         {
             LogicRooms.RoomMember member = Mapping.RoomMapper.ToLogic(host);
-            Contracts.RoomResultCode result = Execute(host, () => ProcessKick(member, targetPlayerId));
+            Contracts.RoomResultCode result = Execute(host, () => ExpelPlayer(member, targetPlayerId));
 
             return result;
         }
@@ -64,7 +64,7 @@ namespace YachtDice.Server.Services.Rooms
         public Contracts.RoomResultCode TransferHost(Contracts.RoomMember host, string newHostId)
         {
             LogicRooms.RoomMember member = Mapping.RoomMapper.ToLogic(host);
-            Contracts.RoomResultCode result = Execute(host, () => ProcessHostTransfer(member, newHostId));
+            Contracts.RoomResultCode result = Execute(host, () => ChangeHost(member, newHostId));
 
             return result;
         }
@@ -82,7 +82,7 @@ namespace YachtDice.Server.Services.Rooms
             return history;
         }
 
-        private Contracts.RoomResultCode ProcessKick(LogicRooms.RoomMember member, string targetPlayerId)
+        private Contracts.RoomResultCode ExpelPlayer(LogicRooms.RoomMember member, string targetPlayerId)
         {
             var expelled = new LogicRooms.RoomMember(member.RoomCode, targetPlayerId);
             bool isComputer = _moderator.IsComputer(expelled);
@@ -99,7 +99,7 @@ namespace YachtDice.Server.Services.Rooms
             return Mapping.RoomMapper.ToResultCode(result.Status);
         }
 
-        private Contracts.RoomResultCode ProcessHostTransfer(LogicRooms.RoomMember member, string newHostId)
+        private Contracts.RoomResultCode ChangeHost(LogicRooms.RoomMember member, string newHostId)
         {
             LogicRooms.RoomResult result = _moderator.TransferHost(member, newHostId);
 

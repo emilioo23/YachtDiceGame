@@ -51,7 +51,7 @@ namespace YachtDice.Server.Services.Friends
         public Contracts.InvitationResultCode InviteToRoom(RoomContracts.RoomMember sender, string friendName)
         {
             LogicRooms.RoomMember member = Mapping.RoomMapper.ToLogic(sender);
-            Contracts.InvitationResultCode result = Execute(sender, () => ProcessInvitation(member, friendName));
+            Contracts.InvitationResultCode result = Execute(sender, () => SendInvitation(member, friendName));
 
             return result;
         }
@@ -69,7 +69,7 @@ namespace YachtDice.Server.Services.Friends
             return invitations;
         }
 
-        private Contracts.InvitationResultCode ProcessInvitation(LogicRooms.RoomMember sender, string friendName)
+        private Contracts.InvitationResultCode SendInvitation(LogicRooms.RoomMember sender, string friendName)
         {
             LogicFriends.InvitationCheckResult result = _invitationService.CheckInvitation(sender, friendName);
             Contracts.InvitationResultCode code;

@@ -33,7 +33,7 @@ namespace YachtDice.Server.Services.Players
         public Contracts.UsernameChangeResultCode ChangeUsername(string sessionToken, string newUsername)
         {
             Contracts.UsernameChangeResultCode result =
-                ExecuteForPlayer(sessionToken, playerName => ProcessUsernameChange(playerName, newUsername));
+                ExecuteForPlayer(sessionToken, playerName => SaveUsername(playerName, newUsername));
 
             return result;
         }
@@ -47,12 +47,12 @@ namespace YachtDice.Server.Services.Players
         public Contracts.AccountDeletionResultCode DeleteAccount(string sessionToken, string password)
         {
             Contracts.AccountDeletionResultCode result =
-                ExecuteForPlayer(sessionToken, playerName => ProcessAccountDeletion(playerName, password));
+                ExecuteForPlayer(sessionToken, playerName => RemoveAccount(playerName, password));
 
             return result;
         }
 
-        private Contracts.UsernameChangeResultCode ProcessUsernameChange(string currentName, string newUsername)
+        private Contracts.UsernameChangeResultCode SaveUsername(string currentName, string newUsername)
         {
             LogicPlayers.UsernameChangeStatus status = _accountService.ChangeUsername(currentName, newUsername);
 
@@ -65,7 +65,7 @@ namespace YachtDice.Server.Services.Players
                 .Map<LogicPlayers.UsernameChangeStatus, Contracts.UsernameChangeResultCode>(status);
         }
 
-        private Contracts.AccountDeletionResultCode ProcessAccountDeletion(string playerName, string password)
+        private Contracts.AccountDeletionResultCode RemoveAccount(string playerName, string password)
         {
             LogicPlayers.AccountDeletionStatus status = _accountService.DeleteAccount(playerName, password);
 
