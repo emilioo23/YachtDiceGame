@@ -12,6 +12,7 @@ namespace YachtDice.Server.Logic.Game
     public sealed class ScoreCard
     {
         private const int UpperBonusThreshold = 63;
+
         /// <summary>
         /// Points of each extra Yacht scored after the first one.
         /// </summary>
@@ -119,7 +120,7 @@ namespace YachtDice.Server.Logic.Game
 
             if (isJoker)
             {
-                categories = GetJokerCategories(dice[0]);
+                categories = GetJokerCategories(dice.First());
             }
             else
             {

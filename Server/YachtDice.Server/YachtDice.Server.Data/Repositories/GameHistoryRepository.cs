@@ -13,7 +13,7 @@ namespace YachtDice.Server.Data.Repositories
     /// </summary>
     public class GameHistoryRepository : IGameHistoryRepository, IGameResultRepository
     {
-        private const string ArchivedRoomName = "Partida";
+        private const string ArchivedRoomName = "Finished game";
         private const string RoomCodeFormat = "N";
         private const int RoomCodeLength = 6;
         private const int NoYachtBonus = 0;

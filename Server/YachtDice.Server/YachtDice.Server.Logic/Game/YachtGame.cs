@@ -14,12 +14,14 @@ namespace YachtDice.Server.Logic.Game
     internal sealed class YachtGame
     {
         private const int NoPlayerIndex = -1;
+
         /// <summary>
         /// Most times that a player can roll the dice in a turn.
         /// </summary>
         public const int RollsPerTurn = 3;
 
         private const int NoRolls = 0;
+        private const int FirstDieIndex = 0;
         private const int FirstTurnNumber = 1;
         private const int RoundOffset = 1;
         private const int LastPlayerCount = 1;
@@ -364,8 +366,8 @@ namespace YachtDice.Server.Logic.Game
             if (hasDice)
             {
                 _rollsMade = Math.Min(rollsMade, RollsPerTurn);
-                savedGame.Dice.CopyTo(_dice, 0);
-                savedGame.HeldDice.CopyTo(_heldDice, 0);
+                savedGame.Dice.CopyTo(_dice, FirstDieIndex);
+                savedGame.HeldDice.CopyTo(_heldDice, FirstDieIndex);
             }
         }
 
@@ -477,8 +479,8 @@ namespace YachtDice.Server.Logic.Game
             _turnIndex = FindNextPlayerIndex();
             _rollsMade = NoRolls;
             TurnNumber++;
-            Array.Clear(_dice, 0, _dice.Length);
-            Array.Clear(_heldDice, 0, _heldDice.Length);
+            Array.Clear(_dice, FirstDieIndex, _dice.Length);
+            Array.Clear(_heldDice, FirstDieIndex, _heldDice.Length);
             UpdateStatus();
         }
 
@@ -515,8 +517,8 @@ namespace YachtDice.Server.Logic.Game
             _turnIndex = NoPlayerIndex;
             _rollsMade = NoRolls;
             TurnNumber++;
-            Array.Clear(_dice, 0, _dice.Length);
-            Array.Clear(_heldDice, 0, _heldDice.Length);
+            Array.Clear(_dice, FirstDieIndex, _dice.Length);
+            Array.Clear(_heldDice, FirstDieIndex, _heldDice.Length);
             IsFinished = true;
         }
 

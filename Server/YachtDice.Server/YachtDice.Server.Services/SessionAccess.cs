@@ -5,6 +5,7 @@ namespace YachtDice.Server.Services
 {
     using LogicFriends = YachtDice.Server.Logic.Friends;
     using LogicSecurity = YachtDice.Server.Logic.Security;
+
     /// <summary>
     /// What every service needs to know who calls: the sessions of the players and the accounts of their names.
     /// </summary>

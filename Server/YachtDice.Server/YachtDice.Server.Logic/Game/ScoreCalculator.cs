@@ -10,11 +10,7 @@ namespace YachtDice.Server.Logic.Game
     /// </summary>
     public sealed class ScoreCalculator
     {
-        /// <summary>
-        /// Points of the Yacht box and of the straights, which have a fixed value.
-        /// </summary>
-        public const int YachtPoints = 50;
-
+        private const int YachtPoints = 50;
         private const int StraightPoints = 30;
         private const int FullHouseTripleCount = 3;
         private const int FullHousePairCount = 2;
@@ -129,24 +125,19 @@ namespace YachtDice.Server.Logic.Game
             return (ScoreCategory)(faceValue - FaceToCategoryOffset);
         }
 
-        /// <summary>
-        /// Gets the value of the dice that an upper box counts.
-        /// </summary>
-        /// <param name="category">Upper box.</param>
-        /// <returns>The value of the dice, from one to six.</returns>
-        public static int GetFaceValue(ScoreCategory category)
+        private static int GetFaceValue(ScoreCategory category)
         {
             return (int)category + FaceToCategoryOffset;
         }
 
         private static int ScoreUpper(DiceHand hand, ScoreCategory category)
         {
-            if (!ScoreCalculator.IsUpper(category))
+            if (!IsUpper(category))
             {
                 throw new ArgumentOutOfRangeException(nameof(category), LogMessages.UnknownCategoryMessage);
             }
 
-            int faceValue = ScoreCalculator.GetFaceValue(category);
+            int faceValue = GetFaceValue(category);
 
             return hand.CountFace(faceValue) * faceValue;
         }

@@ -80,14 +80,15 @@ namespace YachtDice.Server.Data.Repositories
             {
                 throw new ArgumentException(DescribeInvalidEntities(ex), ex);
             }
-            catch (DbUpdateException ex)
+            catch (Exception ex) when (IsDatabaseFailure(ex))
             {
                 throw new DataAccessException(failureMessage, ex);
             }
-            catch (EntityException ex)
-            {
-                throw new DataAccessException(failureMessage, ex);
-            }
+        }
+
+        private static bool IsDatabaseFailure(Exception exception)
+        {
+            return exception is DbUpdateException || exception is EntityException;
         }
 
         private static string DescribeInvalidEntities(DbEntityValidationException exception)
