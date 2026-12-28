@@ -1,4 +1,4 @@
-﻿using YachtDice.Server.Services;
+﻿using YachtDice.Server.Services.Callbacks;
 
 namespace YachtDice.Server.Tests.InMemory
 {

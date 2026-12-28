@@ -21,7 +21,16 @@ using YachtDice.Server.Logic.Players;
 using YachtDice.Server.Logic.Rooms;
 using YachtDice.Server.Logic.Security;
 using YachtDice.Server.Logic.TwoFactor;
-using YachtDice.Server.Services;
+using YachtDice.Server.Services.Authentication;
+using YachtDice.Server.Services.Callbacks;
+using YachtDice.Server.Services.Chat;
+using YachtDice.Server.Services.Common;
+using YachtDice.Server.Services.Friends;
+using YachtDice.Server.Services.Game;
+using YachtDice.Server.Services.Players;
+using YachtDice.Server.Services.Presence;
+using YachtDice.Server.Services.Rooms;
+using YachtDice.Server.Services.TwoFactor;
 
 namespace YachtDice.Server.Host.Composition
 {

@@ -1,5 +1,5 @@
 ﻿using System;
-using YachtDice.Server.Services;
+using YachtDice.Server.Services.Common;
 
 namespace YachtDice.Server.Tests.InMemory
 {

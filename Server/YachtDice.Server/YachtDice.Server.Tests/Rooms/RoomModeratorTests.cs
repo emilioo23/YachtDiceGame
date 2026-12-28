@@ -2,7 +2,7 @@
 using Xunit;
 using YachtDice.Server.Contracts.Rooms;
 using YachtDice.Server.Logic.Rooms;
-using YachtDice.Server.Services;
+using YachtDice.Server.Services.Rooms;
 using ComputerDifficulty = YachtDice.Server.Logic.Rooms.ComputerDifficulty;
 using RoomMember = YachtDice.Server.Logic.Rooms.RoomMember;
 

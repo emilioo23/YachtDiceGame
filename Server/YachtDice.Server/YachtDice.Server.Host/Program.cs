@@ -11,7 +11,8 @@ using YachtDice.Server.Data.Repositories;
 using YachtDice.Server.Host.Composition;
 using YachtDice.Server.Logic.Logging;
 using YachtDice.Server.Logic.Rooms;
-using YachtDice.Server.Services;
+using YachtDice.Server.Services.Game;
+using YachtDice.Server.Services.Rooms;
 
 namespace YachtDice.Server.Host
 {
