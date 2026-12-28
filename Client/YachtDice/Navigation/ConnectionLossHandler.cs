@@ -140,11 +140,17 @@ namespace YachtDice.Navigation
             {
                 Window activeWindow = openWindows.FirstOrDefault(window => window.IsActive) ?? openWindows.Last();
 
-                CustomDialogWindow.ShowMessage(activeWindow, message);
-                _services.Windows.Create<LoginWindow>().Show();
-                ReturningToLogin?.Invoke();
-                CloseWindows(openWindows);
-                _gate.Release();
+                try
+                {
+                    CustomDialogWindow.ShowMessage(activeWindow, message);
+                    _services.Windows.Create<LoginWindow>().Show();
+                    ReturningToLogin?.Invoke();
+                    CloseWindows(openWindows);
+                }
+                finally
+                {
+                    _gate.Release();
+                }
             }
         }
 
