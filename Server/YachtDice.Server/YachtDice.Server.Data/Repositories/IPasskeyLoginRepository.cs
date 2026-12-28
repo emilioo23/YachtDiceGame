@@ -1,4 +1,6 @@
-﻿namespace YachtDice.Server.Data.Repositories
+﻿using System.Collections.Generic;
+
+namespace YachtDice.Server.Data.Repositories
 {
     /// <summary>
     /// Data access operations that a login with a passkey needs.
@@ -9,8 +11,8 @@
         /// Looks for the passkey that has the credential identifier.
         /// </summary>
         /// <param name="credentialId">Identifier of the credential, in base64url.</param>
-        /// <returns>The passkey, or null if there is none.</returns>
-        PasskeyRecord FindByCredentialId(string credentialId);
+        /// <returns>A list with the passkey, or an empty list if there is none.</returns>
+        List<PasskeyRecord> FindByCredentialId(string credentialId);
 
         /// <summary>
         /// Saves the signature counter that the authenticator reported in its last use.

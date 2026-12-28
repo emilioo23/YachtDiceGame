@@ -17,7 +17,7 @@ namespace YachtDice.Server.Data.Repositories
         /// Gets every game in progress that was saved.
         /// </summary>
         /// <returns>The games, or an empty list if there is none.</returns>
-        List<GameCheckpointRecord> FindAll();
+        List<GameCheckpointRecord> FindAllCheckpoints();
 
         /// <summary>
         /// Removes a saved game in progress, for example because it finished or its room was closed.

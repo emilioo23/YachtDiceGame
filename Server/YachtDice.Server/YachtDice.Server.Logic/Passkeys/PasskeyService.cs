@@ -23,6 +23,7 @@ namespace YachtDice.Server.Logic.Passkeys
         private const string DeviceNameFormat = "{0} {1}";
         private const string DateFormat = "yyyy-MM-dd";
         private const string AttestationAuthDataKey = "authData";
+        private const int UnknownPlayerId = 0;
         private const int HandleSize = 4;
         private const int ByteMask = 0xFF;
         private const int BitsPerByte = 8;
@@ -166,20 +167,19 @@ namespace YachtDice.Server.Logic.Passkeys
         /// <returns>The challenge.</returns>
         public PasskeyChallenge BeginLogin()
         {
-            PendingChallenge pendingChallenge = _challengeStore.Issue(PasskeyPurpose.Login, 0);
             PasskeyChallenge challenge;
 
-            if (pendingChallenge == null)
-            {
-                challenge = new PasskeyChallenge(PasskeyStartStatus.Busy);
-            }
-            else
+            if (_challengeStore.TryIssue(PasskeyPurpose.Login, UnknownPlayerId, out PendingChallenge pendingChallenge))
             {
                 challenge = new PasskeyChallenge(PasskeyStartStatus.Created)
                 {
                     ChallengeId = pendingChallenge.Id,
                     Challenge = Base64Url.Encode(pendingChallenge.Challenge)
                 };
+            }
+            else
+            {
+                challenge = new PasskeyChallenge(PasskeyStartStatus.Busy);
             }
 
             return challenge;
@@ -275,18 +275,16 @@ namespace YachtDice.Server.Logic.Passkeys
             {
                 challenge = new PasskeyChallenge(PasskeyStartStatus.TooManyPasskeys);
             }
+            else if (_challengeStore.TryIssue(
+                PasskeyPurpose.Registration,
+                player.Id,
+                out PendingChallenge pendingChallenge))
+            {
+                challenge = DescribeRegistration(player, pendingChallenge, playerPasskeys);
+            }
             else
             {
-                PendingChallenge pendingChallenge = _challengeStore.Issue(PasskeyPurpose.Registration, player.Id);
-
-                if (pendingChallenge == null)
-                {
-                    challenge = new PasskeyChallenge(PasskeyStartStatus.Busy);
-                }
-                else
-                {
-                    challenge = DescribeRegistration(player, pendingChallenge, playerPasskeys);
-                }
+                challenge = new PasskeyChallenge(PasskeyStartStatus.Busy);
             }
 
             return challenge;
@@ -297,7 +295,7 @@ namespace YachtDice.Server.Logic.Passkeys
             PendingChallenge pendingChallenge,
             List<PasskeyRecord> playerPasskeys)
         {
-            return new PasskeyChallenge(PasskeyStartStatus.Created)
+            var challenge = new PasskeyChallenge(PasskeyStartStatus.Created)
             {
                 ChallengeId = pendingChallenge.Id,
                 Challenge = Base64Url.Encode(pendingChallenge.Challenge),
@@ -305,6 +303,8 @@ namespace YachtDice.Server.Logic.Passkeys
                 UserName = player.DisplayName,
                 ExcludedCredentialIds = playerPasskeys.Select(record => record.CredentialId).ToList()
             };
+
+            return challenge;
         }
 
         private PasskeyRegistrationStatus SaveNewPasskey(
@@ -338,13 +338,15 @@ namespace YachtDice.Server.Logic.Passkeys
             AuthenticatorData authenticatorData,
             PasskeyPublicKey publicKey)
         {
-            return new PasskeyRecord
+            var record = new PasskeyRecord
             {
                 PlayerId = player.Id,
                 CredentialId = Base64Url.Encode(authenticatorData.CredentialId),
                 PublicKey = Base64Url.Encode(publicKey.ToBytes()),
                 SignCount = authenticatorData.SignCount
             };
+
+            return record;
         }
 
         private static string BuildDeviceName(int transport)
@@ -364,7 +366,7 @@ namespace YachtDice.Server.Logic.Passkeys
             {
                 status = PasskeyRegistrationStatus.TooManyPasskeys;
             }
-            else if (_passkeyRepository.FindByCredentialId(record.CredentialId) != null)
+            else if (_passkeyRepository.FindByCredentialId(record.CredentialId).Any())
             {
                 status = PasskeyRegistrationStatus.AlreadyRegistered;
             }
@@ -478,7 +480,7 @@ namespace YachtDice.Server.Logic.Passkeys
 
             if (Base64Url.TryDecode(assertion.CredentialId, out byte[] credentialId))
             {
-                record = _passkeyRepository.FindByCredentialId(Base64Url.Encode(credentialId));
+                record = _passkeyRepository.FindByCredentialId(Base64Url.Encode(credentialId)).FirstOrDefault();
             }
 
             return record;

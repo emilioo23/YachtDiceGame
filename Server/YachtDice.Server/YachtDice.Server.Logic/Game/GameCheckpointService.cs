@@ -132,7 +132,7 @@ namespace YachtDice.Server.Logic.Game
         /// <inheritdoc />
         public List<GameSnapshot> LoadAll()
         {
-            List<GameSnapshot> games = _checkpointRepository.FindAll().Select(ToSavedGame).ToList();
+            List<GameSnapshot> games = _checkpointRepository.FindAllCheckpoints().Select(ToSavedGame).ToList();
 
             lock (_syncRoot)
             {
@@ -191,7 +191,7 @@ namespace YachtDice.Server.Logic.Game
         {
             Func<ScoreEntry, bool> isFilled = scoreEntry => scoreEntry.IsFilled;
 
-            return new CheckpointPlayerRecord
+            var playerRecord = new CheckpointPlayerRecord
             {
                 PlayerName = player.Name,
                 HasForfeited = player.HasForfeited,
@@ -199,16 +199,20 @@ namespace YachtDice.Server.Logic.Game
                 YachtBonusCount = player.YachtBonus / ScoreCard.YachtBonusPoints,
                 Scores = player.Scores.Where(isFilled).Select(ToScoreRecord).ToList()
             };
+
+            return playerRecord;
         }
 
         private static ScoreRecord ToScoreRecord(ScoreEntry scoreEntry)
         {
-            return new ScoreRecord
+            var scoreRecord = new ScoreRecord
             {
                 CategoryName = scoreEntry.Category.ToString(),
                 Points = scoreEntry.Points,
                 IsUsed = true
             };
+
+            return scoreRecord;
         }
 
         private static GameSnapshot ToSavedGame(GameCheckpointRecord record)

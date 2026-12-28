@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using Xunit;
 using YachtDice.Server.Data;
 using YachtDice.Server.Logic.Authentication;
@@ -141,21 +143,21 @@ namespace YachtDice.Server.Tests.Authentication
         }
 
         [Fact]
-        public void FindLastLock_PlayerLockedBefore_ReturnsTheSavedLock()
+        public void FindLocks_PlayerLockedBefore_ReturnsTheSavedLock()
         {
             FailTimes(PlayerId, LoginAttemptTracker.FailuresForTemporaryLock, _start);
 
-            AccountLock lastLock = _tracker.FindLastLock(PlayerId);
+            AccountLock lastLock = _tracker.FindLocks(PlayerId).Single();
 
             Assert.Equal(LoginLock.Temporary.ToString(), lastLock.LockType);
         }
 
         [Fact]
-        public void FindLastLock_PlayerNeverLocked_ReturnsNull()
+        public void FindLocks_PlayerNeverLocked_ReturnsAnEmptyList()
         {
-            AccountLock lastLock = _tracker.FindLastLock(OtherPlayerId);
+            List<AccountLock> locksResult = _tracker.FindLocks(OtherPlayerId);
 
-            Assert.Null(lastLock);
+            Assert.Empty(locksResult);
         }
 
         [Fact]

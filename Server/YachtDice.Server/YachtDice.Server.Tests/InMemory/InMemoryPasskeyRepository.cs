@@ -56,11 +56,11 @@ namespace YachtDice.Server.Tests.InMemory
         }
 
         /// <inheritdoc />
-        public PasskeyRecord FindByCredentialId(string credentialId)
+        public List<PasskeyRecord> FindByCredentialId(string credentialId)
         {
             Func<PasskeyRecord, bool> hasCredentialId = record => record.CredentialId == credentialId;
 
-            return _records.FirstOrDefault(hasCredentialId);
+            return _records.Where(hasCredentialId).ToList();
         }
 
         /// <inheritdoc />

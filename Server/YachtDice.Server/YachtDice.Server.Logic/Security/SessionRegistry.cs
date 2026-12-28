@@ -114,13 +114,12 @@ namespace YachtDice.Server.Logic.Security
         /// <returns>True if the token belongs to a session that works.</returns>
         public bool TryGetPlayerName(string sessionToken, out string playerName)
         {
-            var isFound = false;
-
-            playerName = string.Empty;
+            bool isFound;
 
             lock (_syncRoot)
             {
-                isFound = sessionToken != null && _playerNamesByToken.TryGetValue(sessionToken, out playerName);
+                isFound = _playerNamesByToken.TryGetValue(sessionToken ?? string.Empty, out string savedName);
+                playerName = isFound ? savedName : string.Empty;
             }
 
             return isFound;

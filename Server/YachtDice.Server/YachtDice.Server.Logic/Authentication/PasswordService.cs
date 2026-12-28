@@ -135,7 +135,7 @@ namespace YachtDice.Server.Logic.Authentication
             if (player != null)
             {
                 List<DateTime> changeDates = _resetRepository.FindPasswordChangeDates(player.Id);
-                AccountLock lastLock = _attemptTracker.FindLastLock(player.Id);
+                AccountLock lastLock = _attemptTracker.FindLocks(player.Id).FirstOrDefault();
 
                 summary.HasPasswordChange = changeDates.Any();
                 summary.LastPasswordChange = changeDates.FirstOrDefault();

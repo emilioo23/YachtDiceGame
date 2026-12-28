@@ -36,18 +36,21 @@ namespace YachtDice.Server.Logic.Passkeys
         }
 
         /// <summary>
-        /// Issues a new challenge.
+        /// Issues a new challenge, unless too many challenges are waiting.
         /// </summary>
         /// <param name="purpose">What the challenge is for.</param>
         /// <param name="playerId">Player that asked for it; zero for a login.</param>
-        /// <returns>The challenge, or null if too many challenges are waiting.</returns>
-        public PendingChallenge Issue(PasskeyPurpose purpose, int playerId)
+        /// <param name="pendingChallenge">The challenge; only valid when the method returns true.</param>
+        /// <returns>True if the challenge was issued.</returns>
+        public bool TryIssue(PasskeyPurpose purpose, int playerId, out PendingChallenge pendingChallenge)
         {
-            PendingChallenge pendingChallenge = null;
+            pendingChallenge = null;
 
             RemoveExpired();
 
-            if (_pendingChallenges.Count < PasskeyRules.MaxPendingChallenges)
+            bool canIssue = _pendingChallenges.Count < PasskeyRules.MaxPendingChallenges;
+
+            if (canIssue)
             {
                 pendingChallenge = new PendingChallenge(
                     Base64Url.Encode(CreateRandom()),
@@ -60,7 +63,7 @@ namespace YachtDice.Server.Logic.Passkeys
                 _pendingChallenges[pendingChallenge.Id] = pendingChallenge;
             }
 
-            return pendingChallenge;
+            return canIssue;
         }
 
         /// <summary>

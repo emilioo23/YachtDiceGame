@@ -51,7 +51,7 @@ namespace YachtDice.Server.Tests.InMemory
         }
 
         /// <inheritdoc />
-        public List<GameCheckpointRecord> FindAll()
+        public List<GameCheckpointRecord> FindAllCheckpoints()
         {
             return _checkpoints.Values.ToList();
         }

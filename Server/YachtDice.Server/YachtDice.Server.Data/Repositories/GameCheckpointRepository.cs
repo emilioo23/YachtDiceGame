@@ -41,7 +41,7 @@ namespace YachtDice.Server.Data.Repositories
         /// </summary>
         /// <returns>The games, or an empty list if there is none.</returns>
         /// <exception cref="DataAccessException">The games could not be read.</exception>
-        public List<GameCheckpointRecord> FindAll()
+        public List<GameCheckpointRecord> FindAllCheckpoints()
         {
             List<GameCheckpointRecord> checkpoints = DatabaseOperation.Query(SelectCheckpoints,
                 LogMessages.GameCheckpointQueryFailedMessage);
@@ -93,7 +93,13 @@ namespace YachtDice.Server.Data.Repositories
 
             if (room == null)
             {
-                room = CreateRoom(context, checkpoint);
+                List<Player> accounts = FindAccounts(context, checkpoint);
+
+                if (accounts.Any())
+                {
+                    room = BuildRoom(checkpoint, accounts);
+                    context.Room.Add(room);
+                }
             }
 
             if (room != null)
@@ -109,22 +115,14 @@ namespace YachtDice.Server.Data.Repositories
             }
         }
 
-        private static Room CreateRoom(YachtDiceContext context, GameCheckpointRecord checkpoint)
+        private static List<Player> FindAccounts(YachtDiceContext context, GameCheckpointRecord checkpoint)
         {
             Func<Player, bool> isFound = account => account != null;
-            List<Player> accounts = checkpoint.Players
+
+            return checkpoint.Players
                 .Select(player => FindAccount(context, player.PlayerName))
                 .Where(isFound)
                 .ToList();
-            Room room = null;
-
-            if (accounts.Any())
-            {
-                room = BuildRoom(checkpoint, accounts);
-                context.Room.Add(room);
-            }
-
-            return room;
         }
 
         private static Room BuildRoom(GameCheckpointRecord checkpoint, List<Player> accounts)
@@ -375,22 +373,26 @@ namespace YachtDice.Server.Data.Repositories
 
         private static ScoreRecord ToScoreRecord(ScorecardEntry scorecardEntry)
         {
-            return new ScoreRecord
+            var scoreRecord = new ScoreRecord
             {
                 CategoryName = scorecardEntry.Category.Name,
                 Points = scorecardEntry.Points,
                 IsUsed = scorecardEntry.IsUsed ?? true
             };
+
+            return scoreRecord;
         }
 
         private static RolledDieRecord ToDieRecord(RolledDie savedDie)
         {
-            return new RolledDieRecord
+            var dieRecord = new RolledDieRecord
             {
                 Position = savedDie.DiePosition,
                 Value = savedDie.Value,
                 IsHeld = savedDie.IsHeld
             };
+
+            return dieRecord;
         }
     }
 }

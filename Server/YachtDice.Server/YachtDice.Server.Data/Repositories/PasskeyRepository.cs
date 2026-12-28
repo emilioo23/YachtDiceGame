@@ -32,17 +32,17 @@ namespace YachtDice.Server.Data.Repositories
         /// Looks for the passkey that has the credential identifier.
         /// </summary>
         /// <param name="credentialId">Identifier of the credential, in base64url.</param>
-        /// <returns>The passkey, or null if there is none.</returns>
+        /// <returns>A list with the passkey, or an empty list if there is none.</returns>
         /// <exception cref="DataAccessException">The passkey could not be read.</exception>
-        public PasskeyRecord FindByCredentialId(string credentialId)
+        public List<PasskeyRecord> FindByCredentialId(string credentialId)
         {
             TextGuard.RejectBlank(credentialId, nameof(credentialId));
 
-            PasskeyRecord record = DatabaseOperation.Query(
+            List<PasskeyRecord> records = DatabaseOperation.Query(
                 context => SelectByCredentialId(context, credentialId),
                 LogMessages.PasskeyQueryFailedMessage);
 
-            return record;
+            return records;
         }
 
         /// <summary>
@@ -106,21 +106,16 @@ namespace YachtDice.Server.Data.Repositories
                 .ToList();
         }
 
-        private static PasskeyRecord SelectByCredentialId(YachtDiceContext context, string credentialId)
+        private static List<PasskeyRecord> SelectByCredentialId(YachtDiceContext context, string credentialId)
         {
             Expression<Func<Passkey, bool>> hasCredential = passkey => passkey.CredentialId == credentialId;
-            Passkey savedPasskey = context.Passkey
+
+            return context.Passkey
                 .Include(passkey => passkey.Player)
                 .Where(hasCredential)
-                .FirstOrDefault();
-            PasskeyRecord record = null;
-
-            if (savedPasskey != null)
-            {
-                record = ToRecord(savedPasskey);
-            }
-
-            return record;
+                .ToList()
+                .Select(ToRecord)
+                .ToList();
         }
 
         private static void UpdateSignCount(YachtDiceContext context, int passkeyId, long signCount)
@@ -136,7 +131,7 @@ namespace YachtDice.Server.Data.Repositories
 
         private static Passkey CreateEntity(PasskeyRecord record)
         {
-            return new Passkey
+            var passkey = new Passkey
             {
                 PlayerId = record.PlayerId,
                 CredentialId = record.CredentialId,
@@ -144,11 +139,13 @@ namespace YachtDice.Server.Data.Repositories
                 SignCount = record.SignCount,
                 DeviceName = record.DeviceName
             };
+
+            return passkey;
         }
 
         private static PasskeyRecord ToRecord(Passkey savedPasskey)
         {
-            return new PasskeyRecord
+            var record = new PasskeyRecord
             {
                 Id = savedPasskey.Id,
                 PlayerId = savedPasskey.PlayerId,
@@ -159,6 +156,8 @@ namespace YachtDice.Server.Data.Repositories
                 PlayerDisplayName = savedPasskey.Player.DisplayName,
                 PlayerFirstName = savedPasskey.Player.FirstName
             };
+
+            return record;
         }
     }
 }

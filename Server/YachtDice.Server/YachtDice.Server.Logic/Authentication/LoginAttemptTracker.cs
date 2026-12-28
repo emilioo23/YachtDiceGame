@@ -58,7 +58,7 @@ namespace YachtDice.Server.Logic.Authentication
         public LoginLock GetLock(int playerId, DateTime now)
         {
             LoginLock currentLock = LoginLock.None;
-            AccountLock savedLock = FindLastLock(playerId);
+            AccountLock savedLock = FindLocks(playerId).FirstOrDefault();
             bool isRunning = savedLock != null && savedLock.LockedUntil > now;
 
             if (isRunning && Enum.TryParse(savedLock.LockType, out LoginLock savedType))
@@ -70,13 +70,13 @@ namespace YachtDice.Server.Logic.Authentication
         }
 
         /// <summary>
-        /// Looks for the last lock saved for the player, even if it already ended.
+        /// Finds the last lock saved for the player, even if it already ended.
         /// </summary>
         /// <param name="playerId">Player whose lock is searched.</param>
-        /// <returns>The last lock, or null if the player was never locked.</returns>
-        public AccountLock FindLastLock(int playerId)
+        /// <returns>A list with the last lock, or an empty list if the player was never locked.</returns>
+        public List<AccountLock> FindLocks(int playerId)
         {
-            return _playerRepository.FindLocks(playerId).FirstOrDefault();
+            return _playerRepository.FindLocks(playerId);
         }
 
         /// <summary>

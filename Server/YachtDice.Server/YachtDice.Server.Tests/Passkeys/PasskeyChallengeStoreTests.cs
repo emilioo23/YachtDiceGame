@@ -29,7 +29,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void TryTake_IssuedChallenge_ReturnsTrue()
         {
-            PendingChallenge issued = _store.Issue(PasskeyPurpose.Login, 0);
+            _store.TryIssue(PasskeyPurpose.Login, 0, out PendingChallenge issued);
 
             bool isUsable = _store.TryTake(issued.Id, PasskeyPurpose.Login, out PendingChallenge pending);
 
@@ -39,7 +39,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void TryTake_ChallengeTakenBefore_ReturnsFalse()
         {
-            PendingChallenge issued = _store.Issue(PasskeyPurpose.Login, 0);
+            _store.TryIssue(PasskeyPurpose.Login, 0, out PendingChallenge issued);
 
             _store.TryTake(issued.Id, PasskeyPurpose.Login, out PendingChallenge firstTime);
             bool isUsable = _store.TryTake(issued.Id, PasskeyPurpose.Login, out PendingChallenge secondTime);
@@ -50,7 +50,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void TryTake_ExpiredChallenge_ReturnsFalse()
         {
-            PendingChallenge issued = _store.Issue(PasskeyPurpose.Login, 0);
+            _store.TryIssue(PasskeyPurpose.Login, 0, out PendingChallenge issued);
 
             _now = issued.ExpiresAt.AddMinutes(MinutesAfterExpiration);
             bool isUsable = _store.TryTake(issued.Id, PasskeyPurpose.Login, out PendingChallenge pending);
@@ -61,7 +61,7 @@ namespace YachtDice.Server.Tests.Passkeys
         [Fact]
         public void TryTake_ChallengeOfAnotherPurpose_ReturnsFalse()
         {
-            PendingChallenge issued = _store.Issue(PasskeyPurpose.Registration, PlayerId);
+            _store.TryIssue(PasskeyPurpose.Registration, PlayerId, out PendingChallenge issued);
 
             bool isUsable = _store.TryTake(issued.Id, PasskeyPurpose.Login, out PendingChallenge pending);
 
@@ -81,12 +81,12 @@ namespace YachtDice.Server.Tests.Passkeys
         {
             for (int challengeIndex = 0; challengeIndex < PasskeyRules.MaxPendingChallenges; challengeIndex++)
             {
-                _store.Issue(PasskeyPurpose.Login, 0);
+                _store.TryIssue(PasskeyPurpose.Login, 0, out _);
             }
 
-            PendingChallenge issued = _store.Issue(PasskeyPurpose.Login, 0);
+            bool isIssued = _store.TryIssue(PasskeyPurpose.Login, 0, out _);
 
-            Assert.Null(issued);
+            Assert.False(isIssued);
         }
 
         [Fact]
