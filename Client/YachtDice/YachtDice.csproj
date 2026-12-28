@@ -436,6 +436,9 @@
     <Compile Include="Views\DeleteAccountPanel.xaml.cs">
       <DependentUpon>DeleteAccountPanel.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Views\UsernamePanel.xaml.cs">
+      <DependentUpon>UsernamePanel.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Views\PasswordPanel.xaml.cs">
       <DependentUpon>PasswordPanel.xaml</DependentUpon>
     </Compile>
@@ -586,6 +589,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Views\DeleteAccountPanel.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\UsernamePanel.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

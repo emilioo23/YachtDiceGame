@@ -3661,6 +3661,15 @@ namespace YachtDice.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Tu nombre de usuario se cambió correctamente..
+        /// </summary>
+        public static string Settings_Username_Changed {
+            get {
+                return ResourceManager.GetString("Settings_Username_Changed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Guardar contraseña.
         /// </summary>
         public static string Settings_Password_Save {

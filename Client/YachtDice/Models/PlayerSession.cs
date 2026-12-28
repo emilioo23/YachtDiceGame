@@ -69,5 +69,24 @@ namespace YachtDice.Models
         /// Gets or sets the achievements that the player is known to have unlocked, or null before they are first read.
         /// </summary>
         public List<int> KnownAchievementIds { get; set; }
+
+        /// <summary>
+        /// Creates the session of the same player with a new username. The presence connection of this session
+        /// is closed, because the server knows it by the previous name.
+        /// </summary>
+        /// <param name="newUsername">Username that the server already saved.</param>
+        /// <returns>The session to use from now on.</returns>
+        public PlayerSession Rename(string newUsername)
+        {
+            var renamedSession = new PlayerSession(newUsername, FirstName, Services)
+            {
+                IsGuest = IsGuest,
+                SessionToken = SessionToken
+            };
+
+            Presence.Disconnect();
+
+            return renamedSession;
+        }
     }
 }

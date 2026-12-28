@@ -494,13 +494,7 @@ namespace YachtDice.Views
 
         private void ReopenWithNewUsername(string newUsername, bool isSavedMessageShown)
         {
-            var renamedSession = new PlayerSession(newUsername, _session.FirstName, _session.Services)
-            {
-                IsGuest = _session.IsGuest,
-                SessionToken = _session.SessionToken
-            };
-
-            _session.Presence.Disconnect();
+            PlayerSession renamedSession = _session.Rename(newUsername);
 
             if (!isSavedMessageShown)
             {

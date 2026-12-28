@@ -417,6 +417,9 @@
   <data name="Settings_Password_Confirm" xml:space="preserve">
     <value>Confirmar nova senha</value>
   </data>
+  <data name="Settings_Username_Changed" xml:space="preserve">
+    <value>Seu nome de usuário foi alterado com sucesso.</value>
+  </data>
   <data name="Settings_Password_Save" xml:space="preserve">
     <value>Salvar senha</value>
   </data>

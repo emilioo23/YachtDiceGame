@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using YachtDice.Client.Logic.Logging;
@@ -6,6 +7,8 @@ using YachtDice.Client.Logic.Settings;
 using YachtDice.Gateway;
 using YachtDice.Models;
 using YachtDice.Navigation;
+using YachtDice.PlayerServiceReference;
+using YachtDice.Resources;
 using YachtDice.Utils;
 
 namespace YachtDice.Views
@@ -27,19 +30,25 @@ namespace YachtDice.Views
         private const string PrivacySection = "Privacy";
 
         private readonly PlayerSession _session;
+        private readonly AccountGateway _accountGateway;
+        private readonly AppLogger _logger = new AppLogger(typeof(SettingsWindow));
+
         private bool _isInitializing;
 
         /// <summary>
         /// Initializes the settings window for the given player.
         /// </summary>
         /// <param name="session">Session of the player who opens the settings.</param>
-        public SettingsWindow(PlayerSession session)
+        /// <param name="accountGateway">Connection to the account of the player.</param>
+        public SettingsWindow(PlayerSession session, AccountGateway accountGateway)
         {
             InitializeComponent();
             _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);
+            _accountGateway = accountGateway ?? throw new ArgumentNullException(nameof(accountGateway),
+                LogMessages.NullDependencyMessage);
             _isInitializing = true;
 
-            AccountUsernameTextBlock.Text = session.DisplayName;
+            AccountUsernamePanel.Show(session.DisplayName, !session.IsGuest);
             LanguageComboBox.SelectedIndex = LanguageCatalog.IndexOf(App.CurrentCultureCode);
             DarkThemeToggle.IsOn = App.IsDarkTheme;
             PotentialPointsToggle.IsOn = session.Services.Gameplay.ShowsPotentialPoints;
@@ -89,7 +98,6 @@ namespace YachtDice.Views
         {
             SecurityNavButton.IsEnabled = false;
             PrivacyNavButton.IsEnabled = false;
-            ChangeUsernameButton.IsEnabled = false;
             EditProfileButton.IsEnabled = false;
         }
 
@@ -183,6 +191,34 @@ namespace YachtDice.Views
 
             gameplay.SetShowPotentialPoints(!gameplay.ShowsPotentialPoints);
             PotentialPointsToggle.IsOn = gameplay.ShowsPotentialPoints;
+        }
+
+        private async void AccountUsernamePanel_SaveRequested(object sender, EventArgs e)
+        {
+            AccountUsernamePanel.IsEnabled = false;
+            await GatewayCallRunner.RunAsync(this, _logger, ChangeUsernameAsync);
+            AccountUsernamePanel.IsEnabled = true;
+        }
+
+        private async Task ChangeUsernameAsync()
+        {
+            string newUsername = AccountUsernamePanel.NewUsername;
+            UsernameChangeResultCode result =
+                await _accountGateway.ChangeUsernameAsync(_session.SessionToken, newUsername);
+
+            if (result == UsernameChangeResultCode.Success)
+            {
+                PlayerSession renamedSession = _session.Rename(newUsername);
+
+                CustomDialogWindow.ShowMessage(this, Strings.Settings_Username_Changed);
+                WindowNavigator.SwitchTo(
+                    this,
+                    renamedSession.Services.Windows.Create<SettingsWindow, PlayerSession>(renamedSession));
+            }
+            else
+            {
+                CustomDialogWindow.ShowMessage(this, UsernameChangeMessages.GetMessage(result));
+            }
         }
 
         private void EditProfileButton_Click(object sender, RoutedEventArgs e)

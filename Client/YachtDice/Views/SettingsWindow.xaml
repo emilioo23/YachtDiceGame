@@ -106,32 +106,8 @@
 
                     <StackPanel x:Name="AccountPanel">
 
-                        <Grid Margin="0,0,0,16">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-
-                            <StackPanel Grid.Column="0">
-
-                                <TextBlock Foreground="{StaticResource BrushText}"
-                                           Text="{x:Static properties:Strings.Settings_Account_Username}"
-                                           FontWeight="Bold"
-                                           FontSize="22"/>
-
-                                <TextBlock x:Name="AccountUsernameTextBlock"
-                                           FontSize="18"
-                                           Foreground="{StaticResource BrushTextMuted}"/>
-
-                            </StackPanel>
-
-                            <Button x:Name="ChangeUsernameButton"
-                                    Grid.Column="1"
-                                    Content="{x:Static properties:Strings.Settings_ButtonChange}"
-                                    Style="{StaticResource BtnOutline}"
-                                    Padding="22,10"
-                                    FontSize="19"/>
-                        </Grid>
+                        <views:UsernamePanel x:Name="AccountUsernamePanel"
+                                             SaveRequested="AccountUsernamePanel_SaveRequested"/>
 
                         <Border Height="1"
                                 Background="{StaticResource BrushBorder}"
