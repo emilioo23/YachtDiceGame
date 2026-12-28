@@ -6,8 +6,9 @@ using YachtDice.Server.Data.Logging;
 namespace YachtDice.Server.Services
 {
     using Contracts = YachtDice.Server.Contracts.Rooms;
-    using LogicRooms = YachtDice.Server.Logic.Rooms;
+    using LogicGame = YachtDice.Server.Logic.Game;
     using LogicLogging = YachtDice.Server.Logic.Logging;
+    using LogicRooms = YachtDice.Server.Logic.Rooms;
 
     /// <summary>
     /// Closes the rooms that nobody uses: the ones that waited too long to start and the ones whose players did not
@@ -21,7 +22,7 @@ namespace YachtDice.Server.Services
         private readonly GameCoordinator _gameCoordinator;
         private readonly RoomNotifier _notifier;
         private readonly LogicLogging.AppLogger _logger = new LogicLogging.AppLogger(typeof(RoomCleaner));
-        private TurnClock _expiredRoomsCheck;
+        private LogicGame.TurnClock _expiredRoomsCheck;
 
         /// <summary>
         /// Initializes a new instance of the RoomCleaner class.
@@ -73,9 +74,12 @@ namespace YachtDice.Server.Services
             }
         }
 
-        private TurnClock StartExpiredRoomsCheck()
+        private LogicGame.TurnClock StartExpiredRoomsCheck()
         {
-            return new TurnClock(TurnClock.NoTurnNumber, ExpiredRoomsCheckSeconds, CloseExpiredRooms);
+            return new LogicGame.TurnClock(
+                LogicGame.TurnClock.NoTurnNumber,
+                ExpiredRoomsCheckSeconds,
+                CloseExpiredRooms);
         }
 
         private void CloseExpiredRooms()

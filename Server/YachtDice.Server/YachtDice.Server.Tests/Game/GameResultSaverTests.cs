@@ -3,7 +3,6 @@ using System.Threading;
 using Xunit;
 using YachtDice.Server.Logic.Game;
 using YachtDice.Server.Logic.Rooms;
-using YachtDice.Server.Services;
 using YachtDice.Server.Tests.InMemory;
 
 namespace YachtDice.Server.Tests.Game

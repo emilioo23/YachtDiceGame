@@ -36,13 +36,13 @@ namespace YachtDice.Server.Services
         public const int RestartReconnectSeconds = 300;
 
         private readonly LogicGame.IGameManager _gameManager;
-        private readonly GameSaver _saver;
+        private readonly LogicGame.GameSaver _saver;
         private readonly LogicGame.IGameCheckpointReader _savedGames;
 
         private readonly CallbackRegistry<Contracts.IGameCallback> _callbacks =
             new CallbackRegistry<Contracts.IGameCallback>(new WcfChannelState<Contracts.IGameCallback>());
 
-        private readonly GameTimers _timers;
+        private readonly LogicGame.GameTimers _timers;
         private readonly LogicLogging.AppLogger _logger;
 
         /// <summary>
@@ -53,7 +53,7 @@ namespace YachtDice.Server.Services
         /// <param name="savedGames">Reads the games that were in progress when the server stopped.</param>
         public GameCoordinator(
             LogicGame.IGameManager gameManager,
-            GameSaver saver,
+            LogicGame.GameSaver saver,
             LogicGame.IGameCheckpointReader savedGames)
         {
             _gameManager = gameManager
@@ -64,7 +64,7 @@ namespace YachtDice.Server.Services
             _savedGames = savedGames
                 ?? throw new ArgumentNullException(nameof(savedGames),
                     LogMessages.GameCoordinatorNullDependencyMessage);
-            _timers = new GameTimers(HandleTurnExpired, HandleComputerMove);
+            _timers = new LogicGame.GameTimers(HandleTurnExpired, HandleComputerMove);
             _logger = new LogicLogging.AppLogger(GetType());
         }
 

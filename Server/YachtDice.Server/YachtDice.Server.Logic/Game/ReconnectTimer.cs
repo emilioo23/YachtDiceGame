@@ -1,10 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using YachtDice.Server.Logic.Rooms;
 
-namespace YachtDice.Server.Services
+namespace YachtDice.Server.Logic.Game
 {
-    using LogicRooms = YachtDice.Server.Logic.Rooms;
-
     /// <summary>
     /// Counts the time that a player who left a game in progress has to come back. When the time is over it
     /// runs the action given at the start. The private steps only run while the lock is held.
@@ -22,7 +21,7 @@ namespace YachtDice.Server.Services
         /// <param name="member">Room and identifier of the player who has to come back.</param>
         /// <param name="seconds">Seconds that the player has.</param>
         /// <param name="onExpired">Action to run if the player does not come back in time.</param>
-        public void Start(LogicRooms.RoomMember member, int seconds, Action onExpired)
+        public void Start(RoomMember member, int seconds, Action onExpired)
         {
             var clock = new TurnClock(TurnClock.NoTurnNumber, seconds, onExpired);
 
@@ -44,7 +43,7 @@ namespace YachtDice.Server.Services
         /// Stops counting the time of a player, for example because the player came back.
         /// </summary>
         /// <param name="member">Room and identifier of the player.</param>
-        public void Cancel(LogicRooms.RoomMember member)
+        public void Cancel(RoomMember member)
         {
             lock (_syncRoot)
             {
@@ -72,7 +71,7 @@ namespace YachtDice.Server.Services
             }
         }
 
-        private void DisposeClock(LogicRooms.RoomMember member)
+        private void DisposeClock(RoomMember member)
         {
             bool hasClock = _clocksByRoom.TryGetValue(member.RoomCode, out Dictionary<string, TurnClock> clocks)
                 && clocks.ContainsKey(member.PlayerId);

@@ -1,15 +1,13 @@
 ﻿using System;
+using YachtDice.Server.Logic.Rooms;
 
-namespace YachtDice.Server.Services
+namespace YachtDice.Server.Logic.Game
 {
-    using LogicGame = YachtDice.Server.Logic.Game;
-    using LogicRooms = YachtDice.Server.Logic.Rooms;
-
     /// <summary>
     /// Counts every time that the games need: the turn of each player, the wait before each move of a computer
     /// player and the time that an absent player has to come back.
     /// </summary>
-    internal sealed class GameTimers
+    public sealed class GameTimers
     {
         private const int ComputerMoveSeconds = 2;
 
@@ -23,7 +21,7 @@ namespace YachtDice.Server.Services
         /// <param name="onTurnExpired">Action to run when a player runs out of time in a turn.</param>
         /// <param name="onComputerMove">Action to run when a computer player has to move.</param>
         /// <exception cref="ArgumentNullException">Any of the actions is null.</exception>
-        public GameTimers(Action<LogicGame.GameTurn> onTurnExpired, Action<LogicGame.GameTurn> onComputerMove)
+        public GameTimers(Action<GameTurn> onTurnExpired, Action<GameTurn> onComputerMove)
         {
             _turnTimer = new TurnTimer(onTurnExpired);
             _computerTimer = new TurnTimer(onComputerMove);
@@ -35,11 +33,11 @@ namespace YachtDice.Server.Services
         /// </summary>
         /// <param name="roomCode">Code of the room.</param>
         /// <param name="snapshot">Current state of the game.</param>
-        public void Sync(string roomCode, LogicGame.GameSnapshot snapshot)
+        public void Sync(string roomCode, GameSnapshot snapshot)
         {
             bool hasTurn = !snapshot.IsFinished
                 && !string.IsNullOrEmpty(snapshot.CurrentPlayerId);
-            var turn = new LogicGame.GameTurn(roomCode, snapshot.TurnNumber);
+            var turn = new GameTurn(roomCode, snapshot.TurnNumber);
 
             if (!hasTurn)
             {
@@ -69,7 +67,7 @@ namespace YachtDice.Server.Services
         /// <param name="member">Room and identifier of the player.</param>
         /// <param name="seconds">Seconds that the player has.</param>
         /// <param name="onExpired">Action to run if the player does not come back in time.</param>
-        public void StartReconnect(LogicRooms.RoomMember member, int seconds, Action onExpired)
+        public void StartReconnect(RoomMember member, int seconds, Action onExpired)
         {
             _reconnectTimer.Start(member, seconds, onExpired);
         }
@@ -78,7 +76,7 @@ namespace YachtDice.Server.Services
         /// Stops counting the time of an absent player, for example because the player came back.
         /// </summary>
         /// <param name="member">Room and identifier of the player.</param>
-        public void CancelReconnect(LogicRooms.RoomMember member)
+        public void CancelReconnect(RoomMember member)
         {
             _reconnectTimer.Cancel(member);
         }
@@ -103,7 +101,7 @@ namespace YachtDice.Server.Services
             _reconnectTimer.CancelRoom(roomCode);
         }
 
-        private void SyncComputerTimer(LogicGame.GameTurn turn, bool isComputerTurn)
+        private void SyncComputerTimer(GameTurn turn, bool isComputerTurn)
         {
             if (isComputerTurn)
             {

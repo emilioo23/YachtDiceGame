@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Threading;
 using Xunit;
-using YachtDice.Server.Services;
+using YachtDice.Server.Logic.Game;
 
 namespace YachtDice.Server.Tests.Game
 {

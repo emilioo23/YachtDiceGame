@@ -1,12 +1,10 @@
 ﻿using System.Globalization;
 using YachtDice.Server.Data.Exceptions;
 using YachtDice.Server.Data.Logging;
+using YachtDice.Server.Logic.Friends;
 
-namespace YachtDice.Server.Services
+namespace YachtDice.Server.Logic.Logging
 {
-    using LogicFriends = YachtDice.Server.Logic.Friends;
-    using LogicLogging = YachtDice.Server.Logic.Logging;
-
     /// <summary>
     /// Writes who a player is in the log. A player with an account is written with the numeric identifier of the
     /// account, never with the name or the email, so the lines of the log can be linked to each other without
@@ -23,8 +21,8 @@ namespace YachtDice.Server.Services
         /// <param name="displayName">Name of the player.</param>
         /// <returns>The identifier of the account, or a generic text when the player has no account.</returns>
         public static string Describe(
-            LogicLogging.AppLogger logger,
-            LogicFriends.IPlayerIdFinder finder,
+            AppLogger logger,
+            IPlayerIdFinder finder,
             string displayName)
         {
             string description = LogMessages.UnknownText;
@@ -33,7 +31,7 @@ namespace YachtDice.Server.Services
             {
                 int playerId = finder.FindPlayerId(displayName);
 
-                if (playerId != LogicFriends.FriendshipService.NoPlayerId)
+                if (playerId != FriendshipService.NoPlayerId)
                 {
                     description = string.Format(CultureInfo.InvariantCulture, LogMessages.KnownFormat, playerId);
                 }

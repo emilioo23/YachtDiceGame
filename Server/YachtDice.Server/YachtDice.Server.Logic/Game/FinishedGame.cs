@@ -1,8 +1,7 @@
-﻿namespace YachtDice.Server.Services
-{
-    using LogicGame = YachtDice.Server.Logic.Game;
-    using LogicRooms = YachtDice.Server.Logic.Rooms;
+﻿using YachtDice.Server.Logic.Rooms;
 
+namespace YachtDice.Server.Logic.Game
+{
     /// <summary>
     /// A game that ended and whose result has to be saved, with how many times the server tried again.
     /// </summary>
@@ -14,7 +13,7 @@
         /// <param name="roomCode">Code of the room of the game.</param>
         /// <param name="settings">Settings of the room when the game was played.</param>
         /// <param name="snapshot">State of the game when it ended.</param>
-        public FinishedGame(string roomCode, LogicRooms.RoomSettings settings, LogicGame.GameSnapshot snapshot)
+        public FinishedGame(string roomCode, RoomSettings settings, GameSnapshot snapshot)
         {
             RoomCode = roomCode;
             Settings = settings;
@@ -29,12 +28,12 @@
         /// <summary>
         /// Gets the settings of the room when the game was played.
         /// </summary>
-        public LogicRooms.RoomSettings Settings { get; }
+        public RoomSettings Settings { get; }
 
         /// <summary>
         /// Gets the state of the game when it ended.
         /// </summary>
-        public LogicGame.GameSnapshot Snapshot { get; }
+        public GameSnapshot Snapshot { get; }
 
         /// <summary>
         /// Gets or sets how many times the server tried to save the result again.

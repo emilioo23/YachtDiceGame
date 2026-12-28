@@ -1,6 +1,5 @@
 ﻿using Xunit;
 using YachtDice.Server.Logic.Logging;
-using YachtDice.Server.Services;
 using YachtDice.Server.Tests.InMemory;
 
 namespace YachtDice.Server.Tests.Logging

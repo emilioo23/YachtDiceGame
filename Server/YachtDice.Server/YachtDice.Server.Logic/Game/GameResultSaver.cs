@@ -1,13 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using YachtDice.Server.Data.Exceptions;
 using YachtDice.Server.Data.Logging;
+using YachtDice.Server.Logic.Logging;
 
-namespace YachtDice.Server.Services
+namespace YachtDice.Server.Logic.Game
 {
-    using DataExceptions = YachtDice.Server.Data.Exceptions;
-    using LogicGame = YachtDice.Server.Logic.Game;
-    using LogicLogging = YachtDice.Server.Logic.Logging;
-
     /// <summary>
     /// Saves the result of the finished games. If the database fails, it keeps the result in memory and tries
     /// again every few seconds, up to <see cref="MaxRetries"/> times. The waiting results are saved one by one in
@@ -26,12 +24,12 @@ namespace YachtDice.Server.Services
         /// </summary>
         public const int MaxRetries = 20;
 
-        private readonly LogicGame.IGameResultRecorder _resultRecorder;
-        private readonly LogicGame.IGameCheckpointCleaner _checkpointCleaner;
+        private readonly IGameResultRecorder _resultRecorder;
+        private readonly IGameCheckpointCleaner _checkpointCleaner;
         private readonly int _retrySeconds;
         private readonly object _syncRoot = new object();
         private readonly Queue<FinishedGame> _waitingGames = new Queue<FinishedGame>();
-        private readonly LogicLogging.AppLogger _logger;
+        private readonly AppLogger _logger;
         private TurnClock _retryClock;
 
         /// <summary>
@@ -41,8 +39,8 @@ namespace YachtDice.Server.Services
         /// <param name="checkpointCleaner">Removes the game in progress that stayed saved.</param>
         /// <param name="retrySeconds">Seconds to wait before trying again.</param>
         public GameResultSaver(
-            LogicGame.IGameResultRecorder resultRecorder,
-            LogicGame.IGameCheckpointCleaner checkpointCleaner,
+            IGameResultRecorder resultRecorder,
+            IGameCheckpointCleaner checkpointCleaner,
             int retrySeconds)
         {
             _resultRecorder = resultRecorder
@@ -52,7 +50,7 @@ namespace YachtDice.Server.Services
                 ?? throw new ArgumentNullException(nameof(checkpointCleaner),
                     LogMessages.GameResultSaverNullDependencyMessage);
             _retrySeconds = retrySeconds;
-            _logger = new LogicLogging.AppLogger(GetType());
+            _logger = new AppLogger(GetType());
         }
 
         /// <summary>
@@ -65,7 +63,7 @@ namespace YachtDice.Server.Services
             {
                 _resultRecorder.Record(game.Settings, game.Snapshot);
             }
-            catch (DataExceptions.DataAccessException ex)
+            catch (DataAccessException ex)
             {
                 _logger.Error(ex, LogMessages.ResultNotSavedLogMessage);
                 game.Snapshot.MarkResultNotSaved();
@@ -148,7 +146,7 @@ namespace YachtDice.Server.Services
                 _resultRecorder.Record(game.Settings, game.Snapshot);
                 _logger.Info(LogMessages.ResultSavedLaterLogMessage);
             }
-            catch (DataExceptions.DataAccessException ex)
+            catch (DataAccessException ex)
             {
                 bool canRetry = game.RetryCount < MaxRetries;
 

@@ -1,12 +1,9 @@
-﻿
-namespace YachtDice.Server.Services
+﻿namespace YachtDice.Server.Logic.Rooms
 {
-    using LogicRooms = YachtDice.Server.Logic.Rooms;
-
     /// <summary>
     /// Reads the names of the players of a room.
     /// </summary>
-    internal static class RoomPlayerNames
+    public static class RoomPlayerNames
     {
         /// <summary>
         /// Reads the name of a player.
@@ -14,11 +11,11 @@ namespace YachtDice.Server.Services
         /// <param name="rooms">Rooms of the server.</param>
         /// <param name="member">Room and identifier of the player.</param>
         /// <returns>The name, or an empty text if the player is not inside.</returns>
-        public static string Read(LogicRooms.IRoomQueries rooms, LogicRooms.RoomMember member)
+        public static string Read(IRoomQueries rooms, RoomMember member)
         {
             string displayName = string.Empty;
 
-            if (rooms.TryGetPlayer(member, out LogicRooms.RoomPlayer player))
+            if (rooms.TryGetPlayer(member, out RoomPlayer player))
             {
                 displayName = player.DisplayName;
             }

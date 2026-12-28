@@ -93,7 +93,7 @@ namespace YachtDice.Server.Services
         /// <returns>The name, or an empty text if the player is not inside.</returns>
         public string ReadDisplayName(LogicRooms.RoomMember member)
         {
-            return RoomPlayerNames.Read(_rooms, member);
+            return LogicRooms.RoomPlayerNames.Read(_rooms, member);
         }
 
         private void AnnounceExpulsion(LogicRooms.RoomDetails room, LogicRooms.RoomMember expelled)

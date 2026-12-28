@@ -128,7 +128,16 @@
     <Compile Include="Game\ScoreEntry.cs" />
     <Compile Include="Game\TurnDuration.cs" />
     <Compile Include="Game\YachtGame.cs" />
+    <Compile Include="Game\TurnTimer.cs" />
+    <Compile Include="Game\TurnClock.cs" />
+    <Compile Include="Game\ReconnectTimer.cs" />
+    <Compile Include="Game\GameTimers.cs" />
+    <Compile Include="Game\GameSaver.cs" />
+    <Compile Include="Game\GameResultSaver.cs" />
+    <Compile Include="Game\GameProgressSaver.cs" />
+    <Compile Include="Game\FinishedGame.cs" />
     <Compile Include="Logging\AppLogger.cs" />
+    <Compile Include="Logging\PlayerLogName.cs" />
     <Compile Include="Logging\SqlErrorDescription.cs" />
     <Compile Include="Moderation\IMessageCensor.cs" />
     <Compile Include="Moderation\OffensiveWordFilter.cs" />
@@ -211,6 +220,7 @@
     <Compile Include="Rooms\RoomPreparationRules.cs" />
     <Compile Include="Rooms\RoomMember.cs" />
     <Compile Include="Rooms\RoomPlayer.cs" />
+    <Compile Include="Rooms\RoomPlayerNames.cs" />
     <Compile Include="Rooms\RoomResult.cs" />
     <Compile Include="Rooms\RoomSettings.cs" />
     <Compile Include="Rooms\RoomStatus.cs" />

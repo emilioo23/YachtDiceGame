@@ -2,7 +2,6 @@
 using Xunit;
 using YachtDice.Server.Logic.Game;
 using YachtDice.Server.Logic.Rooms;
-using YachtDice.Server.Services;
 
 namespace YachtDice.Server.Tests.Game
 {

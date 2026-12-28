@@ -2,10 +2,8 @@
 using System.Collections.Generic;
 using YachtDice.Server.Data.Logging;
 
-namespace YachtDice.Server.Services
+namespace YachtDice.Server.Logic.Game
 {
-    using LogicGame = YachtDice.Server.Logic.Game;
-
     /// <summary>
     /// Counts the time of the turn of every game in progress. When the time of a turn is over it tells it to
     /// the owner, which plays the turn for the player. The private steps only run while the lock is held.
@@ -17,13 +15,13 @@ namespace YachtDice.Server.Services
         private readonly object _syncRoot = new object();
         private readonly Dictionary<string, TurnClock> _clocks =
             new Dictionary<string, TurnClock>(StringComparer.OrdinalIgnoreCase);
-        private readonly Action<LogicGame.GameTurn> _onExpired;
+        private readonly Action<GameTurn> _onExpired;
 
         /// <summary>
         /// Initializes a timer without clocks.
         /// </summary>
         /// <param name="onExpired">Action to run with the room code and the turn number when a turn ends.</param>
-        public TurnTimer(Action<LogicGame.GameTurn> onExpired)
+        public TurnTimer(Action<GameTurn> onExpired)
         {
             _onExpired = onExpired ?? throw new ArgumentNullException(nameof(onExpired),
                 LogMessages.NullOnExpiredMessage);
@@ -34,7 +32,7 @@ namespace YachtDice.Server.Services
         /// </summary>
         /// <param name="turn">Turn to count, with the code of its room and its number.</param>
         /// <param name="seconds">Seconds that the player has.</param>
-        public void Start(LogicGame.GameTurn turn, int seconds)
+        public void Start(GameTurn turn, int seconds)
         {
             var clock = new TurnClock(turn.TurnNumber, seconds, () => _onExpired(turn));
 
@@ -62,7 +60,7 @@ namespace YachtDice.Server.Services
         /// </summary>
         /// <param name="turn">Turn to look for, with the code of its room and its number.</param>
         /// <returns>True if the clock of the room counts that turn.</returns>
-        public bool IsCounting(LogicGame.GameTurn turn)
+        public bool IsCounting(GameTurn turn)
         {
             bool isCounting;
 

@@ -1,18 +1,17 @@
 ﻿using System;
 using System.Threading;
+using YachtDice.Server.Data.Exceptions;
 using YachtDice.Server.Data.Logging;
+using YachtDice.Server.Logic.Logging;
 
-namespace YachtDice.Server.Services
+namespace YachtDice.Server.Logic.Game
 {
-    using DataExceptions = YachtDice.Server.Data.Exceptions;
-    using LogicLogging = YachtDice.Server.Logic.Logging;
-
     /// <summary>
     /// The countdown of one turn of one game: when it ends and the timer that fires at that moment.
     /// It is the only entry point of the timer threads, so it is also the only place that catches what
     /// the expired action throws: an error without a catch in a timer thread closes the whole server.
     /// </summary>
-    internal sealed class TurnClock : IDisposable
+    public sealed class TurnClock : IDisposable
     {
         /// <summary>
         /// Turn number of a countdown that does not belong to a game.
@@ -21,7 +20,7 @@ namespace YachtDice.Server.Services
 
         private readonly Timer _timer;
         private readonly Action _onExpired;
-        private readonly LogicLogging.AppLogger _logger;
+        private readonly AppLogger _logger;
 
         /// <summary>
         /// Starts the countdown of a turn.
@@ -35,7 +34,7 @@ namespace YachtDice.Server.Services
             Deadline = DateTime.UtcNow.AddSeconds(seconds);
             _onExpired = onExpired ?? throw new ArgumentNullException(nameof(onExpired),
                 LogMessages.NullOnExpiredMessage);
-            _logger = new LogicLogging.AppLogger(GetType());
+            _logger = new AppLogger(GetType());
             _timer = new Timer(HandleExpired, null, TimeSpan.FromSeconds(seconds), Timeout.InfiniteTimeSpan);
         }
 
@@ -63,7 +62,7 @@ namespace YachtDice.Server.Services
             {
                 _onExpired();
             }
-            catch (DataExceptions.DataAccessException ex)
+            catch (DataAccessException ex)
             {
                 _logger.Error(ex, LogMessages.ExpiredActionDatabaseFailedLogMessage);
             }

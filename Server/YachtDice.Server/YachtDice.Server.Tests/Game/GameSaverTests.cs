@@ -3,7 +3,6 @@ using Xunit;
 using YachtDice.Server.Logic.Game;
 using YachtDice.Server.Logic.Moderation;
 using YachtDice.Server.Logic.Rooms;
-using YachtDice.Server.Services;
 using YachtDice.Server.Tests.InMemory;
 using Player = YachtDice.Server.Data.Player;
 

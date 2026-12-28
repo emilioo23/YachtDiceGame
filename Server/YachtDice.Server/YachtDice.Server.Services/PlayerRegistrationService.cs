@@ -8,6 +8,7 @@ namespace YachtDice.Server.Services
     using Contracts = YachtDice.Server.Contracts.Players;
     using Data = YachtDice.Server.Data;
     using LogicAuth = YachtDice.Server.Logic.Authentication;
+    using LogicGame = YachtDice.Server.Logic.Game;
 
     /// <summary>
     /// Implements the player registration service contract for the server.
@@ -18,7 +19,7 @@ namespace YachtDice.Server.Services
         private const int CleanupIntervalSeconds = 3600;
 
         private readonly LogicAuth.IRegistrationService _registrationLogic;
-        private TurnClock _cleanupClock;
+        private LogicGame.TurnClock _cleanupClock;
 
         /// <summary>
         /// Initializes a new instance of the PlayerRegistrationService class.
@@ -46,9 +47,12 @@ namespace YachtDice.Server.Services
             return result;
         }
 
-        private TurnClock StartCleanupClock()
+        private LogicGame.TurnClock StartCleanupClock()
         {
-            return new TurnClock(TurnClock.NoTurnNumber, CleanupIntervalSeconds, RemoveUnverifiedAccounts);
+            return new LogicGame.TurnClock(
+                LogicGame.TurnClock.NoTurnNumber,
+                CleanupIntervalSeconds,
+                RemoveUnverifiedAccounts);
         }
 
         private void RemoveUnverifiedAccounts()
