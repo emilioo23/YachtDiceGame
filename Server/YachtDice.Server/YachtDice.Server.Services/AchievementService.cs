@@ -20,7 +20,7 @@ namespace YachtDice.Server.Services
         /// <summary>
         /// Initializes a new instance of the AchievementService class.
         /// </summary>
-        /// <param name="achievementService">Logic that tells the achievements of a player and changes the title.</param>
+        /// <param name="achievementService">Logic that gives the achievements of a player and sets the title.</param>
         /// <param name="access">Sessions and accounts that every service shares.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
         public AchievementService(LogicPlayers.IPlayerAchievementService achievementService, SessionAccess access)

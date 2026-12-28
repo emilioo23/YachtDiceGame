@@ -150,10 +150,12 @@
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <Border Grid.Column="0" Height="1" Background="{StaticResource BrushBorder}" VerticalAlignment="Center"/>
+                            <Border Grid.Column="0" Height="1" Background="{StaticResource BrushBorder}"
+                                    VerticalAlignment="Center"/>
                             <TextBlock Grid.Column="1" Text="{x:Static properties:Strings.Auth_Divider}"
                                        Foreground="{StaticResource BrushTextMuted}" Margin="10,0" FontSize="12"/>
-                            <Border Grid.Column="2" Height="1" Background="{StaticResource BrushBorder}" VerticalAlignment="Center"/>
+                            <Border Grid.Column="2" Height="1" Background="{StaticResource BrushBorder}"
+                                    VerticalAlignment="Center"/>
                         </Grid>
 
                         <Button

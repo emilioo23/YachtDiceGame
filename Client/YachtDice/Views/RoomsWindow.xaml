@@ -186,7 +186,8 @@
                                                      Text="{Binding AccessCode, UpdateSourceTrigger=PropertyChanged}"
                                                      ToolTip="{x:Static res:Strings.Rooms_CodeHint}"
                                                      Style="{StaticResource TextBoxRounded}"
-                                                     Visibility="{Binding IsPrivate, Converter={StaticResource BooleanToVisibilityConverter}}"
+                                                     Visibility="{Binding IsPrivate,
+                                                     Converter={StaticResource BooleanToVisibilityConverter}}"
                                                      Width="120"
                                                      MaxLength="{x:Static rooms:RoomListItem.AccessCodeLength}"
                                                      FontSize="15"

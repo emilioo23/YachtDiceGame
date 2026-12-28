@@ -68,7 +68,7 @@ namespace YachtDice.Server.Logic.Passkeys
         /// </summary>
         /// <param name="challengeId">Identifier that the client sent.</param>
         /// <param name="purpose">Purpose that the challenge must have.</param>
-        /// <param name="pendingChallenge">The challenge; null if it was not found, expired or has other purpose.</param>
+        /// <param name="pendingChallenge">The challenge; null if it was not found, expired or has another use.</param>
         /// <returns>True if the challenge can be used.</returns>
         public bool TryTake(string challengeId, PasskeyPurpose purpose, out PendingChallenge pendingChallenge)
         {

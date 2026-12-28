@@ -89,10 +89,12 @@
 
                                             <TextBlock.Style>
                                                 <Style TargetType="TextBlock">
-                                                    <Setter Property="Foreground" Value="{StaticResource BrushTextMuted}"/>
+                                                    <Setter Property="Foreground"
+                                                            Value="{StaticResource BrushTextMuted}"/>
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding IsOnline}" Value="True">
-                                                            <Setter Property="Foreground" Value="{StaticResource BrushFeltLight}"/>
+                                                            <Setter Property="Foreground"
+                                                                    Value="{StaticResource BrushFeltLight}"/>
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>

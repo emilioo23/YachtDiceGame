@@ -26,7 +26,8 @@
                        FontSize="14" FontWeight="Bold" VerticalAlignment="Center" Margin="20,0,0,0" 
                        IsHitTestVisible="False"/>
 
-            <Button Grid.Row="0" Content="{x:Static properties:Strings.Global_SymbolClose}" Foreground="{DynamicResource BrushTextMuted}" 
+            <Button Grid.Row="0" Content="{x:Static properties:Strings.Global_SymbolClose}"
+                    Foreground="{DynamicResource BrushTextMuted}"
                     Background="Transparent" BorderThickness="0"
                     HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,15,0" Width="30" Height="30"
                     FontSize="14" Click="SecondaryButton_Click" Cursor="Hand">
@@ -41,7 +42,8 @@
             </Button>
 
             <TextBlock Grid.Row="1" x:Name="MessageText" Foreground="{DynamicResource BrushText}" FontSize="14" 
-                       TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" 
+                       TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
                        Margin="20,30,20,20"/>
 
             <StackPanel Grid.Row="2" Orientation="Horizontal"
