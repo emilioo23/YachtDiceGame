@@ -114,6 +114,7 @@
     <Compile Include="Mapping\GameMapperTests.cs" />
     <Compile Include="Mapping\RoomMapperTests.cs" />
     <Compile Include="Moderation\ChatCensorTests.cs" />
+    <Compile Include="Moderation\ChatRulesTests.cs" />
     <Compile Include="Moderation\OffensiveWordFilterTests.cs" />
     <Compile Include="Moderation\TextSpacingTests.cs" />
     <Compile Include="Passkeys\AuthenticatorDataTests.cs" />

@@ -249,6 +249,8 @@
     <Compile Include="TwoFactor\TwoFactorVerificationService.cs" />
     <Compile Include="Security\SecureCodes.cs" />
     <Compile Include="Moderation\ChatCensor.cs" />
+    <Compile Include="Moderation\ChatRules.cs" />
+    <Compile Include="Moderation\IChatRules.cs" />
     <Compile Include="Moderation\TextSpacing.cs" />
   </ItemGroup>
   <ItemGroup>

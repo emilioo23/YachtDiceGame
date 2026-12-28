@@ -6,6 +6,7 @@ using System.IO;
 using System.Xml;
 using System.Xml.Linq;
 using Microsoft.Extensions.DependencyInjection;
+using YachtDice.Server.Contracts.Chat;
 using YachtDice.Server.Contracts.Rooms;
 using YachtDice.Server.Data.Logging;
 using YachtDice.Server.Data.Repositories;
@@ -166,6 +167,7 @@ namespace YachtDice.Server.Host.Composition
             services.AddSingleton<IRoomOperations>(GetRoomManager);
             services.AddSingleton<IRoomQueries>(GetRoomManager);
             services.AddSingleton<IRoomChatRules>(GetRoomManager);
+            services.AddSingleton<IChatRules, ChatRules>();
             services.AddSingleton<IRoomRestorer>(GetRoomManager);
             services.AddSingleton<IRoomSearch>(GetRoomManager);
             services.AddSingleton<IRoomCleanup>(GetRoomManager);
@@ -179,6 +181,7 @@ namespace YachtDice.Server.Host.Composition
             services.AddSingleton<GameSaver>();
             services.AddSingleton<GameCoordinator>();
             services.AddSingleton<IChannelState<IRoomCallback>, WcfChannelState<IRoomCallback>>();
+            services.AddSingleton<IChannelState<IChatCallback>, WcfChannelState<IChatCallback>>();
             services.AddSingleton<RoomNotifier>();
             services.AddSingleton<RoomMembership>();
             services.AddSingleton<RoomModerator>();

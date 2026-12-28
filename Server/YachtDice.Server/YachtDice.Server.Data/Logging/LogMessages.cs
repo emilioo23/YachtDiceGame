@@ -33,6 +33,11 @@
         public const string ChatNullDependencyMessage = "A dependency of the chat service cannot be null.";
 
         /// <summary>
+        /// Exception message: A dependency of the chat rules cannot be null.
+        /// </summary>
+        public const string ChatRulesNullDependencyMessage = "A dependency of the chat rules cannot be null.";
+
+        /// <summary>
         /// Exception message: The DER data cannot be null.
         /// </summary>
         public const string DerReaderNullDataMessage = "The DER data cannot be null.";

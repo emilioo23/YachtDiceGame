@@ -60,6 +60,7 @@
     <Compile Include="Friends\ReportService.cs" />
     <Compile Include="Game\GameCoordinator.cs" />
     <Compile Include="Game\GameService.cs" />
+    <Compile Include="Mapping\ChatMapper.cs" />
     <Compile Include="Mapping\CultureParser.cs" />
     <Compile Include="Mapping\EnumMapper.cs" />
     <Compile Include="Mapping\GameMapper.cs" />

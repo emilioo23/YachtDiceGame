@@ -19,34 +19,31 @@ namespace YachtDice.Server.Services.Chat
     [ServiceBehavior(InstanceContextMode = InstanceContextMode.Single, ConcurrencyMode = ConcurrencyMode.Reentrant)]
     public class ChatService : ServiceBase, Contracts.IChatService
     {
-        private const int MaxMessageLength = 200;
-        private const int InfractionsToWarnHost = 3;
-        private const int FirstCharacterIndex = 0;
-
-        private readonly LogicRooms.IRoomChatRules _roomRules;
-        private readonly LogicModeration.IMessageCensor _messageCensor;
-
-        private readonly CallbackRegistry<Contracts.IChatCallback> _callbacks =
-            new CallbackRegistry<Contracts.IChatCallback>(new WcfChannelState<Contracts.IChatCallback>());
-
+        private readonly LogicModeration.IChatRules _chatRules;
+        private readonly CallbackRegistry<Contracts.IChatCallback> _callbacks;
         private readonly LogicLogging.AppLogger _logger;
 
         /// <summary>
         /// Initializes a new instance of the ChatService class.
         /// </summary>
-        /// <param name="roomRules">The rules and the state of the rooms. It is shared with the room service.</param>
-        /// <param name="messageCensor">Hides the offensive words of the messages.</param>
+        /// <param name="chatRules">Decides who can write, how a message is cleaned and when the host is warned.</param>
+        /// <param name="channelState">Tells whether the client of each player is still connected.</param>
         /// <param name="access">Sessions and accounts that every service shares.</param>
+        /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
         public ChatService(
-            LogicRooms.IRoomChatRules roomRules,
-            LogicModeration.IMessageCensor messageCensor,
+            LogicModeration.IChatRules chatRules,
+            IChannelState<Contracts.IChatCallback> channelState,
             SessionAccess access)
             : base(access)
         {
-            _roomRules = roomRules
-                ?? throw new ArgumentNullException(nameof(roomRules), LogMessages.ChatNullDependencyMessage);
-            _messageCensor = messageCensor ?? throw new ArgumentNullException(nameof(messageCensor),
-                LogMessages.NullWordFilterMessage);
+            if (channelState == null)
+            {
+                throw new ArgumentNullException(nameof(channelState), LogMessages.ChatNullDependencyMessage);
+            }
+
+            _chatRules = chatRules
+                ?? throw new ArgumentNullException(nameof(chatRules), LogMessages.ChatNullDependencyMessage);
+            _callbacks = new CallbackRegistry<Contracts.IChatCallback>(channelState);
             _logger = new LogicLogging.AppLogger(GetType());
         }
 
@@ -72,12 +69,17 @@ namespace YachtDice.Server.Services.Chat
             LogicRooms.RoomMember member = Mapping.RoomMapper.ToLogic(author);
             bool hasContent = !string.IsNullOrWhiteSpace(content);
 
-            if (hasContent && _roomRules.TryGetPlayer(member, out LogicRooms.RoomPlayer writer))
+            if (hasContent && _chatRules.TryGetWriter(member, out LogicRooms.RoomPlayer writer))
             {
-                Contracts.ChatMessage delivered = CreateDeliveredMessage(writer, content);
+                string cleanContent = _chatRules.CleanMessage(content);
+                Contracts.ChatMessage delivered = Mapping.ChatMapper.ToContract(writer, cleanContent);
 
                 _callbacks.Notify(member.RoomCode, callback => callback.MessageReceived(delivered));
-                RegisterInfraction(member, writer, content);
+
+                if (_chatRules.RegisterInfraction(member, content))
+                {
+                    WarnHost(member, writer);
+                }
             }
             else
             {
@@ -100,67 +102,21 @@ namespace YachtDice.Server.Services.Chat
             }
         }
 
-        private void RegisterInfraction(LogicRooms.RoomMember member, LogicRooms.RoomPlayer writer, string content)
+        private void WarnHost(LogicRooms.RoomMember member, LogicRooms.RoomPlayer offender)
         {
-            bool hasOffensiveWord = _messageCensor.Censor(content) != content;
-
-            if (hasOffensiveWord)
+            if (_chatRules.TryGetHostToWarn(member, out LogicRooms.RoomPlayer host))
             {
-                int infractions = _roomRules.RegisterChatInfraction(member);
-
-                if (infractions == InfractionsToWarnHost)
-                {
-                    WarnHost(member.RoomCode, writer);
-                }
-            }
-        }
-
-        private void WarnHost(string roomCode, LogicRooms.RoomPlayer offender)
-        {
-            bool hasHost = _roomRules.TryGetHost(roomCode, out LogicRooms.RoomPlayer host);
-
-            if (hasHost && host.Id != offender.Id)
-            {
-                var notice = new Contracts.ChatMessage
-                {
-                    AuthorId = offender.Id,
-                    Author = offender.DisplayName,
-                    Content = string.Empty,
-                    IsInfractionNotice = true,
-                    Timestamp = DateTime.UtcNow
-                };
+                Contracts.ChatMessage notice = Mapping.ChatMapper.ToInfractionNotice(offender);
 
                 _callbacks.NotifyPlayer(
-                    new LogicRooms.RoomMember(roomCode, host.Id),
+                    new LogicRooms.RoomMember(member.RoomCode, host.Id),
                     callback => callback.MessageReceived(notice));
             }
         }
 
-        private Contracts.ChatMessage CreateDeliveredMessage(LogicRooms.RoomPlayer author, string content)
-        {
-            string collapsedContent = LogicModeration.TextSpacing.Collapse(content);
-
-            if (collapsedContent.Length > MaxMessageLength)
-            {
-                collapsedContent = collapsedContent.Substring(FirstCharacterIndex, MaxMessageLength);
-            }
-
-            var deliveredMessage = new Contracts.ChatMessage
-            {
-                AuthorId = author.Id,
-                Author = author.DisplayName,
-                AvatarId = author.AvatarId,
-                AuthorLevel = author.Level,
-                Content = LogicModeration.ChatCensor.Censor(_messageCensor.Censor(collapsedContent)),
-                Timestamp = DateTime.UtcNow
-            };
-
-            return deliveredMessage;
-        }
-
         private void ProcessJoin(LogicRooms.RoomMember member)
         {
-            if (_roomRules.TryGetPlayer(member, out _))
+            if (_chatRules.TryGetWriter(member, out _))
             {
                 Contracts.IChatCallback callback =
                     OperationContext.Current.GetCallbackChannel<Contracts.IChatCallback>();
