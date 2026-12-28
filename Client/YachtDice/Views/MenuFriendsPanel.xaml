@@ -151,6 +151,7 @@
                                             Height="28"
                                             Margin="0,0,4,0"
                                             Background="{StaticResource BrushCream2}"
+                                            Foreground="{StaticResource BrushText}"
                                             BorderThickness="0"
                                             Click="BlockFriendButton_Click"/>
 
@@ -159,6 +160,7 @@
                                             Width="28"
                                             Height="28"
                                             Background="{StaticResource BrushCream2}"
+                                            Foreground="{StaticResource BrushText}"
                                             BorderThickness="0"
                                             Click="RemoveFriendButton_Click"/>
                                 </StackPanel>
@@ -244,6 +246,7 @@
                                                     Width="28"
                                                     Height="28"
                                                     Background="{StaticResource BrushCream2}"
+                                                    Foreground="{StaticResource BrushText}"
                                                     BorderThickness="0"
                                                     Click="RejectRequestButton_Click"/>
                                         </StackPanel>

@@ -19,9 +19,9 @@
                 <ColumnDefinition Width="393*"/>
             </Grid.ColumnDefinitions>
             <views:LanguageSwitcher x:Name="LanguageSwitcherControl"
-                                     HorizontalAlignment="Left"
-                                     VerticalAlignment="Center"
-                                     Margin="308,0,0,0"
+                                     HorizontalAlignment="Right"
+                                     VerticalAlignment="Top"
+                                     Margin="0,-16,0,0"
                                      Panel.ZIndex="99" Grid.Column="1"/>
 
             <Border Style="{StaticResource CardPanel}" Grid.ColumnSpan="2">

@@ -75,7 +75,7 @@
 
             <Border Style="{StaticResource CardPanel}"
                     Width="760"
-                    Margin="0,0,300,0"
+                    Margin="0,48,300,0"
                     VerticalAlignment="Center"
                     HorizontalAlignment="Center">
 
@@ -348,7 +348,7 @@
                                             CornerRadius="8"
                                             BorderBrush="{StaticResource BrushBorder}"
                                             BorderThickness="1"
-                                            Padding="10">
+                                            Padding="6,10">
 
                                         <StackPanel VerticalAlignment="Center">
 
@@ -357,13 +357,18 @@
                                                        Foreground="{StaticResource BrushTextMuted}"
                                                        TextWrapping="Wrap"/>
 
-                                            <Button Content="{x:Static properties:Strings.Lobby_ButtonAddComputer}"
+                                            <Viewbox StretchDirection="DownOnly"
+                                                     Margin="0,8,0,0"
+                                                     Visibility="{Binding CanAddComputer,
+                                                     Converter={StaticResource BooleanToVisibilityConverter}}">
+
+                                                <Button
+                                                    Content="{x:Static properties:Strings.Lobby_ButtonAddComputer}"
                                                     utils:ButtonIcon.Key="Computer"
                                                     Style="{StaticResource BtnCompact}"
-                                                    Margin="0,8,0,0"
-                                                    Visibility="{Binding CanAddComputer,
-                                                    Converter={StaticResource BooleanToVisibilityConverter}}"
+                                                    Padding="6"
                                                     Click="AddComputerButton_Click"/>
+                                            </Viewbox>
                                         </StackPanel>
                                     </Border>
 

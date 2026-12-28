@@ -89,8 +89,9 @@
 
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
-                                <Border Margin="3"
-                                        Padding="3"
+                                <Border Margin="0,3"
+                                        Padding="1"
+                                        HorizontalAlignment="Center"
                                         CornerRadius="30"
                                         BorderThickness="3"
                                         Background="Transparent"

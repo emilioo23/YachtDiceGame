@@ -82,6 +82,7 @@
                                                 <TextBlock Text="{Binding ResultText}"
                                                            FontSize="20"
                                                            FontWeight="Bold"
+                                                           TextWrapping="Wrap"
                                                            Foreground="{StaticResource BrushText}"/>
                                                 <TextBlock Text="{Binding DateText}"
                                                            FontSize="13"
