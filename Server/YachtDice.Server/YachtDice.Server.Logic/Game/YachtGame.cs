@@ -601,7 +601,11 @@ namespace YachtDice.Server.Logic.Game
         {
             int round = RoundOffset;
 
-            if (_turnIndex != NoPlayerIndex)
+            if (IsFinished)
+            {
+                round = ScoreCalculator.All.Count;
+            }
+            else if (_turnIndex != NoPlayerIndex)
             {
                 int openCount = _players[_turnIndex].Card.GetOpenCategories().Count;
                 round = ScoreCalculator.All.Count - openCount + RoundOffset;

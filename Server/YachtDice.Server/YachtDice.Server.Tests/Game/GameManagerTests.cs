@@ -317,6 +317,18 @@ namespace YachtDice.Server.Tests.Game
         }
 
         [Fact]
+        public void Score_LastBoxOfTheOnlyPlayer_ShowsTheLastRound()
+        {
+            GameManager manager = CreateManager(_littleStraightDice);
+            StartSinglePlayerGame(manager);
+
+            PlayEveryCategory(manager);
+
+            GameSnapshot snapshot = manager.GetState(new RoomMember(RoomCode, FirstId)).Snapshot;
+            Assert.Equal(CategoryCount, snapshot.Round);
+        }
+
+        [Fact]
         public void Score_LastBoxOfTheOnlyPlayer_GivesTheWinnerExperience()
         {
             GameManager manager = CreateManager(_littleStraightDice);
