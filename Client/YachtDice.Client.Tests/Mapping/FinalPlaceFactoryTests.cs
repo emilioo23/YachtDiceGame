@@ -13,7 +13,7 @@ namespace YachtDice.Client.Tests.Mapping
     public class FinalPlaceFactoryTests
     {
         private const string PlayerId = "player-id";
-        private const string PlayerName = "gabrielhernande";
+        private const string PlayerName = "gabrielhernandez";
         private const string GuestName = "Invitado";
         private const int Total = 250;
         private const int Experience = 40;

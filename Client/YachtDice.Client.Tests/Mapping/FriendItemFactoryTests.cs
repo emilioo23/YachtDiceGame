@@ -13,7 +13,7 @@ namespace YachtDice.Client.Tests.Mapping
     /// </summary>
     public class FriendItemFactoryTests
     {
-        private const string GabrielName = "gabrielhernande";
+        private const string GabrielName = "gabrielhernandez";
         private const string EmilioName = "Emilio23";
         private const string DanielName = "DanielPL";
         private const string LowerCaseEmilioName = "emilio23";

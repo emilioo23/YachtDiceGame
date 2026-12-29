@@ -13,7 +13,7 @@ namespace YachtDice.Client.Tests.Mapping
         private const string PlayerId = "gabriel-id";
         private const string OpponentId = "emilio-id";
         private const string UnknownId = "unknown-id";
-        private const string PlayerName = "gabrielhernande";
+        private const string PlayerName = "gabrielhernandez";
         private const int YachtPoints = 50;
         private const int YachtBonus = 100;
 

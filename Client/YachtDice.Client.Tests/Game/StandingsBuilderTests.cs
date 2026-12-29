@@ -13,7 +13,7 @@ namespace YachtDice.Client.Tests.Game
         private const string GabrielId = "gabriel-id";
         private const string EmilioId = "emilio-id";
         private const string DanielId = "daniel-id";
-        private const string GabrielName = "gabrielhernande";
+        private const string GabrielName = "gabrielhernandez";
         private const string EmilioName = "Emilio23";
         private const string DanielName = "DanielPL";
         private const int LowTotal = 120;

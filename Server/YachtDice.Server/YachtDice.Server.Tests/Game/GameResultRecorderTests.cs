@@ -17,7 +17,7 @@ namespace YachtDice.Server.Tests.Game
     public class GameResultRecorderTests
     {
         private const string EmilioName = "Emilio23";
-        private const string GabrielName = "gabrielhernande";
+        private const string GabrielName = "gabrielhernandez";
         private const string GuestName = "Invitado";
         private const string GabrielOtherName = "Gabriel";
         private const string OtherGuestName = "Invitado2";

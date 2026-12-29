@@ -14,7 +14,7 @@ namespace YachtDice.Client.Tests.Mapping
     public class RoomListItemFactoryTests
     {
         private const string RoomId = "room-1";
-        private const string HostName = "gabrielhernande";
+        private const string HostName = "gabrielhernandez";
         private const int TwoPlayers = 2;
         private const int FourPlayers = 4;
 

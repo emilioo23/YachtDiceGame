@@ -14,10 +14,10 @@ namespace YachtDice.Server.Tests.Players
     public class PlayerStatisticsServiceTests
     {
         private const string PlayerName = "emilio";
-        private const string FirstOpponentName = "gabrielhernande";
+        private const string FirstOpponentName = "gabrielhernandez";
         private const string SecondOpponentName = "DanielPL";
         private const string UnknownName = "ramiro_lopez";
-        private const string BothOpponents = "gabrielhernande, DanielPL";
+        private const string BothOpponents = "gabrielhernandez, DanielPL";
         private const int PlayerId = 1;
         private const int FirstOpponentId = 2;
         private const int SecondOpponentId = 3;

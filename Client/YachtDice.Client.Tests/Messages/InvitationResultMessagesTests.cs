@@ -12,7 +12,7 @@ namespace YachtDice.Client.Tests.Messages
     {
         private const int UnknownCode = 99;
         private const string FriendName = "Emilio23";
-        private const string OtherFriendName = "gabrielhernande";
+        private const string OtherFriendName = "gabrielhernandez";
 
         [Fact]
         public void GetMessage_Sent_IncludesTheNameOfTheFriend()
