@@ -48,7 +48,7 @@ namespace YachtDice.Server.Data.Repositories
         public void SaveFlagCode(int playerId, string flagCode)
         {
             DatabaseOperation.Save(
-                context => GetOrCreateSettings(context, playerId).FlagCode = flagCode,
+                context => ApplyFlagCode(context, playerId, flagCode),
                 LogMessages.FlagUpdateFailedMessage);
         }
 
@@ -79,6 +79,11 @@ namespace YachtDice.Server.Data.Repositories
         private static void ApplyTitle(YachtDiceContext context, int playerId, string title)
         {
             GetOrCreateSettings(context, playerId).Title = title;
+        }
+
+        private static void ApplyFlagCode(YachtDiceContext context, int playerId, string flagCode)
+        {
+            GetOrCreateSettings(context, playerId).FlagCode = flagCode;
         }
 
         private static PlayerSettings GetOrCreateSettings(YachtDiceContext context, int playerId)

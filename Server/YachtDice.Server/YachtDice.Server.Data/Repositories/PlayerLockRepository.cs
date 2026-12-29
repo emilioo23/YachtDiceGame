@@ -14,24 +14,31 @@ namespace YachtDice.Server.Data.Repositories
         /// <inheritdoc />
         public List<AccountLock> FindLocks(int playerId)
         {
-            Expression<Func<AccountLock, bool>> isSamePlayer = accountLock => accountLock.PlayerId == playerId;
-
-            return DatabaseOperation.Query(
-                context => context.AccountLock.Where(isSamePlayer).ToList(),
+            List<AccountLock> locks = DatabaseOperation.Query(
+                context => SelectLocks(context, playerId),
                 LogMessages.LockQueryFailedMessage);
+
+            return locks;
         }
 
         /// <inheritdoc />
         public void SaveLock(int playerId, string lockType, DateTime lockedUntil)
         {
-            DatabaseOperation.Save(
-                context => ApplyLock(context, new AccountLock
-                {
-                    PlayerId = playerId,
-                    LockType = lockType,
-                    LockedUntil = lockedUntil
-                }),
-                LogMessages.LockUpdateFailedMessage);
+            var newLock = new AccountLock
+            {
+                PlayerId = playerId,
+                LockType = lockType,
+                LockedUntil = lockedUntil
+            };
+
+            DatabaseOperation.Save(context => ApplyLock(context, newLock), LogMessages.LockUpdateFailedMessage);
+        }
+
+        private static List<AccountLock> SelectLocks(YachtDiceContext context, int playerId)
+        {
+            Expression<Func<AccountLock, bool>> isSamePlayer = accountLock => accountLock.PlayerId == playerId;
+
+            return context.AccountLock.Where(isSamePlayer).ToList();
         }
 
         private static void ApplyLock(YachtDiceContext context, AccountLock newLock)

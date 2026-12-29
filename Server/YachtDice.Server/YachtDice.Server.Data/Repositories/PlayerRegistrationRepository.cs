@@ -12,8 +12,6 @@ namespace YachtDice.Server.Data.Repositories
     /// </summary>
     public class PlayerRegistrationRepository : IPlayerRegistrationRepository
     {
-        private const int NoAccounts = 0;
-
         private readonly AccountEraser _accountEraser = new AccountEraser();
 
         /// <summary>
@@ -67,7 +65,7 @@ namespace YachtDice.Server.Data.Repositories
 
         /// <summary>
         /// Deletes the accounts that never confirmed the email and were registered before a moment, with
-        /// everything that belongs to them, in a single transaction.
+        /// everything that belongs to them. All of them are deleted in a single transaction.
         /// </summary>
         /// <param name="unverifiedState">State that the accounts without a confirmed email have.</param>
         /// <param name="registeredBefore">Accounts registered before this moment are deleted.</param>
@@ -75,27 +73,34 @@ namespace YachtDice.Server.Data.Repositories
         /// <exception cref="DataAccessException">The accounts could not be deleted.</exception>
         public int RemoveUnverifiedAccounts(string unverifiedState, DateTime registeredBefore)
         {
-            int removedCount = NoAccounts;
-
-            DatabaseOperation.Save(
-                context => removedCount = EraseUnverified(context, unverifiedState, registeredBefore),
+            List<int> playerIds = DatabaseOperation.Query(
+                context => SelectUnverifiedIds(context, unverifiedState, registeredBefore),
                 LogMessages.PlayerDeleteFailedMessage);
 
-            return removedCount;
+            DatabaseOperation.Save(
+                context => EraseAccounts(context, playerIds),
+                LogMessages.PlayerDeleteFailedMessage);
+
+            return playerIds.Count;
         }
 
-        private int EraseUnverified(YachtDiceContext context, string unverifiedState, DateTime registeredBefore)
+        private static List<int> SelectUnverifiedIds(
+            YachtDiceContext context,
+            string unverifiedState,
+            DateTime registeredBefore)
         {
             Expression<Func<Player, bool>> isExpiredUnverified =
                 player => player.State == unverifiedState && player.RegDate < registeredBefore;
-            List<int> playerIds = context.Player.Where(isExpiredUnverified).Select(player => player.Id).ToList();
 
+            return context.Player.Where(isExpiredUnverified).Select(player => player.Id).ToList();
+        }
+
+        private void EraseAccounts(YachtDiceContext context, List<int> playerIds)
+        {
             foreach (int playerId in playerIds)
             {
                 _accountEraser.Erase(context, playerId);
             }
-
-            return playerIds.Count;
         }
 
         private static bool IsEmailRegistered(YachtDiceContext context, string email)
