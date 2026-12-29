@@ -28,6 +28,8 @@ namespace YachtDice.Server.Tests.Avatars
         private const int GuestLevel = 0;
         private const string NoFlagCode = "";
         private const int NoExperience = 0;
+        private const int NegativeExperience = -1;
+        private const int FirstLevel = 1;
         private const int SecondLevelExperience = 100;
         private const int ThirdLevelExperience = 200;
         private const int FourthLevelExperience = 300;
@@ -67,6 +69,16 @@ namespace YachtDice.Server.Tests.Avatars
             int levelResult = _service.GetLevel(PlayerName);
 
             Assert.Equal(PlayerLevel, levelResult);
+        }
+
+        [Fact]
+        public void GetLevel_NegativeExperience_ReturnsTheFirstLevel()
+        {
+            _players.Players.Single().XP = NegativeExperience;
+
+            int levelResult = _service.GetLevel(PlayerName);
+
+            Assert.Equal(FirstLevel, levelResult);
         }
 
         [Fact]

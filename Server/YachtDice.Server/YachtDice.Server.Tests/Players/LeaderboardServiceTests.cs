@@ -29,6 +29,8 @@ namespace YachtDice.Server.Tests.Players
         private const int RankingLevel = 4;
         private const int RankingExperience = 350;
         private const int NoExperience = 0;
+        private const int NegativeExperience = -1;
+        private const int FirstLevel = 1;
         private const int SecondLevelExperience = 100;
         private const int ThirdLevelExperience = 200;
         private const int FourthLevelExperience = 300;
@@ -137,6 +139,20 @@ namespace YachtDice.Server.Tests.Players
             LeaderboardEntry leaderboardEntryResult = _service.GetTopPlayers(PlayerName).Single();
 
             Assert.Equivalent(leaderboardEntryExpected, leaderboardEntryResult);
+        }
+
+        [Fact]
+        public void GetTopPlayers_NegativeExperience_ShowsTheFirstLevel()
+        {
+            _ranking.AddRankingRecord(new PlayerRankingRecord
+            {
+                DisplayName = PlayerName,
+                Experience = NegativeExperience
+            });
+
+            LeaderboardEntry leaderboardEntryResult = _service.GetTopPlayers(PlayerName).Single();
+
+            Assert.Equal(FirstLevel, leaderboardEntryResult.Level);
         }
 
         private void AddRanking(string name, int totalPoints, int wins)

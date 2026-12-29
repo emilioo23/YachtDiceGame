@@ -98,7 +98,7 @@ namespace YachtDice.Server.Logic.Players
                 TotalPoints = record.TotalPoints,
                 Wins = record.Wins,
                 GamesPlayed = record.GamesPlayed,
-                Level = _levelTable.GetLevel(record.Experience)
+                Level = _levelTable.GetLevel(LevelTable.CorrectExperience(record.Experience))
             };
 
             return leaderboardEntry;

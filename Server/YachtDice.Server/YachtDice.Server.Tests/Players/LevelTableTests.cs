@@ -61,6 +61,19 @@ namespace YachtDice.Server.Tests.Players
         }
 
         [Theory]
+        [InlineData(SecondLevelExperience, SecondLevelExperience)]
+        [InlineData(NegativeExperience, NoExperience)]
+        [InlineData(null, NoExperience)]
+        public void CorrectExperience_SavedExperience_ReturnsTheExperienceThatCounts(
+            int? savedExperience,
+            int experienceExpected)
+        {
+            int experienceResult = LevelTable.CorrectExperience(savedExperience);
+
+            Assert.Equal(experienceExpected, experienceResult);
+        }
+
+        [Theory]
         [InlineData(FirstLevel, NoExperience)]
         [InlineData(SecondLevel, SecondLevelExperience)]
         [InlineData(AboveLastLevel, ThirdLevelExperience)]

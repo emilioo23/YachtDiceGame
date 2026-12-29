@@ -4,6 +4,7 @@ using System.Linq;
 using YachtDice.Server.Data;
 using YachtDice.Server.Data.Logging;
 using YachtDice.Server.Data.Repositories;
+using YachtDice.Server.Logic.Players;
 using YachtDice.Server.Logic.Rooms;
 
 namespace YachtDice.Server.Logic.Game
@@ -18,7 +19,6 @@ namespace YachtDice.Server.Logic.Game
     /// </summary>
     public sealed class GameResultRecorder : IGameResultRecorder
     {
-        private const int NoExperience = 0;
         private const int NoBonusPoints = 0;
 
         private readonly IPlayerLookup _playerLookup;
@@ -133,7 +133,7 @@ namespace YachtDice.Server.Logic.Game
         private PlayerResultRecord CreatePlayerResult(Player account, PlayerSnapshot player, bool isAnnulled)
         {
             PlayerResultStatus status = ChooseStatus(player, isAnnulled);
-            int experience = (account.XP ?? NoExperience) + player.ExperienceGained;
+            int experience = LevelTable.CorrectExperience(account.XP) + player.ExperienceGained;
 
             var playerResult = new PlayerResultRecord
             {

@@ -187,7 +187,7 @@ namespace YachtDice.Server.Logic.Players
         {
             int gamesPlayed = history.Count;
             int wins = CountWins(history);
-            int experience = player.XP ?? EmptyCount;
+            int experience = LevelTable.CorrectExperience(player.XP);
 
             var statistics = new PlayerStatistics
             {

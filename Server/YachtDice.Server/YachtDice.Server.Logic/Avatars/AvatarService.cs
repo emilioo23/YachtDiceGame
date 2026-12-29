@@ -134,7 +134,7 @@ namespace YachtDice.Server.Logic.Avatars
             {
                 profile.AvatarId = player.AvatarId;
                 profile.Level = CalculateLevel(player);
-                profile.Experience = player.XP ?? DefaultExperience;
+                profile.Experience = LevelTable.CorrectExperience(player.XP);
                 profile.TitleId = ReadTitleId(player.Id);
                 profile.FlagCode = _playerRepository.FindFlagCode(player.Id);
             }
@@ -199,7 +199,7 @@ namespace YachtDice.Server.Logic.Avatars
             return isNumber ? titleId : AchievementCatalog.DefaultTitleId;
         }
 
-        private int CalculateLevel(Player player) => _levelTable.GetLevel(player.XP ?? DefaultExperience);
+        private int CalculateLevel(Player player) => _levelTable.GetLevel(LevelTable.CorrectExperience(player.XP));
 
         private AvatarChangeStatus GetChangeStatus(Player player, int avatarId)
         {

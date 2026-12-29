@@ -137,6 +137,17 @@ namespace YachtDice.Server.Logic.Players
             return baseExperience + scorecardTotal;
         }
 
+        /// <summary>
+        /// Gets the experience that counts for a player from the one saved in the database, where someone could
+        /// change it by hand.
+        /// </summary>
+        /// <param name="savedExperience">Experience saved in the account, or null if it has none.</param>
+        /// <returns>The saved experience, or zero if it is missing or negative.</returns>
+        public static int CorrectExperience(int? savedExperience)
+        {
+            return Math.Max(savedExperience ?? StartingExperience, StartingExperience);
+        }
+
         private static bool IsAscending(List<int> thresholds)
         {
             var isAscending = true;

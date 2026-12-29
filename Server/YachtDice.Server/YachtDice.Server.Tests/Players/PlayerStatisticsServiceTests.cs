@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Xunit;
 using YachtDice.Server.Data;
 using YachtDice.Server.Data.Repositories;
@@ -32,6 +33,7 @@ namespace YachtDice.Server.Tests.Players
         private const int TwoGames = 2;
         private const int OneWin = 1;
         private const int NoExperience = 0;
+        private const int NegativeExperience = -1;
         private const int SecondLevelExperience = 100;
         private const int ThirdLevelExperience = 200;
         private const int FourthLevelExperience = 300;
@@ -82,6 +84,16 @@ namespace YachtDice.Server.Tests.Players
             PlayerStatistics statistics = _service.GetStatistics(PlayerName);
 
             Assert.Equal(PlayerExperience, statistics.Experience);
+        }
+
+        [Fact]
+        public void GetStatistics_NegativeExperience_ReturnsZeroExperience()
+        {
+            _players.FindByName(PlayerName).Single().XP = NegativeExperience;
+
+            PlayerStatistics statistics = _service.GetStatistics(PlayerName);
+
+            Assert.Equal(NoExperience, statistics.Experience);
         }
 
         [Fact]

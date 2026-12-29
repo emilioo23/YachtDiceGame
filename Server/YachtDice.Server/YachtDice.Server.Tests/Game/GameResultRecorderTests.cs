@@ -27,6 +27,7 @@ namespace YachtDice.Server.Tests.Game
         private const int LoserTotal = 180;
         private const int RoomMaxPlayers = 3;
         private const int NoExperience = 0;
+        private const int NegativeExperience = -1;
         private const int PreviousExperience = 150;
         private const int ExperienceGained = 280;
         private const int ExperienceAfterTheGame = 430;
@@ -73,6 +74,19 @@ namespace YachtDice.Server.Tests.Game
 
             PlayerResultRecord gabrielResult = _history.SavedResults.Single().Players.Single();
             Assert.Equivalent(gabrielResultExpected, gabrielResult);
+        }
+
+        [Fact]
+        public void Record_PlayerWithNegativeExperience_SavesOnlyTheGain()
+        {
+            _players.FindByName(GabrielName).Single().XP = NegativeExperience;
+            PlayerSnapshot gabriel = CreateWinner(GabrielName, WinnerTotal, true);
+            gabriel.ExperienceGained = ExperienceGained;
+
+            _recorder.Record(_settings, CreateSnapshot(gabriel));
+
+            PlayerResultRecord gabrielResult = _history.SavedResults.Single().Players.Single();
+            Assert.Equal(ExperienceGained, gabrielResult.Experience);
         }
 
         [Fact]
