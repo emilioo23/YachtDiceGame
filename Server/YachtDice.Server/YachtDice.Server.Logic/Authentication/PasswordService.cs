@@ -147,9 +147,11 @@ namespace YachtDice.Server.Logic.Authentication
 
         private static bool HasAllFields(string email, string resetCode, string newPassword)
         {
-            return !string.IsNullOrWhiteSpace(email)
-                && !string.IsNullOrWhiteSpace(resetCode)
-                && !string.IsNullOrWhiteSpace(newPassword);
+            bool hasEmail = !string.IsNullOrWhiteSpace(email);
+            bool hasResetCode = !string.IsNullOrWhiteSpace(resetCode);
+            bool hasNewPassword = !string.IsNullOrWhiteSpace(newPassword);
+
+            return hasEmail && hasResetCode && hasNewPassword;
         }
 
         private bool WasCodeSentRecently(int playerId)

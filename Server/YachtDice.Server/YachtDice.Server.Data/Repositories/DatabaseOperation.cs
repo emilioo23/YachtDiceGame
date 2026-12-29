@@ -88,7 +88,10 @@ namespace YachtDice.Server.Data.Repositories
 
         private static bool IsDatabaseFailure(Exception exception)
         {
-            return exception is DbUpdateException || exception is EntityException;
+            bool isUpdateFailure = exception is DbUpdateException;
+            bool isConnectionFailure = exception is EntityException;
+
+            return isUpdateFailure || isConnectionFailure;
         }
 
         private static string DescribeInvalidEntities(DbEntityValidationException exception)

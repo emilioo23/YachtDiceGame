@@ -435,9 +435,10 @@ namespace YachtDice.Server.Logic.Passkeys
         {
             byte[] expectedHash = ComputeHash(Encoding.UTF8.GetBytes(PasskeyRules.RelyingPartyId));
 
-            return authenticatorData.RelyingPartyHash.SequenceEqual(expectedHash)
-                && authenticatorData.IsUserPresent
-                && authenticatorData.IsUserVerified;
+            bool isForThisGame = authenticatorData.RelyingPartyHash.SequenceEqual(expectedHash);
+            bool isUserConfirmed = authenticatorData.IsUserPresent && authenticatorData.IsUserVerified;
+
+            return isForThisGame && isUserConfirmed;
         }
 
         private static byte[] ComputeHash(byte[] data)

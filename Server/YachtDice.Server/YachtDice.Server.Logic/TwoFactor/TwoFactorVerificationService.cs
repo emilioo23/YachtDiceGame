@@ -215,9 +215,10 @@ namespace YachtDice.Server.Logic.TwoFactor
 
         private static bool IsOwnerOfTheChallenge(Player player, CodeDelivery delivery)
         {
-            return player != null
-                && !string.IsNullOrEmpty(delivery.OwnerName)
-                && string.Equals(player.DisplayName, delivery.OwnerName, StringComparison.Ordinal);
+            bool hasOwner = !string.IsNullOrEmpty(delivery.OwnerName);
+            bool isSameName = string.Equals(player?.DisplayName, delivery.OwnerName, StringComparison.Ordinal);
+
+            return hasOwner && isSameName;
         }
 
         private ResendCodeStatus ResendTo(Player player, CodeDelivery delivery)

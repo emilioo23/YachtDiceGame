@@ -334,7 +334,10 @@ namespace YachtDice.Passkeys
 
         private static bool IsCancelled(int resultCode)
         {
-            return resultCode == CancelledByUser || resultCode == CancelledByWindows || resultCode == TimedOut;
+            bool wasCancelled = resultCode == CancelledByUser || resultCode == CancelledByWindows;
+            bool hasTimedOut = resultCode == TimedOut;
+
+            return wasCancelled || hasTimedOut;
         }
 
         private static void ThrowIfFailed(int resultCode, IntPtr pointer)

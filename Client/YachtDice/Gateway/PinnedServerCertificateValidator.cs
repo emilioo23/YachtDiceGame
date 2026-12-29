@@ -61,9 +61,11 @@ namespace YachtDice.Gateway
         /// <returns>True if the thumbprint of the certificate is the expected one.</returns>
         public bool IsPinned(X509Certificate2 certificate)
         {
-            return certificate != null
-                && _expectedThumbprint.Length > 0
-                && string.Equals(Normalize(certificate.Thumbprint), _expectedThumbprint, StringComparison.Ordinal);
+            string thumbprint = Normalize(certificate?.Thumbprint);
+            bool hasExpectedThumbprint = _expectedThumbprint.Length > 0;
+            bool isSameThumbprint = string.Equals(thumbprint, _expectedThumbprint, StringComparison.Ordinal);
+
+            return hasExpectedThumbprint && isSameThumbprint;
         }
 
         private static string Normalize(string thumbprint)
