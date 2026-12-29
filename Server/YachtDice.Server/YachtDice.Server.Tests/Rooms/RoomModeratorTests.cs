@@ -78,9 +78,9 @@ namespace YachtDice.Server.Tests.Rooms
         [Fact]
         public void Kick_AskedByAPlayerWhoIsNotTheHost_ReturnsNotHost()
         {
-            RoomResult result = _moderator.Kick(_context.Friend, _context.Host.PlayerId);
+            RoomResult kickResult = _moderator.Kick(_context.Friend, _context.Host.PlayerId);
 
-            Assert.Equal(RoomStatus.NotHost, result.Status);
+            Assert.Equal(RoomStatus.NotHost, kickResult.Status);
         }
 
         [Fact]

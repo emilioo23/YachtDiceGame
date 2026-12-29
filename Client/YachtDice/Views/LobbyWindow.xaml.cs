@@ -164,9 +164,9 @@ namespace YachtDice.Views
             }
         }
 
-        private static string ReadTag(object sender)
+        private static string ReadTag(FrameworkElement clickedElement)
         {
-            return (string)((FrameworkElement)sender).Tag;
+            return (string)clickedElement.Tag;
         }
 
         private static int ParseMaxPlayers(ComboBoxItem maxPlayersComboBoxItem)
@@ -440,7 +440,7 @@ namespace YachtDice.Views
 
         private async void KickButton_Click(object sender, RoutedEventArgs e)
         {
-            string targetPlayerId = ReadTag(sender);
+            string targetPlayerId = ReadTag((FrameworkElement)sender);
             string question = string.Format(Strings.Lobby_ConfirmKick, FindPlayerName(targetPlayerId));
 
             if (CustomDialogWindow.Confirm(this, question))
@@ -451,14 +451,14 @@ namespace YachtDice.Views
 
         private async void RemoveComputerButton_Click(object sender, RoutedEventArgs e)
         {
-            string computerId = ReadTag(sender);
+            string computerId = ReadTag((FrameworkElement)sender);
 
             await RunHostActionAsync(_actions.KickPlayerAsync(_roomGateway.CreateMember(), computerId));
         }
 
         private async void TransferButton_Click(object sender, RoutedEventArgs e)
         {
-            string newHostId = ReadTag(sender);
+            string newHostId = ReadTag((FrameworkElement)sender);
 
             await RunHostActionAsync(_actions.TransferHostAsync(_roomGateway.CreateMember(), newHostId));
         }

@@ -40,7 +40,7 @@ namespace YachtDice.Gateway
         /// <summary>
         /// Gets whether the connection with the server is open.
         /// </summary>
-        protected bool IsConnected => CurrentClient() != null;
+        protected bool IsConnected => ReadCurrentClient() != null;
 
         /// <summary>
         /// Closes the connection with the server, if it is open.
@@ -193,7 +193,7 @@ namespace YachtDice.Gateway
 
         private TClient RequireClient()
         {
-            TClient client = CurrentClient();
+            TClient client = ReadCurrentClient();
 
             if (client == null)
             {
@@ -203,7 +203,7 @@ namespace YachtDice.Gateway
             return client;
         }
 
-        private TClient CurrentClient()
+        private TClient ReadCurrentClient()
         {
             TClient client;
 

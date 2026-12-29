@@ -99,9 +99,9 @@ namespace YachtDice.Views
             }
         }
 
-        private static string ReadTag(object sender)
+        private static string ReadTag(FrameworkElement clickedElement)
         {
-            return (string)((FrameworkElement)sender).Tag;
+            return (string)clickedElement.Tag;
         }
 
         private void HandlePlayersChanged()
@@ -157,7 +157,7 @@ namespace YachtDice.Views
 
         private async void RemoveFriendButton_Click(object sender, RoutedEventArgs e)
         {
-            string friendName = ReadTag(sender);
+            string friendName = ReadTag((FrameworkElement)sender);
 
             if (CustomDialogWindow.Confirm(Window.GetWindow(this), Strings.Dialogs_DeleteFriend))
             {
@@ -167,7 +167,7 @@ namespace YachtDice.Views
 
         private async void BlockFriendButton_Click(object sender, RoutedEventArgs e)
         {
-            await _blockedPlayers.ConfirmBlockAsync(ReadTag(sender));
+            await _blockedPlayers.ConfirmBlockAsync(ReadTag((FrameworkElement)sender));
         }
 
         private async Task SendFriendRequestAsync()

@@ -196,7 +196,7 @@ namespace YachtDice.Server.Tests.Passkeys
             return Encoding.UTF8.GetBytes(json);
         }
 
-        private byte[] CreateAuthenticatorData(AuthenticatorOptions options, bool includeCredential)
+        private byte[] CreateAuthenticatorData(AuthenticatorOptions options, bool includesCredential)
         {
             byte[] authenticatorData;
 
@@ -206,14 +206,14 @@ namespace YachtDice.Server.Tests.Passkeys
 
                 writtenData.Write(relyingPartyHash, 0, relyingPartyHash.Length);
                 writtenData.WriteByte(
-                    (byte)(includeCredential ? options.Flags | AttestedCredentialFlag : options.Flags));
+                    (byte)(includesCredential ? options.Flags | AttestedCredentialFlag : options.Flags));
 
                 for (int byteIndex = CounterSize - 1; byteIndex >= 0; byteIndex--)
                 {
                     writtenData.WriteByte((byte)((options.SignCount >> (byteIndex * BitsPerByte)) & ByteMask));
                 }
 
-                if (includeCredential)
+                if (includesCredential)
                 {
                     writtenData.Write(new byte[AaguidSize], 0, AaguidSize);
                     writtenData.WriteByte((byte)(CredentialId.Length >> BitsPerByte));

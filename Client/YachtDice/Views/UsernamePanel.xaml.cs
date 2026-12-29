@@ -53,13 +53,13 @@ namespace YachtDice.Views
 
         private void ChangeUsernameToggleButton_Click(object sender, RoutedEventArgs e)
         {
-            bool willShow = ChangeUsernamePanel.Visibility != Visibility.Visible;
+            bool shouldShow = ChangeUsernamePanel.Visibility != Visibility.Visible;
 
             NewUsernameTextBox.Text = CurrentUsernameTextBlock.Text;
             SaveUsernameButton.IsEnabled = false;
-            ChangeUsernamePanel.Visibility = willShow ? Visibility.Visible : Visibility.Collapsed;
+            ChangeUsernamePanel.Visibility = shouldShow ? Visibility.Visible : Visibility.Collapsed;
 
-            if (willShow)
+            if (shouldShow)
             {
                 NewUsernameTextBox.Focus();
                 NewUsernameTextBox.SelectAll();

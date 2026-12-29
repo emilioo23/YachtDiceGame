@@ -500,9 +500,9 @@ namespace YachtDice.Server.Logic.Rooms
             return _rooms.TryGetValue(NormalizeCode(roomCode), out room);
         }
 
-        private void DeleteIfEmpty(GameRoom room, bool keepForReturn)
+        private void DeleteIfEmpty(GameRoom room, bool shouldKeepForReturn)
         {
-            bool isWaitingForReturn = keepForReturn && room.IsStarted && room.HasAbsentPeople;
+            bool isWaitingForReturn = shouldKeepForReturn && room.IsStarted && room.HasAbsentPeople;
 
             if (!room.HasPeople && !isWaitingForReturn)
             {

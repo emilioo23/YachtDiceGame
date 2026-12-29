@@ -34,7 +34,7 @@ namespace YachtDice.Gateway
         /// <returns>The error to throw, which says that the server is not available.</returns>
         public GatewayException Handle(EndpointNotFoundException exception)
         {
-            return CreateUnavailable(exception);
+            return CreateUnavailableException(exception);
         }
 
         /// <summary>
@@ -59,10 +59,10 @@ namespace YachtDice.Gateway
         /// <returns>The error to throw, which says that the server is not available.</returns>
         public GatewayException Handle(TimeoutException exception)
         {
-            return CreateUnavailable(exception);
+            return CreateUnavailableException(exception);
         }
 
-        private GatewayException CreateUnavailable(Exception exception)
+        private GatewayException CreateUnavailableException(Exception exception)
         {
             _logger.Error(exception, _logMessage);
 

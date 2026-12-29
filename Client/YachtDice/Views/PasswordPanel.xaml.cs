@@ -62,12 +62,12 @@ namespace YachtDice.Views
 
         private void ChangePasswordToggleButton_Click(object sender, RoutedEventArgs e)
         {
-            bool willShow = ChangePasswordPanel.Visibility != Visibility.Visible;
+            bool shouldShow = ChangePasswordPanel.Visibility != Visibility.Visible;
 
             CurrentPasswordBox.Clear();
             NewPasswordBox.Clear();
             ConfirmNewPasswordBox.Clear();
-            ChangePasswordPanel.Visibility = willShow ? Visibility.Visible : Visibility.Collapsed;
+            ChangePasswordPanel.Visibility = shouldShow ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private async void SavePasswordButton_Click(object sender, RoutedEventArgs e)
