@@ -20,6 +20,9 @@ namespace YachtDice.Server.Tests.Game
         private const int NoFace = 0;
         private const int TooHighFace = 7;
         private const int FarTooHighFace = 9;
+        private const string NormalSpeed = "Normal";
+        private const string NumericSpeed = "99";
+        private const string UnknownSpeed = "Turbo";
         private const int NegativeFace = -1;
         private const int NoRolls = 0;
         private const int OneRollMade = 1;
@@ -155,11 +158,36 @@ namespace YachtDice.Server.Tests.Game
             Assert.False(isValidResult);
         }
 
+        [Theory]
+        [InlineData(NumericSpeed)]
+        [InlineData(UnknownSpeed)]
+        public void IsValid_SpeedThatDoesNotExist_ReturnsFalse(string speed)
+        {
+            GameCheckpointRecord record = CreateRecord();
+            record.Speed = speed;
+
+            bool isValidResult = SavedGameRules.IsValid(record);
+
+            Assert.False(isValidResult);
+        }
+
+        [Fact]
+        public void IsValid_GameWithoutSpeed_ReturnsTrue()
+        {
+            GameCheckpointRecord record = CreateRecord();
+            record.Speed = null;
+
+            bool isValidResult = SavedGameRules.IsValid(record);
+
+            Assert.True(isValidResult);
+        }
+
         private static GameCheckpointRecord CreateRecord()
         {
             var record = new GameCheckpointRecord
             {
                 RoomCode = RoomCode,
+                Speed = NormalSpeed,
                 CurrentPlayerName = HostName,
                 RollsMade = OneRollMade,
                 Dice = _dice

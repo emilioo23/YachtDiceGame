@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using YachtDice.Server.Data.Logging;
 using YachtDice.Server.Data.Repositories;
+using YachtDice.Server.Logic.Rooms;
 
 namespace YachtDice.Server.Logic.Game
 {
@@ -18,9 +19,10 @@ namespace YachtDice.Server.Logic.Game
         private const int MinimumPlayers = 1;
 
         /// <summary>
-        /// Tells whether a saved game has data that the game can really have: at least one player, a number of
-        /// rolls from zero to the most that a turn allows, five dice that show a face from one to six once the
-        /// player rolled, and, for each player, points and bonuses inside what the scorecard allows.
+        /// Tells whether a saved game has data that the game can really have: a speed that exists or no speed,
+        /// which means the normal one, at least one player, a number of rolls from zero to the most that a turn
+        /// allows, five dice that show a face from one to six once the player rolled, and, for each player,
+        /// points and bonuses inside what the scorecard allows.
         /// </summary>
         /// <param name="record">The saved game to check.</param>
         /// <returns>True if the game can be restored, false if its data is not valid.</returns>
@@ -33,11 +35,12 @@ namespace YachtDice.Server.Logic.Game
             }
 
             Func<CheckpointPlayerRecord, bool> isPlayerValid = IsPlayerValid;
+            bool isSpeedValid = record.Speed == null || Enum.IsDefined(typeof(GameSpeed), record.Speed);
             bool hasPlayers = record.Players.Count >= MinimumPlayers;
             bool isTurnValid = IsTurnValid(record);
             bool arePlayersValid = record.Players.All(isPlayerValid);
 
-            return hasPlayers && isTurnValid && arePlayersValid;
+            return isSpeedValid && hasPlayers && isTurnValid && arePlayersValid;
         }
 
         private static bool IsTurnValid(GameCheckpointRecord record)
