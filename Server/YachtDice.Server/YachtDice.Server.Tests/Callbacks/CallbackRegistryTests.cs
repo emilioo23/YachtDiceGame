@@ -8,7 +8,7 @@ namespace YachtDice.Server.Tests.Callbacks
 {
     /// <summary>
     /// The channels of the players of each room, used by the server to send them the events of the room.
-    /// A channel that fails is removed so the server stops sending to a client that left.
+    /// A channel that fails stays until it ends, so the room finds out that its player lost the connection.
     /// </summary>
     public class CallbackRegistryTests
     {
@@ -45,16 +45,15 @@ namespace YachtDice.Server.Tests.Callbacks
         }
 
         [Fact]
-        public void Notify_ClosedChannel_RemovesThePlayer()
+        public void Notify_ClosedChannel_KeepsThePlayerUntilTheChannelEnds()
         {
             _channel.IsOpen = false;
             _registry.Register(_member, _channel);
             _registry.Notify(RoomCode, _deliver);
-            _channel.IsOpen = true;
 
-            _registry.Notify(RoomCode, _deliver);
+            bool isRemoved = _registry.RemoveIfCurrent(_member, _channel);
 
-            Assert.Equal(0, _channel.ReceivedCount);
+            Assert.True(isRemoved);
         }
 
         [Fact]
@@ -101,16 +100,15 @@ namespace YachtDice.Server.Tests.Callbacks
         }
 
         [Fact]
-        public void Notify_BrokenChannel_RemovesThePlayer()
+        public void Notify_BrokenChannel_KeepsThePlayerUntilTheChannelEnds()
         {
             _channel.IsBroken = true;
             _registry.Register(_member, _channel);
             _registry.Notify(RoomCode, _deliver);
-            _channel.IsBroken = false;
 
-            _registry.Notify(RoomCode, _deliver);
+            bool isRemoved = _registry.RemoveIfCurrent(_member, _channel);
 
-            Assert.Equal(0, _channel.ReceivedCount);
+            Assert.True(isRemoved);
         }
 
         [Fact]

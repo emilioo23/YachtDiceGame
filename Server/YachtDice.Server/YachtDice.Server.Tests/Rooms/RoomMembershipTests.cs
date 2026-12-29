@@ -122,6 +122,18 @@ namespace YachtDice.Server.Tests.Rooms
         }
 
         [Fact]
+        public void Disconnect_AfterAnEventThatDidNotReachThePlayer_ReturnsSuccess()
+        {
+            StartGame();
+            _context.FriendClient.IsOpen = false;
+            _membership.Disconnect(_context.Host, _context.HostClient);
+
+            RoomResult result = _membership.Disconnect(_context.Friend, _context.FriendClient);
+
+            Assert.Equal(RoomStatus.Success, result.Status);
+        }
+
+        [Fact]
         public void Disconnect_OldChannelOfAPlayerWhoCameBack_KeepsThePlayer()
         {
             _membership.Subscribe(_context.Friend, new FakeRoomCallback());

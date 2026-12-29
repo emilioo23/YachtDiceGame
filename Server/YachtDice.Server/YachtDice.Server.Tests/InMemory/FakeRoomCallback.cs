@@ -13,6 +13,11 @@ namespace YachtDice.Server.Tests.InMemory
         /// </summary>
         public List<RoomEventType> ReceivedEvents { get; } = new List<RoomEventType>();
 
+        /// <summary>
+        /// Gets or sets a value indicating whether the client is still connected.
+        /// </summary>
+        public bool IsOpen { get; set; } = true;
+
         /// <inheritdoc />
         public void RoomChanged(RoomState room, RoomEventType eventType)
         {

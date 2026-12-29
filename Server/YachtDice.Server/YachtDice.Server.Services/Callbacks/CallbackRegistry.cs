@@ -90,25 +90,21 @@ namespace YachtDice.Server.Services.Callbacks
         }
 
         /// <summary>
-        /// Sends a notification to every player subscribed to the room. The players that cannot be reached are
-        /// unsubscribed.
+        /// Sends a notification to every player subscribed to the room. A player that cannot be reached stays
+        /// subscribed until its channel ends, so the room still finds out that the player lost the connection.
         /// </summary>
         /// <param name="roomCode">Code of the room.</param>
         /// <param name="sendNotification">Call to make on each callback channel.</param>
         public void Notify(string roomCode, Action<TCallback> sendNotification)
         {
-            foreach (KeyValuePair<string, TCallback> recipient in CopyRecipients(roomCode))
+            foreach (TCallback callback in CopyRecipients(roomCode))
             {
-                if (!_delivery.TryDeliver(recipient.Value, sendNotification))
-                {
-                    RemoveIfCurrent(new LogicRooms.RoomMember(roomCode, recipient.Key), recipient.Value);
-                }
+                _delivery.TryDeliver(callback, sendNotification);
             }
         }
 
         /// <summary>
-        /// Sends a notification only to one player subscribed to the room. If the player cannot be reached, it
-        /// is unsubscribed.
+        /// Sends a notification only to one player subscribed to the room.
         /// </summary>
         /// <param name="member">Room and identifier of the player to notify.</param>
         /// <param name="sendNotification">Call to make on the callback channel.</param>
@@ -122,21 +118,21 @@ namespace YachtDice.Server.Services.Callbacks
                 isSubscribed = TryGetCallback(member, out callback);
             }
 
-            if (isSubscribed && !_delivery.TryDeliver(callback, sendNotification))
+            if (isSubscribed)
             {
-                RemoveIfCurrent(member, callback);
+                _delivery.TryDeliver(callback, sendNotification);
             }
         }
 
-        private List<KeyValuePair<string, TCallback>> CopyRecipients(string roomCode)
+        private List<TCallback> CopyRecipients(string roomCode)
         {
-            var recipients = new List<KeyValuePair<string, TCallback>>();
+            var recipients = new List<TCallback>();
 
             lock (_syncRoot)
             {
                 if (_callbacksByRoom.TryGetValue(roomCode, out Dictionary<string, TCallback> callbacks))
                 {
-                    recipients.AddRange(callbacks);
+                    recipients.AddRange(callbacks.Values);
                 }
             }
 
