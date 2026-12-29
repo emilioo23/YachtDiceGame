@@ -77,6 +77,7 @@
     <Compile Include="Game\GameSnapshotTests.cs" />
     <Compile Include="Game\GameTimersTests.cs" />
     <Compile Include="Game\ReconnectTimerTests.cs" />
+    <Compile Include="Game\SavedGameRulesTests.cs" />
     <Compile Include="Game\ScoreCalculatorTests.cs" />
     <Compile Include="Game\ScoreCardTests.cs" />
     <Compile Include="Game\TurnClockTests.cs" />

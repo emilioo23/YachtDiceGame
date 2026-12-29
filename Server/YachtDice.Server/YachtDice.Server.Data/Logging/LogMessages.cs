@@ -356,6 +356,11 @@
         public const string NullSavedGameMessage = "The saved game cannot be null.";
 
         /// <summary>
+        /// Exception message: The record of the saved game cannot be null.
+        /// </summary>
+        public const string NullCheckpointRecordMessage = "The record of the saved game cannot be null.";
+
+        /// <summary>
         /// Exception message: The saved boxes cannot be null.
         /// </summary>
         public const string NullScoresMessage = "The saved boxes cannot be null.";
@@ -1225,6 +1230,12 @@
         /// Log entry: The games in progress could not be restored.
         /// </summary>
         public const string GamesNotRestoredLogMessage = "The games in progress could not be restored.";
+
+        /// <summary>
+        /// Log entry: A saved game was discarded because its data is not valid.
+        /// </summary>
+        public const string SavedGameDiscardedLogMessage =
+            "A saved game was discarded because its data is not valid.";
 
         /// <summary>
         /// Log entry: Games in progress restored after the restart: {0}.

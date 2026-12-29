@@ -10,6 +10,11 @@ namespace YachtDice.Server.Logic.Game
     /// </summary>
     public sealed class ScoreCalculator
     {
+        /// <summary>
+        /// The most points that a single box can give.
+        /// </summary>
+        public const int MaximumCategoryPoints = YachtPoints;
+
         private const int YachtPoints = 50;
         private const int StraightPoints = 30;
         private const int FullHouseTripleCount = 3;

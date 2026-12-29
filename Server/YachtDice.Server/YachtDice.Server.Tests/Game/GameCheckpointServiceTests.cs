@@ -29,6 +29,8 @@ namespace YachtDice.Server.Tests.Game
         private const int TwoRollsLeft = 2;
         private const int OneSave = 1;
         private const int FirstDiePosition = 1;
+        private const int FirstIndex = 0;
+        private const int FarOutFace = 9;
 
         private static readonly int[] _littleStraightDice = { 1, 2, 3, 4, 5 };
         private static readonly bool[] _noHeldDice = { false, false, false, false, false };
@@ -188,6 +190,40 @@ namespace YachtDice.Server.Tests.Game
         }
 
         [Fact]
+        public void LoadAll_SavedGameWithADieThatIsNotAFace_DoesNotReturnTheGame()
+        {
+            GameCheckpointRecord record = CreateSavedRecord();
+            record.Dice[FirstIndex].Value = FarOutFace;
+            _checkpoints.Save(record);
+
+            List<GameSnapshot> gamesResult = new GameCheckpointService(_players, _checkpoints).LoadAll();
+
+            Assert.Empty(gamesResult);
+        }
+
+        [Fact]
+        public void LoadAll_SavedGameWithADieThatIsNotAFace_RemovesTheSavedGame()
+        {
+            GameCheckpointRecord record = CreateSavedRecord();
+            record.Dice[FirstIndex].Value = FarOutFace;
+            _checkpoints.Save(record);
+
+            new GameCheckpointService(_players, _checkpoints).LoadAll();
+
+            Assert.Null(_checkpoints.Find(LeftoverRoomCode));
+        }
+
+        [Fact]
+        public void LoadAll_SavedGameWithPossibleData_ReturnsTheGame()
+        {
+            _checkpoints.Save(CreateSavedRecord());
+
+            List<GameSnapshot> gamesResult = new GameCheckpointService(_players, _checkpoints).LoadAll();
+
+            Assert.Single(gamesResult);
+        }
+
+        [Fact]
         public void Track_NullRoom_ThrowsArgumentNullException()
         {
             Assert.Throws<ArgumentNullException>(() => _service.Track(null));
@@ -225,6 +261,30 @@ namespace YachtDice.Server.Tests.Game
             _service.RemoveIfForgotten(room.Code);
 
             Assert.NotNull(_checkpoints.Find(room.Code));
+        }
+
+        private static GameCheckpointRecord CreateSavedRecord()
+        {
+            var record = new GameCheckpointRecord
+            {
+                RoomCode = LeftoverRoomCode,
+                CurrentPlayerName = HostName,
+                RollsMade = OneRollMade,
+                Dice = _littleStraightDice
+                    .Select((faceValue, dieIndex) => new RolledDieRecord
+                    {
+                        Position = dieIndex + FirstDiePosition,
+                        Value = faceValue
+                    })
+                    .ToList(),
+                Players = new List<CheckpointPlayerRecord>
+                {
+                    new CheckpointPlayerRecord { PlayerName = HostName },
+                    new CheckpointPlayerRecord { PlayerName = FriendName }
+                }
+            };
+
+            return record;
         }
 
         private RoomDetails CreateRoom(string secondPlayerName)
