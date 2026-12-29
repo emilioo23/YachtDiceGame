@@ -17,9 +17,9 @@ namespace YachtDice.Server.Tests.TwoFactor
     public class EmailVerificationTests
     {
         private const int PlayerId = 7;
-        private const string Email = "ana.lopez@gmail.com";
+        private const string Email = "emilio@example.com";
         private const string Password = "Secret123!";
-        private const string DisplayName = "analopez";
+        private const string DisplayName = "Emilio23";
         private const string ChallengeId = "challenge-1";
         private const string OtherChallengeId = "challenge-2";
         private const string CultureName = "es-MX";

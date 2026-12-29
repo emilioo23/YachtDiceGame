@@ -19,7 +19,7 @@ namespace YachtDice.Server.Tests.Rooms
         private const int OtherId = 3;
         private const string HostName = "gabriel";
         private const string TargetName = "emilio";
-        private const string OtherName = "ana";
+        private const string OtherName = "DanielPL";
         private const string GuestName = "Invitado123";
         private const string RoomCode = "ABC123";
 

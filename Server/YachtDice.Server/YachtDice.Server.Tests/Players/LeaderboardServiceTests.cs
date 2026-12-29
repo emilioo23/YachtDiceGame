@@ -16,7 +16,7 @@ namespace YachtDice.Server.Tests.Players
     {
         private const string PlayerName = "emilio";
         private const string FirstOpponentName = "gabriel";
-        private const string SecondOpponentName = "ana";
+        private const string SecondOpponentName = "DanielPL";
         private const int RankingPoints = 500;
         private const int LowerRankingPoints = 120;
         private const int ManyWins = 4;

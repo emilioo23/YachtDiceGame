@@ -16,13 +16,13 @@ namespace YachtDice.Server.Tests.Game
     /// </summary>
     public class GameResultRecorderTests
     {
-        private const string BetoName = "Beto";
-        private const string AnaName = "Ana";
+        private const string EmilioName = "Emilio23";
+        private const string GabrielName = "gabrielhernande";
         private const string GuestName = "Invitado";
-        private const string AnaUsername = "ana_99";
+        private const string GabrielOtherName = "Gabriel";
         private const string OtherGuestName = "Invitado2";
-        private const int BetoId = 1;
-        private const int AnaId = 2;
+        private const int EmilioId = 1;
+        private const int GabrielId = 2;
         private const int WinnerTotal = 250;
         private const int LoserTotal = 180;
         private const int RoomMaxPlayers = 3;
@@ -39,13 +39,13 @@ namespace YachtDice.Server.Tests.Game
         private readonly RoomSettings _settings = new RoomSettings { MaxPlayers = RoomMaxPlayers, IsPrivate = true };
 
         /// <summary>
-        /// Prepares the recorder with two registered accounts, Beto and Ana.
+        /// Prepares the recorder with two registered accounts, Emilio and Gabriel.
         /// </summary>
         public GameResultRecorderTests()
         {
             _recorder = new GameResultRecorder(_players, _history);
-            _players.Add(new Player { Id = BetoId, DisplayName = BetoName, Username = BetoName });
-            _players.Add(new Player { Id = AnaId, DisplayName = AnaName, Username = AnaUsername });
+            _players.Add(new Player { Id = EmilioId, DisplayName = EmilioName, Username = EmilioName });
+            _players.Add(new Player { Id = GabrielId, DisplayName = GabrielOtherName, Username = GabrielName });
         }
 
         [Fact]
@@ -63,25 +63,25 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Record_PlayerWithExperience_AddsTheGainToTheExperience()
         {
-            _players.FindByName(BetoName).Single().XP = PreviousExperience;
-            PlayerResultRecord betoResultExpected = CreateWinnerResult(BetoId, WinnerTotal);
-            betoResultExpected.Experience = ExperienceAfterTheGame;
-            PlayerSnapshot beto = CreateWinner(BetoName, WinnerTotal, true);
-            beto.ExperienceGained = ExperienceGained;
+            _players.FindByName(GabrielName).Single().XP = PreviousExperience;
+            PlayerResultRecord gabrielResultExpected = CreateWinnerResult(GabrielId, WinnerTotal);
+            gabrielResultExpected.Experience = ExperienceAfterTheGame;
+            PlayerSnapshot gabriel = CreateWinner(GabrielName, WinnerTotal, true);
+            gabriel.ExperienceGained = ExperienceGained;
 
-            _recorder.Record(_settings, CreateSnapshot(beto));
+            _recorder.Record(_settings, CreateSnapshot(gabriel));
 
-            PlayerResultRecord betoResult = _history.SavedResults.Single().Players.Single();
-            Assert.Equivalent(betoResultExpected, betoResult);
+            PlayerResultRecord gabrielResult = _history.SavedResults.Single().Players.Single();
+            Assert.Equivalent(gabrielResultExpected, gabrielResult);
         }
 
         [Fact]
         public void Record_PlayerWithScores_SavesTheScorecardOfThePlayer()
         {
-            PlayerSnapshot beto = CreateWinner(BetoName, WinnerTotal, true);
-            beto.UpperBonus = UpperBonusPoints;
-            beto.YachtBonus = ScoreCard.YachtBonusPoints;
-            beto.Scores.Add(new ScoreEntry(ScoreCategory.Yacht, true, YachtPoints));
+            PlayerSnapshot emilio = CreateWinner(EmilioName, WinnerTotal, true);
+            emilio.UpperBonus = UpperBonusPoints;
+            emilio.YachtBonus = ScoreCard.YachtBonusPoints;
+            emilio.Scores.Add(new ScoreEntry(ScoreCategory.Yacht, true, YachtPoints));
             var scorecardExpected = new
             {
                 HasUpperBonus = true,
@@ -92,7 +92,7 @@ namespace YachtDice.Server.Tests.Game
                 }
             };
 
-            _recorder.Record(_settings, CreateSnapshot(beto));
+            _recorder.Record(_settings, CreateSnapshot(emilio));
 
             PlayerResultRecord scorecardResult = _history.SavedResults.Single().Players.Single();
 
@@ -116,12 +116,12 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Record_TwoRegisteredPlayers_SavesTheWinnerAndTheLoser()
         {
-            GameResultRecord savedResultExpected = CreateExpectedResult(BetoId);
-            savedResultExpected.Players.Add(CreateWinnerResult(BetoId, WinnerTotal));
-            savedResultExpected.Players.Add(CreateResult(AnaId, LoserTotal, PlayerResultStatus.Completed));
+            GameResultRecord savedResultExpected = CreateExpectedResult(EmilioId);
+            savedResultExpected.Players.Add(CreateWinnerResult(EmilioId, WinnerTotal));
+            savedResultExpected.Players.Add(CreateResult(GabrielId, LoserTotal, PlayerResultStatus.Completed));
             GameSnapshot snapshot = CreateSnapshot(
-                CreateWinner(BetoName, WinnerTotal, true),
-                CreatePlayer(AnaName, LoserTotal, true));
+                CreateWinner(EmilioName, WinnerTotal, true),
+                CreatePlayer(GabrielName, LoserTotal, true));
 
             _recorder.Record(_settings, snapshot);
 
@@ -131,11 +131,11 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Record_GuestAndRegisteredPlayer_LeavesTheGuestOut()
         {
-            GameResultRecord savedResultExpected = CreateExpectedResult(BetoId);
-            savedResultExpected.Players.Add(CreateResult(BetoId, LoserTotal, PlayerResultStatus.Completed));
+            GameResultRecord savedResultExpected = CreateExpectedResult(EmilioId);
+            savedResultExpected.Players.Add(CreateResult(EmilioId, LoserTotal, PlayerResultStatus.Completed));
             GameSnapshot snapshot = CreateSnapshot(
                 CreateWinner(GuestName, WinnerTotal, true),
-                CreatePlayer(BetoName, LoserTotal, true));
+                CreatePlayer(EmilioName, LoserTotal, true));
 
             _recorder.Record(_settings, snapshot);
 
@@ -145,13 +145,13 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Record_ComputerAndRegisteredPlayer_LeavesTheComputerOut()
         {
-            GameResultRecord savedResultExpected = CreateExpectedResult(BetoId);
-            savedResultExpected.Players.Add(CreateResult(BetoId, LoserTotal, PlayerResultStatus.Completed));
+            GameResultRecord savedResultExpected = CreateExpectedResult(GabrielId);
+            savedResultExpected.Players.Add(CreateResult(GabrielId, LoserTotal, PlayerResultStatus.Completed));
             savedResultExpected.HasComputer = true;
-            PlayerSnapshot computer = CreateWinner(AnaName, WinnerTotal, true);
+            PlayerSnapshot computer = CreateWinner(EmilioName, WinnerTotal, true);
             computer.IsComputer = true;
 
-            _recorder.Record(_settings, CreateSnapshot(computer, CreatePlayer(BetoName, LoserTotal, true)));
+            _recorder.Record(_settings, CreateSnapshot(computer, CreatePlayer(GabrielName, LoserTotal, true)));
 
             Assert.Equivalent(savedResultExpected.Players, _history.SavedResults.Single().Players, strict: true);
         }
@@ -171,12 +171,12 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Record_WinnerWhoLeft_IsSavedAsAbandonedAndNotAsWinner()
         {
-            GameResultRecord savedResultExpected = CreateExpectedResult(BetoId);
-            savedResultExpected.Players.Add(CreateResult(BetoId, WinnerTotal, PlayerResultStatus.Abandoned));
-            savedResultExpected.Players.Add(CreateResult(AnaId, LoserTotal, PlayerResultStatus.Completed));
+            GameResultRecord savedResultExpected = CreateExpectedResult(EmilioId);
+            savedResultExpected.Players.Add(CreateResult(EmilioId, WinnerTotal, PlayerResultStatus.Abandoned));
+            savedResultExpected.Players.Add(CreateResult(GabrielId, LoserTotal, PlayerResultStatus.Completed));
             GameSnapshot snapshot = CreateSnapshot(
-                CreateWinner(BetoName, WinnerTotal, false),
-                CreatePlayer(AnaName, LoserTotal, true));
+                CreateWinner(EmilioName, WinnerTotal, false),
+                CreatePlayer(GabrielName, LoserTotal, true));
 
             _recorder.Record(_settings, snapshot);
 
@@ -186,13 +186,13 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Record_AnnulledGame_SavesEveryPlayerAsAnnulledAndWithoutWinner()
         {
-            GameResultRecord savedResultExpected = CreateExpectedResult(BetoId);
+            GameResultRecord savedResultExpected = CreateExpectedResult(EmilioId);
             savedResultExpected.IsAnnulled = true;
-            savedResultExpected.Players.Add(CreateResult(BetoId, WinnerTotal, PlayerResultStatus.Annulled));
-            savedResultExpected.Players.Add(CreateResult(AnaId, LoserTotal, PlayerResultStatus.Annulled));
+            savedResultExpected.Players.Add(CreateResult(EmilioId, WinnerTotal, PlayerResultStatus.Annulled));
+            savedResultExpected.Players.Add(CreateResult(GabrielId, LoserTotal, PlayerResultStatus.Annulled));
             GameSnapshot snapshot = CreateSnapshot(
-                CreatePlayer(BetoName, WinnerTotal, true),
-                CreatePlayer(AnaName, LoserTotal, false));
+                CreatePlayer(EmilioName, WinnerTotal, true),
+                CreatePlayer(GabrielName, LoserTotal, false));
             snapshot.IsAnnulled = true;
 
             _recorder.Record(_settings, snapshot);
@@ -203,11 +203,11 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void Record_TwoNamesOfTheSameAccount_SavesTheAccountOnce()
         {
-            GameResultRecord savedResultExpected = CreateExpectedResult(AnaId);
-            savedResultExpected.Players.Add(CreateWinnerResult(AnaId, WinnerTotal));
+            GameResultRecord savedResultExpected = CreateExpectedResult(GabrielId);
+            savedResultExpected.Players.Add(CreateWinnerResult(GabrielId, WinnerTotal));
             GameSnapshot snapshot = CreateSnapshot(
-                CreateWinner(AnaName, WinnerTotal, true),
-                CreatePlayer(AnaUsername, LoserTotal, true));
+                CreateWinner(GabrielName, WinnerTotal, true),
+                CreatePlayer(GabrielOtherName, LoserTotal, true));
 
             _recorder.Record(_settings, snapshot);
 

@@ -30,8 +30,8 @@ namespace YachtDice.Server.Tests.Friends
         private const int ThreeDaysAgo = -3;
         private const int SecondReporterId = 4;
         private const int ThirdReporterId = 5;
-        private const string SecondReporterName = "ana";
-        private const string ThirdReporterName = "beto";
+        private const string SecondReporterName = "DanielPL";
+        private const string ThirdReporterName = "SofiaR";
 
         private readonly InMemoryPlayerRepository _players = new InMemoryPlayerRepository();
         private readonly InMemoryPlayerReportRepository _reports = new InMemoryPlayerReportRepository();

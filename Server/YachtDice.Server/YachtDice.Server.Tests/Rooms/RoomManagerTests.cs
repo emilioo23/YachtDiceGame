@@ -38,7 +38,7 @@ namespace YachtDice.Server.Tests.Rooms
         private const string TooLongRoomName = "Una sala con un nombre demasiado largo para la lista";
         private const string HostName = "Emilio";
         private const string PlayerName = "Gabriel";
-        private const string ThirdPlayerName = "Ana";
+        private const string ThirdPlayerName = "DanielPL";
         private const string UnknownRoomCode = "ZZZZZZ";
         private const string UnknownPlayerId = "not-a-player";
         private const int TwoPlayers = 2;
