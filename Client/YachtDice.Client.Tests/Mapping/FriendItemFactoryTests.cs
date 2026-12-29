@@ -12,27 +12,27 @@ namespace YachtDice.Client.Tests.Mapping
     /// </summary>
     public class FriendItemFactoryTests
     {
-        private const string AnaName = "Ana";
-        private const string BetoName = "Beto";
-        private const string CesarName = "Cesar";
-        private const string LowerCaseBetoName = "beto";
-        private const string AnaInitial = "A";
-        private const string BetoInitial = "B";
-        private const string CesarInitial = "C";
+        private const string GabrielName = "gabrielhernande";
+        private const string EmilioName = "Emilio23";
+        private const string DanielName = "DanielPL";
+        private const string LowerCaseEmilioName = "emilio23";
+        private const string GabrielInitial = "G";
+        private const string EmilioInitial = "E";
+        private const string DanielInitial = "D";
         private const string AnyStatus = "Status";
-        private const int AnaAvatarId = 3;
-        private const int BetoAvatarId = 5;
-        private const int CesarAvatarId = 7;
+        private const int GabrielAvatarId = 3;
+        private const int EmilioAvatarId = 5;
+        private const int DanielAvatarId = 7;
 
-        private readonly string[] _friendNames = { CesarName, AnaName, BetoName };
-        private readonly string[] _onlineNames = { LowerCaseBetoName };
+        private readonly string[] _friendNames = { DanielName, GabrielName, EmilioName };
+        private readonly string[] _onlineNames = { LowerCaseEmilioName };
         private readonly FriendPresence _anyPresence = new FriendPresence(AnyStatus, true);
         private readonly Dictionary<string, int> _friends =
             new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase)
             {
-                { CesarName, CesarAvatarId },
-                { AnaName, AnaAvatarId },
-                { BetoName, BetoAvatarId }
+                { DanielName, DanielAvatarId },
+                { GabrielName, GabrielAvatarId },
+                { EmilioName, EmilioAvatarId }
             };
 
         private static FriendPresence OnlinePresence =>
@@ -46,9 +46,9 @@ namespace YachtDice.Client.Tests.Mapping
         {
             FriendItem[] itemsExpected =
             {
-                CreateItem(AnaName, AnaInitial, _anyPresence),
-                CreateItem(BetoName, BetoInitial, _anyPresence),
-                CreateItem(CesarName, CesarInitial, _anyPresence)
+                CreateItem(DanielName, DanielInitial, _anyPresence),
+                CreateItem(EmilioName, EmilioInitial, _anyPresence),
+                CreateItem(GabrielName, GabrielInitial, _anyPresence)
             };
 
             List<FriendItem> itemsResult = FriendItemFactory.Create(_friendNames, _anyPresence);
@@ -59,8 +59,8 @@ namespace YachtDice.Client.Tests.Mapping
         [Fact]
         public void Create_Name_ShowsItsInitial()
         {
-            string[] names = { AnaName };
-            FriendItem[] itemsExpected = { CreateItem(AnaName, AnaInitial, _anyPresence) };
+            string[] names = { GabrielName };
+            FriendItem[] itemsExpected = { CreateItem(GabrielName, GabrielInitial, _anyPresence) };
 
             List<FriendItem> itemsResult = FriendItemFactory.Create(names, _anyPresence);
 
@@ -70,9 +70,9 @@ namespace YachtDice.Client.Tests.Mapping
         [Fact]
         public void CreateOnline_OnlineNameWithOtherCase_ReturnsOnlyThatFriend()
         {
-            FriendItem beto = CreateItem(BetoName, BetoInitial, OnlinePresence);
-            beto.AvatarId = BetoAvatarId;
-            FriendItem[] itemsExpected = { beto };
+            FriendItem emilio = CreateItem(EmilioName, EmilioInitial, OnlinePresence);
+            emilio.AvatarId = EmilioAvatarId;
+            FriendItem[] itemsExpected = { emilio };
 
             List<FriendItem> itemsResult = FriendItemFactory.CreateOnline(_friends, _onlineNames);
 
@@ -82,11 +82,11 @@ namespace YachtDice.Client.Tests.Mapping
         [Fact]
         public void CreateOffline_OneFriendOnline_ReturnsTheOtherFriends()
         {
-            FriendItem ana = CreateItem(AnaName, AnaInitial, OfflinePresence);
-            FriendItem cesar = CreateItem(CesarName, CesarInitial, OfflinePresence);
-            ana.AvatarId = AnaAvatarId;
-            cesar.AvatarId = CesarAvatarId;
-            FriendItem[] itemsExpected = { ana, cesar };
+            FriendItem gabriel = CreateItem(GabrielName, GabrielInitial, OfflinePresence);
+            FriendItem daniel = CreateItem(DanielName, DanielInitial, OfflinePresence);
+            gabriel.AvatarId = GabrielAvatarId;
+            daniel.AvatarId = DanielAvatarId;
+            FriendItem[] itemsExpected = { daniel, gabriel };
 
             List<FriendItem> itemsResult = FriendItemFactory.CreateOffline(_friends, _onlineNames);
 
@@ -98,13 +98,13 @@ namespace YachtDice.Client.Tests.Mapping
         {
             List<FriendItem> friendItems = FriendItemFactory.CreateOnline(_friends, _onlineNames);
 
-            Assert.Equal(BetoAvatarId, friendItems[0].AvatarId);
+            Assert.Equal(EmilioAvatarId, friendItems[0].AvatarId);
         }
 
         [Fact]
         public void CreateOffline_EveryoneOnline_ReturnsNoFriends()
         {
-            string[] everyoneOnline = { AnaName, BetoName, CesarName };
+            string[] everyoneOnline = { GabrielName, EmilioName, DanielName };
 
             List<FriendItem> friendItems = FriendItemFactory.CreateOffline(_friends, everyoneOnline);
 
@@ -115,7 +115,7 @@ namespace YachtDice.Client.Tests.Mapping
         public void Create_RequestWithoutAvatar_LeavesTheAvatarUnknown()
         {
             const int UnknownAvatarId = 0;
-            string[] names = { AnaName };
+            string[] names = { GabrielName };
 
             List<FriendItem> friendItems = FriendItemFactory.Create(names, _anyPresence);
 

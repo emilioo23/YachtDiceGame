@@ -12,38 +12,22 @@ namespace YachtDice.Client.Tests.Mapping
     /// </summary>
     public class FinalPlaceFactoryTests
     {
-        private const string PlayerId = "ana-id";
-        private const string PlayerName = "Ana";
+        private const string PlayerId = "player-id";
+        private const string PlayerName = "gabrielhernande";
+        private const string GuestName = "Invitado";
         private const int Total = 250;
         private const int Experience = 40;
         private const int UpperSubtotal = 70;
         private const int UpperBonus = 35;
         private const int YachtBonus = 100;
 
-        private readonly GameState _state = new GameState
-        {
-            Players = new[]
-            {
-                new PlayerScorecard
-                {
-                    PlayerId = PlayerId,
-                    Name = PlayerName,
-                    Total = Total,
-                    ExperienceGained = Experience,
-                    UpperSubtotal = UpperSubtotal,
-                    UpperBonus = UpperBonus,
-                    YachtBonus = YachtBonus
-                }
-            }
-        };
-
         [Fact]
         public void Create_RegisteredPlayer_CopiesTheScorecardAndMarksTheAccount()
         {
             var players = new[] { new GamePlayer { Id = PlayerId, IsRegistered = true } };
-            FinalPlace[] placesExpected = { CreatePlace(true) };
+            FinalPlace[] placesExpected = { CreatePlace(PlayerName, true) };
 
-            List<FinalPlace> placesResult = FinalPlaceFactory.Create(_state, players);
+            List<FinalPlace> placesResult = FinalPlaceFactory.Create(CreateState(PlayerName), players);
 
             Assert.Equivalent(placesExpected, placesResult, strict: true);
         }
@@ -52,16 +36,33 @@ namespace YachtDice.Client.Tests.Mapping
         public void Create_Guest_DoesNotMarkAnAccount()
         {
             var players = new[] { new GamePlayer { Id = PlayerId, IsRegistered = false } };
-            FinalPlace[] placesExpected = { CreatePlace(false) };
+            FinalPlace[] placesExpected = { CreatePlace(GuestName, false) };
 
-            List<FinalPlace> placesResult = FinalPlaceFactory.Create(_state, players);
+            List<FinalPlace> placesResult = FinalPlaceFactory.Create(CreateState(GuestName), players);
 
             Assert.Equivalent(placesExpected, placesResult, strict: true);
         }
 
-        private static FinalPlace CreatePlace(bool isRegistered)
+        private static GameState CreateState(string playerName)
         {
-            return new FinalPlace(PlayerId, PlayerName, Total)
+            var scorecard = new PlayerScorecard
+            {
+                PlayerId = PlayerId,
+                Name = playerName,
+                Total = Total,
+                ExperienceGained = Experience,
+                UpperSubtotal = UpperSubtotal,
+                UpperBonus = UpperBonus,
+                YachtBonus = YachtBonus
+            };
+            var state = new GameState { Players = new[] { scorecard } };
+
+            return state;
+        }
+
+        private static FinalPlace CreatePlace(string playerName, bool isRegistered)
+        {
+            var place = new FinalPlace(PlayerId, playerName, Total)
             {
                 IsRegistered = isRegistered,
                 ExperienceGained = Experience,
@@ -69,6 +70,8 @@ namespace YachtDice.Client.Tests.Mapping
                 UpperBonus = UpperBonus,
                 YachtBonus = YachtBonus
             };
+
+            return place;
         }
     }
 }

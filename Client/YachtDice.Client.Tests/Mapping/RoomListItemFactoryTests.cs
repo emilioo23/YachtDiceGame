@@ -14,11 +14,11 @@ namespace YachtDice.Client.Tests.Mapping
     public class RoomListItemFactoryTests
     {
         private const string RoomId = "room-1";
-        private const string HostName = "Ana";
+        private const string HostName = "gabrielhernande";
         private const int TwoPlayers = 2;
         private const int FourPlayers = 4;
 
-        private const string HostInitial = "A";
+        private const string HostInitial = "G";
 
         [Fact]
         public void Create_RoomWithFreeSeats_ReturnsTheRowWithTheDataOfTheRoom()

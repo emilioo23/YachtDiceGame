@@ -11,8 +11,8 @@ namespace YachtDice.Client.Tests.Messages
     public class InvitationResultMessagesTests
     {
         private const int UnknownCode = 99;
-        private const string FriendName = "Beto";
-        private const string OtherFriendName = "Ana";
+        private const string FriendName = "Emilio23";
+        private const string OtherFriendName = "gabrielhernande";
 
         [Fact]
         public void GetMessage_Sent_IncludesTheNameOfTheFriend()

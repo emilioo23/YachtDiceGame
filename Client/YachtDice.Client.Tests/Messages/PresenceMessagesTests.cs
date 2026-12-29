@@ -10,7 +10,7 @@ namespace YachtDice.Client.Tests.Messages
     /// </summary>
     public class PresenceMessagesTests
     {
-        private const string PlayerName = "Beto";
+        private const string PlayerName = "Emilio23";
         private const int UnknownEvent = 99;
         private const string NameWithBraces = "{0}";
 

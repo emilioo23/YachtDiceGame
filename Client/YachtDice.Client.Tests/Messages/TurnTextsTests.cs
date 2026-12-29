@@ -12,8 +12,8 @@ namespace YachtDice.Client.Tests.Messages
     /// </summary>
     public class TurnTextsTests
     {
-        private const string PlayerId = "ana-id";
-        private const string PlayerName = "Ana";
+        private const string PlayerId = "emilio-id";
+        private const string PlayerName = "Emilio23";
         private const int NoRolls = 0;
         private const int OneRoll = 1;
 

@@ -10,10 +10,10 @@ namespace YachtDice.Client.Tests.Mapping
     /// </summary>
     public class GameStateReaderTests
     {
-        private const string PlayerId = "ana-id";
-        private const string OpponentId = "beto-id";
+        private const string PlayerId = "gabriel-id";
+        private const string OpponentId = "emilio-id";
         private const string UnknownId = "unknown-id";
-        private const string PlayerName = "Ana";
+        private const string PlayerName = "gabrielhernande";
         private const int YachtPoints = 50;
         private const int YachtBonus = 100;
 

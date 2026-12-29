@@ -15,7 +15,7 @@ namespace YachtDice.Client.Tests.Rooms
         private const string ThirdId = "id-3";
         private const string FirstName = "Emilio";
         private const string SecondName = "Gabriel";
-        private const string ThirdName = "Ana";
+        private const string ThirdName = "DanielPL";
 
         [Fact]
         public void FindDeparted_SamePlayers_ReturnsNobody()

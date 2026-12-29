@@ -13,8 +13,8 @@ namespace YachtDice.Client.Tests.Mapping
     {
         private const string LocalId = "local";
         private const string OpponentId = "opponent";
-        private const string LocalName = "Ana";
-        private const string OpponentName = "Beto";
+        private const string LocalName = "gabrielhernande";
+        private const string OpponentName = "Emilio23";
         private const string ComputerId = "computer";
         private const string ComputerName = "CPU";
 

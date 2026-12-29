@@ -9,7 +9,7 @@ namespace YachtDice.Client.Tests.Game
     public class FinalPlaceTests
     {
         private const string PlayerId = "a";
-        private const string PlayerName = "Ana";
+        private const string PlayerName = "gabrielhernande";
         private const int Total = 150;
         private const int SecondRank = 2;
         private const int UpperSubtotal = 70;

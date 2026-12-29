@@ -9,12 +9,12 @@ namespace YachtDice.Client.Tests.Game
     /// </summary>
     public class StandingsBuilderTests
     {
-        private const string AnaId = "a";
-        private const string BetoId = "b";
-        private const string CesarId = "c";
-        private const string AnaName = "Ana";
-        private const string BetoName = "Beto";
-        private const string CesarName = "Cesar";
+        private const string GabrielId = "gabriel-id";
+        private const string EmilioId = "emilio-id";
+        private const string DanielId = "daniel-id";
+        private const string GabrielName = "gabrielhernande";
+        private const string EmilioName = "Emilio23";
+        private const string DanielName = "DanielPL";
         private const int LowTotal = 120;
         private const int MiddleTotal = 150;
         private const int HighTotal = 200;
@@ -28,15 +28,15 @@ namespace YachtDice.Client.Tests.Game
         {
             FinalPlace[] entries =
             {
-                new FinalPlace(AnaId, AnaName, LowTotal),
-                new FinalPlace(BetoId, BetoName, HighTotal),
-                new FinalPlace(CesarId, CesarName, MiddleTotal)
+                new FinalPlace(GabrielId, GabrielName, LowTotal),
+                new FinalPlace(EmilioId, EmilioName, HighTotal),
+                new FinalPlace(DanielId, DanielName, MiddleTotal)
             };
             FinalPlace[] standingsExpected =
             {
-                new FinalPlace(BetoId, BetoName, HighTotal) { Rank = FirstPlace },
-                new FinalPlace(CesarId, CesarName, MiddleTotal) { Rank = SecondPlace },
-                new FinalPlace(AnaId, AnaName, LowTotal) { Rank = ThirdPlace }
+                new FinalPlace(EmilioId, EmilioName, HighTotal) { Rank = FirstPlace },
+                new FinalPlace(DanielId, DanielName, MiddleTotal) { Rank = SecondPlace },
+                new FinalPlace(GabrielId, GabrielName, LowTotal) { Rank = ThirdPlace }
             };
 
             IReadOnlyList<FinalPlace> standingsResult = StandingsBuilder.Build(entries);
@@ -49,15 +49,15 @@ namespace YachtDice.Client.Tests.Game
         {
             FinalPlace[] entries =
             {
-                new FinalPlace(AnaId, AnaName, HighTotal),
-                new FinalPlace(BetoId, BetoName, HighTotal),
-                new FinalPlace(CesarId, CesarName, MiddleTotal)
+                new FinalPlace(GabrielId, GabrielName, HighTotal),
+                new FinalPlace(EmilioId, EmilioName, HighTotal),
+                new FinalPlace(DanielId, DanielName, MiddleTotal)
             };
             FinalPlace[] standingsExpected =
             {
-                new FinalPlace(AnaId, AnaName, HighTotal) { Rank = FirstPlace },
-                new FinalPlace(BetoId, BetoName, HighTotal) { Rank = FirstPlace },
-                new FinalPlace(CesarId, CesarName, MiddleTotal) { Rank = ThirdPlace }
+                new FinalPlace(GabrielId, GabrielName, HighTotal) { Rank = FirstPlace },
+                new FinalPlace(EmilioId, EmilioName, HighTotal) { Rank = FirstPlace },
+                new FinalPlace(DanielId, DanielName, MiddleTotal) { Rank = ThirdPlace }
             };
 
             IReadOnlyList<FinalPlace> standingsResult = StandingsBuilder.Build(entries);
@@ -70,13 +70,13 @@ namespace YachtDice.Client.Tests.Game
         {
             FinalPlace[] entries =
             {
-                new FinalPlace(AnaId, AnaName, TiedTotal),
-                new FinalPlace(BetoId, BetoName, TiedTotal)
+                new FinalPlace(GabrielId, GabrielName, TiedTotal),
+                new FinalPlace(EmilioId, EmilioName, TiedTotal)
             };
             FinalPlace[] standingsExpected =
             {
-                new FinalPlace(AnaId, AnaName, TiedTotal) { Rank = FirstPlace },
-                new FinalPlace(BetoId, BetoName, TiedTotal) { Rank = FirstPlace }
+                new FinalPlace(GabrielId, GabrielName, TiedTotal) { Rank = FirstPlace },
+                new FinalPlace(EmilioId, EmilioName, TiedTotal) { Rank = FirstPlace }
             };
 
             IReadOnlyList<FinalPlace> standingsResult = StandingsBuilder.Build(entries);
