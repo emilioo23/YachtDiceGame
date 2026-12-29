@@ -108,18 +108,26 @@ namespace YachtDice.Server.Logic.Game
 
         private int CountWaitingGames()
         {
+            int waitingCount;
+
             lock (_syncRoot)
             {
-                return _waitingGames.Count;
+                waitingCount = _waitingGames.Count;
             }
+
+            return waitingCount;
         }
 
         private FinishedGame TakeWaitingGame()
         {
+            FinishedGame waitingGame;
+
             lock (_syncRoot)
             {
-                return _waitingGames.Dequeue();
+                waitingGame = _waitingGames.Dequeue();
             }
+
+            return waitingGame;
         }
 
         private void RestartClock()
