@@ -22,7 +22,7 @@ namespace YachtDice.Server.Logic.Game
         /// Tells whether a saved game has data that the game can really have: a speed that exists or no speed,
         /// which means the normal one, at least one player, a number of rolls from zero to the most that a turn
         /// allows, five dice that show a face from one to six once the player rolled, and, for each player,
-        /// points and bonuses inside what the scorecard allows.
+        /// a name and points and bonuses inside what the scorecard allows.
         /// </summary>
         /// <param name="record">The saved game to check.</param>
         /// <returns>True if the game can be restored, false if its data is not valid.</returns>
@@ -65,10 +65,11 @@ namespace YachtDice.Server.Logic.Game
             int categoryCount = ScoreCalculator.All.Count;
             Func<ScoreRecord, bool> arePointsInRange =
                 score => score.Points >= NoPoints && score.Points <= ScoreCalculator.MaximumCategoryPoints;
+            bool hasName = !string.IsNullOrWhiteSpace(player.PlayerName);
             bool isBonusInRange = player.YachtBonusCount >= NoBonuses && player.YachtBonusCount <= categoryCount;
-            bool areScoresWithinLimit = player.Scores.Count <= categoryCount;
+            bool areScoresValid = player.Scores.Count <= categoryCount && player.Scores.All(arePointsInRange);
 
-            return isBonusInRange && areScoresWithinLimit && player.Scores.All(arePointsInRange);
+            return hasName && isBonusInRange && areScoresValid;
         }
     }
 }

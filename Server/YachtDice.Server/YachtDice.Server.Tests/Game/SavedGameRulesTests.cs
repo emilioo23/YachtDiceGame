@@ -68,6 +68,20 @@ namespace YachtDice.Server.Tests.Game
         }
 
         [Theory]
+        [InlineData(null)]
+        [InlineData("")]
+        [InlineData(" ")]
+        public void IsValid_PlayerWithoutName_ReturnsFalse(string playerName)
+        {
+            GameCheckpointRecord record = CreateRecord();
+            record.Players[FirstIndex].PlayerName = playerName;
+
+            bool isValidResult = SavedGameRules.IsValid(record);
+
+            Assert.False(isValidResult);
+        }
+
+        [Theory]
         [InlineData(NoFace)]
         [InlineData(TooHighFace)]
         [InlineData(FarTooHighFace)]
