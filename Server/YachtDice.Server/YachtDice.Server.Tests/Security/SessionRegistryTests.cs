@@ -142,6 +142,29 @@ namespace YachtDice.Server.Tests.Security
         }
 
         [Fact]
+        public void EndFor_PlayerWhoWaitsForTheCode_CannotActivateTheSession()
+        {
+            string token = _sessions.StartPending(PlayerName, ChallengeId);
+            _sessions.EndFor(PlayerName);
+
+            _sessions.Activate(ChallengeId);
+
+            Assert.False(_sessions.TryGetPlayerName(token, out _));
+        }
+
+        [Fact]
+        public void Rename_PlayerWhoWaitsForTheCode_ActivatesTheSessionWithTheNewName()
+        {
+            string token = _sessions.StartPending(PlayerName, ChallengeId);
+            _sessions.Rename(PlayerName, NewPlayerName);
+
+            _sessions.Activate(ChallengeId);
+
+            _sessions.TryGetPlayerName(token, out string playerNameResult);
+            Assert.Equal(NewPlayerName, playerNameResult);
+        }
+
+        [Fact]
         public void Start_TwoPlayers_GivesDifferentTokens()
         {
             string firstToken = _sessions.Start(PlayerName);

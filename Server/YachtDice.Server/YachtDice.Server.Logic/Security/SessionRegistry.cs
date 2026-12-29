@@ -143,7 +143,8 @@ namespace YachtDice.Server.Logic.Security
         }
 
         /// <summary>
-        /// Ends every session of a player, for example when the player logs out or deletes the account.
+        /// Ends every session of a player, for example when the player logs out or deletes the account. A session
+        /// that waits for the code also ends, so the player cannot confirm it later.
         /// </summary>
         /// <param name="playerName">Name of the player.</param>
         public void EndFor(string playerName)
@@ -151,11 +152,12 @@ namespace YachtDice.Server.Logic.Security
             lock (_syncRoot)
             {
                 RemoveSessionsOf(playerName);
+                RemovePendingOf(playerName);
             }
         }
 
         /// <summary>
-        /// Keeps the sessions of a player who changed the name.
+        /// Keeps the sessions of a player who changed the name, also the ones that wait for the code.
         /// </summary>
         /// <param name="currentName">Name that the player had.</param>
         /// <param name="newName">New name of the player.</param>
@@ -169,6 +171,8 @@ namespace YachtDice.Server.Logic.Security
                 {
                     _playerNamesByToken[token] = newName;
                 }
+
+                RenamePendingOf(currentName, newName);
             }
         }
 
@@ -200,6 +204,16 @@ namespace YachtDice.Server.Logic.Security
             return _playerNamesByToken.Where(isOfPlayer).Select(session => session.Key).ToList();
         }
 
+        private List<string> FindChallengesOf(string playerName)
+        {
+            Func<string, bool> isOfPlayer = challengeId => string.Equals(
+                _pendingByChallenge[challengeId].Value,
+                playerName,
+                StringComparison.OrdinalIgnoreCase);
+
+            return _pendingByChallenge.Keys.Where(isOfPlayer).ToList();
+        }
+
         private void ReplaceSessionsOf(string playerName)
         {
             foreach (string token in FindTokensOf(playerName))
@@ -214,6 +228,24 @@ namespace YachtDice.Server.Logic.Security
             foreach (string token in FindTokensOf(playerName))
             {
                 _playerNamesByToken.Remove(token);
+            }
+        }
+
+        private void RemovePendingOf(string playerName)
+        {
+            foreach (string challengeId in FindChallengesOf(playerName))
+            {
+                _pendingByChallenge.Remove(challengeId);
+            }
+        }
+
+        private void RenamePendingOf(string currentName, string newName)
+        {
+            foreach (string challengeId in FindChallengesOf(currentName))
+            {
+                string token = _pendingByChallenge[challengeId].Key;
+
+                _pendingByChallenge[challengeId] = new KeyValuePair<string, string>(token, newName);
             }
         }
     }
