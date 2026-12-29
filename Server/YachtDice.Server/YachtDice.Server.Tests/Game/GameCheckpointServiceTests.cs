@@ -21,6 +21,7 @@ namespace YachtDice.Server.Tests.Game
         private const string FriendName = "Gabriel";
         private const string GuestName = "Invitado";
         private const string LeftoverRoomCode = "ROOM01";
+        private const string OtherRoomCode = "ROOM02";
         private const string Separator = ", ";
         private const int HostAccountId = 1;
         private const int FriendAccountId = 2;
@@ -211,6 +212,22 @@ namespace YachtDice.Server.Tests.Game
             new GameCheckpointService(_players, _checkpoints).LoadAll();
 
             Assert.Null(_checkpoints.Find(LeftoverRoomCode));
+        }
+
+        [Fact]
+        public void LoadAll_InvalidGameThatCannotBeRemoved_StillReturnsTheOtherGame()
+        {
+            GameCheckpointRecord invalidRecord = CreateSavedRecord();
+            invalidRecord.Dice[FirstIndex].Value = FarOutFace;
+            GameCheckpointRecord validRecord = CreateSavedRecord();
+            validRecord.RoomCode = OtherRoomCode;
+            _checkpoints.Save(invalidRecord);
+            _checkpoints.Save(validRecord);
+            _checkpoints.IsBroken = true;
+
+            List<GameSnapshot> games = new GameCheckpointService(_players, _checkpoints).LoadAll();
+
+            Assert.Equal(OtherRoomCode, games.Single().RoomCode);
         }
 
         [Fact]

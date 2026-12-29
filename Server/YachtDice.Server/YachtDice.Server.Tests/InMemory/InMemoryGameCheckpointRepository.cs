@@ -59,6 +59,11 @@ namespace YachtDice.Server.Tests.InMemory
         /// <inheritdoc />
         public void Remove(string roomCode)
         {
+            if (IsBroken)
+            {
+                throw new DataAccessException(FailureMessage);
+            }
+
             _checkpoints.Remove(roomCode);
         }
     }

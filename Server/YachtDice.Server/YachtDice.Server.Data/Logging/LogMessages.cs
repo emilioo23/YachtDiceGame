@@ -1238,6 +1238,12 @@
             "A saved game was discarded because its data is not valid.";
 
         /// <summary>
+        /// Log entry: A saved game with data that is not valid could not be removed.
+        /// </summary>
+        public const string SavedGameNotDiscardedLogMessage =
+            "A saved game with data that is not valid could not be removed.";
+
+        /// <summary>
         /// Log entry: Games in progress restored after the restart: {0}.
         /// </summary>
         public const string GamesRestoredLogFormat = "Games in progress restored after the restart: {0}.";

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using YachtDice.Server.Data.Exceptions;
 using YachtDice.Server.Data.Logging;
 using YachtDice.Server.Data.Repositories;
 using YachtDice.Server.Logic.Logging;
@@ -159,8 +160,15 @@ namespace YachtDice.Server.Logic.Game
         {
             foreach (GameCheckpointRecord record in invalidRecords.ToList())
             {
-                _checkpointRepository.Remove(record.RoomCode);
-                _logger.Warning(LogMessages.SavedGameDiscardedLogMessage);
+                try
+                {
+                    _checkpointRepository.Remove(record.RoomCode);
+                    _logger.Warning(LogMessages.SavedGameDiscardedLogMessage);
+                }
+                catch (DataAccessException ex)
+                {
+                    _logger.Error(ex, LogMessages.SavedGameNotDiscardedLogMessage);
+                }
             }
         }
 
