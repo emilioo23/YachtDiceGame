@@ -20,9 +20,10 @@ namespace YachtDice.Server.Services.Common
         /// Initializes the factory with the logger of the service, so the log tells which service failed.
         /// </summary>
         /// <param name="logger">Logger of the service.</param>
+        /// <exception cref="ArgumentNullException">The logger is null.</exception>
         public ServiceFaultFactory(LogicLogging.AppLogger logger)
         {
-            _logger = logger;
+            _logger = logger ?? throw new ArgumentNullException(nameof(logger), LogMessages.NullLoggerMessage);
         }
 
         /// <summary>
@@ -30,11 +31,11 @@ namespace YachtDice.Server.Services.Common
         /// </summary>
         /// <param name="operationName">Name of the service operation, for the log.</param>
         /// <returns>The fault to throw.</returns>
-        public FaultException<Contracts.ServiceFault> CreateMissingData(string operationName)
+        public FaultException<Contracts.ServiceFault> CreateMissingDataFault(string operationName)
         {
             _logger.Warning(Describe(LogMessages.NullDataLogFormat, operationName));
 
-            return Create(Contracts.ServiceErrorCode.ValidationFailed, LogMessages.ServiceNullDataMessage);
+            return CreateFault(Contracts.ServiceErrorCode.ValidationFailed, LogMessages.ServiceNullDataMessage);
         }
 
         /// <summary>
@@ -42,11 +43,11 @@ namespace YachtDice.Server.Services.Common
         /// </summary>
         /// <param name="operationName">Name of the service operation, for the log.</param>
         /// <returns>The fault to throw.</returns>
-        public FaultException<Contracts.ServiceFault> CreateAccountName(string operationName)
+        public FaultException<Contracts.ServiceFault> CreateRegisteredNameFault(string operationName)
         {
             _logger.Warning(Describe(LogMessages.AccountNameLogFormat, operationName));
 
-            return Create(Contracts.ServiceErrorCode.ValidationFailed, LogMessages.AccountNameMessage);
+            return CreateFault(Contracts.ServiceErrorCode.ValidationFailed, LogMessages.AccountNameMessage);
         }
 
         /// <summary>
@@ -55,11 +56,11 @@ namespace YachtDice.Server.Services.Common
         /// <param name="exception">Failure to write in the log.</param>
         /// <param name="operationName">Name of the service operation, for the log.</param>
         /// <returns>The fault to throw.</returns>
-        public FaultException<Contracts.ServiceFault> CreateDatabase(Exception exception, string operationName)
+        public FaultException<Contracts.ServiceFault> CreateDatabaseFault(Exception exception, string operationName)
         {
             _logger.Error(exception, Describe(LogMessages.DatabaseLogFormat, operationName));
 
-            return Create(Contracts.ServiceErrorCode.DatabaseUnavailable, LogMessages.DatabaseFaultMessage);
+            return CreateFault(Contracts.ServiceErrorCode.DatabaseUnavailable, LogMessages.DatabaseFaultMessage);
         }
 
         /// <summary>
@@ -68,11 +69,11 @@ namespace YachtDice.Server.Services.Common
         /// <param name="exception">Failure to write in the log.</param>
         /// <param name="operationName">Name of the service operation, for the log.</param>
         /// <returns>The fault to throw.</returns>
-        public FaultException<Contracts.ServiceFault> CreateInvalidData(Exception exception, string operationName)
+        public FaultException<Contracts.ServiceFault> CreateInvalidDataFault(Exception exception, string operationName)
         {
             _logger.Error(exception, Describe(LogMessages.InvalidDataLogFormat, operationName));
 
-            return Create(Contracts.ServiceErrorCode.ValidationFailed, LogMessages.ServiceInvalidDataMessage);
+            return CreateFault(Contracts.ServiceErrorCode.ValidationFailed, LogMessages.ServiceInvalidDataMessage);
         }
 
         /// <summary>
@@ -81,11 +82,11 @@ namespace YachtDice.Server.Services.Common
         /// <param name="exception">Failure to write in the log.</param>
         /// <param name="operationName">Name of the service operation, for the log.</param>
         /// <returns>The fault to throw.</returns>
-        public FaultException<Contracts.ServiceFault> CreateUnexpected(Exception exception, string operationName)
+        public FaultException<Contracts.ServiceFault> CreateUnexpectedFault(Exception exception, string operationName)
         {
             _logger.Error(exception, Describe(LogMessages.UnexpectedLogFormat, operationName));
 
-            return Create(Contracts.ServiceErrorCode.UnexpectedError, LogMessages.UnexpectedFaultMessage);
+            return CreateFault(Contracts.ServiceErrorCode.UnexpectedError, LogMessages.UnexpectedFaultMessage);
         }
 
         /// <summary>
@@ -93,11 +94,11 @@ namespace YachtDice.Server.Services.Common
         /// </summary>
         /// <param name="operationName">Name of the service operation, for the log.</param>
         /// <returns>The fault to throw.</returns>
-        public FaultException<Contracts.ServiceFault> CreateSessionReplaced(string operationName)
+        public FaultException<Contracts.ServiceFault> CreateSessionReplacedFault(string operationName)
         {
             _logger.Warning(Describe(LogMessages.RejectedSessionLogFormat, operationName));
 
-            return Create(Contracts.ServiceErrorCode.SessionReplaced, LogMessages.SessionReplacedMessage);
+            return CreateFault(Contracts.ServiceErrorCode.SessionReplaced, LogMessages.SessionReplacedMessage);
         }
 
         /// <summary>
@@ -105,14 +106,16 @@ namespace YachtDice.Server.Services.Common
         /// </summary>
         /// <param name="operationName">Name of the service operation, for the log.</param>
         /// <returns>The fault to throw.</returns>
-        public FaultException<Contracts.ServiceFault> CreateSessionExpired(string operationName)
+        public FaultException<Contracts.ServiceFault> CreateSessionExpiredFault(string operationName)
         {
             _logger.Warning(Describe(LogMessages.RejectedSessionLogFormat, operationName));
 
-            return Create(Contracts.ServiceErrorCode.SessionExpired, LogMessages.SessionExpiredMessage);
+            return CreateFault(Contracts.ServiceErrorCode.SessionExpired, LogMessages.SessionExpiredMessage);
         }
 
-        private static FaultException<Contracts.ServiceFault> Create(Contracts.ServiceErrorCode code, string message)
+        private static FaultException<Contracts.ServiceFault> CreateFault(
+            Contracts.ServiceErrorCode code,
+            string message)
         {
             var fault = new Contracts.ServiceFault
             {

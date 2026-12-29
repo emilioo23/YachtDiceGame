@@ -125,7 +125,7 @@ namespace YachtDice.Server.Services.Common
             }
             else if (_access.PlayerIds.FindPlayerId(guestName) != LogicFriends.FriendshipService.NoPlayerId)
             {
-                throw _faults.CreateAccountName(operationName);
+                throw _faults.CreateRegisteredNameFault(operationName);
             }
 
             return playerName;
@@ -172,7 +172,7 @@ namespace YachtDice.Server.Services.Common
         {
             if (data == null)
             {
-                throw _faults.CreateMissingData(operationName);
+                throw _faults.CreateMissingDataFault(operationName);
             }
         }
 
@@ -190,15 +190,15 @@ namespace YachtDice.Server.Services.Common
             }
             catch (DataExceptions.DataAccessException ex)
             {
-                throw _faults.CreateDatabase(ex, operationName);
+                throw _faults.CreateDatabaseFault(ex, operationName);
             }
             catch (ArgumentException ex)
             {
-                throw _faults.CreateInvalidData(ex, operationName);
+                throw _faults.CreateInvalidDataFault(ex, operationName);
             }
             catch (Exception ex)
             {
-                throw _faults.CreateUnexpected(ex, operationName);
+                throw _faults.CreateUnexpectedFault(ex, operationName);
             }
 
             return operationResult;
@@ -210,11 +210,11 @@ namespace YachtDice.Server.Services.Common
 
             if (Sessions.WasReplaced(sessionToken))
             {
-                fault = _faults.CreateSessionReplaced(operationName);
+                fault = _faults.CreateSessionReplacedFault(operationName);
             }
             else
             {
-                fault = _faults.CreateSessionExpired(operationName);
+                fault = _faults.CreateSessionExpiredFault(operationName);
             }
 
             return fault;

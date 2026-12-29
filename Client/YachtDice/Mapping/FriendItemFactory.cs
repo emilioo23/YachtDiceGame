@@ -39,7 +39,7 @@ namespace YachtDice.Mapping
             var presence = new FriendPresence(Strings.MainMenu_Friends_StatusOnline, true);
             Func<string, bool> isOnline = friendName => IsOnline(friendName, onlineNames);
 
-            return WithAvatars(Create(friends.Keys.Where(isOnline), presence), friends);
+            return AssignAvatars(Create(friends.Keys.Where(isOnline), presence), friends);
         }
 
         /// <summary>
@@ -53,10 +53,10 @@ namespace YachtDice.Mapping
             Func<string, bool> isNotOnline = friendName => !IsOnline(friendName, onlineNames);
             var presence = new FriendPresence(Strings.MainMenu_Friends_StatusOffline, false);
 
-            return WithAvatars(Create(friends.Keys.Where(isNotOnline), presence), friends);
+            return AssignAvatars(Create(friends.Keys.Where(isNotOnline), presence), friends);
         }
 
-        private static List<FriendItem> WithAvatars(List<FriendItem> friendItems, IDictionary<string, int> friends)
+        private static List<FriendItem> AssignAvatars(List<FriendItem> friendItems, IDictionary<string, int> friends)
         {
             foreach (FriendItem friendItem in friendItems)
             {
