@@ -9,14 +9,15 @@ namespace YachtDice.Server.Data.Repositories
     public interface IGameHistoryRepository
     {
         /// <summary>
-        /// Gets the result of every game played by a player.
+        /// Gets the result of every game that a player played, without the annulled ones.
         /// </summary>
         /// <param name="playerId">Identifier of the player.</param>
         /// <returns>The results of the player, or an empty list if there are none.</returns>
         List<GameHistoryPlayer> FindByPlayerId(int playerId);
 
         /// <summary>
-        /// Gets the result of every game that a player played against at least one computer player.
+        /// Gets the result of every game that a player played against at least one computer player, without the
+        /// annulled ones.
         /// </summary>
         /// <param name="playerId">Identifier of the player.</param>
         /// <returns>The results of the player, or an empty list if there are none.</returns>

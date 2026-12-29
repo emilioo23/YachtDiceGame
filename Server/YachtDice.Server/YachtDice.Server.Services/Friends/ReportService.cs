@@ -67,7 +67,7 @@ namespace YachtDice.Server.Services.Friends
 
             if (status == LogicFriends.ReportStatus.SentAndSuspended)
             {
-                Sessions.EndFor(details.ReportedName.Trim());
+                Sessions.EndSessions(details.ReportedName.Trim());
                 status = LogicFriends.ReportStatus.Sent;
             }
 

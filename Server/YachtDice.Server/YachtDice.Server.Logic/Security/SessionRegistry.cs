@@ -147,7 +147,7 @@ namespace YachtDice.Server.Logic.Security
         /// that waits for the code also ends, so the player cannot confirm it later.
         /// </summary>
         /// <param name="playerName">Name of the player.</param>
-        public void EndFor(string playerName)
+        public void EndSessions(string playerName)
         {
             lock (_syncRoot)
             {
@@ -161,7 +161,7 @@ namespace YachtDice.Server.Logic.Security
         /// </summary>
         /// <param name="currentName">Name that the player had.</param>
         /// <param name="newName">New name of the player.</param>
-        public void Rename(string currentName, string newName)
+        public void RenamePlayer(string currentName, string newName)
         {
             lock (_syncRoot)
             {

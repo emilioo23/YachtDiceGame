@@ -70,7 +70,7 @@ namespace YachtDice.Server.Tests.Presence
         public void Connect_TokenOfAnEndedSession_ReturnsNoOnlinePlayers()
         {
             string token = _sessions.Start(PlayerName);
-            _sessions.EndFor(PlayerName);
+            _sessions.EndSessions(PlayerName);
 
             string[] onlinePlayers = _service.Connect(token);
 

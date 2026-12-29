@@ -58,7 +58,7 @@ namespace YachtDice.Server.Services.Players
 
             if (status == LogicPlayers.UsernameChangeStatus.Success)
             {
-                Sessions.Rename(currentName, newUsername.Trim());
+                Sessions.RenamePlayer(currentName, newUsername.Trim());
             }
 
             return Mapping.EnumMapper
@@ -71,7 +71,7 @@ namespace YachtDice.Server.Services.Players
 
             if (status == LogicPlayers.AccountDeletionStatus.Success)
             {
-                Sessions.EndFor(playerName);
+                Sessions.EndSessions(playerName);
             }
 
             return Mapping.EnumMapper.Map<LogicPlayers.AccountDeletionStatus, Contracts.AccountDeletionResultCode>(

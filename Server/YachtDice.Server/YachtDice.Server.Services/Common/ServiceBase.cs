@@ -123,7 +123,7 @@ namespace YachtDice.Server.Services.Common
             {
                 playerName = FindSessionPlayer(sessionToken, operationName);
             }
-            else if (_access.PlayerIds.FindPlayerId(guestName) != LogicFriends.FriendshipService.NoPlayerId)
+            else if (_access.PlayerIdFinder.FindPlayerId(guestName) != LogicFriends.FriendshipService.NoPlayerId)
             {
                 throw _faults.CreateRegisteredNameFault(operationName);
             }
@@ -138,7 +138,7 @@ namespace YachtDice.Server.Services.Common
         /// <returns>The text to write in the log.</returns>
         protected string DescribePlayer(string displayName)
         {
-            return LogicLogging.PlayerLogName.Describe(_logger, _access.PlayerIds, displayName);
+            return LogicLogging.PlayerLogName.Describe(_logger, _access.PlayerIdFinder, displayName);
         }
 
         /// <summary>

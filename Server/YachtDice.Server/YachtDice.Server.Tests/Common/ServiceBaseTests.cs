@@ -105,7 +105,7 @@ namespace YachtDice.Server.Tests.Common
         {
             ServiceErrorCode codeExpected = ServiceErrorCode.SessionExpired;
             string token = _sessions.Start(PlayerName);
-            _sessions.EndFor(PlayerName);
+            _sessions.EndSessions(PlayerName);
 
             ServiceErrorCode codeResult = ReadFaultCode(() => _service.FindCaller(token, GuestName));
 
@@ -148,7 +148,7 @@ namespace YachtDice.Server.Tests.Common
         public void RunForPlayer_TokenOfARenamedPlayer_GivesTheNewNameToTheOperation()
         {
             string token = _sessions.Start(PlayerName);
-            _sessions.Rename(PlayerName, AccountName);
+            _sessions.RenamePlayer(PlayerName, AccountName);
 
             string receivedNameResult = _service.RunForPlayer(token, playerName => playerName);
 

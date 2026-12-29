@@ -17,14 +17,16 @@ namespace YachtDice.Server.Services.Common
         /// <param name="sessions">
         /// Sessions of the players. Every service shares the same ones, so a token works in all of them.
         /// </param>
-        /// <param name="playerIds">Finds the account of a name, to write who did something in the log.</param>
+        /// <param name="playerIdFinder">Finds the account of a name, to write who did something in the log.</param>
         /// <exception cref="ArgumentNullException">Any of the parameters is null.</exception>
-        public SessionAccess(LogicSecurity.ISessionRegistry sessions, LogicFriends.IPlayerIdFinder playerIds)
+        public SessionAccess(LogicSecurity.ISessionRegistry sessions, LogicFriends.IPlayerIdFinder playerIdFinder)
         {
             Sessions = sessions
                 ?? throw new ArgumentNullException(nameof(sessions), LogMessages.SessionAccessNullDependencyMessage);
-            PlayerIds = playerIds
-                ?? throw new ArgumentNullException(nameof(playerIds), LogMessages.SessionAccessNullDependencyMessage);
+            PlayerIdFinder = playerIdFinder
+                ?? throw new ArgumentNullException(
+                    nameof(playerIdFinder),
+                    LogMessages.SessionAccessNullDependencyMessage);
         }
 
         /// <summary>
@@ -35,6 +37,6 @@ namespace YachtDice.Server.Services.Common
         /// <summary>
         /// Gets what finds the identifier of the account of a name.
         /// </summary>
-        public LogicFriends.IPlayerIdFinder PlayerIds { get; }
+        public LogicFriends.IPlayerIdFinder PlayerIdFinder { get; }
     }
 }

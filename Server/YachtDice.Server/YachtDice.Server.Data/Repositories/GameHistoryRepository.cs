@@ -21,7 +21,7 @@ namespace YachtDice.Server.Data.Repositories
         private static readonly string _annulledStatus = PlayerResultStatus.Annulled.ToString();
 
         /// <summary>
-        /// Gets the result of every game played by a player.
+        /// Gets the result of every game that a player played, without the annulled ones.
         /// </summary>
         /// <param name="playerId">Identifier of the player.</param>
         /// <returns>The results of the player, or an empty list if there are none.</returns>
@@ -47,7 +47,7 @@ namespace YachtDice.Server.Data.Repositories
 
         /// <summary>
         /// Saves the result of a game that just finished, with the players who took part in it, and updates
-        /// the experience and the level of each player in the same transaction. The rooms are not stored while
+        /// the experience of each player in the same transaction. The rooms are not stored while
         /// the game runs, so a row of the room is created only to link the result to it.
         /// </summary>
         /// <param name="gameResult">Result of the game.</param>
