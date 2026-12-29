@@ -21,6 +21,7 @@ namespace YachtDice.Server.Tests.Game
         private const string FriendName = "Gabriel";
         private const string GuestName = "Invitado";
         private const string LeftoverRoomCode = "ROOM01";
+        private const string Separator = ", ";
         private const int HostAccountId = 1;
         private const int FriendAccountId = 2;
         private const int TurnSeconds = 60;
@@ -152,21 +153,26 @@ namespace YachtDice.Server.Tests.Game
             RoomDetails room = CreateRoom(FriendName);
             _service.Track(room);
             _service.Save(room.Code, StartAndRoll(room));
-            var gamesExpected = new[]
+            var gameExpected = new
             {
-                new
-                {
-                    RoomCode = room.Code,
-                    RollsLeft = TwoRollsLeft,
-                    Dice = _littleStraightDice,
-                    HeldDice = _noHeldDice,
-                    Players = new[] { new { Name = HostName }, new { Name = FriendName } }
-                }
+                RoomCode = room.Code,
+                RollsLeft = TwoRollsLeft,
+                Dice = string.Join(Separator, _littleStraightDice),
+                HeldDice = string.Join(Separator, _noHeldDice),
+                Players = string.Join(Separator, HostName, FriendName)
             };
 
-            List<GameSnapshot> gamesResult = new GameCheckpointService(_players, _checkpoints).LoadAll();
+            GameSnapshot game = new GameCheckpointService(_players, _checkpoints).LoadAll().Single();
+            var gameResult = new
+            {
+                game.RoomCode,
+                game.RollsLeft,
+                Dice = string.Join(Separator, game.Dice),
+                HeldDice = string.Join(Separator, game.HeldDice),
+                Players = string.Join(Separator, game.Players.Select(player => player.Name))
+            };
 
-            Assert.Equivalent(gamesExpected, gamesResult);
+            Assert.Equal(gameExpected, gameResult);
         }
 
         [Fact]

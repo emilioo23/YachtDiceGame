@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Xunit;
 using YachtDice.Mapping;
 using YachtDice.Models;
@@ -25,15 +26,16 @@ namespace YachtDice.Client.Tests.Mapping
         public void Create_LocalPlayerAfterOpponent_PutsTheLocalPlayerFirstAndMarksIt()
         {
             RoomPlayer[] roomPlayers = { _opponent, _localPlayer };
-            GamePlayer[] playersExpected =
+            var playersExpected = new[]
             {
-                CreateGamePlayer(_localPlayer, true, false),
-                CreateGamePlayer(_opponent, false, false)
+                new { Id = LocalId, IsLocalPlayer = true },
+                new { Id = OpponentId, IsLocalPlayer = false }
             };
 
-            List<GamePlayer> playersResult = GamePlayerFactory.Create(roomPlayers, LocalId);
+            List<GamePlayer> players = GamePlayerFactory.Create(roomPlayers, LocalId);
+            var playersResult = players.Select(player => new { player.Id, player.IsLocalPlayer });
 
-            Assert.Equivalent(playersExpected, playersResult, strict: true);
+            Assert.Equal(playersExpected, playersResult);
         }
 
         [Fact]

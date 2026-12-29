@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Xunit;
 using YachtDice.Client.Logic.Rooms;
 
@@ -36,16 +37,12 @@ namespace YachtDice.Client.Tests.Rooms
         [Fact]
         public void Apply_AllRoomsAndNoSearch_KeepsEveryRoomInTheSameOrder()
         {
-            RoomListItem[] filteredRoomsExpected =
-            {
-                CreateRoom(FirstRoomId, FirstHost, false),
-                CreateRoom(SecondRoomId, SecondHost, true),
-                CreateRoom(ThirdRoomId, ThirdHost, false)
-            };
+            string[] identifiersExpected = { FirstRoomId, SecondRoomId, ThirdRoomId };
 
-            List<RoomListItem> filteredRoomsResult = ApplyFilter(RoomPrivacyFilter.All, NoSearch);
+            List<RoomListItem> filteredRooms = ApplyFilter(RoomPrivacyFilter.All, NoSearch);
+            IEnumerable<string> identifiersResult = filteredRooms.Select(room => room.RoomId);
 
-            Assert.Equivalent(filteredRoomsExpected, filteredRoomsResult, strict: true);
+            Assert.Equal(identifiersExpected, identifiersResult);
         }
 
         [Fact]

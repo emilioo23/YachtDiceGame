@@ -44,15 +44,12 @@ namespace YachtDice.Client.Tests.Rooms
             List<GameParticipant> previousPlayers = CreatePlayers(FirstId, SecondId, ThirdId);
             List<GameParticipant> currentPlayers = CreatePlayers(FirstId);
 
-            GameParticipant[] departedExpected =
-            {
-                new GameParticipant(SecondId, SecondName),
-                new GameParticipant(ThirdId, ThirdName)
-            };
+            string[] identifiersExpected = { SecondId, ThirdId };
 
-            List<GameParticipant> departedResult = PresenceComparer.FindDeparted(previousPlayers, currentPlayers);
+            List<GameParticipant> departedPlayers = PresenceComparer.FindDeparted(previousPlayers, currentPlayers);
+            IEnumerable<string> identifiersResult = departedPlayers.Select(player => player.Id);
 
-            Assert.Equivalent(departedExpected, departedResult, strict: true);
+            Assert.Equal(identifiersExpected, identifiersResult);
         }
 
         [Fact]

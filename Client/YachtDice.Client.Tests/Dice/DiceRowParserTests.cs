@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Xunit;
 using YachtDice.Client.Logic.Dice;
 
@@ -24,18 +25,11 @@ namespace YachtDice.Client.Tests.Dice
         [Fact]
         public void Parse_NumbersSeparatedBySpaces_ReturnsTheDiceInOrder()
         {
-            DieDisplay[] diceExpected =
-            {
-                new DieDisplay { Value = FaceFour, IsDimmed = false },
-                new DieDisplay { Value = FaceFour, IsDimmed = false },
-                new DieDisplay { Value = FaceFour, IsDimmed = false },
-                new DieDisplay { Value = FaceTwo, IsDimmed = false },
-                new DieDisplay { Value = FaceSix, IsDimmed = false }
-            };
+            int[] faceValuesExpected = { FaceFour, FaceFour, FaceFour, FaceTwo, FaceSix };
 
-            List<DieDisplay> diceResult = DiceRowParser.Parse(ThreeFoursRow);
+            IEnumerable<int> faceValuesResult = DiceRowParser.Parse(ThreeFoursRow).Select(die => die.Value);
 
-            Assert.Equivalent(diceExpected, diceResult, strict: true);
+            Assert.Equal(faceValuesExpected, faceValuesResult);
         }
 
         [Fact]

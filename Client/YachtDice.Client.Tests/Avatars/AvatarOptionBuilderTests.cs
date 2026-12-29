@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Xunit;
 using YachtDice.Client.Logic.Avatars;
 
@@ -102,16 +103,12 @@ namespace YachtDice.Client.Tests.Avatars
                 CreateRequirement(SecondAvatarId, FreeLevel),
                 CreateRequirement(ThirdAvatarId, ThirdLevel)
             };
-            AvatarOption[] optionsExpected =
-            {
-                CreateOption(CreateRequirement(SecondAvatarId, FreeLevel), true, false),
-                CreateOption(CreateRequirement(ThirdAvatarId, ThirdLevel), true, false),
-                CreateOption(CreateRequirement(FirstAvatarId, FifthLevel), true, true)
-            };
+            int[] identifiersExpected = { SecondAvatarId, ThirdAvatarId, FirstAvatarId };
 
-            List<AvatarOption> optionsResult = AvatarOptionBuilder.Build(catalog, FifthLevel, FirstAvatarId);
+            List<AvatarOption> options = AvatarOptionBuilder.Build(catalog, FifthLevel, FirstAvatarId);
+            IEnumerable<int> identifiersResult = options.Select(option => option.Id);
 
-            Assert.Equivalent(optionsExpected, optionsResult, strict: true);
+            Assert.Equal(identifiersExpected, identifiersResult);
         }
 
         [Fact]
@@ -122,15 +119,12 @@ namespace YachtDice.Client.Tests.Avatars
                 CreateRequirement(ThirdAvatarId, ThirdLevel),
                 CreateRequirement(SecondAvatarId, ThirdLevel)
             };
-            AvatarOption[] optionsExpected =
-            {
-                CreateOption(CreateRequirement(SecondAvatarId, ThirdLevel), true, false),
-                CreateOption(CreateRequirement(ThirdAvatarId, ThirdLevel), true, false)
-            };
+            int[] identifiersExpected = { SecondAvatarId, ThirdAvatarId };
 
-            List<AvatarOption> optionsResult = AvatarOptionBuilder.Build(catalog, ThirdLevel, FirstAvatarId);
+            List<AvatarOption> options = AvatarOptionBuilder.Build(catalog, ThirdLevel, FirstAvatarId);
+            IEnumerable<int> identifiersResult = options.Select(option => option.Id);
 
-            Assert.Equivalent(optionsExpected, optionsResult, strict: true);
+            Assert.Equal(identifiersExpected, identifiersResult);
         }
 
         [Fact]

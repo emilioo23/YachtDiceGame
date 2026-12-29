@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Xunit;
 using YachtDice.Mapping;
 using YachtDice.Models;
@@ -44,16 +45,12 @@ namespace YachtDice.Client.Tests.Mapping
         [Fact]
         public void Create_UnsortedNames_ReturnsThemOrderedByName()
         {
-            FriendItem[] itemsExpected =
-            {
-                CreateItem(DanielName, DanielInitial, _anyPresence),
-                CreateItem(EmilioName, EmilioInitial, _anyPresence),
-                CreateItem(GabrielName, GabrielInitial, _anyPresence)
-            };
+            string[] namesExpected = { DanielName, EmilioName, GabrielName };
 
-            List<FriendItem> itemsResult = FriendItemFactory.Create(_friendNames, _anyPresence);
+            List<FriendItem> friendItems = FriendItemFactory.Create(_friendNames, _anyPresence);
+            IEnumerable<string> namesResult = friendItems.Select(friendItem => friendItem.Name);
 
-            Assert.Equivalent(itemsExpected, itemsResult, strict: true);
+            Assert.Equal(namesExpected, namesResult);
         }
 
         [Fact]

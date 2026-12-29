@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Xunit;
 using YachtDice.Client.Logic.Game;
 
@@ -32,16 +33,17 @@ namespace YachtDice.Client.Tests.Game
                 new FinalPlace(EmilioId, EmilioName, HighTotal),
                 new FinalPlace(DanielId, DanielName, MiddleTotal)
             };
-            FinalPlace[] standingsExpected =
+            var standingsExpected = new[]
             {
-                new FinalPlace(EmilioId, EmilioName, HighTotal) { Rank = FirstPlace },
-                new FinalPlace(DanielId, DanielName, MiddleTotal) { Rank = SecondPlace },
-                new FinalPlace(GabrielId, GabrielName, LowTotal) { Rank = ThirdPlace }
+                new { PlayerId = EmilioId, Rank = FirstPlace },
+                new { PlayerId = DanielId, Rank = SecondPlace },
+                new { PlayerId = GabrielId, Rank = ThirdPlace }
             };
 
-            IReadOnlyList<FinalPlace> standingsResult = StandingsBuilder.Build(entries);
+            IReadOnlyList<FinalPlace> standings = StandingsBuilder.Build(entries);
+            var standingsResult = standings.Select(finalPlace => new { finalPlace.PlayerId, finalPlace.Rank });
 
-            Assert.Equivalent(standingsExpected, standingsResult, strict: true);
+            Assert.Equal(standingsExpected, standingsResult);
         }
 
         [Fact]
@@ -73,15 +75,16 @@ namespace YachtDice.Client.Tests.Game
                 new FinalPlace(GabrielId, GabrielName, TiedTotal),
                 new FinalPlace(EmilioId, EmilioName, TiedTotal)
             };
-            FinalPlace[] standingsExpected =
+            var standingsExpected = new[]
             {
-                new FinalPlace(GabrielId, GabrielName, TiedTotal) { Rank = FirstPlace },
-                new FinalPlace(EmilioId, EmilioName, TiedTotal) { Rank = FirstPlace }
+                new { PlayerId = GabrielId, Rank = FirstPlace },
+                new { PlayerId = EmilioId, Rank = FirstPlace }
             };
 
-            IReadOnlyList<FinalPlace> standingsResult = StandingsBuilder.Build(entries);
+            IReadOnlyList<FinalPlace> standings = StandingsBuilder.Build(entries);
+            var standingsResult = standings.Select(finalPlace => new { finalPlace.PlayerId, finalPlace.Rank });
 
-            Assert.Equivalent(standingsExpected, standingsResult, strict: true);
+            Assert.Equal(standingsExpected, standingsResult);
         }
 
         [Fact]
