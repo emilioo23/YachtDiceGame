@@ -490,6 +490,20 @@ namespace YachtDice.Server.Tests.Game
         }
 
         [Fact]
+        public void Remove_PlayerWithTheTurnInTheSecondRound_ShowsTheSecondRound()
+        {
+            GameManager manager = CreateManager(_littleStraightDice);
+            StartTwoPlayerGame(manager);
+            PlayTurn(manager, FirstId, ScoreCategory.Choice);
+            PlayTurn(manager, SecondId, ScoreCategory.Choice);
+            PlayTurn(manager, FirstId, ScoreCategory.LittleStraight);
+
+            GameActionResult removalResult = manager.Remove(new RoomMember(RoomCode, SecondId));
+
+            Assert.Equal(SecondRound, removalResult.Snapshot.Round);
+        }
+
+        [Fact]
         public void Forfeit_AbsentPlayerInTheSecondRound_ShowsTheSecondRound()
         {
             GameManager manager = CreateManager(_littleStraightDice);

@@ -262,8 +262,15 @@ namespace YachtDice.Server.Logic.Game
 
             if (playerIndex != NoPlayerIndex)
             {
+                bool isCurrentPlayer = playerIndex == _turnIndex;
+
                 RemoveAt(playerIndex);
                 FinishIfOnePlayerIsLeft();
+
+                if (isCurrentPlayer && !IsFinished)
+                {
+                    AdvanceTurn();
+                }
             }
         }
 
@@ -560,18 +567,11 @@ namespace YachtDice.Server.Logic.Game
 
         private void RemoveAt(int playerIndex)
         {
-            bool isCurrentPlayer = playerIndex == _turnIndex;
-
             _players.RemoveAt(playerIndex);
 
             if (playerIndex <= _turnIndex)
             {
                 _turnIndex--;
-            }
-
-            if (isCurrentPlayer)
-            {
-                AdvanceTurn();
             }
         }
 
