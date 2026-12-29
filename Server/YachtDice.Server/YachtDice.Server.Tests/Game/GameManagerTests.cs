@@ -490,6 +490,20 @@ namespace YachtDice.Server.Tests.Game
         }
 
         [Fact]
+        public void Forfeit_AbsentPlayerInTheSecondRound_ShowsTheSecondRound()
+        {
+            GameManager manager = CreateManager(_littleStraightDice);
+            StartTwoPlayerGame(manager);
+            PlayTurn(manager, FirstId, ScoreCategory.Choice);
+            PlayTurn(manager, SecondId, ScoreCategory.Choice);
+            manager.MarkAbsent(new RoomMember(RoomCode, SecondId));
+
+            GameActionResult forfeitResult = manager.Forfeit(new RoomMember(RoomCode, SecondId));
+
+            Assert.Equal(SecondRound, forfeitResult.Snapshot.Round);
+        }
+
+        [Fact]
         public void Forfeit_AbsentPlayerOfATwoPlayerGame_GivesExperienceOnlyToTheOtherPlayer()
         {
             GameManager manager = CreateManager(_littleStraightDice);

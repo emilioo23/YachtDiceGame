@@ -23,7 +23,7 @@ namespace YachtDice.Server.Logic.Game
         private const int NoRolls = 0;
         private const int FirstDieIndex = 0;
         private const int FirstTurnNumber = 1;
-        private const int RoundOffset = 1;
+        private const int FirstRound = 1;
         private const int LastPlayerCount = 1;
         private const int NoContenders = 0;
 
@@ -34,6 +34,7 @@ namespace YachtDice.Server.Logic.Game
         private readonly bool[] _heldDice = new bool[DiceHand.DiceCount];
         private int _turnIndex;
         private int _rollsMade;
+        private int _round;
         private int _version;
 
         /// <summary>
@@ -53,6 +54,7 @@ namespace YachtDice.Server.Logic.Game
                 LogMessages.NullDieRollerMessage);
             TurnSeconds = turnSeconds;
             TurnNumber = FirstTurnNumber;
+            _round = FirstRound;
             _turnIndex = NoPlayerIndex;
             _turnIndex = FindNextPlayerIndex();
         }
@@ -281,7 +283,7 @@ namespace YachtDice.Server.Logic.Game
                 CurrentPlayerId = GetCurrentPlayerId(),
                 IsComputerTurn = IsComputerTurn(),
                 TurnNumber = TurnNumber,
-                Round = GetCurrentRound(),
+                Round = _round,
                 RollsLeft = RollsPerTurn - _rollsMade,
                 TurnSeconds = TurnSeconds
             };
@@ -359,6 +361,7 @@ namespace YachtDice.Server.Logic.Game
             int rollsMade = RollsPerTurn - savedGame.RollsLeft;
             Predicate<GamePlayer> isCurrentPlayer = player => player.PlayerId == savedGame.CurrentPlayerId;
             _turnIndex = _players.FindIndex(isCurrentPlayer);
+            UpdateRound();
             bool hasDice = _turnIndex != NoPlayerIndex
                 && rollsMade > NoRolls
                 && savedGame.Dice.Count == DiceHand.DiceCount;
@@ -477,6 +480,7 @@ namespace YachtDice.Server.Logic.Game
         private void AdvanceTurn()
         {
             _turnIndex = FindNextPlayerIndex();
+            UpdateRound();
             _rollsMade = NoRolls;
             TurnNumber++;
             Array.Clear(_dice, FirstDieIndex, _dice.Length);
@@ -597,21 +601,13 @@ namespace YachtDice.Server.Logic.Game
             return playerId;
         }
 
-        private int GetCurrentRound()
+        private void UpdateRound()
         {
-            int round = RoundOffset;
-
-            if (IsFinished)
-            {
-                round = ScoreCalculator.All.Count;
-            }
-            else if (_turnIndex != NoPlayerIndex)
+            if (_turnIndex != NoPlayerIndex)
             {
                 int openCount = _players[_turnIndex].Card.GetOpenCategories().Count;
-                round = ScoreCalculator.All.Count - openCount + RoundOffset;
+                _round = ScoreCalculator.All.Count - openCount + FirstRound;
             }
-
-            return round;
         }
 
         private void FillDice(GameSnapshot snapshot)
