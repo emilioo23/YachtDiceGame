@@ -9,7 +9,7 @@ namespace YachtDice.Server.Tests.Security
     /// </summary>
     public class SessionRegistryTests
     {
-        private const string PlayerName = "gabrielhernandez";
+        private const string PlayerName = "gabrielhernande";
         private const string NewPlayerName = "gabriel_hm";
         private const string ChallengeId = "challenge-1";
         private const string UnknownToken = "token-inventado";
