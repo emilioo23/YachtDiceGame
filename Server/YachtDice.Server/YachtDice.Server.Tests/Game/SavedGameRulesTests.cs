@@ -171,11 +171,13 @@ namespace YachtDice.Server.Tests.Game
             Assert.False(isValidResult);
         }
 
-        [Fact]
-        public void IsValid_GameWithoutSpeed_ReturnsTrue()
+        [Theory]
+        [InlineData(null)]
+        [InlineData("")]
+        public void IsValid_GameWithoutSpeed_ReturnsTrue(string speed)
         {
             GameCheckpointRecord record = CreateRecord();
-            record.Speed = null;
+            record.Speed = speed;
 
             bool isValidResult = SavedGameRules.IsValid(record);
 

@@ -35,7 +35,7 @@ namespace YachtDice.Server.Logic.Game
             }
 
             Func<CheckpointPlayerRecord, bool> isPlayerValid = IsPlayerValid;
-            bool isSpeedValid = record.Speed == null || Enum.IsDefined(typeof(GameSpeed), record.Speed);
+            bool isSpeedValid = string.IsNullOrEmpty(record.Speed) || Enum.IsDefined(typeof(GameSpeed), record.Speed);
             bool canStart = isSpeedValid && record.Players.Count >= MinimumPlayers;
             bool isTurnValid = IsTurnValid(record);
             bool arePlayersValid = record.Players.All(isPlayerValid);
