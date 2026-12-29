@@ -53,7 +53,7 @@ namespace YachtDice.Views
             Color edgeColor = ReadColor(resources, EdgeBrushKey);
             var faces = new Material[DiceFaceOrientation.LastFace + 1];
 
-            for (var faceValue = NoValue; faceValue <= DiceFaceOrientation.LastFace; faceValue++)
+            for (int faceValue = NoValue; faceValue <= DiceFaceOrientation.LastFace; faceValue++)
             {
                 faces[faceValue] = Freeze(new DiffuseMaterial(CreateFaceBrush(faceValue, pipColor, edgeColor)));
             }

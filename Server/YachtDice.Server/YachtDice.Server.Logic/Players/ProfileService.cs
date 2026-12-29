@@ -167,8 +167,10 @@ namespace YachtDice.Server.Logic.Players
         private static bool IsValidFlagCode(string flagCode)
         {
             Func<char, bool> isLetter = letter => letter >= FirstLetter && letter <= LastLetter;
+            bool hasNoFlag = flagCode.Length == 0;
+            bool isCountryCode = flagCode.Length == FlagCodeLength && flagCode.All(isLetter);
 
-            return flagCode.Length == 0 || (flagCode.Length == FlagCodeLength && flagCode.All(isLetter));
+            return hasNoFlag || isCountryCode;
         }
 
         private UsernameChangeStatus FindUsernameProblem(Player player, string username)

@@ -61,7 +61,10 @@ namespace YachtDice.Server.Logic.Players
         /// <returns>True if the title is the default one or its achievement is unlocked.</returns>
         public bool IsTitleAvailable(int titleId, List<int> unlockedIds)
         {
-            return titleId == DefaultTitleId || (ExistsTitle(titleId) && unlockedIds.Contains(titleId));
+            bool isDefaultTitle = titleId == DefaultTitleId;
+            bool isUnlockedTitle = ExistsTitle(titleId) && unlockedIds.Contains(titleId);
+
+            return isDefaultTitle || isUnlockedTitle;
         }
 
         /// <summary>

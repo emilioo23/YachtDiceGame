@@ -157,8 +157,9 @@ namespace YachtDice.Server.Logic.Authentication
             bool hasNames = !string.IsNullOrWhiteSpace(player.FirstName) && !string.IsNullOrWhiteSpace(player.LastName);
             bool hasCredentials = !string.IsNullOrWhiteSpace(player.Username)
                 && !string.IsNullOrWhiteSpace(plainPassword);
+            bool hasEmail = !string.IsNullOrWhiteSpace(player.Email);
 
-            return hasNames && hasCredentials && !string.IsNullOrWhiteSpace(player.Email);
+            return hasNames && hasCredentials && hasEmail;
         }
 
         private static bool HasValidNames(Player player)
@@ -176,10 +177,10 @@ namespace YachtDice.Server.Logic.Authentication
 
             bool hasValidNameLengths = firstNameLength <= CredentialRules.NameMaxLength
                 && lastNameLength <= CredentialRules.NameMaxLength;
+            bool hasValidUsernameLength = usernameLength <= CredentialRules.UsernameMaxLength;
+            bool hasValidEmailLength = emailLength <= CredentialRules.EmailMaxLength;
 
-            return hasValidNameLengths
-                && usernameLength <= CredentialRules.UsernameMaxLength
-                && emailLength <= CredentialRules.EmailMaxLength;
+            return hasValidNameLengths && hasValidUsernameLength && hasValidEmailLength;
         }
 
         private static int GetTrimmedLength(string text)

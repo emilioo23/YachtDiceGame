@@ -64,7 +64,7 @@ namespace YachtDice.Views
             mesh.TextureCoordinates.Add(new Point(Unit, NoMovement));
             mesh.TextureCoordinates.Add(new Point(NoMovement, NoMovement));
 
-            for (var corner = BottomLeft; corner <= TopLeft; corner++)
+            for (int corner = BottomLeft; corner <= TopLeft; corner++)
             {
                 mesh.Normals.Add(normal);
             }

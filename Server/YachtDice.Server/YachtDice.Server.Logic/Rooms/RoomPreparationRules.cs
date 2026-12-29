@@ -131,8 +131,9 @@ namespace YachtDice.Server.Logic.Rooms
             bool hasPlaceForPlayers = isWithinCapacity && settings.MaxPlayers >= room.Players.Count;
             bool hasValidName = settings?.Name == null
                 || TextSpacing.Collapse(settings.Name).Length <= MaxRoomNameLength;
+            bool hasKnownSpeed = hasPlaceForPlayers && Enum.IsDefined(typeof(GameSpeed), settings.Speed);
 
-            return hasPlaceForPlayers && hasValidName && Enum.IsDefined(typeof(GameSpeed), settings.Speed);
+            return hasValidName && hasKnownSpeed;
         }
 
         private static RoomResult StartWithoutPlayers(GameRoom room, List<RoomPlayer> leftOutPlayers)

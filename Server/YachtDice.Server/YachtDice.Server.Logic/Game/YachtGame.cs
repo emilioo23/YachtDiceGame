@@ -584,9 +584,11 @@ namespace YachtDice.Server.Logic.Game
         {
             bool hasRolled = _rollsMade > NoRolls;
             bool hasRollsLeft = _rollsMade < Math.Min(RollsPerTurn, _players[_turnIndex].Skill.MaxRolls);
+            bool isWorthKeeping = hasRolled
+                && ComputerSkill.IsWorthKeeping(_players[_turnIndex].Card.GetOptions(_dice));
+            bool canImprove = hasRollsLeft && !isWorthKeeping;
 
-            return !hasRolled
-                || (hasRollsLeft && !ComputerSkill.IsWorthKeeping(_players[_turnIndex].Card.GetOptions(_dice)));
+            return !hasRolled || canImprove;
         }
 
         private string GetCurrentPlayerId()

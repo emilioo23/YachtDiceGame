@@ -44,11 +44,12 @@ namespace YachtDice.Client.Logic.Rooms
 
         private static bool MatchesName(RoomListItem room, string searchedName)
         {
+            bool hasNoSearch = searchedName.Length == EmptyLength;
             bool isInHostName = room.HostName.IndexOf(searchedName, StringComparison.OrdinalIgnoreCase) > NotFoundIndex;
             bool isInTitle = (room.Title ?? string.Empty).IndexOf(searchedName, StringComparison.OrdinalIgnoreCase)
                 > NotFoundIndex;
 
-            return searchedName.Length == EmptyLength || isInHostName || isInTitle;
+            return hasNoSearch || isInHostName || isInTitle;
         }
     }
 }

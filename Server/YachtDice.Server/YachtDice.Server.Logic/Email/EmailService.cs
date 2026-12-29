@@ -110,8 +110,9 @@ namespace YachtDice.Server.Logic.Email
         private static bool IsDeliveryFailure(Exception exception)
         {
             bool isMailFailure = exception is SmtpException || exception is InvalidOperationException;
+            bool isDataFailure = exception is FormatException || exception is ArgumentException;
 
-            return isMailFailure || exception is FormatException || exception is ArgumentException;
+            return isMailFailure || isDataFailure;
         }
     }
 }
