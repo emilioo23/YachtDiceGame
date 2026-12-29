@@ -31,7 +31,7 @@ namespace YachtDice.Server.Tests.Game
         private const int OneSave = 1;
         private const int FirstDiePosition = 1;
         private const int FirstIndex = 0;
-        private const int FarOutFace = 9;
+        private const int FarTooHighFace = 9;
 
         private static readonly int[] _littleStraightDice = { 1, 2, 3, 4, 5 };
         private static readonly bool[] _noHeldDice = { false, false, false, false, false };
@@ -194,7 +194,7 @@ namespace YachtDice.Server.Tests.Game
         public void LoadAll_SavedGameWithADieThatIsNotAFace_DoesNotReturnTheGame()
         {
             GameCheckpointRecord record = CreateSavedRecord();
-            record.Dice[FirstIndex].Value = FarOutFace;
+            record.Dice[FirstIndex].Value = FarTooHighFace;
             _checkpoints.Save(record);
 
             List<GameSnapshot> gamesResult = new GameCheckpointService(_players, _checkpoints).LoadAll();
@@ -206,7 +206,7 @@ namespace YachtDice.Server.Tests.Game
         public void LoadAll_SavedGameWithADieThatIsNotAFace_RemovesTheSavedGame()
         {
             GameCheckpointRecord record = CreateSavedRecord();
-            record.Dice[FirstIndex].Value = FarOutFace;
+            record.Dice[FirstIndex].Value = FarTooHighFace;
             _checkpoints.Save(record);
 
             new GameCheckpointService(_players, _checkpoints).LoadAll();
@@ -218,7 +218,7 @@ namespace YachtDice.Server.Tests.Game
         public void LoadAll_InvalidGameThatCannotBeRemoved_StillReturnsTheOtherGame()
         {
             GameCheckpointRecord invalidRecord = CreateSavedRecord();
-            invalidRecord.Dice[FirstIndex].Value = FarOutFace;
+            invalidRecord.Dice[FirstIndex].Value = FarTooHighFace;
             GameCheckpointRecord validRecord = CreateSavedRecord();
             validRecord.RoomCode = OtherRoomCode;
             _checkpoints.Save(invalidRecord);

@@ -63,9 +63,9 @@ namespace YachtDice.Server.Logic.Game
             Func<ScoreRecord, bool> arePointsInRange =
                 score => score.Points >= NoPoints && score.Points <= ScoreCalculator.MaximumCategoryPoints;
             bool isBonusInRange = player.YachtBonusCount >= NoBonuses && player.YachtBonusCount <= categoryCount;
-            bool hasFewEnoughScores = player.Scores.Count <= categoryCount;
+            bool areScoresWithinLimit = player.Scores.Count <= categoryCount;
 
-            return isBonusInRange && hasFewEnoughScores && player.Scores.All(arePointsInRange);
+            return isBonusInRange && areScoresWithinLimit && player.Scores.All(arePointsInRange);
         }
     }
 }

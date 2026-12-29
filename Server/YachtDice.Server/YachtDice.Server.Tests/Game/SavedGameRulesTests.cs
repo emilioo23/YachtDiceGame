@@ -19,20 +19,20 @@ namespace YachtDice.Server.Tests.Game
         private const string OnesName = "Ones";
         private const int NoFace = 0;
         private const int TooHighFace = 7;
-        private const int FarOutFace = 9;
+        private const int FarTooHighFace = 9;
         private const int NegativeFace = -1;
         private const int NoRolls = 0;
         private const int OneRollMade = 1;
         private const int NegativeRolls = -3;
         private const int TooManyRolls = 4;
         private const int FarTooManyRolls = 99;
-        private const int GoodPoints = 3;
+        private const int ValidPoints = 3;
         private const int NegativePoints = -50;
         private const int TooManyPoints = 51;
         private const int FarTooManyPoints = 99999;
         private const int NegativeBonus = -4;
         private const int TooManyBonuses = 13;
-        private const int ThirteenScores = 13;
+        private const int TooManyScores = 13;
         private const int FirstIndex = 0;
         private const int FirstPosition = 1;
 
@@ -67,7 +67,7 @@ namespace YachtDice.Server.Tests.Game
         [Theory]
         [InlineData(NoFace)]
         [InlineData(TooHighFace)]
-        [InlineData(FarOutFace)]
+        [InlineData(FarTooHighFace)]
         [InlineData(NegativeFace)]
         public void IsValid_DieThatIsNotAFace_ReturnsFalse(int faceValue)
         {
@@ -146,7 +146,7 @@ namespace YachtDice.Server.Tests.Game
         public void IsValid_MoreScoresThanBoxes_ReturnsFalse()
         {
             GameCheckpointRecord record = CreateRecord();
-            record.Players[FirstIndex].Scores = Enumerable.Range(FirstIndex, ThirteenScores)
+            record.Players[FirstIndex].Scores = Enumerable.Range(FirstIndex, TooManyScores)
                 .Select(scoreIndex => CreateScore())
                 .ToList();
 
@@ -195,7 +195,7 @@ namespace YachtDice.Server.Tests.Game
 
         private static ScoreRecord CreateScore()
         {
-            var score = new ScoreRecord { CategoryName = OnesName, Points = GoodPoints, IsUsed = true };
+            var score = new ScoreRecord { CategoryName = OnesName, Points = ValidPoints, IsUsed = true };
 
             return score;
         }
