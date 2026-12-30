@@ -96,15 +96,13 @@ namespace YachtDice.Server.Data.Repositories
 
         private static string DescribeInvalidEntities(DbEntityValidationException exception)
         {
-            string[] propertyNames = exception.EntityValidationErrors
-                .SelectMany(entity => entity.ValidationErrors)
-                .Select(error => error.PropertyName)
+            string[] invalidPropertyNames = exception.EntityValidationErrors
+                .SelectMany(invalidEntity => invalidEntity.ValidationErrors)
+                .Select(validationError => validationError.PropertyName)
                 .ToArray();
+            string joinedNames = string.Join(PropertySeparator, invalidPropertyNames);
 
-            return string.Format(
-                CultureInfo.InvariantCulture,
-                LogMessages.InvalidEntityFormat,
-                string.Join(PropertySeparator, propertyNames));
+            return string.Format(CultureInfo.InvariantCulture, LogMessages.InvalidEntityFormat, joinedNames);
         }
 
         private static string BuildConnectionString()

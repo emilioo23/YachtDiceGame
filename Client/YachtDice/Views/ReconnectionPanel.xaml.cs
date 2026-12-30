@@ -104,11 +104,13 @@ namespace YachtDice.Views
                 Func<string, string> findName =
                     playerId => GameStateReader.FindPlayerName(state, playerId);
                 Func<string, int> findSeconds = _waitTracker.GetSecondsLeft;
+                string waitingNames = string.Join(NameSeparator, waitingPlayerIds.Select(findName));
+                int secondsLeft = waitingPlayerIds.Min(findSeconds);
 
                 ReconnectTextBlock.Text = string.Format(
                     Strings.Game_Reconnect_WaitingFormat,
-                    string.Join(NameSeparator, waitingPlayerIds.Select(findName)),
-                    waitingPlayerIds.Min(findSeconds));
+                    waitingNames,
+                    secondsLeft);
                 ReconnectBanner.Visibility = Visibility.Visible;
             }
             else

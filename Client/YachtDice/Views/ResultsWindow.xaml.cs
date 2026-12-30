@@ -127,9 +127,9 @@ namespace YachtDice.Views
                 WinnerTitleTextBlock.Text = Strings.Results_TitleTie;
             }
 
-            ScoreSubtitleTextBlock.Text = string.Format(
-                Strings.Results_SubtitleScore,
-                winners.Select(winner => winner.Total).DefaultIfEmpty().Max());
+            int winnerScore = winners.Select(winner => winner.Total).DefaultIfEmpty().Max();
+
+            ScoreSubtitleTextBlock.Text = string.Format(Strings.Results_SubtitleScore, winnerScore);
         }
 
         private async Task ShowExperienceAsync()

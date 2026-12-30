@@ -130,10 +130,9 @@ namespace YachtDice.Server.Logic.Logging
 
             if (levels.Length > 0)
             {
-                description = string.Format(
-                    CultureInfo.InvariantCulture,
-                    StackFormat,
-                    string.Join(LevelSeparator, levels));
+                string joinedLevels = string.Join(LevelSeparator, levels);
+
+                description = string.Format(CultureInfo.InvariantCulture, StackFormat, joinedLevels);
             }
 
             return description;
