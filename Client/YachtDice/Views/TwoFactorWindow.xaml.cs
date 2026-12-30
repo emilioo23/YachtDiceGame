@@ -215,7 +215,7 @@ namespace YachtDice.Views
             }
             else
             {
-                WindowNavigator.SwitchTo(this, _session.Services.Windows.Create<LoginWindow>());
+                WindowNavigator.OpenLogin(this, _session.Services);
             }
         }
 
@@ -324,7 +324,7 @@ namespace YachtDice.Views
             else if (_isRegistration)
             {
                 CustomDialogWindow.ShowMessage(this, Strings.Auth_SuccessRegister);
-                WindowNavigator.SwitchTo(this, _session.Services.Windows.Create<LoginWindow>());
+                WindowNavigator.OpenLogin(this, _session.Services);
             }
             else
             {
@@ -342,7 +342,7 @@ namespace YachtDice.Views
 
         private void OpenMenuWindow()
         {
-            WindowNavigator.SwitchTo(this, _session.Services.Windows.CreateMenu(_session));
+            WindowNavigator.OpenMenu(this, _session);
         }
 
         private void PasteCodeFromClipboard()

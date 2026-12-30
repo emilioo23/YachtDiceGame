@@ -183,7 +183,7 @@ namespace YachtDice.Views
             {
                 await Task.Run(() => _session.Presence.Disconnect());
 
-                WindowNavigator.SwitchTo(this, _session.Services.Windows.Create<LoginWindow>());
+                WindowNavigator.OpenLogin(this, _session.Services);
             }
         }
 

@@ -25,7 +25,7 @@
                    RenderOptions.BitmapScalingMode="HighQuality"/>
 
             <Image x:Name="TitleGlowImage"
-                   Source="/Assets/SplashBackground.png"
+                   Source="/Resources/Images/SplashBackground.png"
                    Stretch="Uniform"
                    RenderOptions.BitmapScalingMode="HighQuality"
                    Opacity="0">
@@ -35,7 +35,7 @@
             </Image>
 
             <Image x:Name="HintGlowImage"
-                   Source="/Assets/SplashBackground.png"
+                   Source="/Resources/Images/SplashBackground.png"
                    Stretch="Uniform"
                    RenderOptions.BitmapScalingMode="HighQuality"
                    Opacity="0"

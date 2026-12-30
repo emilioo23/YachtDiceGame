@@ -529,7 +529,7 @@ namespace YachtDice.Views
 
             if (canLeave)
             {
-                WindowNavigator.SwitchTo(this, _session.Services.Windows.CreateMenu(_session));
+                WindowNavigator.OpenMenu(this, _session);
             }
         }
     }

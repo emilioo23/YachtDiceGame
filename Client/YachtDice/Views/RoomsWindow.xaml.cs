@@ -185,7 +185,7 @@ namespace YachtDice.Views
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
-            WindowNavigator.SwitchTo(this, _session.Services.Windows.CreateMenu(_session));
+            WindowNavigator.OpenMenu(this, _session);
         }
     }
 }

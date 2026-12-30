@@ -98,7 +98,7 @@ namespace YachtDice.Views
 
         private void BackToLoginLink_Click(object sender, MouseButtonEventArgs e)
         {
-            WindowNavigator.SwitchTo(this, _services.Windows.Create<LoginWindow>());
+            WindowNavigator.OpenLogin(this, _services);
         }
 
         private async Task ChangePasswordAsync()
@@ -132,7 +132,7 @@ namespace YachtDice.Views
             if (result == PasswordResetResultCode.PasswordChanged)
             {
                 CustomDialogWindow.ShowMessage(this, Strings.ResetPassword_SuccessMessage);
-                WindowNavigator.SwitchTo(this, _services.Windows.Create<LoginWindow>());
+                WindowNavigator.OpenLogin(this, _services);
             }
             else
             {

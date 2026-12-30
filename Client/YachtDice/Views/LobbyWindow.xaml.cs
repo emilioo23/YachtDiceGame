@@ -329,9 +329,7 @@ namespace YachtDice.Views
 
         private void OpenMenu()
         {
-            PlayerSession session = _roomGateway.Session;
-
-            WindowNavigator.SwitchTo(this, session.Services.Windows.CreateMenu(session));
+            WindowNavigator.OpenMenu(this, _roomGateway.Session);
         }
 
         private void LeaveBecauseKicked()

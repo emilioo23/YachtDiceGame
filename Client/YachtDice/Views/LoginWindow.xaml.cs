@@ -182,7 +182,7 @@ namespace YachtDice.Views
                         SessionToken = loginData.SessionToken ?? string.Empty
                     };
 
-                    WindowNavigator.SwitchTo(this, _services.Windows.CreateMenu(session));
+                    WindowNavigator.OpenMenu(this, session);
                 }
                 else
                 {
@@ -221,7 +221,7 @@ namespace YachtDice.Views
                 IsGuest = true
             };
 
-            WindowNavigator.SwitchTo(this, _services.Windows.CreateMenu(session));
+            WindowNavigator.OpenMenu(this, session);
         }
 
         private void ForgotPasswordLink_Click(object sender, MouseButtonEventArgs e)
@@ -324,7 +324,7 @@ namespace YachtDice.Views
             }
             else if (loginData.Code == LoginResultCode.LoggedIn)
             {
-                WindowNavigator.SwitchTo(this, _services.Windows.CreateMenu(session));
+                WindowNavigator.OpenMenu(this, session);
             }
             else
             {
