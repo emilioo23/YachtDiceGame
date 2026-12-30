@@ -287,6 +287,12 @@
         public const string ServerUnavailableMessage = "The server is not available.";
 
         /// <summary>
+        /// Exception message: The server address of the application settings is not valid.
+        /// </summary>
+        public const string InvalidServerAddressMessage =
+            "The server address of the application settings is not valid.";
+
+        /// <summary>
         /// Exception message: The server took too long to answer.
         /// </summary>
         public const string ServerTimedOutMessage = "The server took too long to answer.";
