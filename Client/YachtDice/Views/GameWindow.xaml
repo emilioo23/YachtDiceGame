@@ -259,7 +259,7 @@
 
                 <Border Grid.Row="0"
                         Style="{StaticResource CardPanel}"
-                        Padding="34,10"
+                        Padding="34,10,34,16"
                         Margin="0,0,0,12">
 
                     <StackPanel VerticalAlignment="Center"
@@ -297,10 +297,13 @@
 
                         <TextBlock
                             x:Name="HintTextBlock"
-                            FontSize="11"
-                            Foreground="{StaticResource BrushCream2}"
+                            FontSize="12"
+                            Foreground="{StaticResource BrushText}"
+                            TextWrapping="Wrap"
+                            TextAlignment="Center"
+                            MaxWidth="330"
                             HorizontalAlignment="Center"
-                            Margin="0,0,0,0"/>
+                            Margin="0,6,0,0"/>
                     </StackPanel>
                 </Border>
 
