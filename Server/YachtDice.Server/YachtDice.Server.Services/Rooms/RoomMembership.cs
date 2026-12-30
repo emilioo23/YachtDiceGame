@@ -146,13 +146,24 @@ namespace YachtDice.Server.Services.Rooms
         /// entered in another window. The player can come back to the game from the new window.
         /// </summary>
         /// <param name="displayName">Name of the player.</param>
-        public void DisconnectFromGames(string displayName)
+        /// <returns>The identifiers of the rooms that the player was taken out of.</returns>
+        public IReadOnlyList<string> DisconnectFromGames(string displayName)
         {
+            var roomIds = new List<string>();
+
             foreach (LogicRooms.RoomMember seat in _rooms.FindGameSeats(displayName))
             {
                 _notifier.Remove(seat);
-                TakeOutDisconnected(seat);
+
+                LogicRooms.RoomResult result = TakeOutDisconnected(seat);
+
+                if (result.Status == LogicRooms.RoomStatus.Success)
+                {
+                    roomIds.Add(result.Room.Id);
+                }
             }
+
+            return roomIds;
         }
 
         /// <summary>

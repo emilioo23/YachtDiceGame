@@ -159,7 +159,21 @@ namespace YachtDice.Server.Services.Presence
                 _delivery.TryDeliver(
                     previous.Callback,
                     callback => callback.PresenceChanged(displayName, Contracts.PresenceEventType.SessionReplaced));
-                _rooms.DisconnectFromGames(displayName);
+                LogLostConnections(displayName, _rooms.DisconnectFromGames(displayName));
+            }
+        }
+
+        private void LogLostConnections(string displayName, IReadOnlyList<string> roomIds)
+        {
+            string playerDescription = LogicLogging.PlayerLogName.Describe(_logger, _playerIds, displayName);
+
+            foreach (string roomId in roomIds)
+            {
+                _logger.Info(string.Format(
+                    CultureInfo.InvariantCulture,
+                    LogMessages.LostConnectionLogFormat,
+                    playerDescription,
+                    roomId));
             }
         }
 

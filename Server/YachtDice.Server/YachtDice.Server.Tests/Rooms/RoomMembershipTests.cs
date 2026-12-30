@@ -156,6 +156,16 @@ namespace YachtDice.Server.Tests.Rooms
         }
 
         [Fact]
+        public void DisconnectFromGames_PlayerInsideAGame_ReturnsTheRoomOfTheGame()
+        {
+            StartGame();
+
+            int roomCountResult = _membership.DisconnectFromGames(FriendName).Count;
+
+            Assert.Equal(OneSeat, roomCountResult);
+        }
+
+        [Fact]
         public void DisconnectFromGames_PlayerInsideAGame_LetsThePlayerComeBack()
         {
             StartGame();
