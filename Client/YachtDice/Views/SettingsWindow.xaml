@@ -178,8 +178,7 @@
                     <StackPanel x:Name="SecurityPanel"
                                 Visibility="Collapsed">
 
-                        <ContentControl x:Name="PasswordHost"
-                                        Focusable="False"/>
+                        <views:PasswordPanel x:Name="AccountPasswordPanel"/>
 
                         <Border Height="1"
                                 Background="{StaticResource BrushBorder}"

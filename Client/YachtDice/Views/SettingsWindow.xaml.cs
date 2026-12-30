@@ -5,6 +5,7 @@ using System.Windows.Controls;
 using YachtDice.Actions;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Client.Logic.Settings;
+using YachtDice.Composition;
 using YachtDice.Drawings;
 using YachtDice.Gateway;
 using YachtDice.Messages;
@@ -97,17 +98,18 @@ namespace YachtDice.Views
 
         private void ShowAccountPanels()
         {
-            PasswordPanel passwordPanel = _session.Services.Windows.CreatePanel<PasswordPanel>(_session);
-            TwoFactorPanel twoFactorPanel = _session.Services.Windows.CreatePanel<TwoFactorPanel>(_session);
-            PasskeysPanel passkeysPanel = _session.Services.Windows.CreatePanel<PasskeysPanel>(_session);
+            WindowFactory windows = _session.Services.Windows;
+            PasswordController password = windows.CreateController<PasswordController>(_session);
+            TwoFactorPanel twoFactorPanel = windows.CreatePanel<TwoFactorPanel>(_session);
+            PasskeysPanel passkeysPanel = windows.CreatePanel<PasskeysPanel>(_session);
 
-            PasswordHost.Content = passwordPanel;
+            password.Attach(AccountPasswordPanel);
             TwoFactorHost.Content = twoFactorPanel;
             PasskeysHost.Content = passkeysPanel;
-            PrivacyPanel.Content = _session.Services.Windows.CreatePanel<DeleteAccountPanel>(_session);
+            PrivacyPanel.Content = windows.CreatePanel<DeleteAccountPanel>(_session);
 
             _ = twoFactorPanel.LoadAsync();
-            _ = passwordPanel.LoadAsync();
+            _ = password.LoadAsync();
             _ = passkeysPanel.LoadAsync();
         }
 

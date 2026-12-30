@@ -79,6 +79,18 @@ namespace YachtDice.Composition
         }
 
         /// <summary>
+        /// Creates the controller that joins a panel with the server.
+        /// </summary>
+        /// <typeparam name="TController">Type of the controller.</typeparam>
+        /// <param name="session">Session of the player who sees the panel.</param>
+        /// <returns>The controller with its dependencies, without a panel yet.</returns>
+        public TController CreateController<TController>(PlayerSession session)
+            where TController : class
+        {
+            return ActivatorUtilities.CreateInstance<TController>(_provider, session);
+        }
+
+        /// <summary>
         /// Creates the menu of a player, which is where most windows go back to.
         /// </summary>
         /// <param name="session">Session of the player.</param>

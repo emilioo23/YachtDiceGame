@@ -1,115 +1,105 @@
 ﻿using System;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using YachtDice.Actions;
 using YachtDice.Client.Logic.Authentication;
-using YachtDice.Client.Logic.Logging;
-using YachtDice.Gateway;
-using YachtDice.Messages;
-using YachtDice.Models;
-using YachtDice.TwoFactorManagementServiceReference;
-using YachtDice.Utils;
 
 namespace YachtDice.Views
 {
     /// <summary>
-    /// Part of the settings that changes the password and shows when it changed last.
+    /// Part of the settings where the player writes a new password and sees when it changed last.
     /// </summary>
     public partial class PasswordPanel : UserControl
     {
-        private readonly PlayerSession _session;
-        private readonly AccountSecurityGateway _securityGateway;
-        private readonly AppLogger _logger = new AppLogger(typeof(PasswordPanel));
-
         /// <summary>
         /// Initializes the panel without data.
         /// </summary>
-        /// <param name="session">Session of the player who sees the panel.</param>
-        /// <param name="securityGateway">Connection to the password of the account.</param>
-        public PasswordPanel(PlayerSession session, AccountSecurityGateway securityGateway)
+        public PasswordPanel()
         {
             InitializeComponent();
             CurrentPasswordBox.MaxLength = RegistrationLimits.PasswordMaxLength;
             NewPasswordBox.MaxLength = RegistrationLimits.PasswordMaxLength;
             ConfirmNewPasswordBox.MaxLength = RegistrationLimits.PasswordMaxLength;
-            _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);
-            _securityGateway = securityGateway ?? throw new ArgumentNullException(nameof(securityGateway),
-                LogMessages.NullDependencyMessage);
         }
 
         /// <summary>
-        /// Asks the server for the data of the panel and shows it.
+        /// Occurs when the player asks to save the new password.
         /// </summary>
-        /// <returns>A task that finishes when the data is shown.</returns>
-        public async Task LoadAsync()
-        {
-            try
-            {
-                SecuritySummary summary = await _securityGateway.GetSecuritySummaryAsync(_session.SessionToken);
-                string lockNotice = SecuritySummaryTexts.DescribeLock(summary);
+        public event Action SaveRequested;
 
-                PasswordChangeTextBlock.Text = SecuritySummaryTexts.DescribePasswordChange(summary);
-                LockNoticeTextBlock.Text = lockNotice;
-                LockNoticeTextBlock.Visibility = lockNotice.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
-            }
-            catch (GatewayException ex)
-            {
-                CustomDialogWindow.ShowMessage(Window.GetWindow(this), GatewayErrorMessages.GetMessage(ex.ErrorCode));
-            }
+        /// <summary>
+        /// Gets the password that the player says to have now.
+        /// </summary>
+        public string CurrentPassword
+        {
+            get { return CurrentPasswordBox.Password; }
+        }
+
+        /// <summary>
+        /// Gets the password that the player wants to have.
+        /// </summary>
+        public string NewPassword
+        {
+            get { return NewPasswordBox.Password; }
+        }
+
+        /// <summary>
+        /// Gets the new password that the player wrote again.
+        /// </summary>
+        public string PasswordConfirmation
+        {
+            get { return ConfirmNewPasswordBox.Password; }
+        }
+
+        /// <summary>
+        /// Shows when the password changed last and whether the account was locked.
+        /// </summary>
+        /// <param name="passwordChangeText">Text with the date of the last change.</param>
+        /// <param name="lockNotice">Notice about the lock, or an empty text if there is none.</param>
+        public void ShowSummary(string passwordChangeText, string lockNotice)
+        {
+            bool hasLockNotice = !string.IsNullOrEmpty(lockNotice);
+
+            PasswordChangeTextBlock.Text = passwordChangeText;
+            LockNoticeTextBlock.Text = lockNotice;
+            LockNoticeTextBlock.Visibility = hasLockNotice ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        /// <summary>
+        /// Stops the player from saving again while the password is being saved.
+        /// </summary>
+        /// <param name="isSaving">True while the password is being saved.</param>
+        public void SetSaving(bool isSaving)
+        {
+            SavePasswordButton.IsEnabled = !isSaving;
+        }
+
+        /// <summary>
+        /// Clears the passwords and hides the form.
+        /// </summary>
+        public void CloseForm()
+        {
+            ClearPasswords();
+            ChangePasswordPanel.Visibility = Visibility.Collapsed;
+        }
+
+        private void ClearPasswords()
+        {
+            CurrentPasswordBox.Clear();
+            NewPasswordBox.Clear();
+            ConfirmNewPasswordBox.Clear();
         }
 
         private void ChangePasswordToggleButton_Click(object sender, RoutedEventArgs e)
         {
             bool shouldShow = ChangePasswordPanel.Visibility != Visibility.Visible;
 
-            CurrentPasswordBox.Clear();
-            NewPasswordBox.Clear();
-            ConfirmNewPasswordBox.Clear();
+            ClearPasswords();
             ChangePasswordPanel.Visibility = shouldShow ? Visibility.Visible : Visibility.Collapsed;
         }
 
-        private async void SavePasswordButton_Click(object sender, RoutedEventArgs e)
+        private void SavePasswordButton_Click(object sender, RoutedEventArgs e)
         {
-            SavePasswordButton.IsEnabled = false;
-            await GatewayCallRunner.RunAsync(Window.GetWindow(this), _logger, ChangePasswordAsync);
-            SavePasswordButton.IsEnabled = true;
-        }
-
-        private async Task ChangePasswordAsync()
-        {
-            PasswordChangeStatus inputStatus = PasswordChangeValidator.Validate(
-                CurrentPasswordBox.Password,
-                NewPasswordBox.Password,
-                ConfirmNewPasswordBox.Password);
-
-            if (inputStatus == PasswordChangeStatus.Valid)
-            {
-                await SendPasswordChangeAsync();
-            }
-            else
-            {
-                CustomDialogWindow.ShowMessage(Window.GetWindow(this), PasswordInputMessages.GetMessage(inputStatus));
-            }
-        }
-
-        private async Task SendPasswordChangeAsync()
-        {
-            var change = new PasswordChange
-            {
-                CurrentPassword = CurrentPasswordBox.Password,
-                NewPassword = NewPasswordBox.Password
-            };
-
-            PasswordChangeResultCode result =
-                await _securityGateway.ChangePasswordAsync(_session.SessionToken, change);
-
-            CustomDialogWindow.ShowMessage(Window.GetWindow(this), PasswordChangeMessages.GetMessage(result));
-
-            if (result == PasswordChangeResultCode.Success)
-            {
-                ChangePasswordToggleButton_Click(ChangePasswordToggleButton, new RoutedEventArgs());
-            }
+            SaveRequested?.Invoke();
         }
     }
 }
