@@ -9,8 +9,8 @@ using YachtDice.Resources;
 namespace YachtDice.Utils
 {
     /// <summary>
-    /// Tells the player the most characters that a box accepts when the player tries to type past it. Without
-    /// the notice the box ignores the extra keys and the player does not know why.
+    /// Tells the player the most characters that a box accepts when the player tries to type or paste past it.
+    /// Without the notice the box ignores the extra characters and the player does not know why.
     /// </summary>
     public static class TextLimitNotice
     {
@@ -33,6 +33,14 @@ namespace YachtDice.Utils
                 typeof(PasswordBox),
                 UIElement.PreviewTextInputEvent,
                 new TextCompositionEventHandler(HandlePasswordBoxInput));
+            EventManager.RegisterClassHandler(
+                typeof(TextBox),
+                DataObject.PastingEvent,
+                new DataObjectPastingEventHandler(HandleTextBoxPasting));
+            EventManager.RegisterClassHandler(
+                typeof(PasswordBox),
+                DataObject.PastingEvent,
+                new DataObjectPastingEventHandler(HandlePasswordBoxPasting));
         }
 
         private static DispatcherTimer CreateHideTimer()
@@ -52,26 +60,59 @@ namespace YachtDice.Utils
 
         private static void HandleTextBoxInput(object sender, TextCompositionEventArgs e)
         {
-            var textBox = (TextBox)sender;
-            bool hasLimit = textBox.MaxLength > NoLimit && textBox.SelectionLength == NoLimit;
+            WarnIfTextBoxOverflows((TextBox)sender, e.Text);
+        }
 
-            if (hasLimit && textBox.Text.Length >= textBox.MaxLength)
-            {
-                Show(textBox, textBox.MaxLength);
-            }
+        private static void HandleTextBoxPasting(object sender, DataObjectPastingEventArgs e)
+        {
+            WarnIfTextBoxOverflows((TextBox)sender, ReadPastedText(e.DataObject));
         }
 
         private static void HandlePasswordBoxInput(object sender, TextCompositionEventArgs e)
         {
-            var passwordBox = (PasswordBox)sender;
+            WarnIfPasswordBoxOverflows((PasswordBox)sender, e.Text);
+        }
 
-            if (passwordBox.MaxLength > NoLimit && passwordBox.Password.Length >= passwordBox.MaxLength)
+        private static void HandlePasswordBoxPasting(object sender, DataObjectPastingEventArgs e)
+        {
+            WarnIfPasswordBoxOverflows((PasswordBox)sender, ReadPastedText(e.DataObject));
+        }
+
+        private static string ReadPastedText(IDataObject pastedData)
+        {
+            string pastedText = string.Empty;
+
+            if (pastedData.GetDataPresent(DataFormats.UnicodeText))
             {
-                Show(passwordBox, passwordBox.MaxLength);
+                pastedText = (string)pastedData.GetData(DataFormats.UnicodeText);
+            }
+
+            return pastedText.TrimEnd();
+        }
+
+        private static void WarnIfTextBoxOverflows(TextBox textBox, string addedText)
+        {
+            int keptLength = textBox.Text.Length - textBox.SelectionLength;
+
+            ShowNoticeIfTooLong(textBox, keptLength + addedText.Length, textBox.MaxLength);
+        }
+
+        private static void WarnIfPasswordBoxOverflows(PasswordBox passwordBox, string addedText)
+        {
+            ShowNoticeIfTooLong(passwordBox, passwordBox.Password.Length + addedText.Length, passwordBox.MaxLength);
+        }
+
+        private static void ShowNoticeIfTooLong(UIElement limitedElement, int wantedLength, int maxLength)
+        {
+            bool hasLimit = maxLength > NoLimit;
+
+            if (hasLimit && wantedLength > maxLength)
+            {
+                ShowNotice(limitedElement, maxLength);
             }
         }
 
-        private static void Show(UIElement limitedElement, int maxLength)
+        private static void ShowNotice(UIElement limitedElement, int maxLength)
         {
             _noticeToolTip.Content = string.Format(Strings.Global_TextLimitFormat, maxLength);
             _noticeToolTip.PlacementTarget = limitedElement;
