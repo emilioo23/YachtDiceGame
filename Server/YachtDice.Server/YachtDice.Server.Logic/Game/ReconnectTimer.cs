@@ -10,6 +10,7 @@ namespace YachtDice.Server.Logic.Game
     /// </summary>
     internal sealed class ReconnectTimer
     {
+        private const int NoSecondsLeft = 0;
 
         private readonly object _syncRoot = new object();
         private readonly Dictionary<string, Dictionary<string, TurnClock>> _clocksByRoom =
@@ -37,6 +38,26 @@ namespace YachtDice.Server.Logic.Game
 
                 clocks[member.PlayerId] = clock;
             }
+        }
+
+        /// <summary>
+        /// Gets the seconds that a player has left to come back.
+        /// </summary>
+        /// <param name="member">Room and identifier of the player.</param>
+        /// <returns>The seconds left, or zero if the time of the player is not counted.</returns>
+        public int GetSecondsLeft(RoomMember member)
+        {
+            int secondsLeft = NoSecondsLeft;
+
+            lock (_syncRoot)
+            {
+                if (HasClock(member))
+                {
+                    secondsLeft = _clocksByRoom[member.RoomCode][member.PlayerId].SecondsLeft;
+                }
+            }
+
+            return secondsLeft;
         }
 
         /// <summary>
@@ -71,20 +92,25 @@ namespace YachtDice.Server.Logic.Game
             }
         }
 
+        private bool HasClock(RoomMember member)
+        {
+            return _clocksByRoom.TryGetValue(member.RoomCode, out Dictionary<string, TurnClock> clocks)
+                && clocks.ContainsKey(member.PlayerId);
+        }
+
         private void DisposeClock(RoomMember member)
         {
-            bool hasClock = _clocksByRoom.TryGetValue(member.RoomCode, out Dictionary<string, TurnClock> clocks)
-                && clocks.ContainsKey(member.PlayerId);
-
-            if (hasClock)
+            if (HasClock(member))
             {
+                Dictionary<string, TurnClock> clocks = _clocksByRoom[member.RoomCode];
+
                 clocks[member.PlayerId].Dispose();
                 clocks.Remove(member.PlayerId);
-            }
 
-            if (hasClock && clocks.Count == 0)
-            {
-                _clocksByRoom.Remove(member.RoomCode);
+                if (clocks.Count == 0)
+                {
+                    _clocksByRoom.Remove(member.RoomCode);
+                }
             }
         }
     }

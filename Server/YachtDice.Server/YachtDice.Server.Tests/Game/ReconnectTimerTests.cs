@@ -43,6 +43,16 @@ namespace YachtDice.Server.Tests.Game
         }
 
         [Fact]
+        public void GetSecondsLeft_PlayerWhoJustLeft_ReturnsTheTimeOfThePlayer()
+        {
+            _timer.Start(_member, OneSecond, _expired.Set);
+
+            int secondsResult = _timer.GetSecondsLeft(_member);
+
+            Assert.Equal(OneSecond, secondsResult);
+        }
+
+        [Fact]
         public void Cancel_BeforeTheTimeRunsOut_DoesNotRunTheAction()
         {
             _timer.Start(_member, OneSecond, _expired.Set);

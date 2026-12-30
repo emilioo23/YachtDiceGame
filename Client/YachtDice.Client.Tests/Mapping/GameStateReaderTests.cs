@@ -34,11 +34,11 @@ namespace YachtDice.Client.Tests.Mapping
         }
 
         [Fact]
-        public void FindAbsentPlayerIds_OneAbsentPlayer_ReturnsOnlyThatPlayer()
+        public void FindAbsentPlayers_OneAbsentPlayer_ReturnsOnlyThatPlayer()
         {
             string[] absentExpected = { OpponentId };
 
-            IEnumerable<string> absentResult = GameStateReader.FindAbsentPlayerIds(CreateState());
+            IEnumerable<string> absentResult = GameStateReader.FindAbsentPlayers(CreateState()).Keys;
 
             Assert.Equal(absentExpected, absentResult);
         }

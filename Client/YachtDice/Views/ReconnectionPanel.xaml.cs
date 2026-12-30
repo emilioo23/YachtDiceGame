@@ -70,7 +70,7 @@ namespace YachtDice.Views
         /// <param name="state">State of the game.</param>
         public void UpdateAbsentPlayers(GameState state)
         {
-            _waitTracker.Update(GameStateReader.FindAbsentPlayerIds(state));
+            _waitTracker.Update(GameStateReader.FindAbsentPlayers(state));
         }
 
         /// <summary>

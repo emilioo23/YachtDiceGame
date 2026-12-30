@@ -18,6 +18,8 @@ namespace YachtDice.Server.Logic.Game
         /// </summary>
         public const int NoTurnNumber = 0;
 
+        private const int NoSecondsLeft = 0;
+
         private readonly Timer _timer;
         private readonly Action _onExpired;
         private readonly AppLogger _logger;
@@ -47,6 +49,12 @@ namespace YachtDice.Server.Logic.Game
         /// Gets the moment in which the time of the turn is over.
         /// </summary>
         public DateTime Deadline { get; }
+
+        /// <summary>
+        /// Gets the seconds left until the time is over, or zero if it is already over.
+        /// </summary>
+        public int SecondsLeft =>
+            Math.Max(NoSecondsLeft, (int)Math.Ceiling((Deadline - DateTime.UtcNow).TotalSeconds));
 
         /// <summary>
         /// Stops the countdown.

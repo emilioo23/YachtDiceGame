@@ -28,6 +28,12 @@ namespace YachtDice.Server.Contracts.Game
         public bool IsPresent { get; set; }
 
         /// <summary>
+        /// Seconds that the player has left to come back to the game. It is zero if the player is connected.
+        /// </summary>
+        [DataMember]
+        public int ReconnectSecondsLeft { get; set; }
+
+        /// <summary>
         /// Points of the upper section.
         /// </summary>
         [DataMember]

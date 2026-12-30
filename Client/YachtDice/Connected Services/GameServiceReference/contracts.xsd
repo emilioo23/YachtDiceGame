@@ -105,6 +105,7 @@
       <xs:element minOccurs="0" name="IsWinner" type="xs:boolean" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PlayerId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ReconnectSecondsLeft" type="xs:int" />
       <xs:element minOccurs="0" name="Scores" nillable="true" type="tns:ArrayOfCategoryScore" />
       <xs:element minOccurs="0" name="Total" type="xs:int" />
       <xs:element minOccurs="0" name="UpperBonus" type="xs:int" />

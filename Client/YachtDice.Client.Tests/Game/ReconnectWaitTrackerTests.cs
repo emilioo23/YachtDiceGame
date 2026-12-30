@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Xunit;
 using YachtDice.Client.Logic.Game;
 
@@ -12,39 +13,40 @@ namespace YachtDice.Client.Tests.Game
         private const string FirstId = "player-a";
         private const string SecondId = "player-b";
         private const int SecondsOfWait = 10;
-        private const int MoreSecondsThanTheWait = 100;
+        private const int ServerSeconds = 300;
+        private const int MoreSecondsThanTheWait = 400;
         private const int NoSeconds = 0;
         private const int OneSecond = 1;
 
         [Fact]
-        public void Update_PlayerWhoJustLeft_StartsWithTheFullTime()
+        public void Update_PlayerWhoJustLeft_StartsWithTheTimeOfTheServer()
         {
             var tracker = new ReconnectWaitTracker();
 
-            tracker.Update(new[] { FirstId });
+            tracker.Update(CreateAbsentPlayers(FirstId));
 
-            Assert.Equal(ReconnectWaitTracker.ReconnectSeconds, tracker.GetSecondsLeft(FirstId));
+            Assert.Equal(ServerSeconds, tracker.GetSecondsLeft(FirstId));
         }
 
         [Fact]
-        public void Update_PlayerWhoWasAlreadyAbsent_KeepsTheTimeThatWasLeft()
+        public void Update_PlayerWhoWasAlreadyAbsent_UsesTheTimeOfTheServer()
         {
             var tracker = new ReconnectWaitTracker();
-            tracker.Update(new[] { FirstId });
+            tracker.Update(CreateAbsentPlayers(FirstId));
             CountSeconds(tracker, SecondsOfWait);
 
-            tracker.Update(new[] { FirstId });
+            tracker.Update(CreateAbsentPlayers(FirstId));
 
-            Assert.Equal(ReconnectWaitTracker.ReconnectSeconds - SecondsOfWait, tracker.GetSecondsLeft(FirstId));
+            Assert.Equal(ServerSeconds, tracker.GetSecondsLeft(FirstId));
         }
 
         [Fact]
         public void Update_PlayerWhoCameBack_IsNotWaitedForAnymore()
         {
             var tracker = new ReconnectWaitTracker();
-            tracker.Update(new[] { FirstId, SecondId });
+            tracker.Update(CreateAbsentPlayers(FirstId, SecondId));
 
-            tracker.Update(new[] { SecondId });
+            tracker.Update(CreateAbsentPlayers(SecondId));
 
             Assert.Equal(new[] { SecondId }, tracker.GetWaitingPlayerIds());
         }
@@ -53,18 +55,18 @@ namespace YachtDice.Client.Tests.Game
         public void Tick_AbsentPlayer_TakesOneSecond()
         {
             var tracker = new ReconnectWaitTracker();
-            tracker.Update(new[] { FirstId });
+            tracker.Update(CreateAbsentPlayers(FirstId));
 
             tracker.Tick();
 
-            Assert.Equal(ReconnectWaitTracker.ReconnectSeconds - OneSecond, tracker.GetSecondsLeft(FirstId));
+            Assert.Equal(ServerSeconds - OneSecond, tracker.GetSecondsLeft(FirstId));
         }
 
         [Fact]
         public void Tick_MoreSecondsThanTheWait_NeverGoesBelowZero()
         {
             var tracker = new ReconnectWaitTracker();
-            tracker.Update(new[] { FirstId });
+            tracker.Update(CreateAbsentPlayers(FirstId));
 
             CountSeconds(tracker, MoreSecondsThanTheWait);
 
@@ -75,7 +77,7 @@ namespace YachtDice.Client.Tests.Game
         public void GetWaitingPlayerIds_TimeIsOver_DoesNotListThePlayer()
         {
             var tracker = new ReconnectWaitTracker();
-            tracker.Update(new[] { FirstId });
+            tracker.Update(CreateAbsentPlayers(FirstId));
             CountSeconds(tracker, MoreSecondsThanTheWait);
 
             IReadOnlyList<string> waiting = tracker.GetWaitingPlayerIds();
@@ -97,7 +99,7 @@ namespace YachtDice.Client.Tests.Game
         public void TakeExpiredPlayerIds_TimeIsOver_ReturnsThePlayer()
         {
             var tracker = new ReconnectWaitTracker();
-            tracker.Update(new[] { FirstId });
+            tracker.Update(CreateAbsentPlayers(FirstId));
             CountSeconds(tracker, MoreSecondsThanTheWait);
 
             IReadOnlyList<string> expiredPlayerIdsResult = tracker.TakeExpiredPlayerIds();
@@ -109,7 +111,7 @@ namespace YachtDice.Client.Tests.Game
         public void TakeExpiredPlayerIds_PlayerStillHasTime_ReturnsNobody()
         {
             var tracker = new ReconnectWaitTracker();
-            tracker.Update(new[] { FirstId });
+            tracker.Update(CreateAbsentPlayers(FirstId));
 
             IReadOnlyList<string> expired = tracker.TakeExpiredPlayerIds();
 
@@ -120,13 +122,18 @@ namespace YachtDice.Client.Tests.Game
         public void TakeExpiredPlayerIds_CalledTwice_ReportsThePlayerOnlyOnce()
         {
             var tracker = new ReconnectWaitTracker();
-            tracker.Update(new[] { FirstId });
+            tracker.Update(CreateAbsentPlayers(FirstId));
             CountSeconds(tracker, MoreSecondsThanTheWait);
             tracker.TakeExpiredPlayerIds();
 
             IReadOnlyList<string> expired = tracker.TakeExpiredPlayerIds();
 
             Assert.Empty(expired);
+        }
+
+        private static Dictionary<string, int> CreateAbsentPlayers(params string[] playerIds)
+        {
+            return playerIds.ToDictionary(playerId => playerId, playerId => ServerSeconds);
         }
 
         private static void CountSeconds(ReconnectWaitTracker tracker, int seconds)

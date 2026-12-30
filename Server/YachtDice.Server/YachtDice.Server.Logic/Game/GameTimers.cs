@@ -73,6 +73,16 @@ namespace YachtDice.Server.Logic.Game
         }
 
         /// <summary>
+        /// Gets the seconds that an absent player has left to come back.
+        /// </summary>
+        /// <param name="member">Room and identifier of the player.</param>
+        /// <returns>The seconds left, or zero if the player is not absent.</returns>
+        public int GetReconnectSecondsLeft(RoomMember member)
+        {
+            return _reconnectTimer.GetSecondsLeft(member);
+        }
+
+        /// <summary>
         /// Stops counting the time of an absent player, for example because the player came back.
         /// </summary>
         /// <param name="member">Room and identifier of the player.</param>

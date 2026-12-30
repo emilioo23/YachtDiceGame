@@ -86,8 +86,7 @@ namespace YachtDice.Server.Logic.Game
             {
                 if (_clocks.ContainsKey(roomCode))
                 {
-                    TimeSpan remaining = _clocks[roomCode].Deadline - DateTime.UtcNow;
-                    secondsLeft = Math.Max(NoSecondsLeft, (int)Math.Ceiling(remaining.TotalSeconds));
+                    secondsLeft = _clocks[roomCode].SecondsLeft;
                 }
             }
 

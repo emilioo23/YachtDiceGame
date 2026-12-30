@@ -28,13 +28,14 @@ namespace YachtDice.Mapping
         /// Finds the players who lost the connection.
         /// </summary>
         /// <param name="state">State of the game.</param>
-        /// <returns>Identifiers of the players who are not present.</returns>
-        public static IEnumerable<string> FindAbsentPlayerIds(GameState state)
+        /// <returns>Seconds that each player who is not present has left to come back, by identifier.</returns>
+        public static Dictionary<string, int> FindAbsentPlayers(GameState state)
         {
             Func<PlayerScorecard, bool> isAbsent = player => !player.IsPresent;
-            Func<PlayerScorecard, string> getId = player => player.PlayerId;
 
-            return state.Players.Where(isAbsent).Select(getId).ToList();
+            return state.Players
+                .Where(isAbsent)
+                .ToDictionary(player => player.PlayerId, player => player.ReconnectSecondsLeft);
         }
 
         /// <summary>

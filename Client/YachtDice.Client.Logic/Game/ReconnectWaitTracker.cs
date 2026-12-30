@@ -24,16 +24,14 @@ namespace YachtDice.Client.Logic.Game
         private readonly HashSet<string> _reported = new HashSet<string>();
 
         /// <summary>
-        /// Updates who is absent. A player who just left starts with the full time; a player who came back
-        /// is forgotten.
+        /// Updates who is absent, with the time that the server says. A player who came back is forgotten.
         /// </summary>
-        /// <param name="absentPlayerIds">Identifiers of the players who are not connected to the match.</param>
-        public void Update(IEnumerable<string> absentPlayerIds)
+        /// <param name="absentPlayers">
+        /// Seconds that each player who is not connected to the match has left, by identifier.
+        /// </param>
+        public void Update(IReadOnlyDictionary<string, int> absentPlayers)
         {
-            var absentIds = new HashSet<string>(absentPlayerIds);
-
-            Func<string, bool> hasComeBack = playerId => !absentIds.Contains(playerId);
-            Func<string, bool> justLeft = playerId => !_secondsLeft.ContainsKey(playerId);
+            Func<string, bool> hasComeBack = playerId => !absentPlayers.ContainsKey(playerId);
 
             foreach (string playerId in _secondsLeft.Keys.Where(hasComeBack).ToList())
             {
@@ -41,9 +39,9 @@ namespace YachtDice.Client.Logic.Game
                 _reported.Remove(playerId);
             }
 
-            foreach (string playerId in absentIds.Where(justLeft).ToList())
+            foreach (KeyValuePair<string, int> absentPlayer in absentPlayers)
             {
-                _secondsLeft[playerId] = ReconnectSeconds;
+                _secondsLeft[absentPlayer.Key] = absentPlayer.Value;
             }
         }
 

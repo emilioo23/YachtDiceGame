@@ -122,8 +122,7 @@ namespace YachtDice.Server.Services.Game
             if (result.Status == LogicGame.GameActionStatus.Success)
             {
                 _callbacks.Register(member, callback);
-                joinResult.State =
-                    Mapping.GameMapper.ToContract(result.Snapshot, _timers.GetSecondsLeft(member.RoomCode));
+                joinResult.State = CreateState(member.RoomCode, result.Snapshot);
             }
 
             return joinResult;
@@ -293,13 +292,13 @@ namespace YachtDice.Server.Services.Game
 
             LogicGame.GameActionResult result = _gameManager.MarkAbsent(member);
 
-            Complete(member.RoomCode, result, Contracts.GameEventType.PlayerDisconnected);
-
             if (result.Status == LogicGame.GameActionStatus.Success
                 && !result.Snapshot.IsFinished)
             {
                 _timers.StartReconnect(member, ReconnectSeconds, () => onExpired(member));
             }
+
+            Complete(member.RoomCode, result, Contracts.GameEventType.PlayerDisconnected);
         }
 
         private Contracts.GameResultCode Complete(
@@ -343,7 +342,7 @@ namespace YachtDice.Server.Services.Game
         {
             _timers.Sync(roomCode, snapshot);
 
-            Contracts.GameState state = Mapping.GameMapper.ToContract(snapshot, _timers.GetSecondsLeft(roomCode));
+            Contracts.GameState state = CreateState(roomCode, snapshot);
 
             NotifyChange(roomCode, state, eventType);
             _saver.SaveProgress(
@@ -355,6 +354,19 @@ namespace YachtDice.Server.Services.Game
         private void NotifyChange(string roomCode, Contracts.GameState state, Contracts.GameEventType eventType)
         {
             _callbacks.Notify(roomCode, callback => callback.GameChanged(state, eventType));
+        }
+
+        private Contracts.GameState CreateState(string roomCode, LogicGame.GameSnapshot snapshot)
+        {
+            Contracts.GameState state = Mapping.GameMapper.ToContract(snapshot, _timers.GetSecondsLeft(roomCode));
+
+            foreach (Contracts.PlayerScorecard player in state.Players)
+            {
+                player.ReconnectSecondsLeft =
+                    _timers.GetReconnectSecondsLeft(new LogicRooms.RoomMember(roomCode, player.PlayerId));
+            }
+
+            return state;
         }
 
         private void RetryRestoreLater(LogicRooms.IRoomRestorer roomRestorer)

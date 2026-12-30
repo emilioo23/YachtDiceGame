@@ -432,6 +432,9 @@ namespace YachtDice.GameServiceReference {
         private string PlayerIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ReconnectSecondsLeftField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private YachtDice.GameServiceReference.CategoryScore[] ScoresField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -517,6 +520,19 @@ namespace YachtDice.GameServiceReference {
                 if ((object.ReferenceEquals(this.PlayerIdField, value) != true)) {
                     this.PlayerIdField = value;
                     this.RaisePropertyChanged("PlayerId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ReconnectSecondsLeft {
+            get {
+                return this.ReconnectSecondsLeftField;
+            }
+            set {
+                if ((this.ReconnectSecondsLeftField.Equals(value) != true)) {
+                    this.ReconnectSecondsLeftField = value;
+                    this.RaisePropertyChanged("ReconnectSecondsLeft");
                 }
             }
         }
