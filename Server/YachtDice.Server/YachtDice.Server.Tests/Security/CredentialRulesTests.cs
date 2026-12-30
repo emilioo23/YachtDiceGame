@@ -141,6 +141,8 @@ namespace YachtDice.Server.Tests.Security
         [Theory]
         [InlineData("gabriel@gmail.com")]
         [InlineData("emilio.alvarez@uv.mx")]
+        [InlineData("gabriel+dados@gmail.com")]
+        [InlineData("gabriel@estudiantes.uv.mx")]
         public void IsValid_WellWrittenEmail_ReturnsTrue(string email)
         {
             Assert.True(CredentialRules.IsValid(email));
@@ -155,6 +157,15 @@ namespace YachtDice.Server.Tests.Security
         [InlineData("@gmail.com")]
         [InlineData("gabriel gmail.com")]
         public void IsValid_EmptyOrMalformedText_ReturnsFalse(string email)
+        {
+            Assert.False(CredentialRules.IsValid(email));
+        }
+
+        [Theory]
+        [InlineData("gabriel@gmail")]
+        [InlineData("gabriel@gmail.")]
+        [InlineData("gabriel@gmail..com")]
+        public void IsValid_IncompleteDomain_ReturnsFalse(string email)
         {
             Assert.False(CredentialRules.IsValid(email));
         }

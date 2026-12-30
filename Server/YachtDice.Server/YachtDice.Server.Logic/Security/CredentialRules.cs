@@ -48,16 +48,21 @@ namespace YachtDice.Server.Logic.Security
 
         private const string UsernameCharactersPattern = "^[A-Za-z0-9._]+$";
         private const string PersonNamePattern = @"^\p{L}+([ '\-]\p{L}+)*$";
-        private const int UsernameRegexTimeoutMilliseconds = 100;
+        private const string EmailDomainPattern = @"^[\p{L}\p{N}\-]+(\.[\p{L}\p{N}\-]+)+$";
+        private const int RegexTimeoutMilliseconds = 100;
 
         private static readonly Regex _usernameCharacters = new Regex(
             UsernameCharactersPattern,
             RegexOptions.Compiled,
-            TimeSpan.FromMilliseconds(UsernameRegexTimeoutMilliseconds));
+            TimeSpan.FromMilliseconds(RegexTimeoutMilliseconds));
         private static readonly Regex _personNameCharacters = new Regex(
             PersonNamePattern,
             RegexOptions.Compiled,
-            TimeSpan.FromMilliseconds(UsernameRegexTimeoutMilliseconds));
+            TimeSpan.FromMilliseconds(RegexTimeoutMilliseconds));
+        private static readonly Regex _emailDomain = new Regex(
+            EmailDomainPattern,
+            RegexOptions.Compiled,
+            TimeSpan.FromMilliseconds(RegexTimeoutMilliseconds));
 
         /// <summary>
         /// Indicates whether a first name or a last name has a valid length and is made only of letters, with
@@ -108,7 +113,8 @@ namespace YachtDice.Server.Logic.Security
         }
 
         /// <summary>
-        /// Tells whether the text is an email address written correctly.
+        /// Tells whether the text is an email address written correctly, with a complete domain such as
+        /// "gmail.com".
         /// </summary>
         /// <param name="email">Text to check, without spaces around it.</param>
         /// <returns>True if the text is a valid email address; false for empty or malformed text.</returns>
@@ -121,7 +127,9 @@ namespace YachtDice.Server.Logic.Security
                 try
                 {
                     var address = new MailAddress(email);
-                    isValid = address.Address == email;
+                    bool isOnlyAddress = address.Address == email;
+
+                    isValid = isOnlyAddress && _emailDomain.IsMatch(address.Host);
                 }
                 catch (FormatException)
                 {
