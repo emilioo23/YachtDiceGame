@@ -100,16 +100,16 @@ namespace YachtDice.Views
         {
             WindowFactory windows = _session.Services.Windows;
             PasswordController password = windows.CreateController<PasswordController>(_session);
-            TwoFactorPanel twoFactorPanel = windows.CreatePanel<TwoFactorPanel>(_session);
+            TwoFactorController twoFactor = windows.CreateController<TwoFactorController>(_session);
             PasskeysPanel passkeysPanel = windows.CreatePanel<PasskeysPanel>(_session);
             DeleteAccountController accountDeletion = windows.CreateController<DeleteAccountController>(_session);
 
             password.Attach(AccountPasswordPanel);
-            TwoFactorHost.Content = twoFactorPanel;
+            twoFactor.Attach(AccountTwoFactorPanel);
             PasskeysHost.Content = passkeysPanel;
             accountDeletion.Attach(PrivacyPanel);
 
-            _ = twoFactorPanel.LoadAsync();
+            _ = twoFactor.LoadAsync();
             _ = password.LoadAsync();
             _ = passkeysPanel.LoadAsync();
         }

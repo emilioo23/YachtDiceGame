@@ -184,8 +184,7 @@
                                 Background="{StaticResource BrushBorder}"
                                 Margin="0,0,0,16"/>
 
-                        <ContentControl x:Name="TwoFactorHost"
-                                        Focusable="False"/>
+                        <views:TwoFactorPanel x:Name="AccountTwoFactorPanel"/>
 
                         <Border Height="1"
                                 Background="{StaticResource BrushBorder}"

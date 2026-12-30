@@ -1,73 +1,56 @@
 ﻿using System;
-using System.Threading.Tasks;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using YachtDice.Client.Logic.Authentication;
-using YachtDice.Client.Logic.Logging;
-using YachtDice.Gateway;
-using YachtDice.Messages;
-using YachtDice.Models;
-using YachtDice.Navigation;
 using YachtDice.Resources;
-using YachtDice.TwoFactorManagementServiceReference;
 
 namespace YachtDice.Views
 {
     /// <summary>
-    /// Part of the settings that turns the two-step verification on or off and creates the backup codes.
+    /// Part of the settings that shows whether the two-step verification is on and the backup codes.
     /// </summary>
     public partial class TwoFactorPanel : UserControl
     {
-        private readonly PlayerSession _session;
-        private readonly TwoFactorManagementGateway _managementGateway;
-        private readonly TwoFactorActivationGateway _activationGateway;
-        private bool _isTwoFactorEnabled;
-
         /// <summary>
         /// Initializes the panel without data.
         /// </summary>
-        /// <param name="session">Session of the player who sees the panel.</param>
-        /// <param name="managementGateway">Connection to the state of the verification.</param>
-        /// <param name="activationGateway">Connection to the steps that turn it on.</param>
-        public TwoFactorPanel(
-            PlayerSession session,
-            TwoFactorManagementGateway managementGateway,
-            TwoFactorActivationGateway activationGateway)
+        public TwoFactorPanel()
         {
             InitializeComponent();
             TwoFactorPasswordBox.MaxLength = RegistrationLimits.PasswordMaxLength;
-            _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);
-            _managementGateway = managementGateway ?? throw new ArgumentNullException(nameof(managementGateway),
-                LogMessages.NullDependencyMessage);
-            _activationGateway = activationGateway ?? throw new ArgumentNullException(nameof(activationGateway),
-                LogMessages.NullDependencyMessage);
         }
 
         /// <summary>
-        /// Asks the server for the data of the panel and shows it.
+        /// Occurs when the player asks to turn the verification on or off.
         /// </summary>
-        /// <returns>A task that finishes when the data is shown.</returns>
-        public async Task LoadAsync()
-        {
-            try
-            {
-                bool isEnabled = await _managementGateway.IsTwoFactorEnabledAsync(_session.SessionToken);
-                ShowTwoFactorState(isEnabled);
+        public event Action ChangeRequested;
 
-                if (isEnabled)
-                {
-                    ShowBackupCodeCount(await _managementGateway.CountBackupCodesAsync(_session.SessionToken));
-                }
-            }
-            catch (GatewayException ex)
-            {
-                CustomDialogWindow.ShowMessage(Window.GetWindow(this), GatewayErrorMessages.GetMessage(ex.ErrorCode));
-            }
+        /// <summary>
+        /// Occurs when the player asks for new backup codes.
+        /// </summary>
+        public event Action BackupCodesRequested;
+
+        /// <summary>
+        /// Gets a value indicating whether the verification is on.
+        /// </summary>
+        public bool IsTwoFactorEnabled { get; private set; }
+
+        /// <summary>
+        /// Gets the password that the player wrote to confirm the change.
+        /// </summary>
+        public string Password
+        {
+            get { return TwoFactorPasswordBox.Password; }
         }
 
-        private void ShowTwoFactorState(bool isEnabled)
+        /// <summary>
+        /// Shows whether the verification is on.
+        /// </summary>
+        /// <param name="isEnabled">True if the verification is on.</param>
+        public void ShowState(bool isEnabled)
         {
-            _isTwoFactorEnabled = isEnabled;
+            IsTwoFactorEnabled = isEnabled;
             TwoFactorToggleButton.Content = isEnabled
                 ? Strings.Settings_Security_ButtonTwoFactorDisable
                 : Strings.Settings_Security_ButtonTwoFactorEnable;
@@ -83,162 +66,60 @@ namespace YachtDice.Views
             }
         }
 
-        private void ShowBackupCodeCount(int codeCount)
+        /// <summary>
+        /// Shows how many backup codes the player has left.
+        /// </summary>
+        /// <param name="codeCount">Backup codes that were not used.</param>
+        public void ShowBackupCodeCount(int codeCount)
         {
             BackupCodesStatusTextBlock.Text = string.Format(Strings.Settings_Security_BackupCodesLeft, codeCount);
         }
 
-        private async Task StartTwoFactorActivationAsync()
+        /// <summary>
+        /// Shows the new backup codes, one in each line.
+        /// </summary>
+        /// <param name="codes">New backup codes.</param>
+        public void ShowBackupCodes(IReadOnlyCollection<string> codes)
         {
-            TwoFactorActivationData data = await _activationGateway.StartTwoFactorActivationAsync(
-                _session.SessionToken,
-                App.CurrentCultureCode);
-
-            if (data.Code == TwoFactorActivationResultCode.CodeSent)
-            {
-                var challenge = new VerificationChallenge
-                {
-                    Email = data.MaskedEmail,
-                    Session = _session,
-                    ChallengeId = data.ChallengeId,
-                    IsActivation = true
-                };
-
-                WindowNavigator.SwitchTo(
-                    Window.GetWindow(this),
-                    _session.Services.Windows.Create<TwoFactorWindow, VerificationChallenge>(challenge));
-            }
-            else if (data.Code == TwoFactorActivationResultCode.AlreadyEnabled)
-            {
-                ShowTwoFactorState(true);
-            }
-            else
-            {
-                CustomDialogWindow.ShowMessage(Window.GetWindow(this), GetActivationMessage(data.Code));
-            }
-        }
-
-        private async Task DisableTwoFactorAsync()
-        {
-            TwoFactorChangeResultCode result = await _managementGateway.DisableTwoFactorAsync(
-                _session.SessionToken,
-                TwoFactorPasswordBox.Password);
-
-            if (result == TwoFactorChangeResultCode.Success)
-            {
-                TwoFactorPasswordBox.Clear();
-                ShowTwoFactorState(false);
-                CustomDialogWindow.ShowMessage(
-                    Window.GetWindow(this),
-                    Strings.Settings_Security_TwoFactorDisabledMessage);
-            }
-            else if (result == TwoFactorChangeResultCode.InvalidPassword)
-            {
-                CustomDialogWindow.ShowMessage(Window.GetWindow(this), Strings.Dialogs_InvalidCredentials);
-            }
-            else
-            {
-                CustomDialogWindow.ShowMessage(
-                    Window.GetWindow(this),
-                    Strings.Settings_Security_TwoFactorUnavailableMessage);
-            }
-        }
-
-        private static string GetActivationMessage(TwoFactorActivationResultCode resultCode)
-        {
-            string message;
-
-            switch (resultCode)
-            {
-                case TwoFactorActivationResultCode.PlayerNotFound:
-                    message = Strings.Settings_Security_TwoFactorUnavailableMessage;
-                    break;
-                case TwoFactorActivationResultCode.VerificationLocked:
-                    message = Strings.Dialogs_TooManyAttempts;
-                    break;
-                case TwoFactorActivationResultCode.CodeSendFailed:
-                    message = Strings.TwoFactor_ErrorSendFailed;
-                    break;
-                default:
-                    message = Strings.Dialogs_UnexpectedError;
-                    break;
-            }
-
-            return message;
-        }
-
-        private async void TwoFactorToggleButton_Click(object sender, RoutedEventArgs e)
-        {
-            TwoFactorToggleButton.IsEnabled = false;
-
-            try
-            {
-                if (_isTwoFactorEnabled)
-                {
-                    await DisableTwoFactorAsync();
-                }
-                else
-                {
-                    await StartTwoFactorActivationAsync();
-                }
-            }
-            catch (GatewayException ex)
-            {
-                CustomDialogWindow.ShowMessage(Window.GetWindow(this), GatewayErrorMessages.GetMessage(ex.ErrorCode));
-            }
-            finally
-            {
-                TwoFactorToggleButton.IsEnabled = true;
-            }
-        }
-
-        private async void CreateBackupCodesButton_Click(object sender, RoutedEventArgs e)
-        {
-            if (string.IsNullOrEmpty(TwoFactorPasswordBox.Password))
-            {
-                CustomDialogWindow.ShowMessage(
-                    Window.GetWindow(this),
-                    Strings.Settings_Security_BackupCodesPasswordRequired);
-            }
-            else if (CustomDialogWindow.Confirm(Window.GetWindow(this), Strings.Settings_Security_BackupCodesConfirm))
-            {
-                await CreateBackupCodesAsync();
-            }
-        }
-
-        private async Task CreateBackupCodesAsync()
-        {
-            CreateBackupCodesButton.IsEnabled = false;
-
-            try
-            {
-                BackupCodesData codesData = await _managementGateway.CreateBackupCodesAsync(
-                    _session.SessionToken,
-                    TwoFactorPasswordBox.Password);
-
-                if (codesData.Code == BackupCodesResultCode.Created)
-                {
-                    ShowBackupCodes(codesData.Codes);
-                }
-
-                CustomDialogWindow.ShowMessage(Window.GetWindow(this), BackupCodesMessages.GetMessage(codesData.Code));
-            }
-            catch (GatewayException ex)
-            {
-                CustomDialogWindow.ShowMessage(Window.GetWindow(this), GatewayErrorMessages.GetMessage(ex.ErrorCode));
-            }
-            finally
-            {
-                CreateBackupCodesButton.IsEnabled = _isTwoFactorEnabled;
-            }
-        }
-
-        private void ShowBackupCodes(string[] codes)
-        {
-            TwoFactorPasswordBox.Clear();
             BackupCodesTextBox.Text = string.Join(Environment.NewLine, codes);
             BackupCodesTextBox.Visibility = Visibility.Visible;
-            ShowBackupCodeCount(codes.Length);
+            ShowBackupCodeCount(codes.Count);
+        }
+
+        /// <summary>
+        /// Clears the password that the player wrote.
+        /// </summary>
+        public void ClearPassword()
+        {
+            TwoFactorPasswordBox.Clear();
+        }
+
+        /// <summary>
+        /// Stops the player from asking again while the verification is being turned on or off.
+        /// </summary>
+        /// <param name="isChanging">True while the verification is changing.</param>
+        public void SetChanging(bool isChanging)
+        {
+            TwoFactorToggleButton.IsEnabled = !isChanging;
+        }
+
+        /// <summary>
+        /// Stops the player from asking again while the backup codes are being created.
+        /// </summary>
+        /// <param name="isCreating">True while the codes are being created.</param>
+        public void SetCreatingCodes(bool isCreating)
+        {
+            CreateBackupCodesButton.IsEnabled = IsTwoFactorEnabled && !isCreating;
+        }
+
+        private void TwoFactorToggleButton_Click(object sender, RoutedEventArgs e)
+        {
+            ChangeRequested?.Invoke();
+        }
+
+        private void CreateBackupCodesButton_Click(object sender, RoutedEventArgs e)
+        {
+            BackupCodesRequested?.Invoke();
         }
     }
 }
