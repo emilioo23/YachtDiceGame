@@ -321,6 +321,7 @@
     <Compile Include="Utils\RoomCodeCopier.cs" />
     <Compile Include="Actions\RoomActions.cs" />
     <Compile Include="Actions\ChatSession.cs" />
+    <Compile Include="Actions\DeleteAccountController.cs" />
     <Compile Include="Actions\PanelController.cs" />
     <Compile Include="Actions\PasswordController.cs" />
     <Compile Include="Actions\PlayerLogin.cs" />

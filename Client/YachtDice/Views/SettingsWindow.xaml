@@ -268,9 +268,8 @@
 
                     </StackPanel>
 
-                    <ContentControl x:Name="PrivacyPanel"
-                                    Focusable="False"
-                                    Visibility="Collapsed"/>
+                    <views:DeleteAccountPanel x:Name="PrivacyPanel"
+                                              Visibility="Collapsed"/>
 
                 </Grid>
             </Border>
