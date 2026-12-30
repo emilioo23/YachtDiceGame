@@ -191,6 +191,7 @@
                                              Style="{StaticResource TextBoxRounded}"
                                              Tag="{x:Static properties:Strings.MainMenu_Play_RoomCodePlaceholder}"
                                              CharacterCasing="Upper"
+                                             TextChanged="JoinRoomCodeTextBox_TextChanged"
                                              Margin="0,0,8,0"/>
 
                                     <Button x:Name="JoinRoomButton"

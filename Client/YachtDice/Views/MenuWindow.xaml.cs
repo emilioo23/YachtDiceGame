@@ -36,6 +36,7 @@ namespace YachtDice.Views
         {
             InitializeComponent();
             JoinRoomCodeTextBox.MaxLength = RoomListItem.AccessCodeLength;
+            DataObject.AddPastingHandler(JoinRoomCodeTextBox, JoinRoomCodeTextBox_Pasting);
 
             _logger = new AppLogger(GetType());
             _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);
@@ -57,6 +58,27 @@ namespace YachtDice.Views
             Closed += HandleWindowClosed;
 
             _ = GatewayCallRunner.RunAsync(this, _logger, () => LoadPlayerDataAsync(session.DisplayName));
+        }
+
+        private void JoinRoomCodeTextBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            string codeWithoutLeadingSpaces = JoinRoomCodeTextBox.Text.TrimStart();
+
+            if (codeWithoutLeadingSpaces != JoinRoomCodeTextBox.Text)
+            {
+                JoinRoomCodeTextBox.Text = codeWithoutLeadingSpaces;
+                JoinRoomCodeTextBox.CaretIndex = codeWithoutLeadingSpaces.Length;
+            }
+        }
+
+        private void JoinRoomCodeTextBox_Pasting(object sender, DataObjectPastingEventArgs e)
+        {
+            if (e.DataObject.GetDataPresent(DataFormats.UnicodeText))
+            {
+                string pastedText = (string)e.DataObject.GetData(DataFormats.UnicodeText);
+
+                e.DataObject = new DataObject(DataFormats.UnicodeText, pastedText.TrimStart());
+            }
         }
 
         private async Task LoadPlayerDataAsync(string playerName)
