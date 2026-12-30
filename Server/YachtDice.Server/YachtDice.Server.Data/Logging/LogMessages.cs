@@ -1285,6 +1285,11 @@
         public const string LeftLogFormat = "{0} left room {1}.";
 
         /// <summary>
+        /// Log entry: A player did not come back to the game of room {0} in time and lost.
+        /// </summary>
+        public const string ForfeitLogFormat = "A player did not come back to the game of room {0} in time and lost.";
+
+        /// <summary>
         /// Log entry: {0} lost the connection in room {1}.
         /// </summary>
         public const string LostConnectionLogFormat = "{0} lost the connection in room {1}.";

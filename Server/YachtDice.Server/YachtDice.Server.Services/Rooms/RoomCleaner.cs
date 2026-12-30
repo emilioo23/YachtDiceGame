@@ -57,6 +57,11 @@ namespace YachtDice.Server.Services.Rooms
         {
             LogicRooms.RoomResult result = _rooms.ForgetAbsentPlayer(member);
 
+            if (result.Status == LogicRooms.RoomStatus.Success)
+            {
+                _logger.Info(string.Format(CultureInfo.InvariantCulture, LogMessages.ForfeitLogFormat, result.Room.Id));
+            }
+
             if (result.Status == LogicRooms.RoomStatus.Success
                 && result.Room.IsEmpty
                 && !result.Room.AbsentPlayers.Any())
