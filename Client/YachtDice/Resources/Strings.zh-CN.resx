@@ -648,6 +648,9 @@
   <data name="Dialogs_CloseWindowDuringMatch" xml:space="preserve">
     <value>如果关闭窗口，你的对局会继续，你有 {0} 秒的时间返回。如果没有及时返回，你将输掉比赛。仍要关闭吗？</value>
   </data>
+  <data name="Dialogs_CloseWindowWhileReconnecting" xml:space="preserve">
+    <value>无法连接到服务器。如果关闭窗口，将停止尝试重新连接。仍要关闭吗？</value>
+  </data>
   <data name="Settings_Audio_Music" xml:space="preserve">
     <value>背景音乐</value>
   </data>

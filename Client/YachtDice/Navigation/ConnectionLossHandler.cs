@@ -134,14 +134,18 @@ namespace YachtDice.Navigation
 
         private void ReturnToLogin(string message)
         {
-            Window[] openWindows = Application.Current.Windows.OfType<Window>().ToArray();
+            bool hasWindows = Application.Current.Windows.OfType<Window>().Any();
 
-            if (openWindows.Any() && _gate.TryEnter())
+            if (hasWindows && _gate.TryEnter())
             {
-                Window activeWindow = openWindows.FirstOrDefault(window => window.IsActive) ?? openWindows.Last();
-
                 try
                 {
+                    CloseWindows(Application.Current.Windows.OfType<CustomDialogWindow>().ToArray());
+
+                    Window[] openWindows = Application.Current.Windows.OfType<Window>().ToArray();
+                    Window activeWindow = openWindows.FirstOrDefault(window => window.IsActive)
+                        ?? openWindows.LastOrDefault();
+
                     CustomDialogWindow.ShowMessage(activeWindow, message);
                     _services.Windows.Create<LoginWindow>().Show();
                     ReturningToLogin?.Invoke();

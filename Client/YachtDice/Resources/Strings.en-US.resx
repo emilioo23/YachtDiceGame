@@ -648,6 +648,9 @@
   <data name="Dialogs_CloseWindowDuringMatch" xml:space="preserve">
     <value>If you close the window, your match keeps going and you will have {0} seconds to come back. If you do not return in time, you lose it. Close anyway?</value>
   </data>
+  <data name="Dialogs_CloseWindowWhileReconnecting" xml:space="preserve">
+    <value>There is no connection with the server. If you close the window, you will stop trying to reconnect. Close anyway?</value>
+  </data>
   <data name="Settings_Audio_Music" xml:space="preserve">
     <value>Background music</value>
   </data>

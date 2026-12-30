@@ -565,6 +565,15 @@ namespace YachtDice.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a No hay conexión con el servidor. Si cierras la ventana, dejarás de intentar reconectarte. ¿Cerrar de todos modos?.
+        /// </summary>
+        public static string Dialogs_CloseWindowWhileReconnecting {
+            get {
+                return ResourceManager.GetString("Dialogs_CloseWindowWhileReconnecting", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a No hay países que coincidan con la búsqueda..
         /// </summary>
         public static string Profile_FlagSearchNoResults {

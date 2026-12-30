@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
 using YachtDice.Actions;
@@ -214,8 +215,19 @@ namespace YachtDice.Views
             return assertion;
         }
 
-        private void GuestButton_Click(object sender, RoutedEventArgs e)
+        private async void GuestButton_Click(object sender, RoutedEventArgs e)
         {
+            var guestButton = (Button)sender;
+
+            guestButton.IsEnabled = false;
+            await GatewayCallRunner.RunAsync(this, _logger, EnterAsGuestAsync);
+            guestButton.IsEnabled = true;
+        }
+
+        private async Task EnterAsGuestAsync()
+        {
+            await _login.WarmUpAsync();
+
             var session = new PlayerSession(Strings.Auth_GuestDisplayName, string.Empty, _services)
             {
                 IsGuest = true

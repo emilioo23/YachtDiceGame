@@ -648,6 +648,9 @@
   <data name="Dialogs_CloseWindowDuringMatch" xml:space="preserve">
     <value>Si cierras la ventana, tu partida sigue en curso y tendrás {0} segundos para volver. Si no vuelves a tiempo, la perderás. ¿Cerrar de todos modos?</value>
   </data>
+  <data name="Dialogs_CloseWindowWhileReconnecting" xml:space="preserve">
+    <value>No hay conexión con el servidor. Si cierras la ventana, dejarás de intentar reconectarte. ¿Cerrar de todos modos?</value>
+  </data>
   <data name="Settings_Audio_Music" xml:space="preserve">
     <value>Música de fondo</value>
   </data>

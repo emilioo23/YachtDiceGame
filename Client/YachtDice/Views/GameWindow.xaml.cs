@@ -573,10 +573,7 @@ namespace YachtDice.Views
 
         private void AskToClose()
         {
-            string message = string.Format(
-                Strings.Dialogs_CloseWindowDuringMatch,
-                ReconnectWaitTracker.ReconnectSeconds);
-            bool isConfirmed = CustomDialogWindow.Confirm(this, message);
+            bool isConfirmed = CustomDialogWindow.Confirm(this, GetCloseQuestion());
 
             _isAskingToClose = false;
 
@@ -585,6 +582,20 @@ namespace YachtDice.Views
                 _isCloseAllowed = true;
                 Close();
             }
+        }
+
+        private string GetCloseQuestion()
+        {
+            string question = Strings.Dialogs_CloseWindowWhileReconnecting;
+
+            if (!_reconnectionPanel.IsReconnecting)
+            {
+                question = string.Format(
+                    Strings.Dialogs_CloseWindowDuringMatch,
+                    ReconnectWaitTracker.ReconnectSeconds);
+            }
+
+            return question;
         }
 
         private async void HandleWindowClosed(object sender, EventArgs e)
