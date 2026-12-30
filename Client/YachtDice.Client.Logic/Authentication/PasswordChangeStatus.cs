@@ -1,13 +1,15 @@
 ﻿namespace YachtDice.Client.Logic.Authentication
 {
     /// <summary>
-    /// Result of checking what the player wrote to change the password from the settings, before asking the
-    /// server.
+    /// Result of checking what the player wrote to change or reset the password, before asking the server.
     /// </summary>
     public enum PasswordChangeStatus
     {
         /// <summary>Everything the player wrote can be sent to the server.</summary>
         Valid,
+
+        /// <summary>The code does not have the expected number of digits.</summary>
+        IncompleteCode,
 
         /// <summary>The current password was not written.</summary>
         EmptyCurrentPassword,

@@ -46,23 +46,12 @@ namespace YachtDice.Actions
 
         private static async Task<string> RunAsync(Func<Task<GameResultCode>> gameAction)
         {
-            string errorMessage = string.Empty;
+            return await GatewayCallRunner.GetErrorAsync(gameAction, GetErrorMessage);
+        }
 
-            try
-            {
-                GameResultCode result = await gameAction();
-
-                if (result != GameResultCode.Success)
-                {
-                    errorMessage = GameResultMessages.GetMessage(result);
-                }
-            }
-            catch (GatewayException ex)
-            {
-                errorMessage = GatewayErrorMessages.GetMessage(ex.ErrorCode);
-            }
-
-            return errorMessage;
+        private static string GetErrorMessage(GameResultCode result)
+        {
+            return result == GameResultCode.Success ? string.Empty : GameResultMessages.GetMessage(result);
         }
     }
 }

@@ -8,7 +8,6 @@ using YachtDice.Client.Logic.Logging;
 using YachtDice.Gateway;
 using YachtDice.Messages;
 using YachtDice.Models;
-using YachtDice.Resources;
 using YachtDice.TwoFactorManagementServiceReference;
 using YachtDice.Utils;
 
@@ -90,7 +89,7 @@ namespace YachtDice.Views
             }
             else
             {
-                CustomDialogWindow.ShowMessage(Window.GetWindow(this), GetPasswordInputMessage(inputStatus));
+                CustomDialogWindow.ShowMessage(Window.GetWindow(this), PasswordInputMessages.GetMessage(inputStatus));
             }
         }
 
@@ -111,29 +110,6 @@ namespace YachtDice.Views
             {
                 ChangePasswordToggleButton_Click(ChangePasswordToggleButton, new RoutedEventArgs());
             }
-        }
-
-        private static string GetPasswordInputMessage(PasswordChangeStatus status)
-        {
-            string message;
-
-            switch (status)
-            {
-                case PasswordChangeStatus.EmptyCurrentPassword:
-                    message = Strings.Settings_Password_ErrorEmptyCurrent;
-                    break;
-                case PasswordChangeStatus.EmptyNewPassword:
-                    message = Strings.ResetPassword_ErrorEmptyPassword;
-                    break;
-                case PasswordChangeStatus.PasswordsDoNotMatch:
-                    message = Strings.ResetPassword_ErrorPasswordsDoNotMatch;
-                    break;
-                default:
-                    message = Strings.Dialogs_UnexpectedError;
-                    break;
-            }
-
-            return message;
         }
     }
 }

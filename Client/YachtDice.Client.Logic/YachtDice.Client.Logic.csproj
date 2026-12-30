@@ -50,7 +50,6 @@
     <Compile Include="Authentication\PasswordChangeStatus.cs" />
     <Compile Include="Authentication\BackupCodeValidator.cs" />
     <Compile Include="Authentication\PasswordChangeValidator.cs" />
-    <Compile Include="Authentication\ResetPasswordStatus.cs" />
     <Compile Include="Authentication\ResetPasswordValidator.cs" />
     <Compile Include="Avatars\AvatarOption.cs" />
     <Compile Include="Avatars\AvatarOptionBuilder.cs" />
@@ -64,6 +63,7 @@
     <Compile Include="Dice\DiceLanding.cs" />
     <Compile Include="Dice\DiceLocation.cs" />
     <Compile Include="Dice\DicePipLayout.cs" />
+    <Compile Include="Dice\DiceFaces.cs" />
     <Compile Include="Dice\DiceRowParser.cs" />
     <Compile Include="Dice\DiceSlot.cs" />
     <Compile Include="Dice\DiceTableLayout.cs" />

@@ -9,6 +9,7 @@ using YachtDice.Client.Logic.Authentication;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Composition;
 using YachtDice.Gateway;
+using YachtDice.Messages;
 using YachtDice.Navigation;
 using YachtDice.Resources;
 using YachtDice.Utils;
@@ -44,29 +45,6 @@ namespace YachtDice.Views
             LanguageSwitcherControl.ReopenWindowFunc =
                 () => services.Windows.Create<ResetPasswordWindow, string>(email);
             CodeTextBox.Focus();
-        }
-
-        private static string GetInputMessage(ResetPasswordStatus status)
-        {
-            string message;
-
-            switch (status)
-            {
-                case ResetPasswordStatus.IncompleteCode:
-                    message = Strings.ResetPassword_ErrorIncompleteCode;
-                    break;
-                case ResetPasswordStatus.EmptyPassword:
-                    message = Strings.ResetPassword_ErrorEmptyPassword;
-                    break;
-                case ResetPasswordStatus.PasswordsDoNotMatch:
-                    message = Strings.ResetPassword_ErrorPasswordsDoNotMatch;
-                    break;
-                default:
-                    message = Strings.Dialogs_UnexpectedError;
-                    break;
-            }
-
-            return message;
         }
 
         private static string GetResultMessage(PasswordResetResultCode resultCode)
@@ -125,18 +103,18 @@ namespace YachtDice.Views
 
         private async Task ChangePasswordAsync()
         {
-            ResetPasswordStatus inputStatus = ResetPasswordValidator.Validate(
+            PasswordChangeStatus inputStatus = ResetPasswordValidator.Validate(
                 CodeTextBox.Text.Trim(),
                 NewPasswordBox.Password,
                 ConfirmPasswordBox.Password);
 
-            if (inputStatus == ResetPasswordStatus.Valid)
+            if (inputStatus == PasswordChangeStatus.Valid)
             {
                 await SendNewPasswordAsync();
             }
             else
             {
-                CustomDialogWindow.ShowMessage(this, GetInputMessage(inputStatus));
+                CustomDialogWindow.ShowMessage(this, PasswordInputMessages.GetMessage(inputStatus));
             }
         }
 

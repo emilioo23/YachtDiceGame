@@ -13,19 +13,13 @@ namespace YachtDice.Client.Logic.Dice
         /// <summary>
         /// Value of the first face of a die.
         /// </summary>
-        public const int FirstFace = 1;
+        public const int FirstFace = DiceFaces.One;
 
         /// <summary>
         /// Value of the last face of a die.
         /// </summary>
-        public const int LastFace = 6;
+        public const int LastFace = DiceFaces.Six;
 
-        private const int FaceOne = 1;
-        private const int FaceTwo = 2;
-        private const int FaceThree = 3;
-        private const int FaceFour = 4;
-        private const int FaceFive = 5;
-        private const int FaceSix = 6;
         private const double NoTurnDegrees = 0;
         private const double QuarterTurnDegrees = 90;
         private const double HalfTurnDegrees = 180;
@@ -36,23 +30,23 @@ namespace YachtDice.Client.Logic.Dice
 
         private static readonly Dictionary<int, DiceVector> _normals = new Dictionary<int, DiceVector>
         {
-            { FaceOne, _yAxis },
-            { FaceTwo, _zAxis },
-            { FaceThree, _xAxis },
-            { FaceFour, _xAxis.Negate() },
-            { FaceFive, _zAxis.Negate() },
-            { FaceSix, _yAxis.Negate() }
+            { DiceFaces.One, _yAxis },
+            { DiceFaces.Two, _zAxis },
+            { DiceFaces.Three, _xAxis },
+            { DiceFaces.Four, _xAxis.Negate() },
+            { DiceFaces.Five, _zAxis.Negate() },
+            { DiceFaces.Six, _yAxis.Negate() }
         };
 
         private static readonly Dictionary<int, FaceUpRotation> _faceUpRotations =
             new Dictionary<int, FaceUpRotation>
             {
-                { FaceOne, new FaceUpRotation(_yAxis, NoTurnDegrees) },
-                { FaceTwo, new FaceUpRotation(_xAxis, -QuarterTurnDegrees) },
-                { FaceThree, new FaceUpRotation(_zAxis, QuarterTurnDegrees) },
-                { FaceFour, new FaceUpRotation(_zAxis, -QuarterTurnDegrees) },
-                { FaceFive, new FaceUpRotation(_xAxis, QuarterTurnDegrees) },
-                { FaceSix, new FaceUpRotation(_xAxis, HalfTurnDegrees) }
+                { DiceFaces.One, new FaceUpRotation(_yAxis, NoTurnDegrees) },
+                { DiceFaces.Two, new FaceUpRotation(_xAxis, -QuarterTurnDegrees) },
+                { DiceFaces.Three, new FaceUpRotation(_zAxis, QuarterTurnDegrees) },
+                { DiceFaces.Four, new FaceUpRotation(_zAxis, -QuarterTurnDegrees) },
+                { DiceFaces.Five, new FaceUpRotation(_xAxis, QuarterTurnDegrees) },
+                { DiceFaces.Six, new FaceUpRotation(_xAxis, HalfTurnDegrees) }
             };
 
         /// <summary>

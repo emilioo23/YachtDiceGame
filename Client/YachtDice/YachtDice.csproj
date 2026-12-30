@@ -352,6 +352,7 @@
     <Compile Include="Mapping\GamePlayerFactory.cs" />
     <Compile Include="Messages\BackupCodesMessages.cs" />
     <Compile Include="Messages\PasswordChangeMessages.cs" />
+    <Compile Include="Messages\PasswordInputMessages.cs" />
     <Compile Include="Messages\PresenceMessages.cs" />
     <Compile Include="Mapping\RoomListItemFactory.cs" />
     <Compile Include="Messages\RoomResultMessages.cs" />

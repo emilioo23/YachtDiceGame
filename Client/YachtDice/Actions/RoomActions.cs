@@ -96,23 +96,12 @@ namespace YachtDice.Actions
 
         private static async Task<string> RunAsync(Func<Task<RoomResultCode>> roomAction)
         {
-            string errorMessage = string.Empty;
+            return await GatewayCallRunner.GetErrorAsync(roomAction, GetErrorMessage);
+        }
 
-            try
-            {
-                RoomResultCode result = await roomAction();
-
-                if (result != RoomResultCode.Success)
-                {
-                    errorMessage = RoomResultMessages.GetMessage(result);
-                }
-            }
-            catch (GatewayException ex)
-            {
-                errorMessage = GatewayErrorMessages.GetMessage(ex.ErrorCode);
-            }
-
-            return errorMessage;
+        private static string GetErrorMessage(RoomResultCode result)
+        {
+            return result == RoomResultCode.Success ? string.Empty : RoomResultMessages.GetMessage(result);
         }
     }
 }

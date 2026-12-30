@@ -18,22 +18,14 @@ namespace YachtDice.Client.Logic.Authentication
         /// <param name="resetCode">Code that the player received by email.</param>
         /// <param name="newPassword">New password written by the player.</param>
         /// <param name="confirmation">New password written again by the player.</param>
-        /// <returns>The first problem found, or <see cref="ResetPasswordStatus.Valid"/>.</returns>
-        public static ResetPasswordStatus Validate(string resetCode, string newPassword, string confirmation)
+        /// <returns>The first problem found, or <see cref="PasswordChangeStatus.Valid"/>.</returns>
+        public static PasswordChangeStatus Validate(string resetCode, string newPassword, string confirmation)
         {
-            ResetPasswordStatus status = ResetPasswordStatus.Valid;
+            PasswordChangeStatus status = PasswordChangeValidator.ValidateNewPassword(newPassword, confirmation);
 
             if (!IsCompleteCode(resetCode))
             {
-                status = ResetPasswordStatus.IncompleteCode;
-            }
-            else if (string.IsNullOrWhiteSpace(newPassword))
-            {
-                status = ResetPasswordStatus.EmptyPassword;
-            }
-            else if (newPassword != confirmation)
-            {
-                status = ResetPasswordStatus.PasswordsDoNotMatch;
+                status = PasswordChangeStatus.IncompleteCode;
             }
 
             return status;

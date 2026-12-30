@@ -10,12 +10,6 @@ namespace YachtDice.Client.Logic.Dice
     public static class DicePipLayout
     {
         private const int NoValue = 0;
-        private const int FaceOne = 1;
-        private const int FaceTwo = 2;
-        private const int FaceThree = 3;
-        private const int FaceFour = 4;
-        private const int FaceFive = 5;
-        private const int FaceSix = 6;
         private const int Low = 0;
         private const int Middle = 1;
         private const int High = 2;
@@ -23,15 +17,15 @@ namespace YachtDice.Client.Logic.Dice
         private static readonly Dictionary<int, PipCell[]> _layouts = new Dictionary<int, PipCell[]>
         {
             { NoValue, new PipCell[] { } },
-            { FaceOne, new[] { new PipCell(Middle, Middle) } },
-            { FaceTwo, new[] { new PipCell(Low, Low), new PipCell(High, High) } },
-            { FaceThree, new[] { new PipCell(Low, Low), new PipCell(Middle, Middle), new PipCell(High, High) } },
+            { DiceFaces.One, new[] { new PipCell(Middle, Middle) } },
+            { DiceFaces.Two, new[] { new PipCell(Low, Low), new PipCell(High, High) } },
+            { DiceFaces.Three, new[] { new PipCell(Low, Low), new PipCell(Middle, Middle), new PipCell(High, High) } },
             {
-                FaceFour,
+                DiceFaces.Four,
                 new[] { new PipCell(Low, Low), new PipCell(Low, High), new PipCell(High, Low), new PipCell(High, High) }
             },
             {
-                FaceFive,
+                DiceFaces.Five,
                 new[]
                 {
                     new PipCell(Low, Low),
@@ -42,7 +36,7 @@ namespace YachtDice.Client.Logic.Dice
                 }
             },
             {
-                FaceSix,
+                DiceFaces.Six,
                 new[]
                 {
                     new PipCell(Low, Low),

@@ -40,5 +40,32 @@ namespace YachtDice.Actions
                 CustomDialogWindow.ShowMessage(owner, Strings.Dialogs_UnexpectedError);
             }
         }
+
+        /// <summary>
+        /// Runs the call and gets the text of its error, for the windows that show it in their own place.
+        /// </summary>
+        /// <typeparam name="TResult">Type of the answer of the server.</typeparam>
+        /// <param name="gatewayCall">Call to run.</param>
+        /// <param name="getErrorMessage">Gets the text of the error from the answer of the server.</param>
+        /// <returns>Text of the error, or an empty text if the server accepted the call.</returns>
+        public static async Task<string> GetErrorAsync<TResult>(
+            Func<Task<TResult>> gatewayCall,
+            Func<TResult, string> getErrorMessage)
+        {
+            string errorMessage;
+
+            try
+            {
+                TResult result = await gatewayCall();
+
+                errorMessage = getErrorMessage(result);
+            }
+            catch (GatewayException ex)
+            {
+                errorMessage = GatewayErrorMessages.GetMessage(ex.ErrorCode);
+            }
+
+            return errorMessage;
+        }
     }
 }

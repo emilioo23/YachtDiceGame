@@ -18,13 +18,27 @@
             string newPassword,
             string confirmation)
         {
-            PasswordChangeStatus status = PasswordChangeStatus.Valid;
+            PasswordChangeStatus status = ValidateNewPassword(newPassword, confirmation);
 
             if (string.IsNullOrEmpty(currentPassword))
             {
                 status = PasswordChangeStatus.EmptyCurrentPassword;
             }
-            else if (string.IsNullOrWhiteSpace(newPassword))
+
+            return status;
+        }
+
+        /// <summary>
+        /// Checks the new password and its confirmation.
+        /// </summary>
+        /// <param name="newPassword">New password.</param>
+        /// <param name="confirmation">New password written again.</param>
+        /// <returns>The first problem found, or <see cref="PasswordChangeStatus.Valid"/>.</returns>
+        public static PasswordChangeStatus ValidateNewPassword(string newPassword, string confirmation)
+        {
+            PasswordChangeStatus status = PasswordChangeStatus.Valid;
+
+            if (string.IsNullOrWhiteSpace(newPassword))
             {
                 status = PasswordChangeStatus.EmptyNewPassword;
             }
