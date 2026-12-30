@@ -35,22 +35,22 @@ namespace YachtDice.Views
                 throw new ArgumentNullException(nameof(audio), LogMessages.NullDependencyMessage);
             }
 
-            SoundsToggle.IsOn = audio.AreEffectsEnabled;
-            MusicToggle.IsOn = !audio.IsMusicMuted;
+            SoundsToggleSwitch.IsOn = audio.AreEffectsEnabled;
+            MusicToggleSwitch.IsOn = !audio.IsMusicMuted;
             MusicVolumeSlider.Value = audio.MusicVolume;
             _audio = audio;
         }
 
-        private void SoundsToggle_Toggled(object sender, EventArgs e)
+        private void SoundsToggleSwitch_Toggled(object sender, EventArgs e)
         {
             _audio.SetEffectsEnabled(!_audio.AreEffectsEnabled);
-            SoundsToggle.IsOn = _audio.AreEffectsEnabled;
+            SoundsToggleSwitch.IsOn = _audio.AreEffectsEnabled;
         }
 
-        private void MusicToggle_Toggled(object sender, EventArgs e)
+        private void MusicToggleSwitch_Toggled(object sender, EventArgs e)
         {
             _audio.SetMusicMuted(!_audio.IsMusicMuted);
-            MusicToggle.IsOn = !_audio.IsMusicMuted;
+            MusicToggleSwitch.IsOn = !_audio.IsMusicMuted;
         }
 
         private void MusicVolumeSlider_ValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)

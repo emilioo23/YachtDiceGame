@@ -78,12 +78,12 @@ namespace YachtDice.Views
         {
             get
             {
-                return ExpandedCard.Height;
+                return ExpandedChatBorder.Height;
             }
 
             set
             {
-                ExpandedCard.Height = value;
+                ExpandedChatBorder.Height = value;
             }
         }
 
@@ -218,7 +218,7 @@ namespace YachtDice.Views
         private void ShowUnreadNotice(string author, string content)
         {
             UnreadCountTextBlock.Text = _unreadCount.ToString();
-            UnreadBadge.Visibility = Visibility.Visible;
+            UnreadMessagesBorder.Visibility = Visibility.Visible;
             PreviewTextBlock.Text = author + Strings.Game_Chat_AuthorSeparator + content;
         }
 
@@ -226,10 +226,10 @@ namespace YachtDice.Views
         {
             _isCollapsed = false;
             _unreadCount = NoUnreadMessages;
-            UnreadBadge.Visibility = Visibility.Collapsed;
+            UnreadMessagesBorder.Visibility = Visibility.Collapsed;
             PreviewTextBlock.Text = string.Empty;
-            CollapsedBar.Visibility = Visibility.Collapsed;
-            ExpandedCard.Visibility = Visibility.Visible;
+            CollapsedChatBorder.Visibility = Visibility.Collapsed;
+            ExpandedChatBorder.Visibility = Visibility.Visible;
             MessagesScrollViewer.ScrollToEnd();
             MessageTextBox.Focus();
         }
@@ -237,8 +237,8 @@ namespace YachtDice.Views
         private void Collapse()
         {
             _isCollapsed = true;
-            ExpandedCard.Visibility = Visibility.Collapsed;
-            CollapsedBar.Visibility = Visibility.Visible;
+            ExpandedChatBorder.Visibility = Visibility.Collapsed;
+            CollapsedChatBorder.Visibility = Visibility.Visible;
         }
 
         private void SubmitMessage()
@@ -269,7 +269,7 @@ namespace YachtDice.Views
             Collapse();
         }
 
-        private void CollapsedBar_Click(object sender, MouseButtonEventArgs e)
+        private void CollapsedChatBorder_Click(object sender, MouseButtonEventArgs e)
         {
             Expand();
         }

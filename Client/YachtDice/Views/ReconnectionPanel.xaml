@@ -6,7 +6,7 @@
              mc:Ignorable="d">
 
     <StackPanel>
-        <Border x:Name="LinkBanner"
+        <Border x:Name="LinkBorder"
                 Visibility="Collapsed"
                 Background="{StaticResource BrushWood}"
                 CornerRadius="8"
@@ -19,7 +19,7 @@
                        TextWrapping="Wrap"/>
         </Border>
 
-        <Border x:Name="ReconnectBanner"
+        <Border x:Name="ReconnectBorder"
                 Visibility="Collapsed"
                 Background="{StaticResource BrushWood}"
                 CornerRadius="8"

@@ -75,7 +75,7 @@ namespace YachtDice.Views
 
         private void RefreshCurrentFlagDisplay()
         {
-            CurrentLangText.Text = LanguageCatalog.GetShortName(App.CurrentCultureCode);
+            CurrentLanguageTextBlock.Text = LanguageCatalog.GetShortName(App.CurrentCultureCode);
             CurrentFlagImage.Source = FlagImages.Get(LanguageCatalog.GetFlagCode(App.CurrentCultureCode));
         }
     }

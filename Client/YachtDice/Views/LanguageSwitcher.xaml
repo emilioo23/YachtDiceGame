@@ -27,7 +27,7 @@
                 <Border Width="20" Height="14" CornerRadius="2" Margin="0,0,6,0" ClipToBounds="True">
                     <Image x:Name="CurrentFlagImage" Stretch="UniformToFill"/>
                 </Border>
-                <TextBlock x:Name="CurrentLangText"
+                <TextBlock x:Name="CurrentLanguageTextBlock"
                            FontFamily="Oswald"
                            FontWeight="SemiBold"
                            FontSize="15"

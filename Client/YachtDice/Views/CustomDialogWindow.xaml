@@ -22,7 +22,7 @@
             <Border Grid.Row="0" Background="{DynamicResource BrushCream2}" 
                     CornerRadius="8,8,0,0" MouseLeftButtonDown="Header_MouseLeftButtonDown"/>
 
-            <TextBlock Grid.Row="0" x:Name="TitleText" Foreground="{DynamicResource BrushGold}" 
+            <TextBlock Grid.Row="0" x:Name="TitleTextBlock" Foreground="{DynamicResource BrushGold}" 
                        FontSize="14" FontWeight="Bold" VerticalAlignment="Center" Margin="20,0,0,0" 
                        IsHitTestVisible="False"/>
 
@@ -41,7 +41,7 @@
                 </Button.Template>
             </Button>
 
-            <TextBlock Grid.Row="1" x:Name="MessageText" Foreground="{DynamicResource BrushText}" FontSize="14" 
+            <TextBlock Grid.Row="1" x:Name="MessageTextBlock" Foreground="{DynamicResource BrushText}" FontSize="14" 
                        TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center"
                        VerticalAlignment="Center"
                        Margin="20,30,20,20"/>

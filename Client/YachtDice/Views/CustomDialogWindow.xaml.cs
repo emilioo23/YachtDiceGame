@@ -24,8 +24,8 @@ namespace YachtDice.Views
 
             InitializeComponent();
 
-            TitleText.Text = string.IsNullOrEmpty(content.Title) ? Strings.Auth_Logo : content.Title;
-            MessageText.Text = content.Message;
+            TitleTextBlock.Text = string.IsNullOrEmpty(content.Title) ? Strings.Auth_Logo : content.Title;
+            MessageTextBlock.Text = content.Message;
             ShowButtonTexts(content);
         }
 
@@ -69,7 +69,7 @@ namespace YachtDice.Views
         private static bool IsMessageOpen(Window owner, string message)
         {
             bool hasOwner = owner != null;
-            Func<CustomDialogWindow, bool> showsMessage = dialog => dialog.MessageText.Text == message;
+            Func<CustomDialogWindow, bool> showsMessage = dialog => dialog.MessageTextBlock.Text == message;
 
             return hasOwner && owner.OwnedWindows.OfType<CustomDialogWindow>().Any(showsMessage);
         }

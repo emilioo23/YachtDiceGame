@@ -53,8 +53,8 @@ namespace YachtDice.Views
 
             AccountUsernamePanel.Show(session.DisplayName, !session.IsGuest);
             LanguageComboBox.SelectedIndex = LanguageCatalog.IndexOf(App.CurrentCultureCode);
-            DarkThemeToggle.IsOn = App.IsDarkTheme;
-            PotentialPointsToggle.IsOn = session.Services.Gameplay.ShowsPotentialPoints;
+            DarkThemeToggleSwitch.IsOn = App.IsDarkTheme;
+            PotentialPointsToggleSwitch.IsOn = session.Services.Gameplay.ShowsPotentialPoints;
             NotificationsPanel.Show(session.Services.Audio);
 
             ShowSection(AccountSection);
@@ -68,6 +68,20 @@ namespace YachtDice.Views
             {
                 ShowAccountPanels();
             }
+        }
+
+        /// <summary>
+        /// Shows one section of the settings. The window starts with the account.
+        /// </summary>
+        /// <param name="sectionName">Name of the section.</param>
+        public void ShowSection(string sectionName)
+        {
+            ShowSectionPanel(AccountPanel, AccountNavButton, sectionName == AccountSection);
+            ShowSectionPanel(AppearancePanel, AppearanceNavButton, sectionName == AppearanceSection);
+            ShowSectionPanel(SecurityPanel, SecurityNavButton, sectionName == SecuritySection);
+            ShowSectionPanel(NotificationsPanel, NotificationsNavButton, sectionName == NotificationsSection);
+            ShowSectionPanel(PreferencesPanel, PreferencesNavButton, sectionName == PreferencesSection);
+            ShowSectionPanel(PrivacyPanel, PrivacyNavButton, sectionName == PrivacySection);
         }
 
         /// <summary>
@@ -102,20 +116,6 @@ namespace YachtDice.Views
             SecurityNavButton.IsEnabled = false;
             PrivacyNavButton.IsEnabled = false;
             EditProfileButton.IsEnabled = false;
-        }
-
-        /// <summary>
-        /// Shows one section of the settings. The window starts with the account.
-        /// </summary>
-        /// <param name="sectionName">Name of the section.</param>
-        public void ShowSection(string sectionName)
-        {
-            ShowSectionPanel(AccountPanel, AccountNavButton, sectionName == AccountSection);
-            ShowSectionPanel(AppearancePanel, AppearanceNavButton, sectionName == AppearanceSection);
-            ShowSectionPanel(SecurityPanel, SecurityNavButton, sectionName == SecuritySection);
-            ShowSectionPanel(NotificationsPanel, NotificationsNavButton, sectionName == NotificationsSection);
-            ShowSectionPanel(PreferencesPanel, PreferencesNavButton, sectionName == PreferencesSection);
-            ShowSectionPanel(PrivacyPanel, PrivacyNavButton, sectionName == PrivacySection);
         }
 
         private void ShowSectionPanel(UIElement panel, Control navButton, bool isSelected)
@@ -182,18 +182,18 @@ namespace YachtDice.Views
             }
         }
 
-        private void DarkThemeToggle_Toggled(object sender, EventArgs e)
+        private void DarkThemeToggleSwitch_Toggled(object sender, EventArgs e)
         {
             App.SetTheme(!App.IsDarkTheme);
             ReopenSettingsWindow(AppearanceSection);
         }
 
-        private void PotentialPointsToggle_Toggled(object sender, EventArgs e)
+        private void PotentialPointsToggleSwitch_Toggled(object sender, EventArgs e)
         {
             GameplaySettings gameplay = _session.Services.Gameplay;
 
             gameplay.SetShowPotentialPoints(!gameplay.ShowsPotentialPoints);
-            PotentialPointsToggle.IsOn = gameplay.ShowsPotentialPoints;
+            PotentialPointsToggleSwitch.IsOn = gameplay.ShowsPotentialPoints;
         }
 
         private async void AccountUsernamePanel_SaveRequested(object sender, EventArgs e)
@@ -233,7 +233,7 @@ namespace YachtDice.Views
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
         {
-            WindowNavigator.SwitchTo(this, _session.Services.Windows.CreateMenu(_session));
+            WindowNavigator.OpenMenu(this, _session);
         }
     }
 }

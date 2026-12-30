@@ -111,11 +111,11 @@ namespace YachtDice.Views
                     Strings.Game_Reconnect_WaitingFormat,
                     waitingNames,
                     secondsLeft);
-                ReconnectBanner.Visibility = Visibility.Visible;
+                ReconnectBorder.Visibility = Visibility.Visible;
             }
             else
             {
-                ReconnectBanner.Visibility = Visibility.Collapsed;
+                ReconnectBorder.Visibility = Visibility.Collapsed;
             }
         }
 
@@ -125,7 +125,7 @@ namespace YachtDice.Views
 
             bool isRecovered = await _recovery.RecoverAsync();
 
-            LinkBanner.Visibility = Visibility.Collapsed;
+            LinkBorder.Visibility = Visibility.Collapsed;
             SetReconnecting(false);
 
             return isRecovered;
@@ -140,7 +140,7 @@ namespace YachtDice.Views
         private void HandleAttemptStarted(int attemptNumber)
         {
             LinkTextBlock.Text = string.Format(Strings.Game_Link_ReconnectingFormat, attemptNumber);
-            LinkBanner.Visibility = Visibility.Visible;
+            LinkBorder.Visibility = Visibility.Visible;
         }
     }
 }

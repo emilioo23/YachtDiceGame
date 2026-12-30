@@ -28,9 +28,9 @@
 
             </StackPanel>
 
-            <views:ToggleSwitch x:Name="SoundsToggle"
+            <views:ToggleSwitch x:Name="SoundsToggleSwitch"
                                 Grid.Column="1"
-                                Toggled="SoundsToggle_Toggled"/>
+                                Toggled="SoundsToggleSwitch_Toggled"/>
         </Grid>
 
         <Grid Margin="0,20,0,0">
@@ -52,9 +52,9 @@
 
             </StackPanel>
 
-            <views:ToggleSwitch x:Name="MusicToggle"
+            <views:ToggleSwitch x:Name="MusicToggleSwitch"
                                 Grid.Column="1"
-                                Toggled="MusicToggle_Toggled"/>
+                                Toggled="MusicToggleSwitch_Toggled"/>
         </Grid>
 
         <TextBlock Foreground="{StaticResource BrushText}"

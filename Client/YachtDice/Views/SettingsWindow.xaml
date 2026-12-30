@@ -168,9 +168,9 @@
 
                             </StackPanel>
 
-                            <views:ToggleSwitch x:Name="DarkThemeToggle"
+                            <views:ToggleSwitch x:Name="DarkThemeToggleSwitch"
                                                 Grid.Column="1"
-                                                Toggled="DarkThemeToggle_Toggled"/>
+                                                Toggled="DarkThemeToggleSwitch_Toggled"/>
                         </Grid>
 
                     </StackPanel>
@@ -262,9 +262,9 @@
 
                             </StackPanel>
 
-                            <views:ToggleSwitch x:Name="PotentialPointsToggle"
+                            <views:ToggleSwitch x:Name="PotentialPointsToggleSwitch"
                                                 Grid.Column="1"
-                                                Toggled="PotentialPointsToggle_Toggled"/>
+                                                Toggled="PotentialPointsToggleSwitch_Toggled"/>
                         </Grid>
 
                     </StackPanel>
