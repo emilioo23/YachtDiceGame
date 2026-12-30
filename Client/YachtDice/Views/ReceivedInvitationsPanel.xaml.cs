@@ -1,17 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using YachtDice.Client.Logic.Logging;
-using YachtDice.Client.Logic.Players;
-using YachtDice.FriendServiceReference;
-using YachtDice.Gateway;
-using YachtDice.Messages;
 using YachtDice.Models;
-using YachtDice.Navigation;
-using YachtDice.Resources;
 
 namespace YachtDice.Views
 {
@@ -21,60 +12,43 @@ namespace YachtDice.Views
     /// </summary>
     public partial class ReceivedInvitationsPanel : UserControl
     {
-        private readonly PlayerSession _session;
-        private readonly InvitationGateway _invitationGateway;
-
         /// <summary>
         /// Initializes the panel without invitations.
         /// </summary>
-        /// <param name="session">Session of the player who sees the panel.</param>
-        /// <param name="invitationGateway">Entry point to the invitations of the server.</param>
-        public ReceivedInvitationsPanel(PlayerSession session, InvitationGateway invitationGateway)
+        public ReceivedInvitationsPanel()
         {
             InitializeComponent();
-            _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);
-            _invitationGateway = invitationGateway ?? throw new ArgumentNullException(nameof(invitationGateway),
-                LogMessages.NullDependencyMessage);
         }
 
         /// <summary>
-        /// Asks the server for the invitations and shows them.
+        /// Occurs when the player asks to join the room of an invitation. It gives the code of the room.
         /// </summary>
-        /// <returns>A task that finishes when the invitations are shown.</returns>
-        public async Task LoadAsync()
-        {
-            List<ReceivedInvitation> invitations =
-                await _invitationGateway.GetReceivedInvitationsAsync(_session.SessionToken);
-            List<ReceivedInvitationRow> rows = invitations.Select(ToInvitationRow).ToList();
+        public event Action<string> JoinRequested;
 
-            ReceivedInvitationsList.ItemsSource = rows;
-            InvitationsHeaderTextBlock.Visibility = rows.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
+        /// <summary>
+        /// Shows the invitations.
+        /// </summary>
+        /// <param name="invitations">Invitations that the player received.</param>
+        public void ShowInvitations(IReadOnlyCollection<ReceivedInvitationRow> invitations)
+        {
+            bool hasInvitations = invitations.Count > 0;
+
+            ReceivedInvitationsItemsControl.ItemsSource = invitations;
+            InvitationsHeaderTextBlock.Visibility = hasInvitations ? Visibility.Visible : Visibility.Collapsed;
         }
 
-        private static ReceivedInvitationRow ToInvitationRow(ReceivedInvitation invitation)
+        /// <summary>
+        /// Stops the player from asking again while a room is being joined.
+        /// </summary>
+        /// <param name="isJoining">True while the room is being joined.</param>
+        public void SetJoining(bool isJoining)
         {
-            var invitationRow = new ReceivedInvitationRow
-            {
-                SenderName = invitation.SenderName,
-                Initial = InitialLetter.From(invitation.SenderName, Strings.Global_UnknownInitial),
-                DetailText = ReceivedInvitationTexts.Describe(invitation),
-                RoomCode = invitation.RoomCode,
-                CanJoin = invitation.IsRoomOpen
-            };
-
-            return invitationRow;
+            ReceivedInvitationsItemsControl.IsEnabled = !isJoining;
         }
 
-        private async void JoinInvitationButton_Click(object sender, RoutedEventArgs e)
+        private void JoinInvitationButton_Click(object sender, RoutedEventArgs e)
         {
-            var joinInvitationButton = (Button)sender;
-
-            joinInvitationButton.IsEnabled = false;
-            await LobbyNavigator.JoinRoomAndOpenAsync(
-                Window.GetWindow(this),
-                _session,
-                (string)joinInvitationButton.Tag);
-            joinInvitationButton.IsEnabled = true;
+            JoinRequested?.Invoke((string)((FrameworkElement)sender).Tag);
         }
     }
 }

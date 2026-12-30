@@ -210,9 +210,8 @@
                 </StackPanel>
             </Border>
 
-            <ContentControl x:Name="FriendsHost"
-                            Grid.Column="2"
-                            Focusable="False"/>
+            <views:MenuFriendsPanel x:Name="FriendsPanel"
+                                    Grid.Column="2"/>
 
         </Grid>
     </Viewbox>

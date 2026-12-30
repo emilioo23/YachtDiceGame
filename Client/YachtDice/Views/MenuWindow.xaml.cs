@@ -23,7 +23,7 @@ namespace YachtDice.Views
         private readonly PlayerOverview _overview;
         private readonly RoomListGateway _roomListGateway;
         private readonly PlayerSession _session;
-        private readonly MenuFriendsPanel _friendsPanel;
+        private readonly FriendsController _friends;
         private readonly InvitationListener _invitationListener;
 
         /// <summary>
@@ -52,9 +52,8 @@ namespace YachtDice.Views
             _invitationListener = new InvitationListener(this, session);
             _invitationListener.Start();
 
-            _friendsPanel = session.Services.Windows.CreatePanel<MenuFriendsPanel>(session);
-            _friendsPanel.Start();
-            FriendsHost.Content = _friendsPanel;
+            _friends = session.Services.Windows.CreateController<FriendsController>(session);
+            _friends.Attach(FriendsPanel);
             Closed += HandleWindowClosed;
 
             _ = GatewayCallRunner.RunAsync(this, _logger, () => LoadPlayerDataAsync(session.DisplayName));
@@ -66,7 +65,7 @@ namespace YachtDice.Views
             await ShowPlayerStatisticsAsync(playerName);
             await ShowProfileAsync(playerName);
             await _overview.ShowNewAchievementsAsync(_session);
-            await _friendsPanel.LoadAsync();
+            await _friends.LoadAsync();
             await OfferPendingMatchAsync();
         }
 
@@ -113,7 +112,7 @@ namespace YachtDice.Views
 
         private void HandleWindowClosed(object sender, EventArgs e)
         {
-            _friendsPanel.Stop();
+            _friends.Detach();
             _invitationListener.Stop();
         }
 

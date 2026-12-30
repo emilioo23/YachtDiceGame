@@ -15,7 +15,7 @@
                    Foreground="{StaticResource BrushTextMuted}"
                    Margin="0,16,0,8"/>
 
-        <ItemsControl x:Name="BlockedPlayersList">
+        <ItemsControl x:Name="BlockedPlayersItemsControl">
 
             <ItemsControl.ItemTemplate>
                 <DataTemplate>

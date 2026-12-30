@@ -173,8 +173,7 @@
 
                 <StackPanel>
 
-                    <ContentControl x:Name="InvitationsHost"
-                                    Focusable="False"/>
+                    <views:ReceivedInvitationsPanel x:Name="InvitationsPanel"/>
 
                     <TextBlock Text="{x:Static properties:Strings.Friends_Section_Requests}"
                                FontSize="15"
@@ -182,7 +181,7 @@
                                Foreground="{StaticResource BrushTextMuted}"
                                Margin="0,0,0,8"/>
 
-                    <ItemsControl x:Name="RequestsList"
+                    <ItemsControl x:Name="RequestsItemsControl"
                                   Margin="0,0,0,16">
 
                         <ItemsControl.ItemTemplate>
@@ -265,7 +264,7 @@
                                Foreground="{StaticResource BrushTextMuted}"
                                Margin="0,0,0,8"/>
 
-                    <ItemsControl x:Name="InMatchFriendsList"
+                    <ItemsControl x:Name="InMatchFriendsItemsControl"
                                   Margin="0,0,0,16">
 
                         <ItemsControl.ItemTemplate>
@@ -317,7 +316,7 @@
                                Foreground="{StaticResource BrushTextMuted}"
                                Margin="0,0,0,8"/>
 
-                    <ItemsControl x:Name="OnlineFriendsList"
+                    <ItemsControl x:Name="OnlineFriendsItemsControl"
                                   Margin="0,0,0,16"
                                   ItemTemplate="{StaticResource FriendItemTemplate}"/>
 
@@ -328,11 +327,10 @@
                                Foreground="{StaticResource BrushTextMuted}"
                                Margin="0,0,0,8"/>
 
-                    <ItemsControl x:Name="OfflineFriendsList"
+                    <ItemsControl x:Name="OfflineFriendsItemsControl"
                                   ItemTemplate="{StaticResource FriendItemTemplate}"/>
 
-                    <ContentControl x:Name="BlockedPlayersHost"
-                                    Focusable="False"/>
+                    <views:BlockedPlayersPanel x:Name="BlockedPanel"/>
 
                 </StackPanel>
             </ScrollViewer>
