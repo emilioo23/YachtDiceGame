@@ -29,5 +29,13 @@ namespace YachtDice.Server.Logic.Rooms
         /// <returns>The room and the identifier of each seat.</returns>
         /// <exception cref="System.ArgumentException">The name is empty.</exception>
         List<RoomMember> FindWaitingSeats(string playerName);
+
+        /// <summary>
+        /// Finds the seats that a person has in games in progress, as a player who is connected.
+        /// </summary>
+        /// <param name="playerName">Name that the player shows.</param>
+        /// <returns>The room and the identifier of each seat.</returns>
+        /// <exception cref="System.ArgumentException">The name is empty.</exception>
+        List<RoomMember> FindGameSeats(string playerName);
     }
 }

@@ -144,6 +144,26 @@ namespace YachtDice.Server.Tests.Rooms
         }
 
         [Fact]
+        public void DisconnectFromGames_PlayerInsideAGame_TellsThatThePlayerLostTheConnection()
+        {
+            StartGame();
+
+            _membership.DisconnectFromGames(FriendName);
+
+            Assert.Contains(RoomEventType.PlayerDisconnected, _context.HostClient.ReceivedEvents);
+        }
+
+        [Fact]
+        public void DisconnectFromGames_PlayerInsideAGame_LetsThePlayerComeBack()
+        {
+            StartGame();
+
+            _membership.DisconnectFromGames(FriendName);
+
+            Assert.Equal(_context.Host.RoomCode, _context.Rooms.FindPendingRoomCode(FriendName));
+        }
+
+        [Fact]
         public void FindWaitingSeats_PlayerInsideARoom_ReturnsThePlace()
         {
             int seatCountResult = _membership.FindWaitingSeats(FriendName).Count;

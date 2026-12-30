@@ -456,6 +456,30 @@ namespace YachtDice.Server.Tests.Rooms
         }
 
         [Fact]
+        public void FindGameSeats_PlayerInsideAStartedGame_ReturnsTheSeat()
+        {
+            RoomResult host = _manager.CreateRoom(HostName);
+            RoomResult player = _manager.Join(host.Room.Code, PlayerName);
+            StartWhenEveryoneIsReady(host);
+            var seatExpected = new RoomMember(host.Room.Code, player.PlayerId);
+
+            List<RoomMember> seatsResult = _manager.FindGameSeats(PlayerName);
+
+            Assert.Equivalent(new[] { seatExpected }, seatsResult);
+        }
+
+        [Fact]
+        public void FindGameSeats_PlayerInsideAWaitingRoom_ReturnsNoSeat()
+        {
+            RoomResult host = _manager.CreateRoom(HostName);
+            _manager.Join(host.Room.Code, PlayerName);
+
+            List<RoomMember> seatsResult = _manager.FindGameSeats(PlayerName);
+
+            Assert.Empty(seatsResult);
+        }
+
+        [Fact]
         public void FindWaitingSeats_PlayerInsideAStartedGame_ReturnsNoSeat()
         {
             RoomResult host = _manager.CreateRoom(HostName);

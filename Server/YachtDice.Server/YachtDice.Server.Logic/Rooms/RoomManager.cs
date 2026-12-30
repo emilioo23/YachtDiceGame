@@ -159,6 +159,26 @@ namespace YachtDice.Server.Logic.Rooms
         }
 
         /// <inheritdoc />
+        public List<RoomMember> FindGameSeats(string playerName)
+        {
+            TextGuard.RejectBlank(playerName, nameof(playerName));
+            var seats = new List<RoomMember>();
+
+            lock (_syncRoot)
+            {
+                foreach (GameRoom room in _rooms.Values)
+                {
+                    if (room.IsStarted && room.TryFindPerson(playerName, out RoomPlayer seat))
+                    {
+                        seats.Add(new RoomMember(room.Code, seat.Id));
+                    }
+                }
+            }
+
+            return seats;
+        }
+
+        /// <inheritdoc />
         public bool ArePlayingTogether(string firstName, string secondName)
         {
             var arePlayingTogether = false;

@@ -381,6 +381,11 @@
         public const string NullSessionsMessage = "The sessions of the players cannot be null.";
 
         /// <summary>
+        /// Exception message: The memberships of the rooms cannot be null.
+        /// </summary>
+        public const string NullMembershipMessage = "The memberships of the rooms cannot be null.";
+
+        /// <summary>
         /// Exception message: The settings of the room cannot be null.
         /// </summary>
         public const string NullSettingsMessage = "The settings of the room cannot be null.";

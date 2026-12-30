@@ -142,6 +142,20 @@ namespace YachtDice.Server.Services.Rooms
         }
 
         /// <summary>
+        /// Takes the player out of the games in progress, as if the connection was lost, because the account
+        /// entered in another window. The player can come back to the game from the new window.
+        /// </summary>
+        /// <param name="displayName">Name of the player.</param>
+        public void DisconnectFromGames(string displayName)
+        {
+            foreach (LogicRooms.RoomMember seat in _rooms.FindGameSeats(displayName))
+            {
+                _notifier.Remove(seat);
+                TakeOutDisconnected(seat);
+            }
+        }
+
+        /// <summary>
         /// Reads the name of a player.
         /// </summary>
         /// <param name="member">Room and identifier of the player.</param>
