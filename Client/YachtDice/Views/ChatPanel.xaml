@@ -66,6 +66,8 @@
 
                     <TextBox x:Name="MessageTextBox"
                              Grid.Column="0"
+                             Style="{StaticResource TextBoxRounded}"
+                             Tag="{x:Static properties:Strings.Game_Chat_MessagePlaceholder}"
                              Padding="6,4"
                              FontSize="13"
                              VerticalContentAlignment="Center"

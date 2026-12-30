@@ -133,13 +133,13 @@
     <value>Email</value>
   </data>
   <data name="Auth_EmailPlaceholder" xml:space="preserve">
-    <value>user@example.com</value>
+    <value>E.g. diceking99@example.com</value>
   </data>
   <data name="Auth_LoginIdentifier" xml:space="preserve">
     <value>Email or username</value>
   </data>
   <data name="Auth_LoginIdentifierPlaceholder" xml:space="preserve">
-    <value>email@example.com or username</value>
+    <value>E.g. DiceKing99 or diceking99@example.com</value>
   </data>
   <data name="Auth_Password" xml:space="preserve">
     <value>Password</value>
@@ -157,7 +157,7 @@
     <value>Username</value>
   </data>
   <data name="Auth_UsernamePlaceholder" xml:space="preserve">
-    <value>MyNick123</value>
+    <value>E.g. DiceKing99</value>
   </data>
   <data name="Auth_ButtonLogin" xml:space="preserve">
     <value>Log in</value>
@@ -766,7 +766,7 @@
     <value>Guest</value>
   </data>
   <data name="MainMenu_Friends_UsernamePlaceholder" xml:space="preserve">
-    <value>Username</value>
+    <value>E.g. DiceKing99</value>
   </data>
   <data name="MainMenu_Friends_YourUsername" xml:space="preserve">
     <value>Your username</value>
@@ -2648,5 +2648,29 @@
   </data>
   <data name="Global_TextLimitFormat" xml:space="preserve">
     <value>Maximum {0} characters.</value>
+  </data>
+  <data name="Auth_FirstNamePlaceholder" xml:space="preserve">
+    <value>E.g. Emma</value>
+  </data>
+  <data name="Auth_LastNamePlaceholder" xml:space="preserve">
+    <value>E.g. Smith</value>
+  </data>
+  <data name="Lobby_RoomNamePlaceholder" xml:space="preserve">
+    <value>E.g. Friends room</value>
+  </data>
+  <data name="MainMenu_Play_RoomCodePlaceholder" xml:space="preserve">
+    <value>E.g. K7M2QX</value>
+  </data>
+  <data name="Report_CommentPlaceholder" xml:space="preserve">
+    <value>E.g. Insulted other players in the chat</value>
+  </data>
+  <data name="ResetPassword_CodePlaceholder" xml:space="preserve">
+    <value>E.g. 482915</value>
+  </data>
+  <data name="TwoFactor_BackupCodePlaceholder" xml:space="preserve">
+    <value>E.g. 48291573</value>
+  </data>
+  <data name="Game_Chat_MessagePlaceholder" xml:space="preserve">
+    <value>Write a message...</value>
   </data>
 </root>

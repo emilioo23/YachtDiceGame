@@ -39,6 +39,7 @@
 
                 <TextBox x:Name="CommentTextBox"
                          Style="{DynamicResource TextBoxRounded}"
+                         Tag="{x:Static properties:Strings.Report_CommentPlaceholder}"
                          FontSize="14"
                          Padding="10,8"
                          Height="90"

@@ -94,7 +94,8 @@
                                                Style="{StaticResource FieldLabel}" FontSize="15"/>
                                     <TextBox x:Name="FirstNameTextBox"
                                              Style="{StaticResource TextBoxRounded}"
-                                             FontSize="16" Padding="10,8"/>
+                                             FontSize="16" Padding="10,8"
+                                             Tag="{x:Static properties:Strings.Auth_FirstNamePlaceholder}"/>
                                 </StackPanel>
 
                                 <StackPanel Grid.Column="2">
@@ -102,7 +103,8 @@
                                                Style="{StaticResource FieldLabel}" FontSize="15"/>
                                     <TextBox x:Name="LastNameTextBox"
                                              Style="{StaticResource TextBoxRounded}"
-                                             FontSize="16" Padding="10,8"/>
+                                             FontSize="16" Padding="10,8"
+                                             Tag="{x:Static properties:Strings.Auth_LastNamePlaceholder}"/>
                                 </StackPanel>
                             </Grid>
 
@@ -123,7 +125,12 @@
                             <TextBlock Text="{x:Static properties:Strings.Auth_Password}"
                                        Style="{StaticResource FieldLabel}" FontSize="15"/>
                             <views:PasswordRevealBox x:Name="RegisterPasswordBox"
-                                                     Margin="0,0,0,15"/>
+                                                     Margin="0,0,0,6"/>
+                            <TextBlock Text="{x:Static properties:Strings.Auth_ErrorWeakPassword}"
+                                       FontSize="13"
+                                       Foreground="{StaticResource BrushTextMuted}"
+                                       TextWrapping="Wrap"
+                                       Margin="1,0,0,15"/>
                         </StackPanel>
 
                         <Button x:Name="AuthSubmitButton"

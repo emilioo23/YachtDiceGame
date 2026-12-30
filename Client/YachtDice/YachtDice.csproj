@@ -315,6 +315,7 @@
     <Compile Include="Drawings\DrawingCatalog.cs" />
     <Compile Include="Drawings\ButtonIcon.cs" />
     <Compile Include="Utils\EnterKeySubmit.cs" />
+    <Compile Include="Utils\PasswordPresence.cs" />
     <Compile Include="Messages\HowToPlayContent.cs" />
     <Compile Include="Actions\GatewayCallRunner.cs" />
     <Compile Include="Utils\RoomCodeCopier.cs" />

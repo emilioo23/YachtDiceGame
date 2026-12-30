@@ -64,6 +64,7 @@ namespace YachtDice
             _logger.Info(LogMessages.StartedLogMessage);
             DispatcherUnhandledException += HandleDispatcherUnhandledException;
             TextLimitNotice.Register();
+            PasswordPresence.Register();
             TaskScheduler.UnobservedTaskException += HandleUnobservedTaskException;
             _provider = ClientRegistration.CreateProvider();
             _services = _provider.GetRequiredService<ClientServices>();

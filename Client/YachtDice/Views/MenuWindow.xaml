@@ -189,6 +189,7 @@
                                              Grid.Column="0"
                                              utils:EnterKeySubmit.Button="{Binding ElementName=JoinRoomButton}"
                                              Style="{StaticResource TextBoxRounded}"
+                                             Tag="{x:Static properties:Strings.MainMenu_Play_RoomCodePlaceholder}"
                                              CharacterCasing="Upper"
                                              Margin="0,0,8,0"/>
 

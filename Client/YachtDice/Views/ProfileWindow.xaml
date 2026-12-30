@@ -212,6 +212,7 @@
                     <TextBox x:Name="UsernameTextBox"
                              utils:EnterKeySubmit.Button="{Binding ElementName=SaveChangesButton}"
                              Style="{StaticResource TextBoxRounded}"
+                             Tag="{x:Static properties:Strings.Auth_UsernamePlaceholder}"
                              Margin="0,0,0,16"/>
 
                     <TextBlock Text="{x:Static properties:Strings.Profile_TitleLabel}"
@@ -237,15 +238,9 @@
                               Margin="0,0,10,0">
                             <TextBox x:Name="FlagSearchTextBox"
                                      Style="{StaticResource TextBoxRounded}"
+                                     Tag="{x:Static properties:Strings.Profile_FlagSearchHint}"
                                      FontSize="17"
                                      TextChanged="FlagSearchTextBox_TextChanged"/>
-                            <TextBlock x:Name="FlagSearchHintTextBlock"
-                                       Text="{x:Static properties:Strings.Profile_FlagSearchHint}"
-                                       FontSize="17"
-                                       Foreground="{StaticResource BrushTextMuted}"
-                                       IsHitTestVisible="False"
-                                       VerticalAlignment="Center"
-                                       Margin="18,0,0,0"/>
                         </Grid>
 
                         <ComboBox x:Name="FlagComboBox"

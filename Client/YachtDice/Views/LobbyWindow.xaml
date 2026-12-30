@@ -111,6 +111,7 @@
 
                     <TextBox x:Name="RoomNameTextBox"
                              Style="{StaticResource TextBoxRounded}"
+                             Tag="{x:Static properties:Strings.Lobby_RoomNamePlaceholder}"
                              Margin="0,0,0,16"
                              LostFocus="RoomNameTextBox_LostFocus"
                              KeyDown="RoomNameTextBox_KeyDown"/>

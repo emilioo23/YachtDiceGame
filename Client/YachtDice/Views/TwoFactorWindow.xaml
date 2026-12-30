@@ -120,6 +120,7 @@
                              Grid.Column="0"
                              utils:EnterKeySubmit.Button="{Binding ElementName=UseBackupCodeButton}"
                              Style="{StaticResource TextBoxRounded}"
+                             Tag="{x:Static properties:Strings.TwoFactor_BackupCodePlaceholder}"
                              FontSize="18"
                              Padding="12,9"
                              Margin="0,0,10,0"

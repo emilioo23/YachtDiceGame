@@ -268,10 +268,6 @@ namespace YachtDice.Views
         {
             string searchedCountry = FlagSearchTextBox.Text.Trim();
 
-            FlagSearchHintTextBlock.Visibility = FlagSearchTextBox.Text.Length == NoQueryLength
-                ? Visibility.Visible
-                : Visibility.Collapsed;
-
             foreach (ComboBoxItem flagComboBoxItem in FlagComboBox.Items.Cast<ComboBoxItem>())
             {
                 flagComboBoxItem.Visibility = IsFlagItemShown(flagComboBoxItem, searchedCountry)

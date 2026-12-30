@@ -50,6 +50,7 @@
             <TextBox x:Name="NewUsernameTextBox"
                      utils:EnterKeySubmit.Button="{Binding ElementName=SaveUsernameButton}"
                      Style="{StaticResource TextBoxRounded}"
+                     Tag="{x:Static properties:Strings.Auth_UsernamePlaceholder}"
                      Width="300"
                      FontSize="18"
                      Padding="12,9"

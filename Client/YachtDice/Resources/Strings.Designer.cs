@@ -106,7 +106,7 @@ namespace YachtDice.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a usuario@ejemplo.com.
+        ///   Busca una cadena traducida similar a Ej. diceking99@ejemplo.com.
         /// </summary>
         public static string Auth_EmailPlaceholder {
             get {
@@ -124,7 +124,7 @@ namespace YachtDice.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a correo@ejemplo.com o usuario.
+        ///   Busca una cadena traducida similar a Ej. DiceKing99 o diceking99@ejemplo.com.
         /// </summary>
         public static string Auth_LoginIdentifierPlaceholder {
             get {
@@ -394,7 +394,7 @@ namespace YachtDice.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a MiNick123.
+        ///   Busca una cadena traducida similar a Ej. DiceKing99.
         /// </summary>
         public static string Auth_UsernamePlaceholder {
             get {
@@ -2752,7 +2752,7 @@ namespace YachtDice.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a Nombre de usuario.
+        ///   Busca una cadena traducida similar a Ej. DiceKing99.
         /// </summary>
         public static string MainMenu_Friends_UsernamePlaceholder {
             get {
@@ -4728,6 +4728,78 @@ namespace YachtDice.Resources {
         public static string Settings_Security_RemovePasskeyPasswordRequired {
             get {
                 return ResourceManager.GetString("Settings_Security_RemovePasskeyPasswordRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Ej. Sofía.
+        /// </summary>
+        public static string Auth_FirstNamePlaceholder {
+            get {
+                return ResourceManager.GetString("Auth_FirstNamePlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Ej. Ramírez López.
+        /// </summary>
+        public static string Auth_LastNamePlaceholder {
+            get {
+                return ResourceManager.GetString("Auth_LastNamePlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Ej. Sala de amigos.
+        /// </summary>
+        public static string Lobby_RoomNamePlaceholder {
+            get {
+                return ResourceManager.GetString("Lobby_RoomNamePlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Ej. K7M2QX.
+        /// </summary>
+        public static string MainMenu_Play_RoomCodePlaceholder {
+            get {
+                return ResourceManager.GetString("MainMenu_Play_RoomCodePlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Ej. Insultó a otros jugadores en el chat.
+        /// </summary>
+        public static string Report_CommentPlaceholder {
+            get {
+                return ResourceManager.GetString("Report_CommentPlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Ej. 482915.
+        /// </summary>
+        public static string ResetPassword_CodePlaceholder {
+            get {
+                return ResourceManager.GetString("ResetPassword_CodePlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Ej. 48291573.
+        /// </summary>
+        public static string TwoFactor_BackupCodePlaceholder {
+            get {
+                return ResourceManager.GetString("TwoFactor_BackupCodePlaceholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Escribe un mensaje.
+        /// </summary>
+        public static string Game_Chat_MessagePlaceholder {
+            get {
+                return ResourceManager.GetString("Game_Chat_MessagePlaceholder", resourceCulture);
             }
         }
     }
