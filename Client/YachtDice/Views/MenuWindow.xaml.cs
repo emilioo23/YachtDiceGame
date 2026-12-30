@@ -35,6 +35,7 @@ namespace YachtDice.Views
         public MenuWindow(PlayerSession session, PlayerOverview overview, RoomListGateway roomListGateway)
         {
             InitializeComponent();
+            JoinRoomCodeTextBox.TextChanged += JoinRoomCodeTextBox_TextChanged;
             JoinRoomCodeTextBox.MaxLength = RoomListItem.AccessCodeLength;
             DataObject.AddPastingHandler(JoinRoomCodeTextBox, JoinRoomCodeTextBox_Pasting);
 

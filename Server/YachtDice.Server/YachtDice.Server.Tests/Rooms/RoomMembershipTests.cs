@@ -148,9 +148,11 @@ namespace YachtDice.Server.Tests.Rooms
         {
             StartGame();
 
+            RoomEventType eventExpected = RoomEventType.PlayerDisconnected;
+
             _membership.DisconnectFromGames(FriendName);
 
-            Assert.Contains(RoomEventType.PlayerDisconnected, _context.HostClient.ReceivedEvents);
+            Assert.Contains(eventExpected, _context.HostClient.ReceivedEvents);
         }
 
         [Fact]
@@ -158,9 +160,12 @@ namespace YachtDice.Server.Tests.Rooms
         {
             StartGame();
 
+            string roomCodeExpected = _context.Host.RoomCode;
+
             _membership.DisconnectFromGames(FriendName);
 
-            Assert.Equal(_context.Host.RoomCode, _context.Rooms.FindPendingRoomCode(FriendName));
+            string roomCodeResult = _context.Rooms.FindPendingRoomCode(FriendName);
+            Assert.Equal(roomCodeExpected, roomCodeResult);
         }
 
         [Fact]
