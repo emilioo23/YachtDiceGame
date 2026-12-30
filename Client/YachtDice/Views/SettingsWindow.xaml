@@ -190,8 +190,7 @@
                                 Background="{StaticResource BrushBorder}"
                                 Margin="0,16,0,16"/>
 
-                        <ContentControl x:Name="PasskeysHost"
-                                        Focusable="False"/>
+                        <views:PasskeysPanel x:Name="AccountPasskeysPanel"/>
 
                     </StackPanel>
 

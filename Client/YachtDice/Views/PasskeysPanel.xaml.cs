@@ -1,23 +1,15 @@
 ﻿using System;
-using System.Threading.Tasks;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Interop;
-using YachtDice.Actions;
 using YachtDice.Client.Logic.Authentication;
-using YachtDice.Client.Logic.Logging;
-using YachtDice.Gateway;
-using YachtDice.Messages;
 using YachtDice.Models;
-using YachtDice.Passkeys;
 using YachtDice.Resources;
-using YachtDice.TwoFactorManagementServiceReference;
-using YachtDice.Utils;
 
 namespace YachtDice.Views
 {
     /// <summary>
-    /// Part of the settings that registers, lists and removes the passkeys of the player.
+    /// Part of the settings that lists the passkeys of the player and lets the player add or remove one.
     /// </summary>
     public partial class PasskeysPanel : UserControl
     {
@@ -25,50 +17,62 @@ namespace YachtDice.Views
         private const int FirstItem = 0;
         private const int SinglePasskey = 1;
 
-        private readonly PlayerSession _session;
-        private readonly PasskeyManagementGateway _passkeyGateway;
-        private readonly WindowsPasskeyAuthenticator _passkeys = new WindowsPasskeyAuthenticator();
-        private readonly AppLogger _logger = new AppLogger(typeof(PasskeysPanel));
-
         /// <summary>
         /// Initializes the panel without data.
         /// </summary>
-        /// <param name="session">Session of the player who sees the panel.</param>
-        /// <param name="passkeyGateway">Connection to the passkeys of the player.</param>
-        public PasskeysPanel(PlayerSession session, PasskeyManagementGateway passkeyGateway)
+        public PasskeysPanel()
         {
             InitializeComponent();
             PasskeyPasswordBox.MaxLength = RegistrationLimits.PasswordMaxLength;
-            _session = session ?? throw new ArgumentNullException(nameof(session), LogMessages.NullSessionMessage);
-            _passkeyGateway = passkeyGateway ?? throw new ArgumentNullException(nameof(passkeyGateway),
-                LogMessages.NullDependencyMessage);
         }
 
         /// <summary>
-        /// Asks the server for the data of the panel and shows it.
+        /// Occurs when the player asks to add a passkey.
         /// </summary>
-        /// <returns>A task that finishes when the data is shown.</returns>
-        public async Task LoadAsync()
+        public event Action AddRequested;
+
+        /// <summary>
+        /// Occurs when the player asks to remove the selected passkey.
+        /// </summary>
+        public event Action RemoveRequested;
+
+        /// <summary>
+        /// Gets a value indicating whether a passkey is selected.
+        /// </summary>
+        public bool HasSelection
         {
-            try
-            {
-                ShowPasskeys(await _passkeyGateway.ListPasskeysAsync(_session.SessionToken));
-            }
-            catch (GatewayException ex)
-            {
-                CustomDialogWindow.ShowMessage(Window.GetWindow(this), GatewayErrorMessages.GetMessage(ex.ErrorCode));
-            }
+            get { return PasskeysComboBox.SelectedValue != null; }
         }
 
-        private void ShowPasskeys(PasskeyInfoData[] passkeys)
+        /// <summary>
+        /// Gets the identifier of the selected passkey. Only valid when a passkey is selected.
+        /// </summary>
+        public int SelectedPasskeyId
         {
-            bool isAvailable = _passkeys.IsAvailable();
-            bool hasPasskeys = passkeys.Length > 0;
+            get { return (int)PasskeysComboBox.SelectedValue; }
+        }
+
+        /// <summary>
+        /// Gets the password that the player wrote to remove the passkey.
+        /// </summary>
+        public string Password
+        {
+            get { return PasskeyPasswordBox.Password; }
+        }
+
+        /// <summary>
+        /// Shows the passkeys of the player.
+        /// </summary>
+        /// <param name="passkeys">Passkeys of the player.</param>
+        /// <param name="isAvailable">True if this computer can create passkeys.</param>
+        public void ShowPasskeys(IReadOnlyCollection<PasskeyRow> passkeys, bool isAvailable)
+        {
+            bool hasPasskeys = passkeys.Count > 0;
             string statusText = Strings.Passkey_ErrorUnavailable;
 
             if (isAvailable)
             {
-                statusText = BuildPasskeysCountText(passkeys.Length);
+                statusText = BuildPasskeysCountText(passkeys.Count);
             }
 
             PasskeysStatusTextBlock.Text = statusText;
@@ -76,6 +80,32 @@ namespace YachtDice.Views
             PasskeysComboBox.ItemsSource = passkeys;
             PasskeysComboBox.SelectedIndex = hasPasskeys ? FirstItem : NoSelection;
             RemovePasskeyButton.IsEnabled = hasPasskeys;
+        }
+
+        /// <summary>
+        /// Clears the password that the player wrote.
+        /// </summary>
+        public void ClearPassword()
+        {
+            PasskeyPasswordBox.Clear();
+        }
+
+        /// <summary>
+        /// Stops the player from asking again while a passkey is being added.
+        /// </summary>
+        /// <param name="isAdding">True while the passkey is being added.</param>
+        public void SetAdding(bool isAdding)
+        {
+            AddPasskeyButton.IsEnabled = !isAdding;
+        }
+
+        /// <summary>
+        /// Stops the player from asking again while a passkey is being removed.
+        /// </summary>
+        /// <param name="isRemoving">True while the passkey is being removed.</param>
+        public void SetRemoving(bool isRemoving)
+        {
+            RemovePasskeyButton.IsEnabled = !isRemoving && PasskeysComboBox.HasItems;
         }
 
         private static string BuildPasskeysCountText(int passkeysCount)
@@ -90,103 +120,14 @@ namespace YachtDice.Views
             return countText;
         }
 
-        private async void RemovePasskeyButton_Click(object sender, RoutedEventArgs e)
+        private void RemovePasskeyButton_Click(object sender, RoutedEventArgs e)
         {
-            bool isReady = PasskeysComboBox.SelectedValue != null
-                && !string.IsNullOrEmpty(PasskeyPasswordBox.Password);
-
-            if (!isReady)
-            {
-                CustomDialogWindow.ShowMessage(
-                    Window.GetWindow(this),
-                    Strings.Settings_Security_RemovePasskeyPasswordRequired);
-            }
-            else if (CustomDialogWindow.Confirm(Window.GetWindow(this), Strings.Settings_Security_RemovePasskeyConfirm))
-            {
-                RemovePasskeyButton.IsEnabled = false;
-
-                try
-                {
-                    await GatewayCallRunner.RunAsync(Window.GetWindow(this), _logger, RemoveSelectedPasskeyAsync);
-                }
-                finally
-                {
-                    RemovePasskeyButton.IsEnabled = PasskeysComboBox.Items.Count > 0;
-                }
-            }
+            RemoveRequested?.Invoke();
         }
 
-        private async Task RemoveSelectedPasskeyAsync()
+        private void AddPasskeyButton_Click(object sender, RoutedEventArgs e)
         {
-            PasskeyRemovalResultCode result = await _passkeyGateway.RemovePasskeyAsync(
-                _session.SessionToken,
-                (int)PasskeysComboBox.SelectedValue,
-                PasskeyPasswordBox.Password);
-
-            PasskeyPasswordBox.Clear();
-            CustomDialogWindow.ShowMessage(Window.GetWindow(this), PasskeyMessages.GetRemovalMessage(result));
-            ShowPasskeys(await _passkeyGateway.ListPasskeysAsync(_session.SessionToken));
-        }
-
-        private async void AddPasskeyButton_Click(object sender, RoutedEventArgs e)
-        {
-            AddPasskeyButton.IsEnabled = false;
-
-            try
-            {
-                await GatewayCallRunner.RunAsync(Window.GetWindow(this), _logger, RegisterPasskeyAsync);
-            }
-            finally
-            {
-                AddPasskeyButton.IsEnabled = true;
-            }
-        }
-
-        private async Task RegisterPasskeyAsync()
-        {
-            PasskeyChallengeData challenge =
-                await _passkeyGateway.BeginPasskeyRegistrationAsync(_session.SessionToken);
-
-            if (challenge.Code == PasskeyStartResultCode.Created)
-            {
-                await SendNewPasskeyAsync(challenge);
-            }
-            else
-            {
-                CustomDialogWindow.ShowMessage(Window.GetWindow(this), PasskeyMessages.GetStartMessage(challenge.Code));
-            }
-        }
-
-        private async Task SendNewPasskeyAsync(PasskeyChallengeData challenge)
-        {
-            PasskeyAttestationData attestation = await AskWindowsForPasskeyAsync(challenge);
-
-            if (attestation != null)
-            {
-                PasskeyRegistrationResultCode result =
-                    await _passkeyGateway.CompletePasskeyRegistrationAsync(_session.SessionToken, attestation);
-
-                CustomDialogWindow.ShowMessage(Window.GetWindow(this), PasskeyMessages.GetRegistrationMessage(result));
-                ShowPasskeys(await _passkeyGateway.ListPasskeysAsync(_session.SessionToken));
-            }
-        }
-
-        private async Task<PasskeyAttestationData> AskWindowsForPasskeyAsync(PasskeyChallengeData challenge)
-        {
-            IntPtr windowHandle = new WindowInteropHelper(Window.GetWindow(this)).Handle;
-            PasskeyAttestationData attestation = null;
-
-            try
-            {
-                attestation = await Task.Run(() => _passkeys.CreateCredential(windowHandle, challenge));
-            }
-            catch (PasskeyException ex)
-            {
-                _logger.Error(ex, LogMessages.SettingsPasskeyFailedLogMessage);
-                CustomDialogWindow.ShowMessage(Window.GetWindow(this), Strings.Passkey_ErrorWindows);
-            }
-
-            return attestation;
+            AddRequested?.Invoke();
         }
     }
 }

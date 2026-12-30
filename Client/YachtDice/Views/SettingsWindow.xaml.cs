@@ -101,17 +101,17 @@ namespace YachtDice.Views
             WindowFactory windows = _session.Services.Windows;
             PasswordController password = windows.CreateController<PasswordController>(_session);
             TwoFactorController twoFactor = windows.CreateController<TwoFactorController>(_session);
-            PasskeysPanel passkeysPanel = windows.CreatePanel<PasskeysPanel>(_session);
+            PasskeysController passkeys = windows.CreateController<PasskeysController>(_session);
             DeleteAccountController accountDeletion = windows.CreateController<DeleteAccountController>(_session);
 
             password.Attach(AccountPasswordPanel);
             twoFactor.Attach(AccountTwoFactorPanel);
-            PasskeysHost.Content = passkeysPanel;
+            passkeys.Attach(AccountPasskeysPanel);
             accountDeletion.Attach(PrivacyPanel);
 
             _ = twoFactor.LoadAsync();
             _ = password.LoadAsync();
-            _ = passkeysPanel.LoadAsync();
+            _ = passkeys.LoadAsync();
         }
 
         private void ApplyGuestRestrictions()
