@@ -135,6 +135,7 @@
     <Compile Include="Game\GameTimers.cs" />
     <Compile Include="Game\GameSaver.cs" />
     <Compile Include="Game\GameResultSaver.cs" />
+    <Compile Include="Game\GameProgressQueue.cs" />
     <Compile Include="Game\GameProgressSaver.cs" />
     <Compile Include="Game\FinishedGame.cs" />
     <Compile Include="Logging\AppLogger.cs" />

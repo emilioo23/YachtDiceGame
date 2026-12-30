@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading;
 using Xunit;
 using YachtDice.Server.Logic.Game;
 using YachtDice.Server.Logic.Moderation;
@@ -22,6 +23,8 @@ namespace YachtDice.Server.Tests.Game
         private const int NoFailures = 0;
         private const int OneAttempt = 1;
         private const int TwoAttempts = 2;
+        private const int LongWaitMilliseconds = 5000;
+        private const int ShortWaitMilliseconds = 500;
 
         private readonly InMemoryGameCheckpointRepository _checkpoints = new InMemoryGameCheckpointRepository();
         private readonly InMemoryGameResultRecorder _recorder = new InMemoryGameResultRecorder(NoFailures);
@@ -59,9 +62,11 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void SaveProgress_GameInProgress_SavesTheNewState()
         {
+            Func<bool> isSaved = () => _checkpoints.SaveCount == TwoAttempts;
             _saver.Start(_room, CreateSnapshot(FirstVersion));
 
-            _saver.SaveProgress(_room.Code, CreateSnapshot(SecondVersion));
+            _saver.SaveProgress(_room.Code, CreateSnapshot(SecondVersion), DoNothing);
+            SpinWait.SpinUntil(isSaved, LongWaitMilliseconds);
 
             Assert.Equal(TwoAttempts, _checkpoints.SaveCount);
         }
@@ -69,9 +74,11 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void SaveProgress_FinishedGame_RemovesTheSavedGame()
         {
+            Func<bool> isRemoved = () => _checkpoints.Find(_room.Code) == null;
             _saver.Start(_room, CreateSnapshot(FirstVersion));
 
-            _saver.SaveProgress(_room.Code, CreateFinishedSnapshot());
+            _saver.SaveProgress(_room.Code, CreateFinishedSnapshot(), DoNothing);
+            SpinWait.SpinUntil(isRemoved, LongWaitMilliseconds);
 
             Assert.Null(_checkpoints.Find(_room.Code));
         }
@@ -82,7 +89,8 @@ namespace YachtDice.Server.Tests.Game
             _saver.Start(_room, CreateSnapshot(FirstVersion));
             _saver.KeepForRestart();
 
-            _saver.SaveProgress(_room.Code, CreateFinishedSnapshot());
+            _saver.SaveProgress(_room.Code, CreateFinishedSnapshot(), DoNothing);
+            Thread.Sleep(ShortWaitMilliseconds);
 
             Assert.NotNull(_checkpoints.Find(_room.Code));
         }
@@ -90,12 +98,17 @@ namespace YachtDice.Server.Tests.Game
         [Fact]
         public void SaveProgress_DatabaseFails_AsksForAWarning()
         {
+            bool isWarned;
             _saver.Start(_room, CreateSnapshot(FirstVersion));
             _checkpoints.IsBroken = true;
 
-            bool isWarningDue = _saver.SaveProgress(_room.Code, CreateSnapshot(SecondVersion));
+            using (var warning = new ManualResetEventSlim())
+            {
+                _saver.SaveProgress(_room.Code, CreateSnapshot(SecondVersion), warning.Set);
+                isWarned = warning.Wait(LongWaitMilliseconds);
+            }
 
-            Assert.True(isWarningDue);
+            Assert.True(isWarned);
         }
 
         [Fact]
@@ -150,6 +163,10 @@ namespace YachtDice.Server.Tests.Game
             _saver.End(_room.Code);
 
             Assert.NotNull(_checkpoints.Find(_room.Code));
+        }
+
+        private static void DoNothing()
+        {
         }
 
         private static GameSnapshot CreateSnapshot(int version)

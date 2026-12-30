@@ -36,6 +36,8 @@ namespace YachtDice.Server.Services.Game
         /// </summary>
         public const int RestartReconnectSeconds = 300;
 
+        private const int RestoreRetrySeconds = 10;
+
         private readonly LogicGame.IGameManager _gameManager;
         private readonly LogicGame.GameSaver _saver;
         private readonly LogicGame.IGameCheckpointReader _savedGames;
@@ -45,6 +47,7 @@ namespace YachtDice.Server.Services.Game
 
         private readonly LogicGame.GameTimers _timers;
         private readonly LogicLogging.AppLogger _logger;
+        private LogicGame.TurnClock _restoreClock;
 
         /// <summary>
         /// Initializes a coordinator without games.
@@ -227,7 +230,8 @@ namespace YachtDice.Server.Services.Game
         /// <summary>
         /// Puts back the games that were in progress when the server stopped. Each player has
         /// <see cref="RestartReconnectSeconds"/> to come back. A player who does not come back loses if another
-        /// player came back, and the game is annulled if nobody came back.
+        /// player came back, and the game is annulled if nobody came back. If the database fails, it tries again
+        /// every few seconds until the games can be read.
         /// </summary>
         /// <param name="roomRestorer">The rooms, where the room of each game is put back.</param>
         /// <returns>How many games were restored.</returns>
@@ -259,6 +263,7 @@ namespace YachtDice.Server.Services.Game
             catch (DataExceptions.DataAccessException ex)
             {
                 _logger.Error(ex, LogMessages.GamesNotRestoredLogMessage);
+                RetryRestoreLater(roomRestorer);
             }
 
             return restoredCount;
@@ -340,13 +345,25 @@ namespace YachtDice.Server.Services.Game
 
             Contracts.GameState state = Mapping.GameMapper.ToContract(snapshot, _timers.GetSecondsLeft(roomCode));
 
-            _callbacks.Notify(roomCode, callback => callback.GameChanged(state, eventType));
+            NotifyChange(roomCode, state, eventType);
+            _saver.SaveProgress(
+                roomCode,
+                snapshot,
+                () => NotifyChange(roomCode, state, Contracts.GameEventType.ProgressNotSaved));
+        }
 
-            if (_saver.SaveProgress(roomCode, snapshot))
-            {
-                _callbacks.Notify(roomCode,
-                    callback => callback.GameChanged(state, Contracts.GameEventType.ProgressNotSaved));
-            }
+        private void NotifyChange(string roomCode, Contracts.GameState state, Contracts.GameEventType eventType)
+        {
+            _callbacks.Notify(roomCode, callback => callback.GameChanged(state, eventType));
+        }
+
+        private void RetryRestoreLater(LogicRooms.IRoomRestorer roomRestorer)
+        {
+            _restoreClock?.Dispose();
+            _restoreClock = new LogicGame.TurnClock(
+                LogicGame.TurnClock.NoTurnNumber,
+                RestoreRetrySeconds,
+                () => RestoreSavedGames(roomRestorer));
         }
 
         private void ResumeSavedGame(LogicGame.GameSnapshot savedGame)

@@ -15,6 +15,7 @@ namespace YachtDice.Server.Logic.Game
     {
         private readonly GameResultSaver _resultSaver;
         private readonly GameProgressSaver _progressSaver;
+        private readonly GameProgressQueue _progressQueue = new GameProgressQueue();
 
         private readonly ConcurrentDictionary<string, RoomDetails> _startedRooms =
             new ConcurrentDictionary<string, RoomDetails>();
@@ -68,26 +69,26 @@ namespace YachtDice.Server.Logic.Game
         }
 
         /// <summary>
-        /// Saves the current state of a game, or removes the saved one if the game finished. Nothing changes
-        /// while the server is stopping, because the saved games are the ones that the next start restores.
+        /// Saves the current state of a game, or removes the saved one if the game finished, without making the
+        /// players wait for the database. Nothing changes while the server is stopping, because the saved games
+        /// are the ones that the next start restores.
         /// </summary>
         /// <param name="roomCode">Code of the room.</param>
         /// <param name="snapshot">State of the game.</param>
-        /// <returns>True if the progress could not be saved and the players have not been warned yet.</returns>
-        public bool SaveProgress(string roomCode, GameSnapshot snapshot)
+        /// <param name="onNotSaved">
+        /// Action to run in another thread if the progress could not be saved and the players have not been warned
+        /// yet.
+        /// </param>
+        public void SaveProgress(string roomCode, GameSnapshot snapshot, Action onNotSaved)
         {
-            var isWarningDue = false;
-
             if (!_isStopping && snapshot.IsFinished)
             {
-                _progressSaver.Forget(roomCode);
+                _progressQueue.Add(roomCode, () => _progressSaver.Forget(roomCode));
             }
             else if (!_isStopping)
             {
-                isWarningDue = _progressSaver.Save(roomCode, snapshot);
+                _progressQueue.Add(roomCode, () => SaveOrWarn(roomCode, snapshot, onNotSaved));
             }
-
-            return isWarningDue;
         }
 
         /// <summary>
@@ -129,6 +130,16 @@ namespace YachtDice.Server.Logic.Game
         public void KeepForRestart()
         {
             _isStopping = true;
+        }
+
+        private void SaveOrWarn(string roomCode, GameSnapshot snapshot, Action onNotSaved)
+        {
+            bool isWarningDue = _progressSaver.Save(roomCode, snapshot);
+
+            if (isWarningDue)
+            {
+                onNotSaved();
+            }
         }
     }
 }
