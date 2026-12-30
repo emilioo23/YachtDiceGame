@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.IO;
 using System.ServiceModel;
 using System.Threading;
@@ -69,8 +70,9 @@ namespace YachtDice.Server.Host
         {
             bool isInvalidSetting = exception is InvalidOperationException || exception is ArgumentException;
             bool isUnreadableFile = exception is IOException || exception is XmlException;
+            bool isDamagedConfiguration = exception is ConfigurationErrorsException;
 
-            return isInvalidSetting || isUnreadableFile;
+            return isInvalidSetting || isUnreadableFile || isDamagedConfiguration;
         }
 
         private static void WarmUpDatabase(IServiceProvider provider, AppLogger logger)
