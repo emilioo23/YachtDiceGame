@@ -22,7 +22,7 @@ namespace YachtDice.Server.Data.Repositories
         public List<PasskeyRecord> FindByPlayer(int playerId)
         {
             List<PasskeyRecord> records = DatabaseOperation.Query(
-                context => SelectByPlayer(context, playerId),
+                context => SelectByPlayerId(context, playerId),
                 LogMessages.PasskeyQueryFailedMessage);
 
             return records;
@@ -94,25 +94,27 @@ namespace YachtDice.Server.Data.Repositories
             }
         }
 
-        private static List<PasskeyRecord> SelectByPlayer(YachtDiceContext context, int playerId)
+        private static List<PasskeyRecord> SelectByPlayerId(YachtDiceContext context, int playerId)
         {
             Expression<Func<Passkey, bool>> isPlayerKey = passkey => passkey.PlayerId == playerId;
 
-            return context.Passkey
-                .Include(passkey => passkey.Player)
-                .Where(isPlayerKey)
-                .ToList()
-                .Select(ToRecord)
-                .ToList();
+            return SelectRecords(context, isPlayerKey);
         }
 
         private static List<PasskeyRecord> SelectByCredentialId(YachtDiceContext context, string credentialId)
         {
             Expression<Func<Passkey, bool>> hasCredential = passkey => passkey.CredentialId == credentialId;
 
+            return SelectRecords(context, hasCredential);
+        }
+
+        private static List<PasskeyRecord> SelectRecords(
+            YachtDiceContext context,
+            Expression<Func<Passkey, bool>> isWantedPasskey)
+        {
             return context.Passkey
                 .Include(passkey => passkey.Player)
-                .Where(hasCredential)
+                .Where(isWantedPasskey)
                 .ToList()
                 .Select(ToRecord)
                 .ToList();

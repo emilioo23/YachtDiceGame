@@ -9,6 +9,7 @@ using YachtDice.Server.Data.Logging;
 using YachtDice.Server.Data.Repositories;
 using YachtDice.Server.Logic.Authentication;
 using YachtDice.Server.Logic.Logging;
+using YachtDice.Server.Logic.Players;
 using YachtDice.Server.Logic.Security;
 
 namespace YachtDice.Server.Logic.Passkeys
@@ -61,7 +62,7 @@ namespace YachtDice.Server.Logic.Passkeys
         /// <returns>The challenge and the data of the player.</returns>
         public PasskeyChallenge BeginRegistration(string displayName)
         {
-            Player player = FindPlayer(displayName);
+            Player player = PlayerSearch.FindByName(_passkeyRepository, displayName);
             PasskeyChallenge challenge;
 
             if (player == null)
@@ -90,7 +91,7 @@ namespace YachtDice.Server.Logic.Passkeys
                 throw new ArgumentNullException(nameof(attestation), LogMessages.NullAttestationMessage);
             }
 
-            Player player = FindPlayer(displayName);
+            Player player = PlayerSearch.FindByName(_passkeyRepository, displayName);
             PasskeyRegistrationStatus status;
 
             if (player == null)
@@ -117,7 +118,7 @@ namespace YachtDice.Server.Logic.Passkeys
         /// <returns>The passkeys; empty if the player does not exist.</returns>
         public List<PasskeySummary> ListPasskeys(string displayName)
         {
-            Player player = FindPlayer(displayName);
+            Player player = PlayerSearch.FindByName(_passkeyRepository, displayName);
             var summaries = new List<PasskeySummary>();
 
             if (player != null)
@@ -140,7 +141,7 @@ namespace YachtDice.Server.Logic.Passkeys
         /// <returns>Outcome of the removal.</returns>
         public PasskeyRemovalStatus RemovePasskey(string displayName, int passkeyId, string password)
         {
-            Player player = FindPlayer(displayName);
+            Player player = PlayerSearch.FindByName(_passkeyRepository, displayName);
             PasskeyRemovalStatus status;
 
             if (player == null)
@@ -252,18 +253,6 @@ namespace YachtDice.Server.Logic.Passkeys
             }
 
             return status;
-        }
-
-        private Player FindPlayer(string displayName)
-        {
-            Player player = null;
-
-            if (!string.IsNullOrWhiteSpace(displayName))
-            {
-                player = _passkeyRepository.FindByName(displayName).FirstOrDefault();
-            }
-
-            return player;
         }
 
         private PasskeyChallenge CreateRegistrationChallenge(Player player)

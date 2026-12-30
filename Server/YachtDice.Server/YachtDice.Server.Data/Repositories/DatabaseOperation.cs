@@ -6,6 +6,7 @@ using System.Data.Entity.Validation;
 using System.Data.SqlClient;
 using System.Globalization;
 using System.Linq;
+using YachtDice.Server.Data.Configuration;
 using YachtDice.Server.Data.Exceptions;
 using YachtDice.Server.Data.Logging;
 
@@ -109,12 +110,30 @@ namespace YachtDice.Server.Data.Repositories
 
         private static string BuildConnectionString()
         {
+            string connectionString;
+
+            try
+            {
+                connectionString = ReadConnectionString();
+            }
+            catch (InvalidOperationException ex)
+            {
+                string failureMessage = ex.Message;
+
+                throw new DataAccessException(failureMessage, ex);
+            }
+
+            return connectionString;
+        }
+
+        private static string ReadConnectionString()
+        {
             var databaseConnection = new SqlConnectionStringBuilder
             {
-                DataSource = ReadVariable(ServerVariable),
+                DataSource = EnvironmentVariableReader.Read(ServerVariable),
                 InitialCatalog = DatabaseName,
-                UserID = ReadVariable(UserVariable),
-                Password = ReadVariable(PasswordVariable),
+                UserID = EnvironmentVariableReader.Read(UserVariable),
+                Password = EnvironmentVariableReader.Read(PasswordVariable),
                 MultipleActiveResultSets = true,
                 Encrypt = true,
                 TrustServerCertificate = true,
@@ -128,23 +147,6 @@ namespace YachtDice.Server.Data.Repositories
             };
 
             return entityConnection.ConnectionString;
-        }
-
-        private static string ReadVariable(string variableName)
-        {
-            string variableValue = Environment.GetEnvironmentVariable(variableName);
-
-            if (string.IsNullOrWhiteSpace(variableValue))
-            {
-                string message = string.Format(
-                    CultureInfo.InvariantCulture,
-                    LogMessages.MissingVariableFormat,
-                    variableName);
-
-                throw new DataAccessException(message);
-            }
-
-            return variableValue;
         }
     }
 }

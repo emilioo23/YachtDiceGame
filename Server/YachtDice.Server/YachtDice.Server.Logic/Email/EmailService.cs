@@ -3,6 +3,7 @@ using System.Configuration;
 using System.Globalization;
 using System.Net;
 using System.Net.Mail;
+using YachtDice.Server.Data.Configuration;
 using YachtDice.Server.Data.Logging;
 using YachtDice.Server.Logic.Logging;
 
@@ -57,8 +58,8 @@ namespace YachtDice.Server.Logic.Email
 
             string host = ReadSetting(SmtpHostKey);
             int port = int.Parse(ReadSetting(SmtpPortKey), CultureInfo.InvariantCulture);
-            string user = ReadVariable(SmtpUserVariable);
-            string password = ReadVariable(SmtpPasswordVariable);
+            string user = EnvironmentVariableReader.Read(SmtpUserVariable);
+            string password = EnvironmentVariableReader.Read(SmtpPasswordVariable);
 
             using (var mail = new MailMessage(user, message.ToAddress, message.Subject, message.Body))
             {
@@ -88,23 +89,6 @@ namespace YachtDice.Server.Logic.Email
             }
 
             return settingValue;
-        }
-
-        private static string ReadVariable(string variableName)
-        {
-            string variableValue = Environment.GetEnvironmentVariable(variableName);
-
-            if (string.IsNullOrWhiteSpace(variableValue))
-            {
-                string message = string.Format(
-                    CultureInfo.InvariantCulture,
-                    LogMessages.MissingVariableFormat,
-                    variableName);
-
-                throw new InvalidOperationException(message);
-            }
-
-            return variableValue;
         }
 
         private static bool IsDeliveryFailure(Exception exception)

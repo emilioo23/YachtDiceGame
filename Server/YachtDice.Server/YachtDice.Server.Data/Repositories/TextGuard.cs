@@ -4,18 +4,17 @@ using YachtDice.Server.Data.Logging;
 namespace YachtDice.Server.Data.Repositories
 {
     /// <summary>
-    /// Guard clause shared by the repositories to stop a query or a change with an empty text before it reaches
-    /// the database.
+    /// Guard clause that stops an operation that received an empty text before it reaches the saved data.
     /// </summary>
-    internal static class TextGuard
+    public static class TextGuard
     {
         /// <summary>
         /// Throws when the text is null, empty or only spaces.
         /// </summary>
-        /// <param name="requiredText">Text received by the repository.</param>
+        /// <param name="requiredText">Text that was received.</param>
         /// <param name="parameterName">Name of the parameter that carries the text.</param>
         /// <exception cref="ArgumentException">The text is empty.</exception>
-        internal static void RejectBlank(string requiredText, string parameterName)
+        public static void RejectBlank(string requiredText, string parameterName)
         {
             if (string.IsNullOrWhiteSpace(requiredText))
             {

@@ -19,6 +19,7 @@ namespace YachtDice.Server.Data.Repositories
         private const int NoYachtBonus = 0;
 
         private static readonly string _annulledStatus = PlayerResultStatus.Annulled.ToString();
+        private static readonly string _computerType = RoomRecordType.Computer.ToString();
 
         /// <summary>
         /// Gets the result of every game that a player played, without the annulled ones.
@@ -107,7 +108,6 @@ namespace YachtDice.Server.Data.Repositories
                 .Select(readGameId)
                 .Take(maxGames)
                 .ToList();
-            string computerType = RoomRecordType.Computer.ToString();
             Expression<Func<GameHistoryPlayer, bool>> isInRecentGames =
                 historyPlayer => gameIds.Contains(historyPlayer.GameId);
             Expression<Func<GameHistoryPlayer, PlayedGameRecord>> createRecord = historyPlayer => new PlayedGameRecord
@@ -119,34 +119,31 @@ namespace YachtDice.Server.Data.Repositories
                 FinalScore = historyPlayer.FinalScore,
                 IsWinner = historyPlayer.IsWinner == true,
                 IsAnnulled = historyPlayer.Status == _annulledStatus,
-                IsAgainstComputer = historyPlayer.GameHistory.Room.RoomType == computerType
+                IsAgainstComputer = historyPlayer.GameHistory.Room.RoomType == _computerType
             };
 
             return context.GameHistoryPlayer.Where(isInRecentGames).Select(createRecord).ToList();
         }
 
-        private static List<GameHistoryPlayer> SelectByPlayerId(YachtDiceContext context, int playerId)
+        private static IQueryable<GameHistoryPlayer> QueryCountedGames(YachtDiceContext context, int playerId)
         {
             Expression<Func<GameHistoryPlayer, bool>> isCountedGameOfPlayer =
                 historyPlayer => historyPlayer.PlayerId == playerId && historyPlayer.Status != _annulledStatus;
-            List<GameHistoryPlayer> history = context.GameHistoryPlayer
-                .Where(isCountedGameOfPlayer)
-                .ToList();
 
-            return history;
+            return context.GameHistoryPlayer.Where(isCountedGameOfPlayer);
+        }
+
+        private static List<GameHistoryPlayer> SelectByPlayerId(YachtDiceContext context, int playerId)
+        {
+            return QueryCountedGames(context, playerId).ToList();
         }
 
         private static List<GameHistoryPlayer> SelectComputerGames(YachtDiceContext context, int playerId)
         {
-            string computerType = RoomRecordType.Computer.ToString();
-            Expression<Func<GameHistoryPlayer, bool>> isComputerGameOfPlayer =
-                historyPlayer => historyPlayer.PlayerId == playerId
-                    && historyPlayer.Status != _annulledStatus
-                    && historyPlayer.GameHistory.Room.RoomType == computerType;
+            Expression<Func<GameHistoryPlayer, bool>> isAgainstComputer =
+                historyPlayer => historyPlayer.GameHistory.Room.RoomType == _computerType;
 
-            return context.GameHistoryPlayer
-                .Where(isComputerGameOfPlayer)
-                .ToList();
+            return QueryCountedGames(context, playerId).Where(isAgainstComputer).ToList();
         }
 
         private static List<ScorecardRecord> SelectScorecards(YachtDiceContext context, int gameId)

@@ -7,6 +7,7 @@ using YachtDice.Server.Data.Logging;
 using YachtDice.Server.Data.Repositories;
 using YachtDice.Server.Logic.Email;
 using YachtDice.Server.Logic.Logging;
+using YachtDice.Server.Logic.Players;
 using YachtDice.Server.Logic.Security;
 
 namespace YachtDice.Server.Logic.Authentication
@@ -111,7 +112,7 @@ namespace YachtDice.Server.Logic.Authentication
         /// <exception cref="Data.Exceptions.DataAccessException">The password could not be read or saved.</exception>
         public PasswordChangeStatus ChangePassword(string displayName, string currentPassword, string newPassword)
         {
-            Player player = FindPlayer(displayName);
+            Player player = PlayerSearch.FindByName(_resetRepository, displayName);
             PasswordChangeStatus status = PasswordChangeStatus.PlayerNotFound;
 
             if (player != null)
@@ -129,7 +130,7 @@ namespace YachtDice.Server.Logic.Authentication
         /// <returns>The summary; it says that nothing happened if the player does not exist.</returns>
         public SecuritySummary GetSecuritySummary(string displayName)
         {
-            Player player = FindPlayer(displayName);
+            Player player = PlayerSearch.FindByName(_resetRepository, displayName);
             var summary = new SecuritySummary { LockReason = string.Empty };
 
             if (player != null)
@@ -337,18 +338,6 @@ namespace YachtDice.Server.Logic.Authentication
                 summary.LockedUntil = lastLock.LockedUntil;
                 summary.LockReason = lastLock.LockType;
             }
-        }
-
-        private Player FindPlayer(string displayName)
-        {
-            var matches = new List<Player>();
-
-            if (!string.IsNullOrWhiteSpace(displayName))
-            {
-                matches = _resetRepository.FindByName(displayName);
-            }
-
-            return matches.FirstOrDefault();
         }
     }
 }

@@ -13,11 +13,6 @@
             "A dependency of the authentication service cannot be null.";
 
         /// <summary>
-        /// Exception message: The name of the player cannot be empty.
-        /// </summary>
-        public const string BlankPlayerNameMessage = "The name of the player cannot be empty.";
-
-        /// <summary>
         /// Exception message: The CBOR data cannot be null.
         /// </summary>
         public const string CborReaderNullDataMessage = "The CBOR data cannot be null.";

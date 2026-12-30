@@ -230,10 +230,7 @@ namespace YachtDice.Server.Data.Repositories
                 .Where(isPendingForPlayer)
                 .Select(friendship => friendship.RequesterId);
 
-            Expression<Func<Player, bool>> isRequester = player => requesterIds.Contains(player.Id);
-            List<Player> requesters = context.Player.Where(isRequester).ToList();
-
-            return requesters;
+            return SelectPlayers(context, requesterIds);
         }
 
         private static List<Player> SelectBlockedBy(YachtDiceContext context, int playerId)
@@ -244,10 +241,14 @@ namespace YachtDice.Server.Data.Repositories
                 .Where(isBlockedByPlayer)
                 .Select(friendship => friendship.AddresseeId);
 
-            Expression<Func<Player, bool>> isBlocked = player => blockedIds.Contains(player.Id);
-            List<Player> blockedPlayers = context.Player.Where(isBlocked).ToList();
+            return SelectPlayers(context, blockedIds);
+        }
 
-            return blockedPlayers;
+        private static List<Player> SelectPlayers(YachtDiceContext context, IQueryable<int> playerIds)
+        {
+            Expression<Func<Player, bool>> isWantedPlayer = player => playerIds.Contains(player.Id);
+
+            return context.Player.Where(isWantedPlayer).ToList();
         }
 
         private static int CountAcceptedFriendships(YachtDiceContext context, int playerId)

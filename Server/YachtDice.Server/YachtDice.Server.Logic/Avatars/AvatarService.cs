@@ -89,7 +89,7 @@ namespace YachtDice.Server.Logic.Avatars
         /// <returns>The identifier of the avatar, or the default avatar if the player is not registered.</returns>
         public int GetAvatarId(string displayName)
         {
-            Player player = FindPlayers(displayName).FirstOrDefault();
+            Player player = PlayerSearch.FindByName(_playerRepository, displayName);
 
             return player == null ? AvatarService.DefaultAvatarId : player.AvatarId;
         }
@@ -101,7 +101,7 @@ namespace YachtDice.Server.Logic.Avatars
         /// <returns>The level of the player, or zero for a guest, who has no level.</returns>
         public int GetLevel(string displayName)
         {
-            Player player = FindPlayers(displayName).FirstOrDefault();
+            Player player = PlayerSearch.FindByName(_playerRepository, displayName);
             int level = GuestLevel;
 
             if (player != null)
@@ -120,7 +120,7 @@ namespace YachtDice.Server.Logic.Avatars
         /// <returns>The profile; a profile with the default values if the player does not exist.</returns>
         public PlayerProfile GetProfile(string displayName)
         {
-            Player player = FindPlayers(displayName).FirstOrDefault();
+            Player player = PlayerSearch.FindByName(_playerRepository, displayName);
             var profile = new PlayerProfile
             {
                 AvatarId = AvatarService.DefaultAvatarId,
@@ -153,7 +153,7 @@ namespace YachtDice.Server.Logic.Avatars
         /// <returns>The result of the change.</returns>
         public AvatarChangeStatus ChangeAvatar(string displayName, int avatarId)
         {
-            Player player = FindPlayers(displayName).FirstOrDefault();
+            Player player = PlayerSearch.FindByName(_playerRepository, displayName);
             AvatarChangeStatus status = AvatarChangeStatus.PlayerNotFound;
 
             if (player != null)
@@ -215,18 +215,6 @@ namespace YachtDice.Server.Logic.Avatars
             }
 
             return status;
-        }
-
-        private List<Player> FindPlayers(string displayName)
-        {
-            var foundPlayers = new List<Player>();
-
-            if (!string.IsNullOrWhiteSpace(displayName))
-            {
-                foundPlayers = _playerRepository.FindByName(displayName);
-            }
-
-            return foundPlayers;
         }
     }
 }

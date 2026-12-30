@@ -4,6 +4,7 @@ using System.Linq;
 using YachtDice.Server.Data;
 using YachtDice.Server.Data.Logging;
 using YachtDice.Server.Data.Repositories;
+using YachtDice.Server.Logic.Players;
 
 namespace YachtDice.Server.Logic.Rooms
 {
@@ -43,8 +44,8 @@ namespace YachtDice.Server.Logic.Rooms
         /// <returns>True if the expulsion was saved; false if one of them is a guest.</returns>
         public bool Record(string roomCode, string hostName, string targetName)
         {
-            Player host = FindAccount(hostName);
-            Player targetPlayer = FindAccount(targetName);
+            Player host = PlayerSearch.FindByName(_playerLookup, hostName);
+            Player targetPlayer = PlayerSearch.FindByName(_playerLookup, targetName);
             bool areRegistered = host != null && targetPlayer != null;
 
             if (areRegistered)
@@ -68,7 +69,7 @@ namespace YachtDice.Server.Logic.Rooms
         /// <returns>The expulsions from the newest to the oldest, or an empty list if there is none.</returns>
         public List<KickHistoryEntry> GetHistory(string displayName)
         {
-            Player player = FindAccount(displayName);
+            Player player = PlayerSearch.FindByName(_playerLookup, displayName);
             var history = new List<KickHistoryEntry>();
 
             if (player != null)
@@ -90,18 +91,6 @@ namespace YachtDice.Server.Logic.Rooms
             };
 
             return kickEntry;
-        }
-
-        private Player FindAccount(string displayName)
-        {
-            Player player = null;
-
-            if (!string.IsNullOrWhiteSpace(displayName))
-            {
-                player = _playerLookup.FindByName(displayName).FirstOrDefault();
-            }
-
-            return player;
         }
     }
 }

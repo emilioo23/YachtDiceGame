@@ -56,7 +56,7 @@ namespace YachtDice.Server.Logic.Players
         /// <exception cref="DataAccessException">The new username could not be saved.</exception>
         public UsernameChangeStatus ChangeUsername(string currentName, string newUsername)
         {
-            Player player = FindPlayers(currentName).FirstOrDefault();
+            Player player = PlayerSearch.FindByName(_playerRepository, currentName);
             string username = newUsername?.Trim() ?? string.Empty;
             UsernameChangeStatus status = UsernameChangeStatus.PlayerNotFound;
 
@@ -93,7 +93,7 @@ namespace YachtDice.Server.Logic.Players
         /// <exception cref="DataAccessException">The title could not be saved.</exception>
         public TitleChangeStatus ChangeTitle(string playerName, int titleId)
         {
-            Player player = FindPlayers(playerName).FirstOrDefault();
+            Player player = PlayerSearch.FindByName(_playerRepository, playerName);
             TitleChangeStatus status = TitleChangeStatus.PlayerNotFound;
 
             if (player != null)
@@ -118,7 +118,7 @@ namespace YachtDice.Server.Logic.Players
         /// <exception cref="DataAccessException">The flag could not be saved.</exception>
         public FlagChangeStatus ChangeFlag(string playerName, string flagCode)
         {
-            Player player = FindPlayers(playerName).FirstOrDefault();
+            Player player = PlayerSearch.FindByName(_playerRepository, playerName);
             string normalizedCode = flagCode?.Trim().ToLowerInvariant() ?? string.Empty;
             FlagChangeStatus status = FlagChangeStatus.PlayerNotFound;
 
@@ -145,7 +145,7 @@ namespace YachtDice.Server.Logic.Players
         /// <exception cref="DataAccessException">The account could not be deleted.</exception>
         public AccountDeletionStatus DeleteAccount(string playerName, string password)
         {
-            Player player = FindPlayers(playerName).FirstOrDefault();
+            Player player = PlayerSearch.FindByName(_playerRepository, playerName);
             AccountDeletionStatus status = AccountDeletionStatus.PlayerNotFound;
 
             if (player != null && !PasswordHasher.Verify(password ?? string.Empty, player.PwdHash))
@@ -211,18 +211,6 @@ namespace YachtDice.Server.Logic.Players
             Func<Player, bool> isAnotherPlayer = owner => owner.Id != player.Id;
 
             return owners.Any(isAnotherPlayer);
-        }
-
-        private List<Player> FindPlayers(string playerName)
-        {
-            var foundPlayers = new List<Player>();
-
-            if (!string.IsNullOrWhiteSpace(playerName))
-            {
-                foundPlayers = _playerRepository.FindByName(playerName);
-            }
-
-            return foundPlayers;
         }
     }
 }

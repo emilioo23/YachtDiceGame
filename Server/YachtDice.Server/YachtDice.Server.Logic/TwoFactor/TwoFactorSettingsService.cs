@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
 using YachtDice.Server.Data;
 using YachtDice.Server.Data.Logging;
 using YachtDice.Server.Data.Repositories;
 using YachtDice.Server.Logic.Logging;
+using YachtDice.Server.Logic.Players;
 using YachtDice.Server.Logic.Security;
 
 namespace YachtDice.Server.Logic.TwoFactor
@@ -57,7 +57,7 @@ namespace YachtDice.Server.Logic.TwoFactor
         /// <returns>True if the player must enter a code to log in.</returns>
         public bool IsEnabled(string displayName)
         {
-            Player player = FindPlayers(displayName).FirstOrDefault();
+            Player player = PlayerSearch.FindByName(_playerRepository, displayName);
 
             return player != null && _playerRepository.HasTwoFactorEnabled(player.Id);
         }
@@ -70,7 +70,7 @@ namespace YachtDice.Server.Logic.TwoFactor
         /// <returns>Outcome of the request and the data of the challenge.</returns>
         public TwoFactorActivationResult StartActivation(string displayName, CultureInfo culture)
         {
-            Player player = FindPlayers(displayName).FirstOrDefault();
+            Player player = PlayerSearch.FindByName(_playerRepository, displayName);
             TwoFactorActivationResult result;
 
             if (player == null)
@@ -101,7 +101,7 @@ namespace YachtDice.Server.Logic.TwoFactor
         /// <returns>Result of the validation.</returns>
         public TwoFactorValidationStatus ConfirmActivation(string displayName, VerificationCode verificationCode)
         {
-            Player player = FindPlayers(displayName).FirstOrDefault();
+            Player player = PlayerSearch.FindByName(_playerRepository, displayName);
             TwoFactorValidationStatus status = TwoFactorValidationStatus.Incorrect;
 
             if (player != null)
@@ -132,7 +132,7 @@ namespace YachtDice.Server.Logic.TwoFactor
                 throw new ArgumentNullException(nameof(delivery), LogMessages.NullDeliveryMessage);
             }
 
-            Player player = FindPlayers(displayName).FirstOrDefault();
+            Player player = PlayerSearch.FindByName(_playerRepository, displayName);
             ResendCodeStatus status = ResendCodeStatus.PlayerNotFound;
 
             if (player != null)
@@ -151,7 +151,7 @@ namespace YachtDice.Server.Logic.TwoFactor
         /// <returns>Outcome of the request.</returns>
         public TwoFactorChangeStatus Disable(string displayName, string password)
         {
-            Player player = FindPlayers(displayName).FirstOrDefault();
+            Player player = PlayerSearch.FindByName(_playerRepository, displayName);
             TwoFactorChangeStatus status;
 
             if (player == null)
@@ -182,7 +182,7 @@ namespace YachtDice.Server.Logic.TwoFactor
         /// <returns>Outcome of the request and the new codes.</returns>
         public BackupCodeCreation CreateBackupCodes(string displayName, string password)
         {
-            Player player = FindPlayers(displayName).FirstOrDefault();
+            Player player = PlayerSearch.FindByName(_playerRepository, displayName);
             BackupCodeCreation creation;
 
             if (player == null)
@@ -215,7 +215,7 @@ namespace YachtDice.Server.Logic.TwoFactor
         /// <returns>The number of backup codes left; zero if the player does not exist.</returns>
         public int CountBackupCodes(string displayName)
         {
-            Player player = FindPlayers(displayName).FirstOrDefault();
+            Player player = PlayerSearch.FindByName(_playerRepository, displayName);
             int codeCount = NoBackupCodes;
 
             if (player != null)
@@ -255,18 +255,6 @@ namespace YachtDice.Server.Logic.TwoFactor
             }
 
             return maskedEmail;
-        }
-
-        private List<Player> FindPlayers(string displayName)
-        {
-            var players = new List<Player>();
-
-            if (!string.IsNullOrWhiteSpace(displayName))
-            {
-                players = _playerRepository.FindByName(displayName);
-            }
-
-            return players;
         }
 
         private TwoFactorActivationResult SendActivationCode(Player player, CultureInfo culture)

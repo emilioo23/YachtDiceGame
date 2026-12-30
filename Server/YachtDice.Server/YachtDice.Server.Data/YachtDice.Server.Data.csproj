@@ -55,6 +55,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Logging\LogMessages.cs" />
+    <Compile Include="Configuration\EnvironmentVariableReader.cs" />
     <Compile Include="Avatar.cs">
       <DependentUpon>YachtDiceContext.tt</DependentUpon>
     </Compile>

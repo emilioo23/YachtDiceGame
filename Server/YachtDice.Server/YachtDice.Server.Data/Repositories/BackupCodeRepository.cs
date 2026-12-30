@@ -42,7 +42,7 @@ namespace YachtDice.Server.Data.Repositories
         /// <exception cref="DataAccessException">The codes could not be read or saved.</exception>
         public bool TryUse(int playerId, string codeHash)
         {
-            int codeId = Query(context => FindActiveCodeId(context, playerId, codeHash));
+            int codeId = Query(context => SelectActiveCodeId(context, playerId, codeHash));
             bool isFound = codeId != NoCodeId;
 
             if (isFound)
@@ -99,7 +99,7 @@ namespace YachtDice.Server.Data.Repositories
             context.BackupCode.RemoveRange(codes);
         }
 
-        private static int FindActiveCodeId(YachtDiceContext context, int playerId, string codeHash)
+        private static int SelectActiveCodeId(YachtDiceContext context, int playerId, string codeHash)
         {
             Expression<Func<BackupCode, bool>> isActivePlayerCode = backupCode =>
                 backupCode.PlayerId == playerId && backupCode.Status == BackupCodeStatus.Active;

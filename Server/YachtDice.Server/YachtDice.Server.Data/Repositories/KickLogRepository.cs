@@ -38,13 +38,13 @@ namespace YachtDice.Server.Data.Repositories
         public List<KickLogRecord> FindByPlayer(int playerId, int maxCount)
         {
             List<KickLogRecord> kicks = DatabaseOperation.Query(
-                context => SelectByPlayer(context, playerId, maxCount),
+                context => SelectByPlayerId(context, playerId, maxCount),
                 LogMessages.KickLogQueryFailedMessage);
 
             return kicks;
         }
 
-        private static List<KickLogRecord> SelectByPlayer(YachtDiceContext context, int playerId, int maxCount)
+        private static List<KickLogRecord> SelectByPlayerId(YachtDiceContext context, int playerId, int maxCount)
         {
             Expression<Func<KickLog, bool>> hasPlayer = kick => kick.HostId == playerId || kick.TargetId == playerId;
             List<KickLogRecord> kicks = context.KickLog

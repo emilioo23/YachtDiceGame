@@ -23,7 +23,7 @@ namespace YachtDice.Server.Data.Repositories
         public List<PwdResetToken> FindByPlayerId(int playerId)
         {
             List<PwdResetToken> tokens = DatabaseOperation.Query(
-                context => SelectByPlayer(context, playerId),
+                context => SelectByPlayerId(context, playerId),
                 LogMessages.FindFailedMessage);
 
             return tokens;
@@ -105,7 +105,7 @@ namespace YachtDice.Server.Data.Repositories
             return dates;
         }
 
-        private static List<PwdResetToken> SelectByPlayer(YachtDiceContext context, int playerId)
+        private static List<PwdResetToken> SelectByPlayerId(YachtDiceContext context, int playerId)
         {
             Expression<Func<PwdResetToken, bool>> isSamePlayerId = token => token.PlayerId == playerId;
             List<PwdResetToken> tokens = context.PwdResetToken.Where(isSamePlayerId).ToList();

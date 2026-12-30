@@ -179,6 +179,7 @@
     <Compile Include="Players\LeaderboardEntry.cs" />
     <Compile Include="Players\PlayedGameSummary.cs" />
     <Compile Include="Players\PlayerState.cs" />
+    <Compile Include="Players\PlayerSearch.cs" />
     <Compile Include="Players\PlayerAchievements.cs" />
     <Compile Include="Players\ProfileService.cs" />
     <Compile Include="Configuration\GameRules.cs" />

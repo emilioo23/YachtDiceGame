@@ -44,7 +44,7 @@ namespace YachtDice.Server.Data.Repositories
             Expression<Func<PlayerReport, bool>> isRecentReportOfPair = report =>
                 report.ReporterId == reporterId && report.ReportedId == reportedId && report.ReportDate >= since;
             bool hasReport = DatabaseOperation.Query(
-                context => ExistsReport(context, isRecentReportOfPair),
+                context => HasReport(context, isRecentReportOfPair),
                 LogMessages.PlayerReportQueryFailedMessage);
 
             return hasReport;
@@ -87,7 +87,7 @@ namespace YachtDice.Server.Data.Repositories
             return gameId;
         }
 
-        private static bool ExistsReport(YachtDiceContext context, Expression<Func<PlayerReport, bool>> isWantedReport)
+        private static bool HasReport(YachtDiceContext context, Expression<Func<PlayerReport, bool>> isWantedReport)
         {
             return context.PlayerReport.Any(isWantedReport);
         }

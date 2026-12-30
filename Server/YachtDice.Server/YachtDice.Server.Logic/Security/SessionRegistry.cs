@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
 using YachtDice.Server.Data.Logging;
+using YachtDice.Server.Data.Repositories;
 
 namespace YachtDice.Server.Logic.Security
 {
@@ -32,7 +33,7 @@ namespace YachtDice.Server.Logic.Security
         /// <exception cref="ArgumentException">The name is empty.</exception>
         public string Start(string playerName)
         {
-            RejectBlankName(playerName);
+            TextGuard.RejectBlank(playerName, nameof(playerName));
             string token = CreateToken();
 
             lock (_syncRoot)
@@ -53,7 +54,7 @@ namespace YachtDice.Server.Logic.Security
         /// <exception cref="ArgumentException">The name is empty.</exception>
         public string StartPending(string playerName, string challengeId)
         {
-            RejectBlankName(playerName);
+            TextGuard.RejectBlank(playerName, nameof(playerName));
             string token = CreateToken();
 
             lock (_syncRoot)
@@ -173,14 +174,6 @@ namespace YachtDice.Server.Logic.Security
                 }
 
                 RenamePendingOf(currentName, newName);
-            }
-        }
-
-        private static void RejectBlankName(string playerName)
-        {
-            if (string.IsNullOrWhiteSpace(playerName))
-            {
-                throw new ArgumentException(LogMessages.BlankPlayerNameMessage, nameof(playerName));
             }
         }
 
