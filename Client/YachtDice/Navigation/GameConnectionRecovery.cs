@@ -90,12 +90,11 @@ namespace YachtDice.Navigation
 
             try
             {
-                bool isRestored = await ConnectAgainAsync();
+                result = await ConnectAgainAsync();
 
-                if (isRestored)
+                if (result == ReconnectAttemptResult.Restored)
                 {
                     _logger.Info(LogMessages.RestoredLogMessage);
-                    result = ReconnectAttemptResult.Restored;
                 }
             }
             catch (GatewayException ex) when (ex.ErrorCode == GatewayErrorCode.SessionExpired)
@@ -118,9 +117,9 @@ namespace YachtDice.Navigation
             _roomGateway.Abandon();
         }
 
-        private async Task<bool> ConnectAgainAsync()
+        private async Task<ReconnectAttemptResult> ConnectAgainAsync()
         {
-            var isRestored = false;
+            ReconnectAttemptResult result = ReconnectAttemptResult.Failed;
 
             await _roomGateway.Session.Presence.ConnectAsync(
                 _roomGateway.Session.DisplayName,
@@ -130,14 +129,21 @@ namespace YachtDice.Navigation
             if (roomResult == RoomResultCode.Success)
             {
                 await _chat.TryJoinAsync();
-                isRestored = await JoinGameAsync();
+
+                if (await JoinGameAsync())
+                {
+                    result = ReconnectAttemptResult.Restored;
+                }
             }
             else
             {
                 _logger.Warning(LogMessages.RoomRefusedLogMessage);
+                result = roomResult == RoomResultCode.RoomNotFound
+                    ? ReconnectAttemptResult.SessionEnded
+                    : ReconnectAttemptResult.Failed;
             }
 
-            return isRestored;
+            return result;
         }
 
         private async Task<bool> JoinGameAsync()
