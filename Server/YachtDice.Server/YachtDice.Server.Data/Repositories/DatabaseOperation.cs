@@ -78,7 +78,9 @@ namespace YachtDice.Server.Data.Repositories
             }
             catch (DbEntityValidationException ex)
             {
-                throw new ArgumentException(DescribeInvalidEntities(ex), ex);
+                string validationMessage = DescribeInvalidEntities(ex);
+
+                throw new ArgumentException(validationMessage, ex);
             }
             catch (Exception ex) when (IsDatabaseFailure(ex))
             {

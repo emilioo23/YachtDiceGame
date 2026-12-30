@@ -154,8 +154,9 @@ namespace YachtDice.Server.Logic.Configuration
 
             if (!isValid)
             {
-                throw new InvalidOperationException(FormatProblem(LogMessages.InvalidValueFormat, achievement,
-                    HasTitleAttribute));
+                string problemMessage = FormatProblem(LogMessages.InvalidValueFormat, achievement, HasTitleAttribute);
+
+                throw new InvalidOperationException(problemMessage);
             }
 
             return hasTitle;
@@ -172,8 +173,9 @@ namespace YachtDice.Server.Logic.Configuration
 
             if (!isNumber)
             {
-                throw new InvalidOperationException(FormatProblem(LogMessages.GameInvalidNumberFormat, element,
-                    attributeName));
+                string problemMessage = FormatProblem(LogMessages.GameInvalidNumberFormat, element, attributeName);
+
+                throw new InvalidOperationException(problemMessage);
             }
 
             return attributeNumber;
@@ -188,8 +190,9 @@ namespace YachtDice.Server.Logic.Configuration
 
             if (!isDefinedName)
             {
-                throw new InvalidOperationException(FormatProblem(LogMessages.InvalidValueFormat, element,
-                    attributeName));
+                string problemMessage = FormatProblem(LogMessages.InvalidValueFormat, element, attributeName);
+
+                throw new InvalidOperationException(problemMessage);
             }
 
             return attributeValue;

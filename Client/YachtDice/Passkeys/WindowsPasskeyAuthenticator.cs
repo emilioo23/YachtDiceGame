@@ -344,7 +344,9 @@ namespace YachtDice.Passkeys
         {
             if (resultCode < 0)
             {
-                throw new PasskeyException(string.Format(LogMessages.CallFailedMessage, resultCode));
+                string failureMessage = string.Format(LogMessages.CallFailedMessage, resultCode);
+
+                throw new PasskeyException(failureMessage);
             }
 
             if (pointer == IntPtr.Zero)
