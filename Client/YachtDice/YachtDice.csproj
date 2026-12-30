@@ -355,6 +355,7 @@
     <Compile Include="Messages\PasswordInputMessages.cs" />
     <Compile Include="Messages\PresenceMessages.cs" />
     <Compile Include="Mapping\RoomListItemFactory.cs" />
+    <Compile Include="Messages\RankTexts.cs" />
     <Compile Include="Messages\RoomResultMessages.cs" />
     <Compile Include="Utils\SecureRandom.cs" />
     <Compile Include="Navigation\InvitationListener.cs" />

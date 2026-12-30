@@ -51,7 +51,14 @@ namespace YachtDice.Actions
 
         private static string GetErrorMessage(GameResultCode result)
         {
-            return result == GameResultCode.Success ? string.Empty : GameResultMessages.GetMessage(result);
+            string errorMessage = string.Empty;
+
+            if (result != GameResultCode.Success)
+            {
+                errorMessage = GameResultMessages.GetMessage(result);
+            }
+
+            return errorMessage;
         }
     }
 }

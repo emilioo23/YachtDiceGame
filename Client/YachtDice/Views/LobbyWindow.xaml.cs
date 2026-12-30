@@ -344,12 +344,22 @@ namespace YachtDice.Views
             OpenMenu();
         }
 
-        private Task<string> StartOrConfirmAsync()
+        private async Task<string> StartOrConfirmAsync()
         {
             RoomMember player = _roomGateway.CreateMember();
             bool isHost = _roomGateway.CurrentRoom.HostId == _roomGateway.PlayerId;
+            string errorMessage;
 
-            return isHost ? _actions.StartGameAsync(player) : _actions.SetReadyAsync(player, !_isLocalPlayerReady);
+            if (isHost)
+            {
+                errorMessage = await _actions.StartGameAsync(player);
+            }
+            else
+            {
+                errorMessage = await _actions.SetReadyAsync(player, !_isLocalPlayerReady);
+            }
+
+            return errorMessage;
         }
 
         private void LeaveBecauseClosed()

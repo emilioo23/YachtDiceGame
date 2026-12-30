@@ -10,6 +10,7 @@ using YachtDice.Actions;
 using YachtDice.Client.Logic.Game;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Client.Logic.Players;
+using YachtDice.Messages;
 using YachtDice.Models;
 using YachtDice.Navigation;
 using YachtDice.PlayerServiceReference;
@@ -24,8 +25,6 @@ namespace YachtDice.Views
     /// </summary>
     public partial class ResultsWindow : Window
     {
-        private const int SecondPlace = 2;
-        private const int ThirdPlace = 3;
         private const int SingleWinner = 1;
         private const double ExperienceDelaySeconds = 0.5;
         private const double ExperienceFillSeconds = 1.4;
@@ -72,7 +71,7 @@ namespace YachtDice.Views
 
             var standingRow = new StandingRow
             {
-                PlaceText = GetPlaceText(standing),
+                PlaceText = RankTexts.GetRankText(standing.Rank),
                 Name = standing.Name,
                 Total = standing.Total,
                 ExperienceText = string.Format(Strings.Results_ExperienceGainedFormat, standing.ExperienceGained),
@@ -94,24 +93,6 @@ namespace YachtDice.Views
             Func<FinalPlace, bool> isLocalPlayer = standing => standing.PlayerId == playerId;
 
             return standings.Where(isLocalPlayer).Select(standing => standing.ExperienceGained).FirstOrDefault();
-        }
-
-        private static string GetPlaceText(FinalPlace standing)
-        {
-            var medals = new Dictionary<int, string>
-            {
-                { StandingsBuilder.FirstRank, Strings.Global_SymbolMedalGold },
-                { SecondPlace, Strings.Global_SymbolMedalSilver },
-                { ThirdPlace, Strings.Global_SymbolMedalBronze }
-            };
-            string placeText;
-
-            if (!medals.TryGetValue(standing.Rank, out placeText))
-            {
-                placeText = standing.Rank.ToString();
-            }
-
-            return placeText;
         }
 
         private void ShowWinner(IReadOnlyList<FinalPlace> standings)

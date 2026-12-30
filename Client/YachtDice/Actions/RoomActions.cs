@@ -101,7 +101,14 @@ namespace YachtDice.Actions
 
         private static string GetErrorMessage(RoomResultCode result)
         {
-            return result == RoomResultCode.Success ? string.Empty : RoomResultMessages.GetMessage(result);
+            string errorMessage = string.Empty;
+
+            if (result != RoomResultCode.Success)
+            {
+                errorMessage = RoomResultMessages.GetMessage(result);
+            }
+
+            return errorMessage;
         }
     }
 }

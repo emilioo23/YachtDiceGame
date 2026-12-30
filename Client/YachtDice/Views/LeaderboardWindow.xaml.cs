@@ -9,6 +9,7 @@ using YachtDice.Actions;
 using YachtDice.Client.Logic.Logging;
 using YachtDice.Drawings;
 using YachtDice.Gateway;
+using YachtDice.Messages;
 using YachtDice.Models;
 using YachtDice.Navigation;
 using YachtDice.Resources;
@@ -22,9 +23,6 @@ namespace YachtDice.Views
     /// </summary>
     public partial class LeaderboardWindow : Window
     {
-        private const int TopRankGold = 1;
-        private const int TopRankSilver = 2;
-        private const int TopRankBronze = 3;
         private const int RankColumnWidth = 60;
         private const int LevelColumnWidth = 80;
         private const int PointsColumnWidth = 110;
@@ -103,26 +101,6 @@ namespace YachtDice.Views
             WindowNavigator.OpenMenu(this, _session);
         }
 
-        private static string GetMedalForRank(int rank)
-        {
-            string medal = rank.ToString();
-
-            if (rank == TopRankGold)
-            {
-                medal = Strings.Global_SymbolMedalGold;
-            }
-            else if (rank == TopRankSilver)
-            {
-                medal = Strings.Global_SymbolMedalSilver;
-            }
-            else if (rank == TopRankBronze)
-            {
-                medal = Strings.Global_SymbolMedalBronze;
-            }
-
-            return medal;
-        }
-
         private static StackPanel CreateNameCell(LeaderboardEntry leaderboardEntry, TextBlock nameTextBlock)
         {
             var avatarImage = new Image
@@ -149,7 +127,7 @@ namespace YachtDice.Views
             var leaderboardEntry = new LeaderboardEntry
             {
                 Position = serverEntry.Position,
-                Medal = GetMedalForRank(serverEntry.Position),
+                Medal = RankTexts.GetRankText(serverEntry.Position),
                 Name = serverEntry.DisplayName,
                 AvatarId = serverEntry.AvatarId,
                 Points = serverEntry.TotalPoints,
