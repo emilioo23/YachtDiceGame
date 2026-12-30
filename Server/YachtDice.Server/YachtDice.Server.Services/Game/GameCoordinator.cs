@@ -298,7 +298,7 @@ namespace YachtDice.Server.Services.Game
                 _timers.StartReconnect(member, ReconnectSeconds, () => onExpired(member));
             }
 
-            Complete(member.RoomCode, result, Contracts.GameEventType.PlayerDisconnected);
+            CompleteTurn(member.RoomCode, result, Contracts.GameEventType.PlayerDisconnected);
         }
 
         private Contracts.GameResultCode Complete(

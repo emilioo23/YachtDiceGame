@@ -202,11 +202,20 @@ namespace YachtDice.Server.Logic.Game
         }
 
         /// <summary>
-        /// Marks that a player is not connected. If it was the turn of that player, the turn passes on.
+        /// Marks that a player is not connected. If it was the turn of that player, the turn passes on. When
+        /// that player already rolled, the dice are written in the best box, like when the time is over, so
+        /// leaving and coming back does not give new rolls.
         /// </summary>
         /// <param name="playerId">Player who left.</param>
         public void MarkAbsent(string playerId)
         {
+            bool hasRolledInTurn = CheckTurn(playerId) == GameActionStatus.Success && _rollsMade > NoRolls;
+
+            if (hasRolledInTurn)
+            {
+                AutoPlay();
+            }
+
             SetPresence(playerId, false);
         }
 

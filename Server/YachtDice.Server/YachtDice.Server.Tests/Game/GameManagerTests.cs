@@ -405,6 +405,20 @@ namespace YachtDice.Server.Tests.Game
         }
 
         [Fact]
+        public void MarkAbsent_PlayerWhoAlreadyRolled_WritesTheDiceInTheBestBox()
+        {
+            GameManager manager = CreateManager(_littleStraightDice);
+            StartTwoPlayerGame(manager);
+            manager.Roll(new RoomMember(RoomCode, FirstId), _noHeldDice);
+            int pointsExpected = LittleStraightPoints;
+
+            GameActionResult absenceResult = manager.MarkAbsent(new RoomMember(RoomCode, FirstId));
+
+            int pointsResult = FindPlayer(absenceResult.Snapshot, FirstId).Total;
+            Assert.Equal(pointsExpected, pointsResult);
+        }
+
+        [Fact]
         public void Score_NextPlayerIsAbsent_SkipsTheAbsentPlayer()
         {
             GameManager manager = CreateManager(_littleStraightDice);
