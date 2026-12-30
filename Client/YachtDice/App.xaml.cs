@@ -59,26 +59,6 @@ namespace YachtDice
             await app._preferencesStore.SaveAsync(app.CreateCurrentPreferences());
         }
 
-        private async void App_Startup(object sender, StartupEventArgs e)
-        {
-            _logger.Info(LogMessages.StartedLogMessage);
-            DispatcherUnhandledException += HandleDispatcherUnhandledException;
-            TextLimitNotice.Register();
-            PasswordPresence.Register();
-            TaskScheduler.UnobservedTaskException += HandleUnobservedTaskException;
-            _provider = ClientRegistration.CreateProvider();
-            _services = _provider.GetRequiredService<ClientServices>();
-            _clickSounds = new SoundEffectPlayer(_services.Audio);
-            ApplyPreferences(await _preferencesStore.LoadAsync());
-            EventManager.RegisterClassHandler(
-                typeof(ButtonBase),
-                ButtonBase.ClickEvent,
-                new RoutedEventHandler(HandleButtonClick));
-
-            var splashWindow = new SplashWindow(_services);
-            splashWindow.Show();
-        }
-
         /// <summary>
         /// Changes the active culture of the application (the language of the texts).
         /// </summary>
@@ -114,6 +94,26 @@ namespace YachtDice
             _provider.Dispose();
             _logger.Info(LogMessages.ClosedLogMessage);
             base.OnExit(e);
+        }
+
+        private async void App_Startup(object sender, StartupEventArgs e)
+        {
+            _logger.Info(LogMessages.StartedLogMessage);
+            DispatcherUnhandledException += HandleDispatcherUnhandledException;
+            TextLimitNotice.Register();
+            PasswordPresence.Register();
+            TaskScheduler.UnobservedTaskException += HandleUnobservedTaskException;
+            _provider = ClientRegistration.CreateProvider();
+            _services = _provider.GetRequiredService<ClientServices>();
+            _clickSounds = new SoundEffectPlayer(_services.Audio);
+            ApplyPreferences(await _preferencesStore.LoadAsync());
+            EventManager.RegisterClassHandler(
+                typeof(ButtonBase),
+                ButtonBase.ClickEvent,
+                new RoutedEventHandler(HandleButtonClick));
+
+            var splashWindow = new SplashWindow(_services);
+            splashWindow.Show();
         }
 
         private void HandleDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)

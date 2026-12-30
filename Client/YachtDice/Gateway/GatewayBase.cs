@@ -52,15 +52,15 @@ namespace YachtDice.Gateway
             }
             catch (EndpointNotFoundException ex)
             {
-                throw _connectionFailures.Handle(ex);
+                throw _connectionFailures.CreateException(ex);
             }
             catch (CommunicationException ex)
             {
-                throw _connectionFailures.Handle(ex);
+                throw _connectionFailures.CreateException(ex);
             }
             catch (TimeoutException ex)
             {
-                throw _connectionFailures.Handle(ex);
+                throw _connectionFailures.CreateException(ex);
             }
             finally
             {

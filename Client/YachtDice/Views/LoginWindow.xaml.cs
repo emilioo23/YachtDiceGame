@@ -124,11 +124,11 @@ namespace YachtDice.Views
 
             if (isLogin)
             {
-                await ProcessLoginAsync();
+                await SubmitLoginAsync();
             }
             else
             {
-                await ProcessRegisterAsync();
+                await SubmitRegistrationAsync();
             }
         }
 
@@ -284,7 +284,7 @@ namespace YachtDice.Views
             return message;
         }
 
-        private async Task ProcessLoginAsync()
+        private async Task SubmitLoginAsync()
         {
             var credentials = new LoginCredentials
             {
@@ -332,7 +332,7 @@ namespace YachtDice.Views
             }
         }
 
-        private async Task ProcessRegisterAsync()
+        private async Task SubmitRegistrationAsync()
         {
             var newPlayer = new RegistrationServiceReference.Player
             {

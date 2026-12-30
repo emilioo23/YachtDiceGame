@@ -32,7 +32,7 @@ namespace YachtDice.Gateway
         /// </summary>
         /// <param name="exception">Failure of the call.</param>
         /// <returns>The error to throw, which says that the server is not available.</returns>
-        public GatewayException Handle(EndpointNotFoundException exception)
+        public GatewayException CreateException(EndpointNotFoundException exception)
         {
             return CreateUnavailableException(exception);
         }
@@ -42,7 +42,7 @@ namespace YachtDice.Gateway
         /// </summary>
         /// <param name="exception">Failure of the call.</param>
         /// <returns>The error to throw, which says that the connection was lost.</returns>
-        public GatewayException Handle(CommunicationException exception)
+        public GatewayException CreateException(CommunicationException exception)
         {
             _logger.Error(exception, _logMessage);
 
@@ -57,7 +57,7 @@ namespace YachtDice.Gateway
         /// </summary>
         /// <param name="exception">Failure of the call.</param>
         /// <returns>The error to throw, which says that the server is not available.</returns>
-        public GatewayException Handle(TimeoutException exception)
+        public GatewayException CreateException(TimeoutException exception)
         {
             return CreateUnavailableException(exception);
         }

@@ -174,17 +174,17 @@ namespace YachtDice.Gateway
             catch (EndpointNotFoundException ex)
             {
                 client.Abort();
-                throw _connectionFailures.Handle(ex);
+                throw _connectionFailures.CreateException(ex);
             }
             catch (CommunicationException ex)
             {
                 client.Abort();
-                throw _connectionFailures.Handle(ex);
+                throw _connectionFailures.CreateException(ex);
             }
             catch (TimeoutException ex)
             {
                 client.Abort();
-                throw _connectionFailures.Handle(ex);
+                throw _connectionFailures.CreateException(ex);
             }
         }
 

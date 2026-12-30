@@ -37,35 +37,35 @@ namespace YachtDice.Client.Tests.Gateway
         }
 
         [Fact]
-        public void Handle_ServerNotFound_SaysThatTheServerIsUnavailable()
+        public void CreateException_ServerNotFound_SaysThatTheServerIsUnavailable()
         {
-            GatewayException exceptionResult = _handler.Handle(new EndpointNotFoundException());
+            GatewayException exceptionResult = _handler.CreateException(new EndpointNotFoundException());
 
             Assert.Equal(GatewayErrorCode.ServerUnavailable, exceptionResult.ErrorCode);
         }
 
         [Fact]
-        public void Handle_BrokenConnection_SaysThatTheConnectionWasLost()
+        public void CreateException_BrokenConnection_SaysThatTheConnectionWasLost()
         {
-            GatewayException exceptionResult = _handler.Handle(new CommunicationException());
+            GatewayException exceptionResult = _handler.CreateException(new CommunicationException());
 
             Assert.Equal(GatewayErrorCode.ConnectionLost, exceptionResult.ErrorCode);
         }
 
         [Fact]
-        public void Handle_ServerThatTakesTooLong_SaysThatTheServerIsUnavailable()
+        public void CreateException_ServerThatTakesTooLong_SaysThatTheServerIsUnavailable()
         {
-            GatewayException exceptionResult = _handler.Handle(new TimeoutException());
+            GatewayException exceptionResult = _handler.CreateException(new TimeoutException());
 
             Assert.Equal(GatewayErrorCode.ServerUnavailable, exceptionResult.ErrorCode);
         }
 
         [Fact]
-        public void Handle_AnyFailure_KeepsTheOriginalCause()
+        public void CreateException_AnyFailure_KeepsTheOriginalCause()
         {
             var causeExpected = new TimeoutException();
 
-            GatewayException exceptionResult = _handler.Handle(causeExpected);
+            GatewayException exceptionResult = _handler.CreateException(causeExpected);
 
             Assert.Same(causeExpected, exceptionResult.InnerException);
         }

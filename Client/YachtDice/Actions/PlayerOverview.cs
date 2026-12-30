@@ -78,7 +78,7 @@ namespace YachtDice.Actions
         /// <exception cref="GatewayException">The server reported an error or could not be reached.</exception>
         public async Task ShowNewAchievementsAsync(PlayerSession session)
         {
-            await new AchievementNotifier(session, _achievementGateway).CheckAsync();
+            await new AchievementNotifier(session, _achievementGateway).ShowNewAchievementsAsync();
         }
     }
 }

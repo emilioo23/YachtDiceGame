@@ -36,7 +36,7 @@ namespace YachtDice.Actions
         /// </summary>
         /// <returns>A task that finishes when the notices are shown.</returns>
         /// <exception cref="GatewayException">The server reported an error or could not be reached.</exception>
-        public async Task CheckAsync()
+        public async Task ShowNewAchievementsAsync()
         {
             if (!_session.IsGuest)
             {
