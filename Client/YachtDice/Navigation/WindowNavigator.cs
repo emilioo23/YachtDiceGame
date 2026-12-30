@@ -17,6 +17,7 @@ namespace YachtDice.Navigation
         /// <param name="nextWindow">Window to open.</param>
         public static void SwitchTo(Window currentWindow, Window nextWindow)
         {
+            KeepPlace(currentWindow, nextWindow);
             nextWindow.Show();
             currentWindow.Close();
         }
@@ -39,6 +40,26 @@ namespace YachtDice.Navigation
         public static void OpenLogin(Window currentWindow, ClientServices services)
         {
             SwitchTo(currentWindow, services.Windows.Create<LoginWindow>());
+        }
+
+        private static void KeepPlace(Window currentWindow, Window nextWindow)
+        {
+            bool isNormal = currentWindow.WindowState == WindowState.Normal;
+            bool canKeepPlace = currentWindow.IsLoaded && isNormal && nextWindow.ResizeMode != ResizeMode.NoResize;
+
+            if (canKeepPlace)
+            {
+                nextWindow.WindowStartupLocation = WindowStartupLocation.Manual;
+                nextWindow.Left = currentWindow.Left;
+                nextWindow.Top = currentWindow.Top;
+                nextWindow.Width = currentWindow.ActualWidth;
+                nextWindow.Height = currentWindow.ActualHeight;
+            }
+            else if (currentWindow.IsLoaded && currentWindow.WindowState == WindowState.Maximized
+                && nextWindow.ResizeMode != ResizeMode.NoResize)
+            {
+                nextWindow.WindowState = WindowState.Maximized;
+            }
         }
     }
 }
