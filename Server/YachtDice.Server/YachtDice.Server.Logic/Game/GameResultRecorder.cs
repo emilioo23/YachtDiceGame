@@ -133,7 +133,8 @@ namespace YachtDice.Server.Logic.Game
         private PlayerResultRecord CreatePlayerResult(Player account, PlayerSnapshot player, bool isAnnulled)
         {
             PlayerResultStatus status = ChooseStatus(player, isAnnulled);
-            int experience = LevelTable.CorrectExperience(account.XP) + player.ExperienceGained;
+            int previousExperience = LevelTable.CorrectExperience(account.XP);
+            int experience = LevelTable.AddGain(previousExperience, player.ExperienceGained);
 
             var playerResult = new PlayerResultRecord
             {

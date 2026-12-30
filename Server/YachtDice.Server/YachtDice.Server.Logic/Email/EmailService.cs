@@ -3,6 +3,7 @@ using System.Configuration;
 using System.Globalization;
 using System.Net;
 using System.Net.Mail;
+using System.Security.Authentication;
 using YachtDice.Server.Data.Configuration;
 using YachtDice.Server.Data.Logging;
 using YachtDice.Server.Logic.Logging;
@@ -93,10 +94,11 @@ namespace YachtDice.Server.Logic.Email
 
         private static bool IsDeliveryFailure(Exception exception)
         {
-            bool isMailFailure = exception is SmtpException || exception is InvalidOperationException;
+            bool isMailFailure = exception is SmtpException || exception is AuthenticationException;
             bool isDataFailure = exception is FormatException || exception is ArgumentException;
+            bool isSettingFailure = exception is InvalidOperationException;
 
-            return isMailFailure || isDataFailure;
+            return isMailFailure || isDataFailure || isSettingFailure;
         }
     }
 }

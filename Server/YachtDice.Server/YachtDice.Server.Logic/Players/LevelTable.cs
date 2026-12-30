@@ -148,6 +148,20 @@ namespace YachtDice.Server.Logic.Players
             return Math.Max(savedExperience ?? StartingExperience, StartingExperience);
         }
 
+        /// <summary>
+        /// Adds the experience earned in a game to the one that the player had. The total stops at the largest
+        /// value that can be saved, so it never becomes negative.
+        /// </summary>
+        /// <param name="experience">Experience of the player before the game.</param>
+        /// <param name="gain">Experience earned in the game.</param>
+        /// <returns>The experience of the player after the game.</returns>
+        public static int AddGain(int experience, int gain)
+        {
+            long total = (long)experience + gain;
+
+            return (int)Math.Min(total, int.MaxValue);
+        }
+
         private static bool IsAscending(List<int> thresholds)
         {
             var isAscending = true;

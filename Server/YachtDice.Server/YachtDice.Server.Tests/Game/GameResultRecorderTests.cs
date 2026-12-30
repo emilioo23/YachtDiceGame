@@ -90,6 +90,19 @@ namespace YachtDice.Server.Tests.Game
         }
 
         [Fact]
+        public void Record_PlayerWithTheLargestExperience_KeepsTheLargestExperience()
+        {
+            _players.FindByName(GabrielName).Single().XP = int.MaxValue;
+            PlayerSnapshot gabriel = CreateWinner(GabrielName, WinnerTotal, true);
+            gabriel.ExperienceGained = ExperienceGained;
+
+            _recorder.Record(_settings, CreateSnapshot(gabriel));
+
+            PlayerResultRecord gabrielResult = _history.SavedResults.Single().Players.Single();
+            Assert.Equal(int.MaxValue, gabrielResult.Experience);
+        }
+
+        [Fact]
         public void Record_PlayerWithScores_SavesTheScorecardOfThePlayer()
         {
             PlayerSnapshot emilio = CreateWinner(EmilioName, WinnerTotal, true);
