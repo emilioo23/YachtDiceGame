@@ -4,8 +4,9 @@ using System.Linq;
 namespace YachtDice.Client.Logic.Game
 {
     /// <summary>
-    /// Sorts the players of a finished game by their points and gives each one a place. Players with the same
-    /// points share the place, and the next place is skipped (1, 1, 3).
+    /// Sorts the players of a finished game by their points and gives each one a place. The players who stayed
+    /// until the end go before the ones who left, whatever the points are. Players with the same points share
+    /// the place, and the next place is skipped (1, 1, 3).
     /// </summary>
     public static class StandingsBuilder
     {
@@ -21,7 +22,10 @@ namespace YachtDice.Client.Logic.Game
         /// <returns>The players from the first place to the last. Players that tie keep their order.</returns>
         public static IReadOnlyList<FinalPlace> Build(IEnumerable<FinalPlace> finalPlaces)
         {
-            List<FinalPlace> sortedPlaces = finalPlaces.OrderByDescending(finalPlace => finalPlace.Total).ToList();
+            List<FinalPlace> sortedPlaces = finalPlaces
+                .OrderBy(finalPlace => finalPlace.HasLeft)
+                .ThenByDescending(finalPlace => finalPlace.Total)
+                .ToList();
 
             for (var position = 0; position < sortedPlaces.Count; position++)
             {
@@ -34,8 +38,10 @@ namespace YachtDice.Client.Logic.Game
         private static int FindRank(IReadOnlyList<FinalPlace> sortedPlaces, int position)
         {
             var firstWithSameTotal = 0;
+            FinalPlace place = sortedPlaces[position];
 
-            while (sortedPlaces[firstWithSameTotal].Total != sortedPlaces[position].Total)
+            while (sortedPlaces[firstWithSameTotal].HasLeft != place.HasLeft
+                || sortedPlaces[firstWithSameTotal].Total != place.Total)
             {
                 firstWithSameTotal++;
             }

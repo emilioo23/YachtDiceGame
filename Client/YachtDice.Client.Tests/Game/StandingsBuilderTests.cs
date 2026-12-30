@@ -88,6 +88,44 @@ namespace YachtDice.Client.Tests.Game
         }
 
         [Fact]
+        public void Build_PlayerWhoLeftWithMorePoints_GoesAfterThePlayerWhoStayed()
+        {
+            FinalPlace[] entries =
+            {
+                new FinalPlace(GabrielId, GabrielName, HighTotal) { HasLeft = true },
+                new FinalPlace(EmilioId, EmilioName, LowTotal)
+            };
+            var standingsExpected = new[]
+            {
+                new { PlayerId = EmilioId, Rank = FirstPlace },
+                new { PlayerId = GabrielId, Rank = SecondPlace }
+            };
+
+            IReadOnlyList<FinalPlace> standings = StandingsBuilder.Build(entries);
+            var standingsResult = standings.Select(finalPlace => new { finalPlace.PlayerId, finalPlace.Rank });
+
+            Assert.Equal(standingsExpected, standingsResult);
+        }
+
+        [Fact]
+        public void Build_PlayerWhoLeftWithMorePoints_DoesNotWin()
+        {
+            FinalPlace[] entries =
+            {
+                new FinalPlace(GabrielId, GabrielName, HighTotal) { HasLeft = true },
+                new FinalPlace(EmilioId, EmilioName, LowTotal)
+            };
+            var winnersExpected = new[] { EmilioId };
+
+            IReadOnlyList<FinalPlace> standings = StandingsBuilder.Build(entries);
+            string[] winnersResult = standings.Where(finalPlace => finalPlace.IsWinner)
+                .Select(finalPlace => finalPlace.PlayerId)
+                .ToArray();
+
+            Assert.Equal(winnersExpected, winnersResult);
+        }
+
+        [Fact]
         public void Build_NoPlayers_ReturnsAnEmptyList()
         {
             IReadOnlyList<FinalPlace> standings = StandingsBuilder.Build(new FinalPlace[0]);

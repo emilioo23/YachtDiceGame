@@ -33,6 +33,20 @@ namespace YachtDice.Client.Tests.Mapping
         }
 
         [Fact]
+        public void Create_PlayerWhoIsNotConnected_MarksThatThePlayerLeft()
+        {
+            var players = new[] { new GamePlayer { Id = PlayerId, IsRegistered = true } };
+            GameState state = CreateState(PlayerName);
+            state.Players[0].IsPresent = false;
+            FinalPlace placeExpected = CreatePlace(PlayerName, true);
+            placeExpected.HasLeft = true;
+
+            List<FinalPlace> placesResult = FinalPlaceFactory.Create(state, players);
+
+            Assert.Equivalent(new[] { placeExpected }, placesResult, strict: true);
+        }
+
+        [Fact]
         public void Create_Guest_DoesNotMarkAnAccount()
         {
             var players = new[] { new GamePlayer { Id = PlayerId, IsRegistered = false } };
@@ -49,6 +63,7 @@ namespace YachtDice.Client.Tests.Mapping
             {
                 PlayerId = PlayerId,
                 Name = playerName,
+                IsPresent = true,
                 Total = Total,
                 ExperienceGained = Experience,
                 UpperSubtotal = UpperSubtotal,

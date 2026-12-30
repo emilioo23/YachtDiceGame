@@ -38,6 +38,7 @@ namespace YachtDice.Mapping
             var finalPlace = new FinalPlace(card.PlayerId, card.Name, card.Total)
             {
                 IsRegistered = isRegistered,
+                HasLeft = !card.IsPresent,
                 ExperienceGained = card.ExperienceGained,
                 UpperSubtotal = card.UpperSubtotal,
                 UpperBonus = card.UpperBonus,

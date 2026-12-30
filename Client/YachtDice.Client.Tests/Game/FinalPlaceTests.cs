@@ -27,6 +27,18 @@ namespace YachtDice.Client.Tests.Game
         }
 
         [Fact]
+        public void IsWinner_FirstRankButLeftTheGame_ReturnsFalse()
+        {
+            var entry = new FinalPlace(PlayerId, PlayerName, Total)
+            {
+                Rank = StandingsBuilder.FirstRank,
+                HasLeft = true
+            };
+
+            Assert.False(entry.IsWinner);
+        }
+
+        [Fact]
         public void IsWinner_SecondRank_ReturnsFalse()
         {
             var entry = new FinalPlace(PlayerId, PlayerName, Total) { Rank = SecondRank };

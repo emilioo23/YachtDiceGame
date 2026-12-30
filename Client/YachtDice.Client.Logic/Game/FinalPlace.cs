@@ -48,6 +48,12 @@ namespace YachtDice.Client.Logic.Game
         public bool IsRegistered { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether the player left the game before the end and did not come back.
+        /// A player who left cannot win, whatever the points are.
+        /// </summary>
+        public bool HasLeft { get; set; }
+
+        /// <summary>
         /// Gets or sets the points of the upper section, before its bonus.
         /// </summary>
         public int UpperSubtotal { get; set; }
@@ -73,8 +79,8 @@ namespace YachtDice.Client.Logic.Game
         public int LowerTotal => Total - UpperSubtotal - UpperBonus - YachtBonus;
 
         /// <summary>
-        /// Gets a value indicating whether the player finished in the first place.
+        /// Gets a value indicating whether the player finished in the first place and stayed until the end.
         /// </summary>
-        public bool IsWinner => Rank == StandingsBuilder.FirstRank;
+        public bool IsWinner => Rank == StandingsBuilder.FirstRank && !HasLeft;
     }
 }
