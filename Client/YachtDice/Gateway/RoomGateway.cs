@@ -106,10 +106,13 @@ namespace YachtDice.Gateway
                 {
                     await ExecuteAsync(client => client.LeaveRoom(member));
                 }
-                finally
+                catch (GatewayException)
                 {
-                    await CloseAsync();
+                    Abandon();
+                    throw;
                 }
+
+                await CloseAsync();
             }
         }
 

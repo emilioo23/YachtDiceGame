@@ -131,10 +131,13 @@ namespace YachtDice.Gateway
                 {
                     await ExecuteAsync(client => client.LeaveChat(_member));
                 }
-                finally
+                catch (GatewayException)
                 {
-                    await CloseAsync();
+                    Abandon();
+                    throw;
                 }
+
+                await CloseAsync();
             }
         }
 

@@ -23,6 +23,9 @@ namespace YachtDice.Messages
                 case GatewayErrorCode.ServerUnavailable:
                     message = Strings.Dialogs_ServerUnavailable;
                     break;
+                case GatewayErrorCode.ServerTimedOut:
+                    message = Strings.Dialogs_ServerTimedOut;
+                    break;
                 case GatewayErrorCode.ConnectionLost:
                     message = Strings.Dialogs_NetworkDown;
                     break;

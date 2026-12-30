@@ -732,6 +732,9 @@
   <data name="Dialogs_ServerUnavailable" xml:space="preserve">
     <value>Não foi possível conectar ao servidor. Ele pode estar desligado ou o endereço pode estar errado; tente novamente em alguns instantes.</value>
   </data>
+  <data name="Dialogs_ServerTimedOut" xml:space="preserve">
+    <value>O servidor está demorando para responder. Aguarde alguns instantes e tente novamente.</value>
+  </data>
   <data name="Dialogs_DatabaseUnavailable" xml:space="preserve">
     <value>O servidor não consegue consultar seus dados neste momento. Tente mais tarde.</value>
   </data>

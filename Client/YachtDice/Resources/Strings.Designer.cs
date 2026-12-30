@@ -493,6 +493,15 @@ namespace YachtDice.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a El servidor está tardando en responder. Espera unos momentos e inténtalo de nuevo..
+        /// </summary>
+        public static string Dialogs_ServerTimedOut {
+            get {
+                return ResourceManager.GetString("Dialogs_ServerTimedOut", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a El servidor no puede consultar sus datos en este momento. Inténtalo más tarde..
         /// </summary>
         public static string Dialogs_DatabaseUnavailable {

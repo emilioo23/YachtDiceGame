@@ -61,6 +61,14 @@ namespace YachtDice.Client.Tests.Gateway
         }
 
         [Fact]
+        public void CreateTimedOutException_OpenConnection_SaysThatTheServerTimedOut()
+        {
+            GatewayException exceptionResult = _handler.CreateTimedOutException(new TimeoutException());
+
+            Assert.Equal(GatewayErrorCode.ServerTimedOut, exceptionResult.ErrorCode);
+        }
+
+        [Fact]
         public void CreateException_AnyFailure_KeepsTheOriginalCause()
         {
             var causeExpected = new TimeoutException();

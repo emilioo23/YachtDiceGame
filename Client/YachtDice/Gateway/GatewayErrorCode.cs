@@ -8,8 +8,11 @@
         /// <summary>A failure that does not fit in any other category.</summary>
         UnexpectedError,
 
-        /// <summary>The server could not be reached or did not answer in time.</summary>
+        /// <summary>The server could not be reached.</summary>
         ServerUnavailable,
+
+        /// <summary>The server is connected but it took too long to answer a request.</summary>
+        ServerTimedOut,
 
         /// <summary>The connection with the server dropped because the network or the server went down.</summary>
         ConnectionLost,

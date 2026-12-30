@@ -97,7 +97,7 @@ namespace YachtDice.Gateway
             }
             catch (GatewayException)
             {
-                await CloseAsync();
+                Abandon();
                 throw;
             }
 
@@ -116,7 +116,8 @@ namespace YachtDice.Gateway
         }
 
         /// <summary>
-        /// Makes a call to the server through the connection that is already open.
+        /// Makes a call to the server through the connection that is already open. If the server takes too long
+        /// to answer but the connection still works, it stays open, so the notifications keep arriving.
         /// </summary>
         /// <typeparam name="TResult">Type of the answer of the call.</typeparam>
         /// <param name="operation">Call to make with the WCF client.</param>
@@ -148,8 +149,7 @@ namespace YachtDice.Gateway
             }
             catch (TimeoutException ex)
             {
-                DiscardClient(client);
-                throw _connectionFailures.CreateException(ex);
+                throw HandleTimeout(client, ex);
             }
 
             return operationResult;
@@ -264,6 +264,23 @@ namespace YachtDice.Gateway
                 _logger.Warning(LogMessages.ConnectionLostLogMessage);
                 ConnectionLost?.Invoke();
             }
+        }
+
+        private GatewayException HandleTimeout(TClient client, TimeoutException exception)
+        {
+            GatewayException failure;
+
+            if (client.State == CommunicationState.Opened)
+            {
+                failure = _connectionFailures.CreateTimedOutException(exception);
+            }
+            else
+            {
+                DiscardClient(client);
+                failure = _connectionFailures.CreateException(exception);
+            }
+
+            return failure;
         }
 
         private void DiscardClient(TClient client)

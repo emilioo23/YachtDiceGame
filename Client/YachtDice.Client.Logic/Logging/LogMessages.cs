@@ -287,6 +287,11 @@
         public const string ServerUnavailableMessage = "The server is not available.";
 
         /// <summary>
+        /// Exception message: The server took too long to answer.
+        /// </summary>
+        public const string ServerTimedOutMessage = "The server took too long to answer.";
+
+        /// <summary>
         /// Exception message: The connection with the server was lost.
         /// </summary>
         public const string ConnectionLostMessage = "The connection with the server was lost.";

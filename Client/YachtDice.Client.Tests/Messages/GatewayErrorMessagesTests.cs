@@ -22,6 +22,14 @@ namespace YachtDice.Client.Tests.Messages
         }
 
         [Fact]
+        public void GetMessage_ServerTimedOut_ReturnsTheSlowServerMessage()
+        {
+            string messageResult = GatewayErrorMessages.GetMessage(GatewayErrorCode.ServerTimedOut);
+
+            Assert.Equal(Strings.Dialogs_ServerTimedOut, messageResult);
+        }
+
+        [Fact]
         public void GetMessage_ConnectionLost_ReturnsTheLostConnectionMessage()
         {
             string messageResult = GatewayErrorMessages.GetMessage(GatewayErrorCode.ConnectionLost);

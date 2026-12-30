@@ -44,16 +44,14 @@ namespace YachtDice.Gateway
         /// <returns>The error to throw, which says that the connection was lost.</returns>
         public GatewayException CreateException(CommunicationException exception)
         {
-            _logger.Error(exception, _logMessage);
-
-            return new GatewayException(
+            return CreateLoggedException(
                 GatewayErrorCode.ConnectionLost,
                 LogMessages.ConnectionLostMessage,
                 exception);
         }
 
         /// <summary>
-        /// Handles a server that took too long to answer.
+        /// Handles a server that did not answer while the connection was being opened.
         /// </summary>
         /// <param name="exception">Failure of the call.</param>
         /// <returns>The error to throw, which says that the server is not available.</returns>
@@ -62,14 +60,35 @@ namespace YachtDice.Gateway
             return CreateUnavailableException(exception);
         }
 
+        /// <summary>
+        /// Handles a server that took too long to answer a request through a connection that is still open.
+        /// </summary>
+        /// <param name="exception">Failure of the call.</param>
+        /// <returns>The error to throw, which says that the server is taking too long.</returns>
+        public GatewayException CreateTimedOutException(TimeoutException exception)
+        {
+            return CreateLoggedException(
+                GatewayErrorCode.ServerTimedOut,
+                LogMessages.ServerTimedOutMessage,
+                exception);
+        }
+
         private GatewayException CreateUnavailableException(Exception exception)
         {
-            _logger.Error(exception, _logMessage);
-
-            return new GatewayException(
+            return CreateLoggedException(
                 GatewayErrorCode.ServerUnavailable,
                 LogMessages.ServerUnavailableMessage,
                 exception);
+        }
+
+        private GatewayException CreateLoggedException(
+            GatewayErrorCode errorCode,
+            string message,
+            Exception exception)
+        {
+            _logger.Error(exception, _logMessage);
+
+            return new GatewayException(errorCode, message, exception);
         }
     }
 }
