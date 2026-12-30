@@ -38,6 +38,7 @@
                                DockPanel.Dock="Top"
                                Text="{x:Static res:Strings.History_Empty}"
                                FontSize="18"
+                               TextWrapping="Wrap"
                                Foreground="{StaticResource BrushTextMuted}"
                                Visibility="Collapsed"/>
                     <ScrollViewer VerticalScrollBarVisibility="Auto">

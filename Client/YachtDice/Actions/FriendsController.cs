@@ -122,7 +122,14 @@ namespace YachtDice.Actions
 
         private void HandleFriendSubmitted(string username)
         {
-            _ = SubmitFriendRequestAsync(username);
+            if (Session.IsGuest)
+            {
+                ShowMessage(Strings.Friends_Result_GuestNotAllowed);
+            }
+            else
+            {
+                _ = SubmitFriendRequestAsync(username);
+            }
         }
 
         private async Task SubmitFriendRequestAsync(string username)

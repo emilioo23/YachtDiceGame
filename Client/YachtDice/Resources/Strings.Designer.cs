@@ -772,6 +772,15 @@ namespace YachtDice.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Inicia sesión con una cuenta para agregar amigos..
+        /// </summary>
+        public static string Friends_Result_GuestNotAllowed {
+            get {
+                return ResourceManager.GetString("Friends_Result_GuestNotAllowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Ya le enviaste una solicitud a este jugador..
         /// </summary>
         public static string Friends_Result_AlreadyRequested {
@@ -2154,6 +2163,15 @@ namespace YachtDice.Resources {
         public static string Leaderboard_YourPosition {
             get {
                 return ResourceManager.GetString("Leaderboard_YourPosition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a Todavía no tienes una posición en el marcador..
+        /// </summary>
+        public static string Leaderboard_NoPosition {
+            get {
+                return ResourceManager.GetString("Leaderboard_NoPosition", resourceCulture);
             }
         }
         

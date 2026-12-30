@@ -96,12 +96,13 @@ namespace YachtDice.Actions
             PasswordChangeResultCode result =
                 await _securityGateway.ChangePasswordAsync(Session.SessionToken, change);
 
-            ShowMessage(PasswordChangeMessages.GetMessage(result));
-
             if (result == PasswordChangeResultCode.Success)
             {
                 Panel.CloseForm();
+                await LoadAsync();
             }
+
+            ShowMessage(PasswordChangeMessages.GetMessage(result));
         }
     }
 }

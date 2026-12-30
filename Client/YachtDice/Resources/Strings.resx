@@ -381,6 +381,9 @@
   <data name="Leaderboard_YourPosition" xml:space="preserve">
     <value>Tu posición: #{0}</value>
   </data>
+  <data name="Leaderboard_NoPosition" xml:space="preserve">
+    <value>Todavía no tienes una posición en el marcador.</value>
+  </data>
   <data name="Settings_Title" xml:space="preserve">
     <value>Ajustes</value>
   </data>
@@ -800,6 +803,9 @@
   </data>
   <data name="Friends_Result_FriendLimitReached" xml:space="preserve">
     <value>Uno de los dos ya llegó al máximo de amigos permitido.</value>
+  </data>
+  <data name="Friends_Result_GuestNotAllowed" xml:space="preserve">
+    <value>Inicia sesión con una cuenta para agregar amigos.</value>
   </data>
   <data name="Friends_Result_TooManyPendingRequests" xml:space="preserve">
     <value>Ya tienes el máximo de solicitudes sin respuesta. Espera a que te respondan para enviar otra.</value>

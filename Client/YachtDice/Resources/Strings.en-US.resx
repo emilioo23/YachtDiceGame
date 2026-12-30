@@ -381,6 +381,9 @@
   <data name="Leaderboard_YourPosition" xml:space="preserve">
     <value>Your position: #{0}</value>
   </data>
+  <data name="Leaderboard_NoPosition" xml:space="preserve">
+    <value>You do not have a position on the leaderboard yet.</value>
+  </data>
   <data name="Settings_Title" xml:space="preserve">
     <value>Settings</value>
   </data>
@@ -800,6 +803,9 @@
   </data>
   <data name="Friends_Result_FriendLimitReached" xml:space="preserve">
     <value>One of you already reached the most friends allowed.</value>
+  </data>
+  <data name="Friends_Result_GuestNotAllowed" xml:space="preserve">
+    <value>Log in with an account to add friends.</value>
   </data>
   <data name="Friends_Result_TooManyPendingRequests" xml:space="preserve">
     <value>You already have the most requests without an answer. Wait for an answer to send another one.</value>

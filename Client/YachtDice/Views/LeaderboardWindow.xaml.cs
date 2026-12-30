@@ -180,7 +180,19 @@ namespace YachtDice.Views
                 }
             }
 
-            YourPositionTextBlock.Text = string.Format(Strings.Leaderboard_YourPosition, viewerPosition);
+            ShowViewerPosition(viewerPosition);
+        }
+
+        private void ShowViewerPosition(int viewerPosition)
+        {
+            if (viewerPosition == NoRank)
+            {
+                YourPositionTextBlock.Text = Strings.Leaderboard_NoPosition;
+            }
+            else
+            {
+                YourPositionTextBlock.Text = string.Format(Strings.Leaderboard_YourPosition, viewerPosition);
+            }
         }
 
         private bool IsViewer(LeaderboardEntry leaderboardEntry)

@@ -381,6 +381,9 @@
   <data name="Leaderboard_YourPosition" xml:space="preserve">
     <value>你的排名：#{0}</value>
   </data>
+  <data name="Leaderboard_NoPosition" xml:space="preserve">
+    <value>你在排行榜上还没有排名。</value>
+  </data>
   <data name="Settings_Title" xml:space="preserve">
     <value>设置</value>
   </data>
@@ -2315,6 +2318,9 @@
   </data>
   <data name="Friends_Result_FriendLimitReached" xml:space="preserve">
     <value>你们其中一人的好友数已达上限。</value>
+  </data>
+  <data name="Friends_Result_GuestNotAllowed" xml:space="preserve">
+    <value>请使用账号登录后再添加好友。</value>
   </data>
   <data name="Friends_Result_TooManyPendingRequests" xml:space="preserve">
     <value>你未回复的请求已达上限。请等待回复后再发送。</value>

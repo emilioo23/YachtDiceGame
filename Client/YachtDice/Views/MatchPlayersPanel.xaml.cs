@@ -21,6 +21,8 @@ namespace YachtDice.Views
     {
         private const int NoCandidates = 0;
         private const int NoText = 0;
+        private const string AccessKeyMark = "_";
+        private const string EscapedAccessKeyMark = "__";
 
         private readonly PlayerSession _session;
         private readonly RoomActions _actions;
@@ -88,7 +90,8 @@ namespace YachtDice.Views
 
             foreach (GamePlayer candidate in candidates)
             {
-                var playerMenuItem = new MenuItem { Header = candidate.Name, Tag = candidate.Id };
+                string visibleName = candidate.Name.Replace(AccessKeyMark, EscapedAccessKeyMark);
+                var playerMenuItem = new MenuItem { Header = visibleName, Tag = candidate };
                 playerMenuItem.Click += onChosen;
                 playersContextMenu.Items.Add(playerMenuItem);
             }
@@ -116,11 +119,11 @@ namespace YachtDice.Views
 
         private void ReportMenuItem_Click(object sender, RoutedEventArgs e)
         {
-            var playerMenuItem = (MenuItem)sender;
+            var reportedPlayer = (GamePlayer)((MenuItem)sender).Tag;
             ReportPlayerWindow reportWindow =
                 _session.Services.Windows.Create<ReportPlayerWindow, PlayerSession, string>(
                     _session,
-                    (string)playerMenuItem.Header);
+                    reportedPlayer.Name);
 
             reportWindow.Owner = Window.GetWindow(this);
             reportWindow.ShowDialog();
@@ -128,12 +131,12 @@ namespace YachtDice.Views
 
         private async void KickMenuItem_Click(object sender, RoutedEventArgs e)
         {
-            var playerMenuItem = (MenuItem)sender;
-            string question = string.Format(Strings.Lobby_ConfirmKick, playerMenuItem.Header);
+            var kickedPlayer = (GamePlayer)((MenuItem)sender).Tag;
+            string question = string.Format(Strings.Lobby_ConfirmKick, kickedPlayer.Name);
 
             if (CustomDialogWindow.Confirm(Window.GetWindow(this), question))
             {
-                await KickAsync((string)playerMenuItem.Tag);
+                await KickAsync(kickedPlayer.Id);
             }
         }
 
