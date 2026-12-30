@@ -612,8 +612,11 @@
   <data name="Game_Category_Yacht" xml:space="preserve">
     <value>YACHT</value>
   </data>
-  <data name="Results_TitleWinner" xml:space="preserve">
-    <value>{0} venceu</value>
+  <data name="Results_TitleLost" xml:space="preserve">
+    <value>Você perdeu :(, {0} venceu</value>
+  </data>
+  <data name="Results_TitleWon" xml:space="preserve">
+    <value>VOCÊ GANHOU!</value>
   </data>
   <data name="Results_SubtitleScore" xml:space="preserve">
     <value>Pontuação vencedora: {0} pts</value>

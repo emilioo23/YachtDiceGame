@@ -55,7 +55,7 @@ namespace YachtDice.Views
             LanguageSwitcherControl.ReopenWindowFunc =
                 () => session.Services.Windows.Create<ResultsWindow, PlayerSession, MatchOutcome>(session, outcome);
 
-            ShowWinner(outcome.Standings);
+            ShowWinner(outcome.Standings, outcome.PlayerId);
             Func<FinalPlace, StandingRow> createRow = standing => CreateRow(standing, outcome.PlayerId);
             StandingsItemsControl.ItemsSource = outcome.Standings.Select(createRow).ToList();
 
@@ -95,22 +95,34 @@ namespace YachtDice.Views
             return standings.Where(isLocalPlayer).Select(standing => standing.ExperienceGained).FirstOrDefault();
         }
 
-        private void ShowWinner(IReadOnlyList<FinalPlace> standings)
+        private void ShowWinner(IReadOnlyList<FinalPlace> standings, string playerId)
         {
             List<FinalPlace> winners = standings.Where(standing => standing.IsWinner).ToList();
 
-            if (winners.Count == SingleWinner)
-            {
-                WinnerTitleTextBlock.Text = string.Format(Strings.Results_TitleWinner, winners[0].Name);
-            }
-            else
-            {
-                WinnerTitleTextBlock.Text = Strings.Results_TitleTie;
-            }
+            WinnerTitleTextBlock.Text = GetTitle(winners, playerId);
 
             int winnerScore = winners.Select(winner => winner.Total).DefaultIfEmpty().Max();
 
             ScoreSubtitleTextBlock.Text = string.Format(Strings.Results_SubtitleScore, winnerScore);
+        }
+
+        private static string GetTitle(IReadOnlyList<FinalPlace> winners, string playerId)
+        {
+            string title = Strings.Results_TitleTie;
+
+            if (winners.Count == SingleWinner)
+            {
+                bool isLocalPlayerWinner = winners[0].PlayerId == playerId;
+
+                title = string.Format(Strings.Results_TitleLost, winners[0].Name);
+
+                if (isLocalPlayerWinner)
+                {
+                    title = Strings.Results_TitleWon;
+                }
+            }
+
+            return title;
         }
 
         private async Task ShowExperienceAsync()

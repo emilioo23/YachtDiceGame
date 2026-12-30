@@ -3499,11 +3499,20 @@ namespace YachtDice.Resources {
         }
         
         /// <summary>
-        ///   Busca una cadena traducida similar a {0} ganó.
+        ///   Busca una cadena traducida similar a Perdiste :(, {0} ganó.
         /// </summary>
-        public static string Results_TitleWinner {
+        public static string Results_TitleLost {
             get {
-                return ResourceManager.GetString("Results_TitleWinner", resourceCulture);
+                return ResourceManager.GetString("Results_TitleLost", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Busca una cadena traducida similar a ¡GANASTE!.
+        /// </summary>
+        public static string Results_TitleWon {
+            get {
+                return ResourceManager.GetString("Results_TitleWon", resourceCulture);
             }
         }
         
