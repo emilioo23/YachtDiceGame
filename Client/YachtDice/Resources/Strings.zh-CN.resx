@@ -396,8 +396,8 @@
   <data name="Settings_Nav_Security" xml:space="preserve">
     <value>安全</value>
   </data>
-  <data name="Settings_Nav_Notifications" xml:space="preserve">
-    <value>通知</value>
+  <data name="Settings_Nav_Sound" xml:space="preserve">
+    <value>声音</value>
   </data>
   <data name="Settings_Nav_Preferences" xml:space="preserve">
     <value>偏好设置</value>

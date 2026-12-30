@@ -68,12 +68,12 @@
                             Padding="10,11"
                             FontSize="19"/>
 
-                    <Button x:Name="NotificationsNavButton"
-                            Content="{x:Static properties:Strings.Settings_Nav_Notifications}"
-                            drawings:ButtonIcon.Key="Notifications"
+                    <Button x:Name="SoundNavButton"
+                            Content="{x:Static properties:Strings.Settings_Nav_Sound}"
+                            drawings:ButtonIcon.Key="Sound"
                             Style="{StaticResource BtnOutline}"
                             Margin="0,0,0,8"
-                            Click="NotificationsNavButton_Click"
+                            Click="SoundNavButton_Click"
                             Padding="10,11"
                             FontSize="19"/>
 
@@ -194,7 +194,7 @@
 
                     </StackPanel>
 
-                    <views:AudioSettingsPanel x:Name="NotificationsPanel"
+                    <views:AudioSettingsPanel x:Name="SoundPanel"
                                               Visibility="Collapsed"/>
 
                     <StackPanel x:Name="PreferencesPanel"

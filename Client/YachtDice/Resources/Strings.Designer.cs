@@ -3780,9 +3780,9 @@ namespace YachtDice.Resources {
         /// <summary>
         ///   Busca una cadena traducida similar a Notificaciones.
         /// </summary>
-        public static string Settings_Nav_Notifications {
+        public static string Settings_Nav_Sound {
             get {
-                return ResourceManager.GetString("Settings_Nav_Notifications", resourceCulture);
+                return ResourceManager.GetString("Settings_Nav_Sound", resourceCulture);
             }
         }
         

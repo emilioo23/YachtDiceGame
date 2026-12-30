@@ -29,7 +29,7 @@ namespace YachtDice.Views
 
         private const string AccountSection = "Account";
         private const string AppearanceSection = "Appearance";
-        private const string NotificationsSection = "Notifications";
+        private const string SoundSection = "Sound";
         private const string PreferencesSection = "Preferences";
         private const string PrivacySection = "Privacy";
 
@@ -56,7 +56,7 @@ namespace YachtDice.Views
             LanguageComboBox.SelectedIndex = LanguageCatalog.IndexOf(App.CurrentCultureCode);
             DarkThemeToggleSwitch.IsOn = App.IsDarkTheme;
             PotentialPointsToggleSwitch.IsOn = session.Services.Gameplay.ShowsPotentialPoints;
-            NotificationsPanel.Show(session.Services.Audio);
+            SoundPanel.Show(session.Services.Audio);
 
             ShowSection(AccountSection);
             _isInitializing = false;
@@ -80,7 +80,7 @@ namespace YachtDice.Views
             ShowSectionPanel(AccountPanel, AccountNavButton, sectionName == AccountSection);
             ShowSectionPanel(AppearancePanel, AppearanceNavButton, sectionName == AppearanceSection);
             ShowSectionPanel(SecurityPanel, SecurityNavButton, sectionName == SecuritySection);
-            ShowSectionPanel(NotificationsPanel, NotificationsNavButton, sectionName == NotificationsSection);
+            ShowSectionPanel(SoundPanel, SoundNavButton, sectionName == SoundSection);
             ShowSectionPanel(PreferencesPanel, PreferencesNavButton, sectionName == PreferencesSection);
             ShowSectionPanel(PrivacyPanel, PrivacyNavButton, sectionName == PrivacySection);
         }
@@ -158,9 +158,9 @@ namespace YachtDice.Views
             ShowSection(SecuritySection);
         }
 
-        private void NotificationsNavButton_Click(object sender, RoutedEventArgs e)
+        private void SoundNavButton_Click(object sender, RoutedEventArgs e)
         {
-            ShowSection(NotificationsSection);
+            ShowSection(SoundSection);
         }
 
         private void PreferencesNavButton_Click(object sender, RoutedEventArgs e)
