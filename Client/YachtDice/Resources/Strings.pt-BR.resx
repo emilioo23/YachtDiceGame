@@ -721,7 +721,7 @@
     <value>Como jogar</value>
   </data>
   <data name="TwoFactor_ErrorSendFailed" xml:space="preserve">
-    <value>Não foi possível enviar o código de verificação. Verifique sua conexão e tente novamente.</value>
+    <value>Não foi possível enviar o e-mail com o código de verificação. Tente novamente mais tarde.</value>
   </data>
   <data name="TwoFactor_ErrorCodeExpired" xml:space="preserve">
     <value>O código expirou. Peça um novo com o link de reenvio.</value>
@@ -985,7 +985,7 @@
     <value>Se o e-mail estiver cadastrado, enviamos um código de 6 dígitos.</value>
   </data>
   <data name="ForgotPassword_ErrorSendFailed" xml:space="preserve">
-    <value>Não foi possível enviar o código. Verifique sua conexão e tente novamente.</value>
+    <value>Não foi possível enviar o e-mail com o código. Tente novamente mais tarde.</value>
   </data>
   <data name="ResetPassword_Title" xml:space="preserve">
     <value>Nova senha</value>

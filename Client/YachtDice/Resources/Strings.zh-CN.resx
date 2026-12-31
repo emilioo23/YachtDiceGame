@@ -721,7 +721,7 @@
     <value>玩法说明</value>
   </data>
   <data name="TwoFactor_ErrorSendFailed" xml:space="preserve">
-    <value>无法发送验证码。请检查网络连接后重试。</value>
+    <value>无法发送包含验证码的邮件。请稍后重试。</value>
   </data>
   <data name="TwoFactor_ErrorCodeExpired" xml:space="preserve">
     <value>验证码已过期。请点击重新发送链接获取新的验证码。</value>
@@ -985,7 +985,7 @@
     <value>如果该邮箱已注册，我们已发送一个6位验证码。</value>
   </data>
   <data name="ForgotPassword_ErrorSendFailed" xml:space="preserve">
-    <value>无法发送验证码。请检查网络连接后重试。</value>
+    <value>无法发送包含验证码的邮件。请稍后重试。</value>
   </data>
   <data name="ResetPassword_Title" xml:space="preserve">
     <value>新密码</value>

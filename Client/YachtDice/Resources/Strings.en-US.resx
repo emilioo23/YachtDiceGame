@@ -721,7 +721,7 @@
     <value>How to play</value>
   </data>
   <data name="TwoFactor_ErrorSendFailed" xml:space="preserve">
-    <value>The verification code could not be sent. Check your connection and try again.</value>
+    <value>The email with the verification code could not be sent. Try again later.</value>
   </data>
   <data name="TwoFactor_ErrorCodeExpired" xml:space="preserve">
     <value>The code has expired. Request a new one with the resend link.</value>
@@ -1003,7 +1003,7 @@
     <value>If the email is registered, we sent you a 6-digit code.</value>
   </data>
   <data name="ForgotPassword_ErrorSendFailed" xml:space="preserve">
-    <value>The code could not be sent. Check your connection and try again.</value>
+    <value>The email with the code could not be sent. Try again later.</value>
   </data>
   <data name="ResetPassword_Title" xml:space="preserve">
     <value>New password</value>
