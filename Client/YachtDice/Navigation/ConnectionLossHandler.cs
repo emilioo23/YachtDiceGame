@@ -94,9 +94,12 @@ namespace YachtDice.Navigation
 
         private void HandleSessionReplaced()
         {
-            Application.Current.Dispatcher.BeginInvoke(
-                new Action<string>(ReturnToLogin),
-                Strings.Dialogs_SessionReplaced);
+            Application.Current.Dispatcher.BeginInvoke(new Action(ReturnToLoginBecauseSessionReplaced));
+        }
+
+        private void ReturnToLoginBecauseSessionReplaced()
+        {
+            ReturnToLogin(Strings.Dialogs_SessionReplaced);
         }
 
         private void HandleConnectionLost()
