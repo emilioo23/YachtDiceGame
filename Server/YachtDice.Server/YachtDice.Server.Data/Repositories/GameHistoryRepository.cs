@@ -36,7 +36,13 @@ namespace YachtDice.Server.Data.Repositories
             return history;
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the result of every game that a player played against at least one computer player, without the
+        /// annulled ones.
+        /// </summary>
+        /// <param name="playerId">Identifier of the player.</param>
+        /// <returns>The results of the player, or an empty list if there are none.</returns>
+        /// <exception cref="DataAccessException">The database could not be queried.</exception>
         public List<GameHistoryPlayer> FindComputerGames(int playerId)
         {
             List<GameHistoryPlayer> history = DatabaseOperation.Query(

@@ -25,13 +25,21 @@ namespace YachtDice.Server.Tests.InMemory
             _avatars[displayName] = avatarId;
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Saves the level that a player has.
+        /// </summary>
+        /// <param name="displayName">Name of the player.</param>
+        /// <param name="level">Level of the player.</param>
         public void SetLevel(string displayName, int level)
         {
             _levels[displayName] = level;
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the level that was saved for a player.
+        /// </summary>
+        /// <param name="displayName">Name of the player.</param>
+        /// <returns>The level of the player, or zero if none was saved.</returns>
         public int GetLevel(string displayName)
         {
             _levels.TryGetValue(displayName, out int level);
@@ -39,7 +47,11 @@ namespace YachtDice.Server.Tests.InMemory
             return level;
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the avatar that was saved for a player.
+        /// </summary>
+        /// <param name="displayName">Name of the player.</param>
+        /// <returns>The identifier of the avatar, or the default avatar if none was saved.</returns>
         public int GetAvatarId(string displayName)
         {
             int avatarId;

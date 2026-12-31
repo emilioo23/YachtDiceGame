@@ -8,7 +8,11 @@ namespace YachtDice.Server.Tests.InMemory
     /// </summary>
     internal sealed class FakeRoomChannelState : IChannelState<IRoomCallback>
     {
-        /// <inheritdoc />
+        /// <summary>
+        /// Reads whether the client of the test is still connected.
+        /// </summary>
+        /// <param name="callback">Client of the test.</param>
+        /// <returns>True if the client is connected.</returns>
         public bool IsChannelOpen(IRoomCallback callback)
         {
             return ((FakeRoomCallback)callback).IsOpen;

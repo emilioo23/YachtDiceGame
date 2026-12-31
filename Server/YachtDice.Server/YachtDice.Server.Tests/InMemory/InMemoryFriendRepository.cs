@@ -36,7 +36,12 @@ namespace YachtDice.Server.Tests.InMemory
         /// </summary>
         public IReadOnlyList<Friendship> Friendships => _friendships;
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Finds the friendships between two players, no matter who sent the request.
+        /// </summary>
+        /// <param name="firstPlayerId">Identifier of the first player.</param>
+        /// <param name="secondPlayerId">Identifier of the second player.</param>
+        /// <returns>The friendships found, or an empty list if there is none.</returns>
         public List<Friendship> FindBetween(int firstPlayerId, int secondPlayerId)
         {
             List<Friendship> matches = _friendships
@@ -46,7 +51,11 @@ namespace YachtDice.Server.Tests.InMemory
             return matches;
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Finds the players who are friends of the player.
+        /// </summary>
+        /// <param name="playerId">Identifier of the player.</param>
+        /// <returns>The friends, or an empty list if the player has none.</returns>
         public List<Player> FindFriends(int playerId)
         {
             List<int> friendIds = _friendships
@@ -57,7 +66,11 @@ namespace YachtDice.Server.Tests.InMemory
             return _players.Players.Where(player => friendIds.Contains(player.Id)).ToList();
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Finds the players who sent a friend request to the player that has not been answered.
+        /// </summary>
+        /// <param name="playerId">Identifier of the player who received the requests.</param>
+        /// <returns>The players who sent a request, or an empty list if there is none.</returns>
         public List<Player> FindPendingRequesters(int playerId)
         {
             List<int> requesterIds = _friendships
@@ -68,7 +81,11 @@ namespace YachtDice.Server.Tests.InMemory
             return _players.Players.Where(player => requesterIds.Contains(player.Id)).ToList();
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Finds the players that the player blocked.
+        /// </summary>
+        /// <param name="playerId">Identifier of the player who blocked them.</param>
+        /// <returns>The blocked players, or an empty list if there is none.</returns>
         public List<Player> FindBlockedBy(int playerId)
         {
             List<int> blockedIds = _friendships
@@ -79,7 +96,11 @@ namespace YachtDice.Server.Tests.InMemory
             return _players.Players.Where(player => blockedIds.Contains(player.Id)).ToList();
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Counts the friends of a player.
+        /// </summary>
+        /// <param name="playerId">Identifier of the player.</param>
+        /// <returns>The number of accepted friendships of the player.</returns>
         public int CountFriends(int playerId)
         {
             Func<Friendship, bool> isAcceptedWithPlayer = friendship =>
@@ -88,7 +109,11 @@ namespace YachtDice.Server.Tests.InMemory
             return _friendships.Count(isAcceptedWithPlayer);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Counts the friend requests that a player sent and that are still waiting for an answer.
+        /// </summary>
+        /// <param name="playerId">Identifier of the player who sent the requests.</param>
+        /// <returns>The number of pending requests sent by the player.</returns>
         public int CountPendingSent(int playerId)
         {
             Func<Friendship, bool> isPendingFromPlayer =
@@ -97,19 +122,28 @@ namespace YachtDice.Server.Tests.InMemory
             return _friendships.Count(isPendingFromPlayer);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Saves a new friendship.
+        /// </summary>
+        /// <param name="friendship">Friendship to save, with the two players and its status.</param>
         public void Add(Friendship friendship)
         {
             _friendships.Add(friendship);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Deletes the friend requests that are still waiting for an answer and were sent before a moment.
+        /// </summary>
+        /// <param name="sentBefore">Requests sent before this moment are deleted.</param>
         public void RemoveExpiredRequests(DateTime sentBefore)
         {
             _friendships.RemoveAll(friendship => IsExpiredRequest(friendship, sentBefore));
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Changes the status of a friendship.
+        /// </summary>
+        /// <param name="friendship">Friendship that already exists, with its new status.</param>
         public void UpdateStatus(Friendship friendship)
         {
             Friendship stored = _friendships.First(candidate => IsSamePlayers(candidate, friendship));
@@ -117,7 +151,10 @@ namespace YachtDice.Server.Tests.InMemory
             stored.Status = friendship.Status;
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Deletes a friendship.
+        /// </summary>
+        /// <param name="friendship">Friendship to delete, identified by its two players.</param>
         public void Remove(Friendship friendship)
         {
             _friendships.RemoveAll(candidate => IsSamePlayers(candidate, friendship));

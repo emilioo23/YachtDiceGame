@@ -36,7 +36,12 @@ namespace YachtDice.Server.Tests.InMemory
         /// </summary>
         public GameSnapshot SavedGame => _savedGame;
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Remembers the final state of a game, after failing the first times.
+        /// </summary>
+        /// <param name="settings">Settings of the room where the game was played.</param>
+        /// <param name="snapshot">Final state of the game.</param>
+        /// <exception cref="DataAccessException">The attempt is one of the first ones, which fail.</exception>
         public void Record(RoomSettings settings, GameSnapshot snapshot)
         {
             int attempt = Interlocked.Increment(ref _attemptCount);

@@ -29,13 +29,22 @@ namespace YachtDice.Server.Tests.InMemory
         /// </summary>
         public IReadOnlyList<RoomInvite> Invites => _invites;
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Saves a new invitation.
+        /// </summary>
+        /// <param name="invite">Invitation with the two players, the room code and the date.</param>
         public void Add(RoomInvite invite)
         {
             _invites.Add(invite);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Finds the latest invitations that a player received after a moment.
+        /// </summary>
+        /// <param name="invitedId">Identifier of the player who received them.</param>
+        /// <param name="since">Only the invitations sent after this moment count.</param>
+        /// <param name="maxCount">Most invitations to return.</param>
+        /// <returns>The invitations from the newest to the oldest, or an empty list if there is none.</returns>
         public List<RoomInviteRecord> FindReceived(int invitedId, DateTime since, int maxCount)
         {
             Func<RoomInvite, bool> isRecentForPlayer = invite =>

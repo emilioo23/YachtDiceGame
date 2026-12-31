@@ -18,7 +18,11 @@ namespace YachtDice.Server.Tests.InMemory
         /// </summary>
         public bool IsOpen { get; set; } = true;
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Remembers the event that the server sent about the room.
+        /// </summary>
+        /// <param name="room">State of the room after the change.</param>
+        /// <param name="eventType">What happened in the room.</param>
         public void RoomChanged(RoomState room, RoomEventType eventType)
         {
             ReceivedEvents.Add(eventType);

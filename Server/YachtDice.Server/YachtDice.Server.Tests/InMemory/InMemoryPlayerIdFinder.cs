@@ -20,7 +20,12 @@ namespace YachtDice.Server.Tests.InMemory
         /// </summary>
         public int PlayerId { get; set; }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gives the chosen identifier, whatever the name is.
+        /// </summary>
+        /// <param name="displayName">Name of the player.</param>
+        /// <returns>The identifier that the finder has.</returns>
+        /// <exception cref="DataAccessException">The finder is broken.</exception>
         public int FindPlayerId(string displayName)
         {
             if (IsBroken)

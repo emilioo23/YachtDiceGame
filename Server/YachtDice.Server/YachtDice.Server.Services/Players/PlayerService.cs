@@ -75,7 +75,12 @@ namespace YachtDice.Server.Services.Players
             return result;
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Chooses the country flag that the player shows next to the avatar. Any country can be chosen.
+        /// </summary>
+        /// <param name="sessionToken">Token of the session of the player.</param>
+        /// <param name="flagCode">Code of the country with two letters, or an empty text to remove the flag.</param>
+        /// <returns>The result of the change.</returns>
         public Contracts.FlagChangeResultCode ChangeFlag(string sessionToken, string flagCode)
         {
             Contracts.FlagChangeResultCode result =

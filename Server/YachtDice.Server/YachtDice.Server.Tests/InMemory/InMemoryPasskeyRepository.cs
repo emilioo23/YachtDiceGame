@@ -29,25 +29,41 @@ namespace YachtDice.Server.Tests.InMemory
         /// </summary>
         public IReadOnlyList<PasskeyRecord> Records => _records;
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Finds a list of players matching the given email address.
+        /// </summary>
+        /// <param name="email">The email address to search for.</param>
+        /// <returns>A list of matching players.</returns>
         public List<Player> FindByEmail(string email)
         {
             return _players.FindByEmail(email);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Looks for the player whose display name or username matches the given name.
+        /// </summary>
+        /// <param name="playerName">Display name or username to look for.</param>
+        /// <returns>A list with the matching player, or an empty list if there is none.</returns>
         public List<Player> FindByName(string playerName)
         {
             return _players.FindByName(playerName);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Looks for the player who owns exactly the username. The display name is not considered.
+        /// </summary>
+        /// <param name="username">Username to look for.</param>
+        /// <returns>A list with the matching player, or an empty list if there is none.</returns>
         public List<Player> FindByUsername(string username)
         {
             return _players.FindByUsername(username);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Looks for the passkeys of a player.
+        /// </summary>
+        /// <param name="playerId">Identifier of the player.</param>
+        /// <returns>The passkeys of the player; an empty list if there are none.</returns>
         public List<PasskeyRecord> FindByPlayer(int playerId)
         {
             Func<PasskeyRecord, bool> isOfPlayer = record => record.PlayerId == playerId;
@@ -55,7 +71,11 @@ namespace YachtDice.Server.Tests.InMemory
             return _records.Where(isOfPlayer).ToList();
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Looks for the passkey that has the credential identifier.
+        /// </summary>
+        /// <param name="credentialId">Identifier of the credential, in base64url.</param>
+        /// <returns>A list with the passkey, or an empty list if there is none.</returns>
         public List<PasskeyRecord> FindByCredentialId(string credentialId)
         {
             Func<PasskeyRecord, bool> hasCredentialId = record => record.CredentialId == credentialId;
@@ -63,7 +83,10 @@ namespace YachtDice.Server.Tests.InMemory
             return _records.Where(hasCredentialId).ToList();
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Saves a new passkey with the next identifier and the names of its owner.
+        /// </summary>
+        /// <param name="record">Passkey to save.</param>
         public void Add(PasskeyRecord record)
         {
             Func<Player, bool> isOwner = player => player.Id == record.PlayerId;
@@ -76,7 +99,10 @@ namespace YachtDice.Server.Tests.InMemory
             _records.Add(record);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Deletes a passkey.
+        /// </summary>
+        /// <param name="passkeyId">Identifier of the passkey.</param>
         public void Delete(int passkeyId)
         {
             Predicate<PasskeyRecord> isDeleted = record => record.Id == passkeyId;
@@ -84,7 +110,11 @@ namespace YachtDice.Server.Tests.InMemory
             _records.RemoveAll(isDeleted);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Saves the signature counter that the authenticator reported in its last use.
+        /// </summary>
+        /// <param name="passkeyId">Identifier of the passkey.</param>
+        /// <param name="signCount">New value of the counter.</param>
         public void SaveSignCount(int passkeyId, long signCount)
         {
             Func<PasskeyRecord, bool> isSaved = record => record.Id == passkeyId;

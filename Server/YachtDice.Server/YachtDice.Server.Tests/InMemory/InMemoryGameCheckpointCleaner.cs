@@ -12,7 +12,10 @@ namespace YachtDice.Server.Tests.InMemory
         /// </summary>
         public string CleanedRoomCode { get; private set; }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Remembers the room whose saved game has to be removed.
+        /// </summary>
+        /// <param name="roomCode">Code of the room.</param>
         public void RemoveIfForgotten(string roomCode)
         {
             CleanedRoomCode = roomCode;

@@ -136,7 +136,13 @@ namespace YachtDice.Server.Logic.Friends
             return status;
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Blocks another player: they stop being friends, a pending request between them is dropped and neither
+        /// of them can send a request to the other again.
+        /// </summary>
+        /// <param name="displayName">Name of the player who blocks.</param>
+        /// <param name="blockedName">Name of the player who is blocked.</param>
+        /// <returns>Outcome of the block.</returns>
         public FriendActionStatus BlockPlayer(string displayName, string blockedName)
         {
             Player player = _playerRepository.FindByName(displayName).FirstOrDefault();
@@ -156,7 +162,13 @@ namespace YachtDice.Server.Logic.Friends
             return status;
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Removes a block that the player made. Only the player who blocked can remove it, and the two players
+        /// do not become friends again: one of them has to send a new request.
+        /// </summary>
+        /// <param name="displayName">Name of the player who blocked.</param>
+        /// <param name="blockedName">Name of the player who was blocked.</param>
+        /// <returns>Outcome of the removal of the block.</returns>
         public FriendActionStatus UnblockPlayer(string displayName, string blockedName)
         {
             Player player = _playerRepository.FindByName(displayName).FirstOrDefault();
@@ -171,7 +183,11 @@ namespace YachtDice.Server.Logic.Friends
             return status;
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Finds the identifier of the account that owns a name.
+        /// </summary>
+        /// <param name="displayName">Name of the player.</param>
+        /// <returns>The identifier, or <see cref="FriendshipService.NoPlayerId"/> if the name has no account.</returns>
         public int FindPlayerId(string displayName)
         {
             int playerId = NoPlayerId;

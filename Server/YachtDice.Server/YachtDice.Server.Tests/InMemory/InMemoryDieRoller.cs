@@ -21,7 +21,10 @@ namespace YachtDice.Server.Tests.InMemory
             _values = values;
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gives the next fixed value, and starts again from the first one when they run out.
+        /// </summary>
+        /// <returns>The value of the die.</returns>
         public int Roll()
         {
             int faceValue = _values[_position % _values.Count];

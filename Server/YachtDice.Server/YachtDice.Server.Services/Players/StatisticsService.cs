@@ -61,7 +61,12 @@ namespace YachtDice.Server.Services.Players
             return Execute(displayName, () => LoadLeaderboard(displayName));
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the most recent games of a player, from the newest to the oldest.
+        /// </summary>
+        /// <param name="sessionToken">Token of the session of the player, or an empty text for a guest.</param>
+        /// <param name="playerName">Name of the player.</param>
+        /// <returns>The games of the player.</returns>
         public List<Contracts.GameHistoryEntry> GetGameHistory(string sessionToken, string playerName)
         {
             List<Contracts.GameHistoryEntry> history =
@@ -70,7 +75,12 @@ namespace YachtDice.Server.Services.Players
             return history;
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the scorecards of a past game. Only a player who took part in the game can see them.
+        /// </summary>
+        /// <param name="sessionToken">Token of the session of the player who asks.</param>
+        /// <param name="gameId">Identifier of the game.</param>
+        /// <returns>The scorecards of the registered players, or an empty list.</returns>
         public List<Contracts.SavedScorecard> GetGameScorecards(string sessionToken, int gameId)
         {
             List<Contracts.SavedScorecard> scorecards = ExecuteForPlayer(

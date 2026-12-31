@@ -7,7 +7,11 @@ namespace YachtDice.Server.Tests.InMemory
     /// </summary>
     internal sealed class FakeChannelState : IChannelState<FakeCallbackChannel>
     {
-        /// <inheritdoc />
+        /// <summary>
+        /// Reads whether the channel of the test is open.
+        /// </summary>
+        /// <param name="callback">Channel of the test.</param>
+        /// <returns>True if the channel is open.</returns>
         public bool IsChannelOpen(FakeCallbackChannel callback)
         {
             return callback.IsOpen;

@@ -20,7 +20,11 @@ namespace YachtDice.Server.Tests.InMemory
         /// </summary>
         public EmailMessage LastMessage { get; private set; }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Remembers the email and its recipient instead of sending it.
+        /// </summary>
+        /// <param name="message">Email to remember, with its recipient, subject and body.</param>
+        /// <returns>Always true, as if the email was delivered.</returns>
         public bool TrySend(EmailMessage message)
         {
             _recipients.Add(message.ToAddress);

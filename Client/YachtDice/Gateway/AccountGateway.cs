@@ -8,7 +8,12 @@ namespace YachtDice.Gateway
     /// </summary>
     public class AccountGateway : GatewayBase<AccountServiceClient, IAccountService>
     {
-        /// <inheritdoc />
+        /// <summary>
+        /// Asks the server to change the username of the player.
+        /// </summary>
+        /// <param name="sessionToken">Token of the session of the player.</param>
+        /// <param name="newUsername">Username that the player wants.</param>
+        /// <returns>The outcome of the change.</returns>
         public async Task<UsernameChangeResultCode> ChangeUsernameAsync(string sessionToken, string newUsername)
         {
             UsernameChangeResultCode result =

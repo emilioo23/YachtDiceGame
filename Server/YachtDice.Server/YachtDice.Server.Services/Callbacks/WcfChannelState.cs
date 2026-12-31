@@ -9,7 +9,11 @@ namespace YachtDice.Server.Services.Callbacks
     public sealed class WcfChannelState<TCallback> : IChannelState<TCallback>
         where TCallback : class
     {
-        /// <inheritdoc />
+        /// <summary>
+        /// Asks WCF whether the channel of the client is open.
+        /// </summary>
+        /// <param name="callback">Callback channel of the client.</param>
+        /// <returns>True if the channel is open.</returns>
         public bool IsChannelOpen(TCallback callback)
         {
             var channel = (ICommunicationObject)callback;

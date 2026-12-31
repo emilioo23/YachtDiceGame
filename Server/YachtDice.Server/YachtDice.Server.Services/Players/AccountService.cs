@@ -29,7 +29,12 @@ namespace YachtDice.Server.Services.Players
                 ?? throw new ArgumentNullException(nameof(accountService), LogMessages.AccountNullDependencyMessage);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Changes the username of a player after checking that the new one is valid and free.
+        /// </summary>
+        /// <param name="sessionToken">Token of the session of the player.</param>
+        /// <param name="newUsername">Username that the player wants.</param>
+        /// <returns>The result of the change.</returns>
         public Contracts.UsernameChangeResultCode ChangeUsername(string sessionToken, string newUsername)
         {
             Contracts.UsernameChangeResultCode result =

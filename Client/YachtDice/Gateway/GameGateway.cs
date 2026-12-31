@@ -85,7 +85,10 @@ namespace YachtDice.Gateway
             return result;
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Creates the WCF client of the game, already subscribed to the changes of the match.
+        /// </summary>
+        /// <returns>A client that is ready to be used.</returns>
         protected override GameServiceClient CreateClient()
         {
             var callbackHandler = new GameCallbackHandler();

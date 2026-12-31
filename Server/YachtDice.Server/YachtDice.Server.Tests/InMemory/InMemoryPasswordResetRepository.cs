@@ -32,25 +32,41 @@ namespace YachtDice.Server.Tests.InMemory
         /// </summary>
         public IReadOnlyList<PwdResetToken> Tokens => _tokens;
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Finds a list of players matching the given email address.
+        /// </summary>
+        /// <param name="email">The email address to search for.</param>
+        /// <returns>A list of matching players.</returns>
         public List<Player> FindByEmail(string email)
         {
             return _players.FindByEmail(email);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Looks for the player whose display name or username matches the given name.
+        /// </summary>
+        /// <param name="playerName">Display name or username to look for.</param>
+        /// <returns>A list with the matching player, or an empty list if there is none.</returns>
         public List<Player> FindByName(string playerName)
         {
             return _players.FindByName(playerName);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Looks for the player who owns exactly the username. The display name is not considered.
+        /// </summary>
+        /// <param name="username">Username to look for.</param>
+        /// <returns>A list with the matching player, or an empty list if there is none.</returns>
         public List<Player> FindByUsername(string username)
         {
             return _players.FindByUsername(username);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Looks for the recovery code saved for the player.
+        /// </summary>
+        /// <param name="playerId">Identifier of the player.</param>
+        /// <returns>A list with the saved code, or an empty list if the player has none.</returns>
         public List<PwdResetToken> FindByPlayerId(int playerId)
         {
             Func<PwdResetToken, bool> isSamePlayerId = token => token.PlayerId == playerId;
@@ -59,21 +75,31 @@ namespace YachtDice.Server.Tests.InMemory
             return matches;
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Saves the recovery code of the player. A previous code of the same player is discarded.
+        /// </summary>
+        /// <param name="token">Recovery code to save, with its player, its hash and its expiration date.</param>
         public void Save(PwdResetToken token)
         {
             Delete(token.PlayerId);
             _tokens.Add(token);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Deletes the recovery code of the player.
+        /// </summary>
+        /// <param name="playerId">Identifier of the player.</param>
         public void Delete(int playerId)
         {
             Predicate<PwdResetToken> isSamePlayerId = token => token.PlayerId == playerId;
             _tokens.RemoveAll(isSamePlayerId);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Saves the new password of the player and deletes its recovery code in the same operation.
+        /// </summary>
+        /// <param name="playerId">Identifier of the player.</param>
+        /// <param name="newPasswordHash">Hash of the new password.</param>
         public void CompleteReset(int playerId, string newPasswordHash)
         {
             Func<Player, bool> isSameId = candidate => candidate.Id == playerId;
@@ -84,13 +110,22 @@ namespace YachtDice.Server.Tests.InMemory
             Delete(playerId);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the moments when the player changed the password, from the newest to the oldest.
+        /// </summary>
+        /// <param name="playerId">Identifier of the player.</param>
+        /// <returns>The moments in universal time, or an empty list if the password never changed.</returns>
         public List<DateTime> FindPasswordChangeDates(int playerId)
         {
             return FindPreviousPasswords(playerId).Select(password => password.ChangedAt).ToList();
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the hashes of the last passwords of the player: the current one and the ones before it that are
+        /// still remembered.
+        /// </summary>
+        /// <param name="playerId">Identifier of the player.</param>
+        /// <returns>The hashes, from the newest to the oldest.</returns>
         public List<string> FindRecentPasswordHashes(int playerId)
         {
             Func<Player, bool> isSameId = player => player.Id == playerId;

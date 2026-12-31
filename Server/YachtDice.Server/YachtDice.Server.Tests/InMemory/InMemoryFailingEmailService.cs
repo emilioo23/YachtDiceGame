@@ -7,7 +7,11 @@ namespace YachtDice.Server.Tests.InMemory
     /// </summary>
     internal sealed class InMemoryFailingEmailService : IEmailService
     {
-        /// <inheritdoc />
+        /// <summary>
+        /// Fails without sending the email.
+        /// </summary>
+        /// <param name="message">Email that is not sent.</param>
+        /// <returns>Always false, as if the mail server was down.</returns>
         public bool TrySend(EmailMessage message)
         {
             return false;

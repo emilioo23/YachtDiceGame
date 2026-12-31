@@ -24,7 +24,11 @@ namespace YachtDice.Server.Tests.InMemory
         /// </summary>
         public IReadOnlyList<GameResultRecord> SavedResults => _savedResults;
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the results of the games that were added for a player.
+        /// </summary>
+        /// <param name="playerId">Identifier of the player.</param>
+        /// <returns>The results of the player, or an empty list if there are none.</returns>
         public List<GameHistoryPlayer> FindByPlayerId(int playerId)
         {
             Func<GameHistoryPlayer, bool> belongsToPlayer = historyPlayer => historyPlayer.PlayerId == playerId;
@@ -43,7 +47,11 @@ namespace YachtDice.Server.Tests.InMemory
             _entries.Add(new GameHistoryPlayer { PlayerId = playerId, FinalScore = finalScore, IsWinner = isWinner });
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the results of the games against the computer that were added for a player.
+        /// </summary>
+        /// <param name="playerId">Identifier of the player.</param>
+        /// <returns>The results of the player, or an empty list if there are none.</returns>
         public List<GameHistoryPlayer> FindComputerGames(int playerId)
         {
             Func<GameHistoryPlayer, bool> belongsToPlayer = historyPlayer => historyPlayer.PlayerId == playerId;
@@ -71,7 +79,12 @@ namespace YachtDice.Server.Tests.InMemory
             _computerGames.Add(historyPlayer);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the most recent games of a player, with the score of every player who took part in them.
+        /// </summary>
+        /// <param name="playerId">Identifier of the player.</param>
+        /// <param name="maxGames">Maximum number of games to return.</param>
+        /// <returns>One record for each player of each game, or an empty list if the player has no games.</returns>
         public List<PlayedGameRecord> FindRecentGames(int playerId, int maxGames)
         {
             Func<PlayedGameRecord, bool> belongsToPlayer = record => record.PlayerId == playerId;
@@ -97,7 +110,11 @@ namespace YachtDice.Server.Tests.InMemory
             _playedGames.Add(record);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Finds the scorecards that were added for a game.
+        /// </summary>
+        /// <param name="gameId">Identifier of the game.</param>
+        /// <returns>The scorecards, or an empty list if the game has none.</returns>
         public List<ScorecardRecord> FindScorecards(int gameId)
         {
             var scorecards = new List<ScorecardRecord>();
@@ -120,7 +137,10 @@ namespace YachtDice.Server.Tests.InMemory
             _scorecardsByGame[gameId] = scorecards.ToList();
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Remembers the result of a game that just finished.
+        /// </summary>
+        /// <param name="gameResult">Result of the game.</param>
         public void Save(GameResultRecord gameResult)
         {
             _savedResults.Add(gameResult);

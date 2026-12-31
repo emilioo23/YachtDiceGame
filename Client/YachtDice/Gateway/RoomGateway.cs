@@ -131,7 +131,10 @@ namespace YachtDice.Gateway
             return member;
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Creates the WCF client of the rooms, already subscribed to the changes of the room.
+        /// </summary>
+        /// <returns>A client that is ready to be used.</returns>
         protected override RoomServiceClient CreateClient()
         {
             var callbackHandler = new RoomCallbackHandler();

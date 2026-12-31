@@ -31,7 +31,12 @@ namespace YachtDice.Server.Services.Players
                     LogMessages.AchievementNullDependencyMessage);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets every achievement and whether the player has unlocked it.
+        /// </summary>
+        /// <param name="sessionToken">Token of the session of the player, or an empty text for a guest.</param>
+        /// <param name="playerName">Name of the player.</param>
+        /// <returns>The achievements, in the order in which they are shown.</returns>
         public List<Contracts.Achievement> GetAchievements(string sessionToken, string playerName)
         {
             List<Contracts.Achievement> achievements =
@@ -40,7 +45,12 @@ namespace YachtDice.Server.Services.Players
             return achievements;
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Chooses the title that the player shows in the profile. The player must have unlocked it.
+        /// </summary>
+        /// <param name="sessionToken">Token of the session of the player.</param>
+        /// <param name="titleId">Identifier of the title.</param>
+        /// <returns>The result of the change.</returns>
         public Contracts.TitleChangeResultCode ChangeTitle(string sessionToken, int titleId)
         {
             Contracts.TitleChangeResultCode result =

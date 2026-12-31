@@ -11,7 +11,12 @@ namespace YachtDice.Server.Data.Repositories
     /// </summary>
     public class PlayerLockRepository : PlayerLookup, IPlayerLockRepository
     {
-        /// <inheritdoc />
+        /// <summary>
+        /// Finds the lock that the login of a player has.
+        /// </summary>
+        /// <param name="playerId">Identifier of the player.</param>
+        /// <returns>The saved lock, or an empty list if the account was never locked.</returns>
+        /// <exception cref="Exceptions.DataAccessException">The database could not be queried.</exception>
         public List<AccountLock> FindLocks(int playerId)
         {
             List<AccountLock> locks = DatabaseOperation.Query(
@@ -21,7 +26,13 @@ namespace YachtDice.Server.Data.Repositories
             return locks;
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Saves the lock of the login of a player, replacing the previous one, so it lasts after a restart.
+        /// </summary>
+        /// <param name="playerId">Identifier of the player.</param>
+        /// <param name="lockType">Kind of lock.</param>
+        /// <param name="lockedUntil">Moment, in UTC, when the lock ends.</param>
+        /// <exception cref="Exceptions.DataAccessException">The lock could not be saved.</exception>
         public void SaveLock(int playerId, string lockType, DateTime lockedUntil)
         {
             var newLock = new AccountLock

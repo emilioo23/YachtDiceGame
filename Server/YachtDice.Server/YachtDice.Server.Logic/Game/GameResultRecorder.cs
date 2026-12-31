@@ -38,7 +38,13 @@ namespace YachtDice.Server.Logic.Game
                     LogMessages.NullGameHistoryRepositoryMessage);
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Saves the result of a finished game for the registered players who took part in it.
+        /// </summary>
+        /// <param name="settings">Settings of the room where the game was played.</param>
+        /// <param name="snapshot">Final state of the game.</param>
+        /// <exception cref="ArgumentNullException">The settings or the snapshot are null.</exception>
+        /// <exception cref="Data.Exceptions.DataAccessException">The result could not be saved.</exception>
         public void Record(RoomSettings settings, GameSnapshot snapshot)
         {
             if (settings == null)

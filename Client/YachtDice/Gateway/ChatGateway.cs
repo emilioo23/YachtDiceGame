@@ -141,7 +141,10 @@ namespace YachtDice.Gateway
             }
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Creates the WCF client of the chat, already subscribed to the messages of the server.
+        /// </summary>
+        /// <returns>A client that is ready to be used.</returns>
         protected override ChatServiceClient CreateClient()
         {
             var callbackHandler = new ChatCallbackHandler();

@@ -8,7 +8,10 @@ namespace YachtDice.Server.Logic.Game
     /// </summary>
     public sealed class RandomDieRoller : IDieRoller
     {
-        /// <inheritdoc />
+        /// <summary>
+        /// Rolls one die.
+        /// </summary>
+        /// <returns>A value from one to six.</returns>
         public int Roll()
         {
             return SecureCodes.Next(DiceHand.MinimumFaceValue, DiceHand.MaximumFaceValue + 1);

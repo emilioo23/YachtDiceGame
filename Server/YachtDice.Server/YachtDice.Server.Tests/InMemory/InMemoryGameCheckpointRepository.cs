@@ -38,7 +38,11 @@ namespace YachtDice.Server.Tests.InMemory
             return checkpoint;
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Saves the current state of a game in progress, or creates it the first time.
+        /// </summary>
+        /// <param name="checkpoint">State of the game.</param>
+        /// <exception cref="DataAccessException">The repository is broken.</exception>
         public void Save(GameCheckpointRecord checkpoint)
         {
             if (IsBroken)
@@ -50,13 +54,20 @@ namespace YachtDice.Server.Tests.InMemory
             SaveCount++;
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets every game in progress that was saved.
+        /// </summary>
+        /// <returns>The games, or an empty list if there is none.</returns>
         public List<GameCheckpointRecord> FindAllCheckpoints()
         {
             return _checkpoints.Values.ToList();
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Removes the saved game of a room.
+        /// </summary>
+        /// <param name="roomCode">Code of the room of the game.</param>
+        /// <exception cref="DataAccessException">The repository is broken.</exception>
         public void Remove(string roomCode)
         {
             if (IsBroken)

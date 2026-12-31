@@ -11,7 +11,10 @@ namespace YachtDice.Server.Tests.InMemory
     {
         private readonly List<PlayerRankingRecord> _rankingRecords = new List<PlayerRankingRecord>();
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the totals of the players that were added.
+        /// </summary>
+        /// <returns>The totals of the players, or an empty list if none was added.</returns>
         public List<PlayerRankingRecord> GetRanking()
         {
             return _rankingRecords.ToList();

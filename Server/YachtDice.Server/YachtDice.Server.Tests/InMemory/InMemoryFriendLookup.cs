@@ -36,13 +36,21 @@ namespace YachtDice.Server.Tests.InMemory
             _playerIds[displayName] = playerId;
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Gets the names of the friends of the player.
+        /// </summary>
+        /// <param name="displayName">Name of the player.</param>
+        /// <returns>The names of the friends, or an empty list if the player has none.</returns>
         public List<string> GetFriendNames(string displayName)
         {
             return new List<string>(GetOrCreateList(displayName));
         }
 
-        /// <inheritdoc />
+        /// <summary>
+        /// Finds the identifier of the account that owns a name.
+        /// </summary>
+        /// <param name="displayName">Name of the player.</param>
+        /// <returns>The identifier, or <see cref="FriendshipService.NoPlayerId"/> if the name has no account.</returns>
         public int FindPlayerId(string displayName)
         {
             return _playerIds.TryGetValue(displayName, out int playerId) ? playerId : FriendshipService.NoPlayerId;
