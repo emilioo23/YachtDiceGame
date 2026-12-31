@@ -72,27 +72,28 @@ namespace YachtDice.Server.Services.Friends
         private Contracts.InvitationResultCode SendInvitation(LogicRooms.RoomMember sender, string friendName)
         {
             LogicFriends.InvitationCheckResult result = _invitationService.CheckInvitation(sender, friendName);
-            Contracts.InvitationResultCode code;
+            Contracts.InvitationResultCode invitationResultCode;
 
             if (result.Status == LogicFriends.InvitationCheckStatus.Allowed)
             {
                 PresenceContracts.RoomInvitation invitation =
                     Mapping.InvitationMapper.ToRoomInvitation(result.SenderName, sender.RoomCode);
 
-                code = Deliver(friendName, invitation);
+                invitationResultCode = Deliver(friendName, invitation);
 
-                if (code == Contracts.InvitationResultCode.Sent)
+                if (invitationResultCode == Contracts.InvitationResultCode.Sent)
                 {
                     _invitationService.SaveInvitation(result.SenderName, friendName, sender.RoomCode);
                 }
             }
             else
             {
-                code = Mapping.EnumMapper.Map<LogicFriends.InvitationCheckStatus, Contracts.InvitationResultCode>(
-                    result.Status);
+                invitationResultCode =
+                    Mapping.EnumMapper.Map<LogicFriends.InvitationCheckStatus, Contracts.InvitationResultCode>(
+                        result.Status);
             }
 
-            return code;
+            return invitationResultCode;
         }
 
         private List<Contracts.ReceivedInvitation> LoadReceivedInvitations(string displayName)
@@ -103,18 +104,18 @@ namespace YachtDice.Server.Services.Friends
         private Contracts.InvitationResultCode Deliver(string friendName, PresenceContracts.RoomInvitation invitation)
         {
             bool isDelivered = _notifier.SendInvitation(friendName, invitation);
-            Contracts.InvitationResultCode code;
+            Contracts.InvitationResultCode invitationResultCode;
 
             if (isDelivered)
             {
-                code = Contracts.InvitationResultCode.Sent;
+                invitationResultCode = Contracts.InvitationResultCode.Sent;
             }
             else
             {
-                code = Contracts.InvitationResultCode.FriendOffline;
+                invitationResultCode = Contracts.InvitationResultCode.FriendOffline;
             }
 
-            return code;
+            return invitationResultCode;
         }
     }
 }

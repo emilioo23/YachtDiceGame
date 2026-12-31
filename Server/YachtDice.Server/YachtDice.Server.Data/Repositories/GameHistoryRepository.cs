@@ -29,11 +29,11 @@ namespace YachtDice.Server.Data.Repositories
         /// <exception cref="DataAccessException">The database could not be queried.</exception>
         public List<GameHistoryPlayer> FindByPlayerId(int playerId)
         {
-            List<GameHistoryPlayer> history = DatabaseOperation.Query(
+            List<GameHistoryPlayer> countedGames = DatabaseOperation.Query(
                 context => SelectByPlayerId(context, playerId),
                 LogMessages.FindByPlayerFailedMessage);
 
-            return history;
+            return countedGames;
         }
 
         /// <summary>
@@ -45,11 +45,11 @@ namespace YachtDice.Server.Data.Repositories
         /// <exception cref="DataAccessException">The database could not be queried.</exception>
         public List<GameHistoryPlayer> FindComputerGames(int playerId)
         {
-            List<GameHistoryPlayer> history = DatabaseOperation.Query(
+            List<GameHistoryPlayer> computerGames = DatabaseOperation.Query(
                 context => SelectComputerGames(context, playerId),
                 LogMessages.ComputerGamesFailedMessage);
 
-            return history;
+            return computerGames;
         }
 
         /// <summary>

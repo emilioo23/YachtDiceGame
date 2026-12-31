@@ -49,9 +49,9 @@ namespace YachtDice.Gateway
         /// <exception cref="GatewayException">The server reported an error or could not be reached.</exception>
         public async Task<List<KickHistoryEntry>> GetKickHistoryAsync(string sessionToken)
         {
-            KickHistoryEntry[] history = await ExecuteAsync(client => client.GetKickHistory(sessionToken));
+            KickHistoryEntry[] kickHistory = await ExecuteAsync(client => client.GetKickHistory(sessionToken));
 
-            return history.ToList();
+            return kickHistory.ToList();
         }
     }
 }

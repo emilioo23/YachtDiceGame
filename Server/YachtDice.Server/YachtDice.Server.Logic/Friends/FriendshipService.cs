@@ -224,15 +224,15 @@ namespace YachtDice.Server.Logic.Friends
         /// <returns>The names of the friends, or an empty list if the player has none.</returns>
         public List<string> GetFriendNames(string displayName)
         {
-            var names = new List<string>();
+            var friendNames = new List<string>();
             Player player = _playerRepository.FindByName(displayName).FirstOrDefault();
 
             if (player != null)
             {
-                names = ToNames(_friendRepository.FindFriends(player.Id));
+                friendNames = ToNames(_friendRepository.FindFriends(player.Id));
             }
 
-            return names;
+            return friendNames;
         }
 
         /// <summary>
@@ -244,15 +244,15 @@ namespace YachtDice.Server.Logic.Friends
         {
             ForgetExpiredRequests();
 
-            var names = new List<string>();
+            var requesterNames = new List<string>();
             Player player = _playerRepository.FindByName(displayName).FirstOrDefault();
 
             if (player != null)
             {
-                names = ToNames(_friendRepository.FindPendingRequesters(player.Id));
+                requesterNames = ToNames(_friendRepository.FindPendingRequesters(player.Id));
             }
 
-            return names;
+            return requesterNames;
         }
 
         /// <summary>
@@ -262,15 +262,15 @@ namespace YachtDice.Server.Logic.Friends
         /// <returns>The names of the blocked players, or an empty list if there is none.</returns>
         public List<string> GetBlockedNames(string displayName)
         {
-            var names = new List<string>();
+            var blockedNames = new List<string>();
             Player player = _playerRepository.FindByName(displayName).FirstOrDefault();
 
             if (player != null)
             {
-                names = ToNames(_friendRepository.FindBlockedBy(player.Id));
+                blockedNames = ToNames(_friendRepository.FindBlockedBy(player.Id));
             }
 
-            return names;
+            return blockedNames;
         }
 
         /// <summary>

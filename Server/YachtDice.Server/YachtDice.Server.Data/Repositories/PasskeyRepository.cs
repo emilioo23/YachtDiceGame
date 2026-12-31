@@ -19,13 +19,13 @@ namespace YachtDice.Server.Data.Repositories
         /// <param name="playerId">Identifier of the player.</param>
         /// <returns>The passkeys of the player; an empty list if there are none.</returns>
         /// <exception cref="DataAccessException">The passkeys could not be read.</exception>
-        public List<PasskeyRecord> FindByPlayer(int playerId)
+        public List<PasskeyRecord> FindByPlayerId(int playerId)
         {
-            List<PasskeyRecord> records = DatabaseOperation.Query(
+            List<PasskeyRecord> passkeys = DatabaseOperation.Query(
                 context => SelectByPlayerId(context, playerId),
                 LogMessages.PasskeyQueryFailedMessage);
 
-            return records;
+            return passkeys;
         }
 
         /// <summary>
@@ -38,27 +38,27 @@ namespace YachtDice.Server.Data.Repositories
         {
             TextGuard.RejectBlank(credentialId, nameof(credentialId));
 
-            List<PasskeyRecord> records = DatabaseOperation.Query(
+            List<PasskeyRecord> passkeys = DatabaseOperation.Query(
                 context => SelectByCredentialId(context, credentialId),
                 LogMessages.PasskeyQueryFailedMessage);
 
-            return records;
+            return passkeys;
         }
 
         /// <summary>
         /// Saves a new passkey.
         /// </summary>
-        /// <param name="record">Passkey to save.</param>
+        /// <param name="passkeyRecord">Passkey to save.</param>
         /// <exception cref="ArgumentNullException">The passkey is null.</exception>
         /// <exception cref="DataAccessException">The passkey could not be saved.</exception>
-        public void Add(PasskeyRecord record)
+        public void Add(PasskeyRecord passkeyRecord)
         {
-            if (record == null)
+            if (passkeyRecord == null)
             {
-                throw new ArgumentNullException(nameof(record), LogMessages.NullRecordMessage);
+                throw new ArgumentNullException(nameof(passkeyRecord), LogMessages.NullRecordMessage);
             }
 
-            DatabaseOperation.Save(context => context.Passkey.Add(CreateEntity(record)),
+            DatabaseOperation.Save(context => context.Passkey.Add(CreateEntity(passkeyRecord)),
                 LogMessages.PasskeyUpdateFailedMessage);
         }
 
@@ -131,15 +131,15 @@ namespace YachtDice.Server.Data.Repositories
             }
         }
 
-        private static Passkey CreateEntity(PasskeyRecord record)
+        private static Passkey CreateEntity(PasskeyRecord passkeyRecord)
         {
             var passkey = new Passkey
             {
-                PlayerId = record.PlayerId,
-                CredentialId = record.CredentialId,
-                PublicKey = record.PublicKey,
-                SignCount = record.SignCount,
-                DeviceName = record.DeviceName
+                PlayerId = passkeyRecord.PlayerId,
+                CredentialId = passkeyRecord.CredentialId,
+                PublicKey = passkeyRecord.PublicKey,
+                SignCount = passkeyRecord.SignCount,
+                DeviceName = passkeyRecord.DeviceName
             };
 
             return passkey;
@@ -147,7 +147,7 @@ namespace YachtDice.Server.Data.Repositories
 
         private static PasskeyRecord ToRecord(Passkey savedPasskey)
         {
-            var record = new PasskeyRecord
+            var passkeyRecord = new PasskeyRecord
             {
                 Id = savedPasskey.Id,
                 PlayerId = savedPasskey.PlayerId,
@@ -159,7 +159,7 @@ namespace YachtDice.Server.Data.Repositories
                 PlayerFirstName = savedPasskey.Player.FirstName
             };
 
-            return record;
+            return passkeyRecord;
         }
     }
 }

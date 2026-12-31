@@ -64,9 +64,9 @@ namespace YachtDice.Server.Tests.InMemory
         /// </summary>
         /// <param name="playerId">Identifier of the player.</param>
         /// <returns>The passkeys of the player; an empty list if there are none.</returns>
-        public List<PasskeyRecord> FindByPlayer(int playerId)
+        public List<PasskeyRecord> FindByPlayerId(int playerId)
         {
-            Func<PasskeyRecord, bool> isOfPlayer = record => record.PlayerId == playerId;
+            Func<PasskeyRecord, bool> isOfPlayer = passkeyRecord => passkeyRecord.PlayerId == playerId;
 
             return _records.Where(isOfPlayer).ToList();
         }
@@ -78,7 +78,7 @@ namespace YachtDice.Server.Tests.InMemory
         /// <returns>A list with the passkey, or an empty list if there is none.</returns>
         public List<PasskeyRecord> FindByCredentialId(string credentialId)
         {
-            Func<PasskeyRecord, bool> hasCredentialId = record => record.CredentialId == credentialId;
+            Func<PasskeyRecord, bool> hasCredentialId = passkeyRecord => passkeyRecord.CredentialId == credentialId;
 
             return _records.Where(hasCredentialId).ToList();
         }
@@ -86,17 +86,17 @@ namespace YachtDice.Server.Tests.InMemory
         /// <summary>
         /// Saves a new passkey with the next identifier and the names of its owner.
         /// </summary>
-        /// <param name="record">Passkey to save.</param>
-        public void Add(PasskeyRecord record)
+        /// <param name="passkeyRecord">Passkey to save.</param>
+        public void Add(PasskeyRecord passkeyRecord)
         {
-            Func<Player, bool> isOwner = player => player.Id == record.PlayerId;
+            Func<Player, bool> isOwner = player => player.Id == passkeyRecord.PlayerId;
             Player owner = _players.Players.First(isOwner);
 
-            record.Id = _nextId;
-            record.PlayerDisplayName = owner.DisplayName;
-            record.PlayerFirstName = owner.FirstName;
+            passkeyRecord.Id = _nextId;
+            passkeyRecord.PlayerDisplayName = owner.DisplayName;
+            passkeyRecord.PlayerFirstName = owner.FirstName;
             _nextId++;
-            _records.Add(record);
+            _records.Add(passkeyRecord);
         }
 
         /// <summary>
@@ -105,7 +105,7 @@ namespace YachtDice.Server.Tests.InMemory
         /// <param name="passkeyId">Identifier of the passkey.</param>
         public void Delete(int passkeyId)
         {
-            Predicate<PasskeyRecord> isDeleted = record => record.Id == passkeyId;
+            Predicate<PasskeyRecord> isDeleted = passkeyRecord => passkeyRecord.Id == passkeyId;
 
             _records.RemoveAll(isDeleted);
         }
@@ -117,7 +117,7 @@ namespace YachtDice.Server.Tests.InMemory
         /// <param name="signCount">New value of the counter.</param>
         public void SaveSignCount(int passkeyId, long signCount)
         {
-            Func<PasskeyRecord, bool> isSaved = record => record.Id == passkeyId;
+            Func<PasskeyRecord, bool> isSaved = passkeyRecord => passkeyRecord.Id == passkeyId;
 
             _records.First(isSaved).SignCount = signCount;
         }

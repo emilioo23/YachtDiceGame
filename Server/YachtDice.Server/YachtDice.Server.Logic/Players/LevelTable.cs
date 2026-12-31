@@ -157,9 +157,9 @@ namespace YachtDice.Server.Logic.Players
         /// <returns>The experience of the player after the game.</returns>
         public static int AddGain(int experience, int gain)
         {
-            long total = (long)experience + gain;
+            long totalExperience = (long)experience + gain;
 
-            return (int)Math.Min(total, int.MaxValue);
+            return (int)Math.Min(totalExperience, int.MaxValue);
         }
 
         private static bool IsAscending(List<int> thresholds)

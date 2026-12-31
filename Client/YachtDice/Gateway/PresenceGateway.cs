@@ -165,11 +165,11 @@ namespace YachtDice.Gateway
 
             try
             {
-                string[] names = await Task.Run(() => client.Connect(sessionToken));
+                string[] onlinePlayerNames = await Task.Run(() => client.Connect(sessionToken));
 
                 client.InnerChannel.Faulted += (sender, e) => HandleConnectionLost(client);
                 client.InnerChannel.Closed += (sender, e) => HandleConnectionLost(client);
-                SaveConnection(client, displayName, names);
+                SaveConnection(client, displayName, onlinePlayerNames);
             }
             catch (EndpointNotFoundException ex)
             {

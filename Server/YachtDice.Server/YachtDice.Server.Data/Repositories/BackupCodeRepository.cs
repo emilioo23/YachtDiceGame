@@ -94,9 +94,9 @@ namespace YachtDice.Server.Data.Repositories
         private static void DeleteCodes(YachtDiceContext context, int playerId)
         {
             Expression<Func<BackupCode, bool>> isPlayerCode = backupCode => backupCode.PlayerId == playerId;
-            List<BackupCode> codes = context.BackupCode.Where(isPlayerCode).ToList();
+            List<BackupCode> playerCodes = context.BackupCode.Where(isPlayerCode).ToList();
 
-            context.BackupCode.RemoveRange(codes);
+            context.BackupCode.RemoveRange(playerCodes);
         }
 
         private static int SelectActiveCodeId(YachtDiceContext context, int playerId, string codeHash)

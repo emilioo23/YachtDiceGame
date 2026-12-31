@@ -18,14 +18,14 @@ namespace YachtDice.Server.Logic.Players
         /// <returns>The player, or null if the name is blank or nobody has it.</returns>
         internal static Player FindByName(IPlayerLookup playerLookup, string displayName)
         {
-            var matches = new List<Player>();
+            var matchingPlayers = new List<Player>();
 
             if (!string.IsNullOrWhiteSpace(displayName))
             {
-                matches = playerLookup.FindByName(displayName);
+                matchingPlayers = playerLookup.FindByName(displayName);
             }
 
-            return matches.FirstOrDefault();
+            return matchingPlayers.FirstOrDefault();
         }
     }
 }

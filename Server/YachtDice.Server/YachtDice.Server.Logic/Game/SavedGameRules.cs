@@ -24,30 +24,32 @@ namespace YachtDice.Server.Logic.Game
         /// allows, five dice that show a face from one to six once the player rolled, and, for each player,
         /// a name and points and bonuses inside what the scorecard allows.
         /// </summary>
-        /// <param name="record">The saved game to check.</param>
+        /// <param name="checkpointRecord">The saved game to check.</param>
         /// <returns>True if the game can be restored, false if its data is not valid.</returns>
         /// <exception cref="ArgumentNullException">The saved game is null.</exception>
-        public static bool IsValid(GameCheckpointRecord record)
+        public static bool IsValid(GameCheckpointRecord checkpointRecord)
         {
-            if (record == null)
+            if (checkpointRecord == null)
             {
-                throw new ArgumentNullException(nameof(record), LogMessages.NullCheckpointRecordMessage);
+                throw new ArgumentNullException(nameof(checkpointRecord), LogMessages.NullCheckpointRecordMessage);
             }
 
             Func<CheckpointPlayerRecord, bool> isPlayerValid = IsPlayerValid;
-            bool isSpeedValid = string.IsNullOrEmpty(record.Speed) || Enum.IsDefined(typeof(GameSpeed), record.Speed);
-            bool canStart = isSpeedValid && record.Players.Count >= MinimumPlayers;
-            bool isTurnValid = IsTurnValid(record);
-            bool arePlayersValid = record.Players.All(isPlayerValid);
+            bool isSpeedValid = string.IsNullOrEmpty(checkpointRecord.Speed)
+                || Enum.IsDefined(typeof(GameSpeed), checkpointRecord.Speed);
+            bool canStart = isSpeedValid && checkpointRecord.Players.Count >= MinimumPlayers;
+            bool isTurnValid = IsTurnValid(checkpointRecord);
+            bool arePlayersValid = checkpointRecord.Players.All(isPlayerValid);
 
             return canStart && isTurnValid && arePlayersValid;
         }
 
-        private static bool IsTurnValid(GameCheckpointRecord record)
+        private static bool IsTurnValid(GameCheckpointRecord checkpointRecord)
         {
-            bool areRollsInRange = record.RollsMade >= NoRolls && record.RollsMade <= YachtGame.RollsPerTurn;
-            bool hasRolled = record.RollsMade > NoRolls;
-            bool areDiceValid = !hasRolled || AreDiceValid(record.Dice);
+            bool areRollsInRange = checkpointRecord.RollsMade >= NoRolls
+                && checkpointRecord.RollsMade <= YachtGame.RollsPerTurn;
+            bool hasRolled = checkpointRecord.RollsMade > NoRolls;
+            bool areDiceValid = !hasRolled || AreDiceValid(checkpointRecord.Dice);
 
             return areRollsInRange && areDiceValid;
         }

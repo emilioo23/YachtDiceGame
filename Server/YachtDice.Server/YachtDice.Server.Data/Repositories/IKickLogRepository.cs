@@ -19,6 +19,6 @@ namespace YachtDice.Server.Data.Repositories
         /// <param name="playerId">Identifier of the player.</param>
         /// <param name="maxCount">Most expulsions to return.</param>
         /// <returns>The expulsions from the newest to the oldest, or an empty list if there is none.</returns>
-        List<KickLogRecord> FindByPlayer(int playerId, int maxCount);
+        List<KickLogRecord> FindByPlayerId(int playerId, int maxCount);
     }
 }

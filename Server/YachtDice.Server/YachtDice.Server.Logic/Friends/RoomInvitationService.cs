@@ -124,14 +124,14 @@ namespace YachtDice.Server.Logic.Friends
             return _roomQueries.ArePlayingTogether(firstName, secondName);
         }
 
-        private ReceivedInvitation ToReceivedInvitation(RoomInviteRecord record)
+        private ReceivedInvitation ToReceivedInvitation(RoomInviteRecord inviteRecord)
         {
             var invitation = new ReceivedInvitation
             {
-                SenderName = record.InviterName,
-                RoomCode = record.RoomCode,
-                SentAt = record.SendDate,
-                IsRoomOpen = _roomQueries.TryGetHost(record.RoomCode, out _)
+                SenderName = inviteRecord.InviterName,
+                RoomCode = inviteRecord.RoomCode,
+                SentAt = inviteRecord.SendDate,
+                IsRoomOpen = _roomQueries.TryGetHost(inviteRecord.RoomCode, out _)
             };
 
             return invitation;

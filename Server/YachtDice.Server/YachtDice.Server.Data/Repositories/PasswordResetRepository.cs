@@ -83,11 +83,11 @@ namespace YachtDice.Server.Data.Repositories
         /// <exception cref="DataAccessException">The passwords could not be read.</exception>
         public List<string> FindRecentPasswordHashes(int playerId)
         {
-            List<string> hashes = DatabaseOperation.Query(
+            List<string> passwordHashes = DatabaseOperation.Query(
                 context => SelectRecentHashes(context, playerId),
                 LogMessages.FindFailedMessage);
 
-            return hashes;
+            return passwordHashes;
         }
 
         /// <summary>
@@ -98,11 +98,11 @@ namespace YachtDice.Server.Data.Repositories
         /// <exception cref="DataAccessException">The passwords could not be read.</exception>
         public List<DateTime> FindPasswordChangeDates(int playerId)
         {
-            List<DateTime> dates = DatabaseOperation.Query(
+            List<DateTime> changeDates = DatabaseOperation.Query(
                 context => SelectChangeDates(context, playerId),
                 LogMessages.FindFailedMessage);
 
-            return dates;
+            return changeDates;
         }
 
         private static List<PwdResetToken> SelectByPlayerId(YachtDiceContext context, int playerId)
@@ -140,15 +140,15 @@ namespace YachtDice.Server.Data.Repositories
         {
             Expression<Func<Player, bool>> isSameId = player => player.Id == playerId;
             Expression<Func<PasswordHistory, bool>> isOfPlayer = oldPassword => oldPassword.PlayerId == playerId;
-            List<string> hashes = context.Player.Where(isSameId).Select(player => player.PwdHash).ToList();
+            List<string> passwordHashes = context.Player.Where(isSameId).Select(player => player.PwdHash).ToList();
 
-            hashes.AddRange(context.PasswordHistory
+            passwordHashes.AddRange(context.PasswordHistory
                 .Where(isOfPlayer)
                 .OrderByDescending(oldPassword => oldPassword.ChangeDate)
                 .Take(PreviousPasswordsKept)
                 .Select(oldPassword => oldPassword.PwdHash));
 
-            return hashes;
+            return passwordHashes;
         }
 
         private static void ApplyNewPassword(YachtDiceContext context, int playerId, string newPasswordHash)
@@ -164,13 +164,13 @@ namespace YachtDice.Server.Data.Repositories
         private static void RememberPassword(YachtDiceContext context, int playerId, string oldPasswordHash)
         {
             Expression<Func<PasswordHistory, bool>> isOfPlayer = oldPassword => oldPassword.PlayerId == playerId;
-            List<PasswordHistory> tooOld = context.PasswordHistory
+            List<PasswordHistory> outdatedPasswords = context.PasswordHistory
                 .Where(isOfPlayer)
                 .OrderByDescending(oldPassword => oldPassword.ChangeDate)
                 .Skip(PreviousPasswordsKept - 1)
                 .ToList();
 
-            context.PasswordHistory.RemoveRange(tooOld);
+            context.PasswordHistory.RemoveRange(outdatedPasswords);
             context.PasswordHistory.Add(new PasswordHistory
             {
                 PlayerId = playerId,

@@ -161,17 +161,17 @@ namespace YachtDice.Server.Data.Repositories
                 friendship => friendship.RequesterId == firstPlayerId;
             Expression<Func<Friendship, bool>> isToSecondPlayer =
                 friendship => friendship.AddresseeId == secondPlayerId;
-            IQueryable<Friendship> requested = context.Friendship
+            IQueryable<Friendship> requestedFriendships = context.Friendship
                 .Where(isFromFirstPlayer)
                 .Where(isToSecondPlayer);
             Expression<Func<Friendship, bool>> isFromSecondPlayer =
                 friendship => friendship.RequesterId == secondPlayerId;
             Expression<Func<Friendship, bool>> isToFirstPlayer = friendship => friendship.AddresseeId == firstPlayerId;
-            IQueryable<Friendship> received = context.Friendship
+            IQueryable<Friendship> receivedFriendships = context.Friendship
                 .Where(isFromSecondPlayer)
                 .Where(isToFirstPlayer);
 
-            List<Friendship> friendships = requested.Concat(received).ToList();
+            List<Friendship> friendships = requestedFriendships.Concat(receivedFriendships).ToList();
 
             return friendships;
         }
@@ -204,16 +204,16 @@ namespace YachtDice.Server.Data.Repositories
         {
             Expression<Func<Friendship, bool>> isAcceptedFromPlayer =
                 friendship => friendship.RequesterId == playerId && friendship.Status == FriendshipStatus.Accepted;
-            IQueryable<int> requested = context.Friendship
+            IQueryable<int> requestedFriendIds = context.Friendship
                 .Where(isAcceptedFromPlayer)
                 .Select(friendship => friendship.AddresseeId);
             Expression<Func<Friendship, bool>> isAcceptedByPlayer =
                 friendship => friendship.AddresseeId == playerId && friendship.Status == FriendshipStatus.Accepted;
-            IQueryable<int> received = context.Friendship
+            IQueryable<int> receivedFriendIds = context.Friendship
                 .Where(isAcceptedByPlayer)
                 .Select(friendship => friendship.RequesterId);
             Expression<Func<Player, bool>> isFriend =
-                player => requested.Contains(player.Id) || received.Contains(player.Id);
+                player => requestedFriendIds.Contains(player.Id) || receivedFriendIds.Contains(player.Id);
 
             List<Player> friends = context.Player
                 .Where(isFriend)
@@ -272,9 +272,9 @@ namespace YachtDice.Server.Data.Repositories
         {
             Expression<Func<Friendship, bool>> isExpiredRequest = friendship =>
                 friendship.Status == FriendshipStatus.Pending && friendship.CreateDate < sentBefore;
-            List<Friendship> expired = context.Friendship.Where(isExpiredRequest).ToList();
+            List<Friendship> expiredRequests = context.Friendship.Where(isExpiredRequest).ToList();
 
-            context.Friendship.RemoveRange(expired);
+            context.Friendship.RemoveRange(expiredRequests);
         }
 
         private static TResult Query<TResult>(Func<YachtDiceContext, TResult> readData)

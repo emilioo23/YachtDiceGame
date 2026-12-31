@@ -12,13 +12,13 @@ namespace YachtDice.Server.Data.Repositories
         /// </summary>
         /// <param name="playerId">Identifier of the player.</param>
         /// <returns>The passkeys of the player; an empty list if there are none.</returns>
-        List<PasskeyRecord> FindByPlayer(int playerId);
+        List<PasskeyRecord> FindByPlayerId(int playerId);
 
         /// <summary>
         /// Saves a new passkey.
         /// </summary>
-        /// <param name="record">Passkey to save.</param>
-        void Add(PasskeyRecord record);
+        /// <param name="passkeyRecord">Passkey to save.</param>
+        void Add(PasskeyRecord passkeyRecord);
 
         /// <summary>
         /// Deletes a passkey.

@@ -76,10 +76,10 @@ namespace YachtDice.Server.Services.Rooms
         /// <returns>The expulsions from the newest to the oldest, or an empty list if there is none.</returns>
         public List<Contracts.KickHistoryEntry> GetKickHistory(string sessionToken)
         {
-            List<Contracts.KickHistoryEntry> history =
+            List<Contracts.KickHistoryEntry> kickHistory =
                 ExecuteForPlayer(sessionToken, playerName => LoadKickHistory(playerName));
 
-            return history;
+            return kickHistory;
         }
 
         private Contracts.RoomResultCode ExpelPlayer(LogicRooms.RoomMember member, string targetPlayerId)

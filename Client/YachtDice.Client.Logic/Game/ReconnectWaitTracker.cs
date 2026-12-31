@@ -86,18 +86,18 @@ namespace YachtDice.Client.Logic.Game
         {
             Func<KeyValuePair<string, int>, bool> isExpiredAndNotReported =
                 absentPlayer => absentPlayer.Value <= ExpiredToleranceSeconds && !_reported.Contains(absentPlayer.Key);
-            List<string> expired = _secondsLeft
+            List<string> expiredPlayerIds = _secondsLeft
                 .Where(isExpiredAndNotReported)
                 .Select(absentPlayer => absentPlayer.Key)
                 .ToList();
 
-            foreach (string playerId in expired)
+            foreach (string playerId in expiredPlayerIds)
             {
                 _reported.Add(playerId);
                 _secondsLeft[playerId] = NoSeconds;
             }
 
-            return expired;
+            return expiredPlayerIds;
         }
     }
 }

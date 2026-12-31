@@ -35,7 +35,7 @@ namespace YachtDice.Server.Data.Repositories
         /// <param name="maxCount">Most expulsions to return.</param>
         /// <returns>The expulsions from the newest to the oldest, or an empty list if there is none.</returns>
         /// <exception cref="DataAccessException">The expulsions could not be read.</exception>
-        public List<KickLogRecord> FindByPlayer(int playerId, int maxCount)
+        public List<KickLogRecord> FindByPlayerId(int playerId, int maxCount)
         {
             List<KickLogRecord> kicks = DatabaseOperation.Query(
                 context => SelectByPlayerId(context, playerId, maxCount),

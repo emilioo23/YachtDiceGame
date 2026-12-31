@@ -44,7 +44,7 @@ namespace YachtDice.Server.Tests.InMemory
         /// <param name="playerId">Identifier of the player.</param>
         /// <param name="maxCount">Most expulsions to return.</param>
         /// <returns>The expulsions from the newest to the oldest, or an empty list if there is none.</returns>
-        public List<KickLogRecord> FindByPlayer(int playerId, int maxCount)
+        public List<KickLogRecord> FindByPlayerId(int playerId, int maxCount)
         {
             Func<KickLog, bool> hasPlayer = kick => kick.HostId == playerId || kick.TargetId == playerId;
 

@@ -111,31 +111,31 @@ namespace YachtDice.Actions
 
         private async Task StartActivationAsync()
         {
-            TwoFactorActivationData data = await _activationGateway.StartTwoFactorActivationAsync(
+            TwoFactorActivationData activationData = await _activationGateway.StartTwoFactorActivationAsync(
                 Session.SessionToken,
                 App.CurrentCultureCode);
 
-            if (data.Code == TwoFactorActivationResultCode.CodeSent)
+            if (activationData.Code == TwoFactorActivationResultCode.CodeSent)
             {
-                OpenVerification(data);
+                OpenVerification(activationData);
             }
-            else if (data.Code == TwoFactorActivationResultCode.AlreadyEnabled)
+            else if (activationData.Code == TwoFactorActivationResultCode.AlreadyEnabled)
             {
                 Panel.ShowState(true);
             }
             else
             {
-                ShowMessage(GetActivationMessage(data.Code));
+                ShowMessage(GetActivationMessage(activationData.Code));
             }
         }
 
-        private void OpenVerification(TwoFactorActivationData data)
+        private void OpenVerification(TwoFactorActivationData activationData)
         {
             var challenge = new VerificationChallenge
             {
-                Email = data.MaskedEmail,
+                Email = activationData.MaskedEmail,
                 Session = Session,
-                ChallengeId = data.ChallengeId,
+                ChallengeId = activationData.ChallengeId,
                 IsActivation = true
             };
 

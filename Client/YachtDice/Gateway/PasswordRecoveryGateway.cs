@@ -26,11 +26,11 @@ namespace YachtDice.Gateway
         /// <summary>
         /// Sends the recovery code and the new password so the server changes the password of the account.
         /// </summary>
-        /// <param name="data">Email, code and new password written by the player.</param>
+        /// <param name="resetData">Email, code and new password written by the player.</param>
         /// <returns>Outcome of the confirmation.</returns>
-        public async Task<PasswordResetResultCode> ConfirmPasswordResetAsync(PasswordResetData data)
+        public async Task<PasswordResetResultCode> ConfirmPasswordResetAsync(PasswordResetData resetData)
         {
-            PasswordResetResultCode result = await ExecuteAsync(client => client.ConfirmPasswordReset(data));
+            PasswordResetResultCode result = await ExecuteAsync(client => client.ConfirmPasswordReset(resetData));
 
             return result;
         }

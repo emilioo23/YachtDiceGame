@@ -57,12 +57,12 @@ namespace YachtDice.Server.Logic.Players
             return visibleEntries;
         }
 
-        private List<LeaderboardEntry> AssignPositions(List<PlayerRankingRecord> records)
+        private List<LeaderboardEntry> AssignPositions(List<PlayerRankingRecord> rankingRecords)
         {
-            List<PlayerRankingRecord> orderedRecords = records
-                .OrderByDescending(record => record.TotalPoints)
-                .ThenByDescending(record => record.Wins)
-                .ThenBy(record => record.DisplayName, StringComparer.OrdinalIgnoreCase)
+            List<PlayerRankingRecord> orderedRecords = rankingRecords
+                .OrderByDescending(rankingRecord => rankingRecord.TotalPoints)
+                .ThenByDescending(rankingRecord => rankingRecord.Wins)
+                .ThenBy(rankingRecord => rankingRecord.DisplayName, StringComparer.OrdinalIgnoreCase)
                 .ToList();
             var leaderboardEntries = new List<LeaderboardEntry>();
             int position = FirstPosition;
@@ -88,17 +88,17 @@ namespace YachtDice.Server.Logic.Players
             return previousRecord.TotalPoints == currentRecord.TotalPoints && previousRecord.Wins == currentRecord.Wins;
         }
 
-        private LeaderboardEntry CreateLeaderboardEntry(PlayerRankingRecord record, int position)
+        private LeaderboardEntry CreateLeaderboardEntry(PlayerRankingRecord rankingRecord, int position)
         {
             var leaderboardEntry = new LeaderboardEntry
             {
                 Position = position,
-                DisplayName = record.DisplayName,
-                AvatarId = record.AvatarId,
-                TotalPoints = record.TotalPoints,
-                Wins = record.Wins,
-                GamesPlayed = record.GamesPlayed,
-                Level = _levelTable.GetLevel(LevelTable.CorrectExperience(record.Experience))
+                DisplayName = rankingRecord.DisplayName,
+                AvatarId = rankingRecord.AvatarId,
+                TotalPoints = rankingRecord.TotalPoints,
+                Wins = rankingRecord.Wins,
+                GamesPlayed = rankingRecord.GamesPlayed,
+                Level = _levelTable.GetLevel(LevelTable.CorrectExperience(rankingRecord.Experience))
             };
 
             return leaderboardEntry;

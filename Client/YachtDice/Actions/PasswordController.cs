@@ -87,14 +87,14 @@ namespace YachtDice.Actions
 
         private async Task SendPasswordChangeAsync()
         {
-            var change = new PasswordChange
+            var passwordChange = new PasswordChange
             {
                 CurrentPassword = Panel.CurrentPassword,
                 NewPassword = Panel.NewPassword
             };
 
             PasswordChangeResultCode result =
-                await _securityGateway.ChangePasswordAsync(Session.SessionToken, change);
+                await _securityGateway.ChangePasswordAsync(Session.SessionToken, passwordChange);
 
             if (result == PasswordChangeResultCode.Success)
             {

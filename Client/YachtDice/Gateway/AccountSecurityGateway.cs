@@ -12,12 +12,14 @@ namespace YachtDice.Gateway
         /// Asks the server to change the password of the player who is logged in.
         /// </summary>
         /// <param name="sessionToken">Token of the session of the player.</param>
-        /// <param name="change">Current password and new password.</param>
+        /// <param name="passwordChange">Current password and new password.</param>
         /// <returns>Outcome of the request.</returns>
-        public async Task<PasswordChangeResultCode> ChangePasswordAsync(string sessionToken, PasswordChange change)
+        public async Task<PasswordChangeResultCode> ChangePasswordAsync(
+            string sessionToken,
+            PasswordChange passwordChange)
         {
             PasswordChangeResultCode result =
-                await ExecuteAsync(client => client.ChangePassword(sessionToken, change));
+                await ExecuteAsync(client => client.ChangePassword(sessionToken, passwordChange));
 
             return result;
         }

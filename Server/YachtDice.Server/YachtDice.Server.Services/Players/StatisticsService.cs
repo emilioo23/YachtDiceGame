@@ -69,10 +69,10 @@ namespace YachtDice.Server.Services.Players
         /// <returns>The games of the player.</returns>
         public List<Contracts.GameHistoryEntry> GetGameHistory(string sessionToken, string playerName)
         {
-            List<Contracts.GameHistoryEntry> history =
+            List<Contracts.GameHistoryEntry> gameHistory =
                 Execute(playerName, () => LoadGameHistory(ResolvePlayerName(sessionToken, playerName)));
 
-            return history;
+            return gameHistory;
         }
 
         /// <summary>

@@ -70,24 +70,24 @@ namespace YachtDice.Server.Logic.Rooms
         public List<KickHistoryEntry> GetHistory(string displayName)
         {
             Player player = PlayerSearch.FindByName(_playerLookup, displayName);
-            var history = new List<KickHistoryEntry>();
+            var kickHistory = new List<KickHistoryEntry>();
 
             if (player != null)
             {
-                history = _kickLogRepository.FindByPlayer(player.Id, MaxHistoryEntries).Select(ToEntry).ToList();
+                kickHistory = _kickLogRepository.FindByPlayerId(player.Id, MaxHistoryEntries).Select(ToEntry).ToList();
             }
 
-            return history;
+            return kickHistory;
         }
 
-        private static KickHistoryEntry ToEntry(KickLogRecord record)
+        private static KickHistoryEntry ToEntry(KickLogRecord kickRecord)
         {
             var kickEntry = new KickHistoryEntry
             {
-                HostName = record.HostName,
-                TargetName = record.TargetName,
-                RoomCode = record.RoomCode,
-                Date = record.Date
+                HostName = kickRecord.HostName,
+                TargetName = kickRecord.TargetName,
+                RoomCode = kickRecord.RoomCode,
+                Date = kickRecord.Date
             };
 
             return kickEntry;

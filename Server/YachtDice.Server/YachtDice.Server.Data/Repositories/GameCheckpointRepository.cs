@@ -324,7 +324,7 @@ namespace YachtDice.Server.Data.Repositories
             GameHistory game = room.GameHistory.First();
             TurnState turn = game.TurnState.FirstOrDefault();
             string privateType = RoomRecordType.Private.ToString();
-            var record = new GameCheckpointRecord
+            var checkpointRecord = new GameCheckpointRecord
             {
                 RoomCode = room.Code,
                 RoomName = room.RoomName,
@@ -339,15 +339,15 @@ namespace YachtDice.Server.Data.Repositories
 
             if (turn != null)
             {
-                record.CurrentPlayerName = turn.Player.DisplayName;
-                record.RollsMade = turn.RollNum ?? NoRolls;
-                record.Dice = turn.RolledDie
+                checkpointRecord.CurrentPlayerName = turn.Player.DisplayName;
+                checkpointRecord.RollsMade = turn.RollNum ?? NoRolls;
+                checkpointRecord.Dice = turn.RolledDie
                     .OrderBy(savedDie => savedDie.DiePosition)
                     .Select(ToDieRecord)
                     .ToList();
             }
 
-            return record;
+            return checkpointRecord;
         }
 
         private static CheckpointPlayerRecord ToPlayerRecord(GameHistory game, RoomPlayer roomPlayer)
@@ -355,7 +355,7 @@ namespace YachtDice.Server.Data.Repositories
             Func<Scorecard, bool> isCardOfPlayer = card => card.PlayerId == roomPlayer.PlayerId;
             Scorecard scorecard = game.Scorecard.FirstOrDefault(isCardOfPlayer);
             string forfeitedStatus = RoomPlayerRecordStatus.Forfeited.ToString();
-            var record = new CheckpointPlayerRecord
+            var playerRecord = new CheckpointPlayerRecord
             {
                 PlayerName = roomPlayer.Player.DisplayName,
                 HasForfeited = roomPlayer.Status == forfeitedStatus
@@ -363,12 +363,12 @@ namespace YachtDice.Server.Data.Repositories
 
             if (scorecard != null)
             {
-                record.HasUpperBonus = scorecard.UpperBonus ?? false;
-                record.YachtBonusCount = scorecard.YachtBonusCt ?? NoYachtBonus;
-                record.Scores = scorecard.ScorecardEntry.Select(ToScoreRecord).ToList();
+                playerRecord.HasUpperBonus = scorecard.UpperBonus ?? false;
+                playerRecord.YachtBonusCount = scorecard.YachtBonusCt ?? NoYachtBonus;
+                playerRecord.Scores = scorecard.ScorecardEntry.Select(ToScoreRecord).ToList();
             }
 
-            return record;
+            return playerRecord;
         }
 
         private static ScoreRecord ToScoreRecord(ScorecardEntry scorecardEntry)

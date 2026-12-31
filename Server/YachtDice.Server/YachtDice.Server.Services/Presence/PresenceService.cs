@@ -152,12 +152,12 @@ namespace YachtDice.Server.Services.Presence
 
         private void WarnReplacedSession(string displayName, string sessionId)
         {
-            bool isOnline = _players.TryGetValue(displayName, out OnlinePlayer previous);
+            bool isOnline = _players.TryGetValue(displayName, out OnlinePlayer previousConnection);
 
-            if (isOnline && previous.SessionId != sessionId)
+            if (isOnline && previousConnection.SessionId != sessionId)
             {
                 _delivery.TryDeliver(
-                    previous.Callback,
+                    previousConnection.Callback,
                     callback => callback.PresenceChanged(displayName, Contracts.PresenceEventType.SessionReplaced));
                 LogLostConnections(displayName, _rooms.DisconnectFromGames(displayName));
             }

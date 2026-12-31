@@ -163,11 +163,11 @@ namespace YachtDice.Server.Logic.Game
         /// <exception cref="DataAccessException">The saved games could not be read.</exception>
         public List<GameSnapshot> LoadAll()
         {
-            List<GameCheckpointRecord> records = _checkpointRepository.FindAllCheckpoints();
+            List<GameCheckpointRecord> checkpointRecords = _checkpointRepository.FindAllCheckpoints();
             Func<GameCheckpointRecord, bool> isValid = SavedGameRules.IsValid;
-            List<GameCheckpointRecord> validRecords = records.Where(isValid).ToList();
+            List<GameCheckpointRecord> validRecords = checkpointRecords.Where(isValid).ToList();
 
-            DiscardInvalid(records.Except(validRecords));
+            DiscardInvalid(checkpointRecords.Except(validRecords));
 
             List<GameSnapshot> games = validRecords.Select(ToSavedGame).ToList();
 
@@ -185,11 +185,11 @@ namespace YachtDice.Server.Logic.Game
 
         private void DiscardInvalid(IEnumerable<GameCheckpointRecord> invalidRecords)
         {
-            foreach (GameCheckpointRecord record in invalidRecords.ToList())
+            foreach (GameCheckpointRecord checkpointRecord in invalidRecords.ToList())
             {
                 try
                 {
-                    _checkpointRepository.Remove(record.RoomCode);
+                    _checkpointRepository.Remove(checkpointRecord.RoomCode);
                     _logger.Warning(LogMessages.SavedGameDiscardedLogMessage);
                 }
                 catch (DataAccessException ex)
@@ -203,7 +203,7 @@ namespace YachtDice.Server.Logic.Game
         {
             Func<PlayerSnapshot, bool> isCurrentPlayer = player => player.PlayerId == snapshot.CurrentPlayerId;
             PlayerSnapshot currentPlayer = snapshot.Players.FirstOrDefault(isCurrentPlayer);
-            var record = new GameCheckpointRecord
+            var checkpointRecord = new GameCheckpointRecord
             {
                 RoomCode = roomCode,
                 RoomName = settings.Name,
@@ -215,12 +215,12 @@ namespace YachtDice.Server.Logic.Game
 
             if (currentPlayer != null)
             {
-                record.CurrentPlayerName = currentPlayer.Name;
-                record.RollsMade = YachtGame.RollsPerTurn - snapshot.RollsLeft;
-                record.Dice = CreateDice(snapshot);
+                checkpointRecord.CurrentPlayerName = currentPlayer.Name;
+                checkpointRecord.RollsMade = YachtGame.RollsPerTurn - snapshot.RollsLeft;
+                checkpointRecord.Dice = CreateDice(snapshot);
             }
 
-            return record;
+            return checkpointRecord;
         }
 
         private static List<RolledDieRecord> CreateDice(GameSnapshot snapshot)
@@ -268,34 +268,34 @@ namespace YachtDice.Server.Logic.Game
             return scoreRecord;
         }
 
-        private static GameSnapshot ToSavedGame(GameCheckpointRecord record)
+        private static GameSnapshot ToSavedGame(GameCheckpointRecord checkpointRecord)
         {
-            Enum.TryParse(record.Speed, out GameSpeed speed);
+            Enum.TryParse(checkpointRecord.Speed, out GameSpeed speed);
             var game = new GameSnapshot
             {
-                RoomCode = record.RoomCode,
+                RoomCode = checkpointRecord.RoomCode,
                 Settings = new RoomSettings
                 {
-                    MaxPlayers = record.MaxPlayers,
-                    IsPrivate = record.IsPrivate,
+                    MaxPlayers = checkpointRecord.MaxPlayers,
+                    IsPrivate = checkpointRecord.IsPrivate,
                     Speed = speed,
-                    Name = record.RoomName ?? string.Empty
+                    Name = checkpointRecord.RoomName ?? string.Empty
                 },
-                RollsLeft = YachtGame.RollsPerTurn - record.RollsMade
+                RollsLeft = YachtGame.RollsPerTurn - checkpointRecord.RollsMade
             };
 
-            foreach (PlayerSnapshot player in record.Players.Select(ToSavedPlayer))
+            foreach (PlayerSnapshot player in checkpointRecord.Players.Select(ToSavedPlayer))
             {
                 game.Players.Add(player);
             }
 
-            foreach (RolledDieRecord die in record.Dice)
+            foreach (RolledDieRecord die in checkpointRecord.Dice)
             {
                 game.Dice.Add(die.Value);
                 game.HeldDice.Add(die.IsHeld);
             }
 
-            game.CurrentPlayerId = FindSavedCurrentPlayerId(game, record.CurrentPlayerName);
+            game.CurrentPlayerId = FindSavedCurrentPlayerId(game, checkpointRecord.CurrentPlayerName);
 
             return game;
         }
@@ -315,15 +315,15 @@ namespace YachtDice.Server.Logic.Game
             return !player.HasForfeited && hasSavedName;
         }
 
-        private static PlayerSnapshot ToSavedPlayer(CheckpointPlayerRecord record)
+        private static PlayerSnapshot ToSavedPlayer(CheckpointPlayerRecord playerRecord)
         {
-            var player = new PlayerSnapshot(GameRoom.CreatePlayerId(), record.PlayerName, false)
+            var player = new PlayerSnapshot(GameRoom.CreatePlayerId(), playerRecord.PlayerName, false)
             {
-                HasForfeited = record.HasForfeited,
-                YachtBonus = record.YachtBonusCount * ScoreCard.YachtBonusPoints
+                HasForfeited = playerRecord.HasForfeited,
+                YachtBonus = playerRecord.YachtBonusCount * ScoreCard.YachtBonusPoints
             };
 
-            foreach (ScoreRecord score in record.Scores)
+            foreach (ScoreRecord score in playerRecord.Scores)
             {
                 if (Enum.TryParse(score.CategoryName, out ScoreCategory category))
                 {

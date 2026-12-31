@@ -20,7 +20,7 @@ namespace YachtDice.Gateway
     {
         private readonly object _syncRoot = new object();
         private readonly AppLogger _logger;
-        private readonly List<ChatMessage> _history = new List<ChatMessage>();
+        private readonly List<ChatMessage> _chatHistory = new List<ChatMessage>();
         private readonly RoomMember _member;
         private Action<ChatMessage> _messageReceived;
 
@@ -91,15 +91,15 @@ namespace YachtDice.Gateway
         /// <returns>A copy of the messages that arrived before, in order; it is empty if there are none.</returns>
         public List<ChatMessage> Subscribe(Action<ChatMessage> messageHandler)
         {
-            List<ChatMessage> history;
+            List<ChatMessage> chatHistory;
 
             lock (_syncRoot)
             {
                 _messageReceived += messageHandler;
-                history = new List<ChatMessage>(_history);
+                chatHistory = new List<ChatMessage>(_chatHistory);
             }
 
-            return history;
+            return chatHistory;
         }
 
         /// <summary>
@@ -162,7 +162,7 @@ namespace YachtDice.Gateway
 
             lock (_syncRoot)
             {
-                _history.Add(message);
+                _chatHistory.Add(message);
                 messageHandler = _messageReceived;
             }
 
