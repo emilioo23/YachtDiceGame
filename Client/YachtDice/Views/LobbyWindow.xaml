@@ -153,14 +153,7 @@
                             <ComboBox x:Name="MaxPlayersComboBox"
                                       Padding="10,8"
                                       FontSize="17"
-                                      SelectedIndex="2"
-                                      SelectionChanged="SettingsComboBox_SelectionChanged">
-
-                                <ComboBoxItem Content="2"/>
-                                <ComboBoxItem Content="3"/>
-                                <ComboBoxItem Content="4"/>
-
-                            </ComboBox>
+                                      SelectionChanged="SettingsComboBox_SelectionChanged"/>
                         </StackPanel>
                     </Grid>
 

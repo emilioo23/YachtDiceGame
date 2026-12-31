@@ -28,6 +28,8 @@ namespace YachtDice.Views
     {
         private const int EmptyLength = 0;
         private const int MaxRoomNameLength = 30;
+        private const int MinRoomPlayers = 2;
+        private const int MaxRoomPlayers = 4;
         private const double SelectedBorderThickness = 2.0;
         private const double UnselectedBorderThickness = 1.5;
         private const string DifficultyKeyPrefix = "Lobby_Difficulty_";
@@ -58,6 +60,7 @@ namespace YachtDice.Views
             InitializeComponent();
             RoomNameTextBox.MaxLength = MaxRoomNameLength;
             FillComputerDifficulties();
+            FillMaxPlayers();
 
             _roomGateway = roomGateway ?? throw new ArgumentNullException(nameof(roomGateway),
                 LogMessages.NullRoomGatewayMessage);
@@ -164,6 +167,25 @@ namespace YachtDice.Views
             }
         }
 
+        private void FillMaxPlayers()
+        {
+            for (int playerCount = MinRoomPlayers; playerCount <= MaxRoomPlayers; playerCount++)
+            {
+                var playerCountComboBoxItem = new ComboBoxItem
+                {
+                    Content = playerCount.ToString(CultureInfo.CurrentCulture),
+                    Tag = playerCount
+                };
+
+                MaxPlayersComboBox.Items.Add(playerCountComboBoxItem);
+
+                if (playerCount == MaxRoomPlayers)
+                {
+                    MaxPlayersComboBox.SelectedItem = playerCountComboBoxItem;
+                }
+            }
+        }
+
         private static string ReadTag(FrameworkElement clickedElement)
         {
             return (string)clickedElement.Tag;
@@ -171,7 +193,7 @@ namespace YachtDice.Views
 
         private static int ParseMaxPlayers(ComboBoxItem maxPlayersComboBoxItem)
         {
-            return int.Parse((string)maxPlayersComboBoxItem.Content, CultureInfo.InvariantCulture);
+            return (int)maxPlayersComboBoxItem.Tag;
         }
 
         private Window ReopenWindow()
