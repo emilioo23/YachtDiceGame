@@ -35,9 +35,11 @@ namespace YachtDice.Server.Logic.Passkeys
             private readonly byte[] _data;
             private int _position;
 
-            public DerReader(byte[] data)
+            public DerReader(byte[] derBytes)
             {
-                _data = data ?? throw new ArgumentNullException(nameof(data), LogMessages.DerReaderNullDataMessage);
+                _data = derBytes ?? throw new ArgumentNullException(
+                    nameof(derBytes),
+                    LogMessages.DerReaderNullDataMessage);
             }
 
             public bool IsAtEnd => _position == _data.Length;

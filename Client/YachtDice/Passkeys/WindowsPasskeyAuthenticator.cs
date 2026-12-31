@@ -357,24 +357,24 @@ namespace YachtDice.Passkeys
 
         private static string ToText(IntPtr pointer, uint size)
         {
-            var data = new byte[size];
+            var memoryBytes = new byte[size];
 
             if (size > 0)
             {
-                Marshal.Copy(pointer, data, 0, data.Length);
+                Marshal.Copy(pointer, memoryBytes, 0, memoryBytes.Length);
             }
 
-            return Base64Url.Encode(data);
+            return Base64Url.Encode(memoryBytes);
         }
 
         private static byte[] DecodeOrThrow(string encodedText)
         {
-            if (!Base64Url.TryDecode(encodedText, out byte[] data))
+            if (!Base64Url.TryDecode(encodedText, out byte[] decodedBytes))
             {
                 throw new PasskeyException(LogMessages.InvalidBase64Message);
             }
 
-            return data;
+            return decodedBytes;
         }
 
         private sealed class Ceremony

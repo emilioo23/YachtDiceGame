@@ -51,11 +51,13 @@ namespace YachtDice.Client.Tests.Connection
         {
             var gate = new ConnectionLossGate();
 
-            bool[] results = Enumerable.Range(FirstCaller, Callers)
+            bool[] entryResults = Enumerable.Range(FirstCaller, Callers)
                 .AsParallel()
                 .Select(caller => gate.TryEnter())
                 .ToArray();
-            Assert.Equal(SingleWinner, results.Count(isFirst => isFirst));
+            int winnerCountResult = entryResults.Count(isFirst => isFirst);
+
+            Assert.Equal(SingleWinner, winnerCountResult);
         }
 
         [Fact]

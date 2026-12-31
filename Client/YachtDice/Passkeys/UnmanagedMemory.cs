@@ -17,13 +17,13 @@ namespace YachtDice.Passkeys
         /// <summary>
         /// Copies the bytes to unmanaged memory.
         /// </summary>
-        /// <param name="data">Bytes to copy.</param>
+        /// <param name="bytesToCopy">Bytes to copy.</param>
         /// <returns>Pointer to the copy.</returns>
-        public IntPtr CopyBytes(byte[] data)
+        public IntPtr CopyBytes(byte[] bytesToCopy)
         {
-            IntPtr block = Marshal.AllocHGlobal(Math.Max(data.Length, MinimumBlockSize));
+            IntPtr block = Marshal.AllocHGlobal(Math.Max(bytesToCopy.Length, MinimumBlockSize));
 
-            Marshal.Copy(data, FirstByteIndex, block, data.Length);
+            Marshal.Copy(bytesToCopy, FirstByteIndex, block, bytesToCopy.Length);
             _blocks.Add(block);
 
             return block;

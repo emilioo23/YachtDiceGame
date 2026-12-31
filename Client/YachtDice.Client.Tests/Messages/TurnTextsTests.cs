@@ -1,5 +1,4 @@
-﻿using System.Globalization;
-using Xunit;
+﻿using Xunit;
 using YachtDice.Client.Logic.Game;
 using YachtDice.GameServiceReference;
 using YachtDice.Messages;

@@ -124,11 +124,11 @@ namespace YachtDice.Server.Tests.Passkeys
         /// <summary>
         /// Signs data with the key of the authenticator in the DER format.
         /// </summary>
-        /// <param name="data">Data to sign.</param>
+        /// <param name="contentToSign">Data to sign.</param>
         /// <returns>The signature in DER format.</returns>
-        public byte[] SignDer(byte[] data)
+        public byte[] SignDer(byte[] contentToSign)
         {
-            return ToDer(_key.SignData(data, HashAlgorithmName.SHA256));
+            return ToDer(_key.SignData(contentToSign, HashAlgorithmName.SHA256));
         }
 
         /// <summary>
@@ -163,10 +163,10 @@ namespace YachtDice.Server.Tests.Passkeys
             return signature;
         }
 
-        private static byte[] ToDerInteger(byte[] number)
+        private static byte[] ToDerInteger(byte[] integerBytes)
         {
             Func<byte, bool> isZero = numberByte => numberByte == 0;
-            byte[] trimmedNumber = number.SkipWhile(isZero).ToArray();
+            byte[] trimmedNumber = integerBytes.SkipWhile(isZero).ToArray();
             byte[] content = trimmedNumber;
 
             if (trimmedNumber.Length == 0)
@@ -245,13 +245,13 @@ namespace YachtDice.Server.Tests.Passkeys
             return attestationObject;
         }
 
-        private static byte[] ComputeHash(byte[] data)
+        private static byte[] ComputeHash(byte[] contentToHash)
         {
             byte[] hash;
 
             using (SHA256 algorithm = SHA256.Create())
             {
-                hash = algorithm.ComputeHash(data);
+                hash = algorithm.ComputeHash(contentToHash);
             }
 
             return hash;

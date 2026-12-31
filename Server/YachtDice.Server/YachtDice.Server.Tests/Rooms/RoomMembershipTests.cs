@@ -128,9 +128,9 @@ namespace YachtDice.Server.Tests.Rooms
             _context.FriendClient.IsOpen = false;
             _membership.Disconnect(_context.Host, _context.HostClient);
 
-            RoomResult result = _membership.Disconnect(_context.Friend, _context.FriendClient);
+            RoomResult roomResult = _membership.Disconnect(_context.Friend, _context.FriendClient);
 
-            Assert.Equal(RoomStatus.Success, result.Status);
+            Assert.Equal(RoomStatus.Success, roomResult.Status);
         }
 
         [Fact]

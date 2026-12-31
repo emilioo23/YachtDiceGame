@@ -42,11 +42,13 @@ namespace YachtDice.Server.Logic.Passkeys
         /// <summary>
         /// Initializes a reader that starts at the first byte of the data.
         /// </summary>
-        /// <param name="data">Bytes to read.</param>
+        /// <param name="cborBytes">Bytes to read.</param>
         /// <exception cref="ArgumentNullException">The data is null.</exception>
-        public CborReader(byte[] data)
+        public CborReader(byte[] cborBytes)
         {
-            _data = data ?? throw new ArgumentNullException(nameof(data), LogMessages.CborReaderNullDataMessage);
+            _data = cborBytes ?? throw new ArgumentNullException(
+                nameof(cborBytes),
+                LogMessages.CborReaderNullDataMessage);
         }
 
         /// <summary>
@@ -208,14 +210,14 @@ namespace YachtDice.Server.Logic.Passkeys
                 throw new FormatException(LogMessages.CborReaderInvalidDataMessage);
             }
 
-            var items = new List<object>();
+            var arrayItems = new List<object>();
 
             for (int itemIndex = 0; itemIndex < itemCount; itemIndex++)
             {
-                items.Add(ReadItem(depth + 1));
+                arrayItems.Add(ReadItem(depth + 1));
             }
 
-            return items;
+            return arrayItems;
         }
 
         private Dictionary<object, object> ReadMap(int pairCount, int depth)

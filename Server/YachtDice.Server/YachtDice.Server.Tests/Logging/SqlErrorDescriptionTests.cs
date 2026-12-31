@@ -59,9 +59,9 @@ namespace YachtDice.Server.Tests.Logging
         [InlineData(ConnectionRefusedNumber, ConnectionRefusedExpected)]
         [InlineData(LoginDisabledNumber, LoginDisabledExpected)]
         [InlineData(UnclassifiedNumber, UnclassifiedExpected)]
-        public void Describe_SqlErrorNumber_WritesTheCauseAndTheNumber(int number, string textExpected)
+        public void Describe_SqlErrorNumber_WritesTheCauseAndTheNumber(int errorNumber, string textExpected)
         {
-            string textResult = SqlErrorDescription.Describe(number);
+            string textResult = SqlErrorDescription.Describe(errorNumber);
 
             Assert.Equal(textExpected, textResult);
         }

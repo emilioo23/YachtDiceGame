@@ -434,13 +434,13 @@ namespace YachtDice.Server.Logic.Passkeys
             return isForThisGame && isUserConfirmed;
         }
 
-        private static byte[] ComputeHash(byte[] data)
+        private static byte[] ComputeHash(byte[] contentToHash)
         {
             byte[] hash;
 
             using (SHA256 algorithm = SHA256.Create())
             {
-                hash = algorithm.ComputeHash(data);
+                hash = algorithm.ComputeHash(contentToHash);
             }
 
             return hash;

@@ -120,11 +120,11 @@ namespace YachtDice.Server.Tests.Passkeys
 
         private static byte[] CreateData(byte flags)
         {
-            byte[] data = new byte[CounterLastOffset + 1];
+            byte[] authenticatorDataBytes = new byte[CounterLastOffset + 1];
 
-            data[FlagsOffset] = flags;
+            authenticatorDataBytes[FlagsOffset] = flags;
 
-            return data;
+            return authenticatorDataBytes;
         }
 
         private static byte[] ReadRegistrationData(FakeAuthenticator authenticator)

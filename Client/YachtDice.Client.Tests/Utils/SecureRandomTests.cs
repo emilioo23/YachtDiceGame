@@ -67,9 +67,9 @@ namespace YachtDice.Client.Tests.Utils
         {
             var random = new SecureRandom();
 
-            double value = random.NextDouble();
+            double drawnValue = random.NextDouble();
 
-            Assert.InRange(value, UnitMinimum, UnitMaximum);
+            Assert.InRange(drawnValue, UnitMinimum, UnitMaximum);
         }
 
         [Fact]

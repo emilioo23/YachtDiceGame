@@ -168,20 +168,20 @@ namespace YachtDice.Client.Tests.Connection
 
         private Task<ReconnectAttemptResult> TryRestoreAsync()
         {
-            ReconnectAttemptResult result = ReconnectAttemptResult.Failed;
+            ReconnectAttemptResult attemptResult = ReconnectAttemptResult.Failed;
 
             _attempts += OneAttempt;
 
             if (_isSessionEnded)
             {
-                result = ReconnectAttemptResult.SessionEnded;
+                attemptResult = ReconnectAttemptResult.SessionEnded;
             }
             else if (_attempts > _failuresBeforeSuccess)
             {
-                result = ReconnectAttemptResult.Restored;
+                attemptResult = ReconnectAttemptResult.Restored;
             }
 
-            return Task.FromResult(result);
+            return Task.FromResult(attemptResult);
         }
 
         private Task WaitAsync(int seconds)

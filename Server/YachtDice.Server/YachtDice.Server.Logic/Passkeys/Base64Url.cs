@@ -23,17 +23,17 @@ namespace YachtDice.Server.Logic.Passkeys
         /// <summary>
         /// Writes the bytes as base64url without padding.
         /// </summary>
-        /// <param name="data">Bytes to write.</param>
+        /// <param name="bytesToEncode">Bytes to write.</param>
         /// <returns>The base64url text.</returns>
         /// <exception cref="ArgumentNullException">The bytes are null.</exception>
-        public static string Encode(byte[] data)
+        public static string Encode(byte[] bytesToEncode)
         {
-            if (data == null)
+            if (bytesToEncode == null)
             {
-                throw new ArgumentNullException(nameof(data), LogMessages.PasskeyNullDataMessage);
+                throw new ArgumentNullException(nameof(bytesToEncode), LogMessages.PasskeyNullDataMessage);
             }
 
-            string text = Convert.ToBase64String(data)
+            string text = Convert.ToBase64String(bytesToEncode)
                 .TrimEnd(Padding)
                 .Replace(StandardPlus, UrlMinus)
                 .Replace(StandardSlash, UrlUnderscore);
@@ -45,13 +45,13 @@ namespace YachtDice.Server.Logic.Passkeys
         /// Reads a base64url text, with or without padding.
         /// </summary>
         /// <param name="encodedText">Text to read.</param>
-        /// <param name="data">Bytes of the text; null if the text is not valid.</param>
+        /// <param name="decodedBytes">Bytes of the text; null if the text is not valid.</param>
         /// <returns>True if the text is valid base64url.</returns>
-        public static bool TryDecode(string encodedText, out byte[] data)
+        public static bool TryDecode(string encodedText, out byte[] decodedBytes)
         {
             var isValid = false;
 
-            data = null;
+            decodedBytes = null;
 
             if (!string.IsNullOrEmpty(encodedText) && encodedText.Length <= MaxEncodedLength)
             {
@@ -59,24 +59,24 @@ namespace YachtDice.Server.Logic.Passkeys
                 int missingPadding = (GroupSize - standard.Length % GroupSize) % GroupSize;
                 string paddedText = standard.PadRight(standard.Length + missingPadding, Padding);
 
-                isValid = TryConvert(paddedText, out data);
+                isValid = TryConvert(paddedText, out decodedBytes);
             }
 
             return isValid;
         }
 
-        private static bool TryConvert(string paddedText, out byte[] data)
+        private static bool TryConvert(string paddedText, out byte[] decodedBytes)
         {
             bool isValid;
 
             try
             {
-                data = Convert.FromBase64String(paddedText);
+                decodedBytes = Convert.FromBase64String(paddedText);
                 isValid = true;
             }
             catch (FormatException)
             {
-                data = null;
+                decodedBytes = null;
                 isValid = false;
             }
 

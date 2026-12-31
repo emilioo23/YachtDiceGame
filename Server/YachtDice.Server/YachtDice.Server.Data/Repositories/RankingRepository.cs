@@ -23,7 +23,9 @@ namespace YachtDice.Server.Data.Repositories
         /// <exception cref="DataAccessException">The database could not be queried.</exception>
         public List<PlayerRankingRecord> GetRanking()
         {
-            List<PlayerRankingRecord> ranking = DatabaseOperation.Query(SelectRanking, LogMessages.RankingFailedMessage);
+            List<PlayerRankingRecord> ranking = DatabaseOperation.Query(
+                SelectRanking,
+                LogMessages.RankingFailedMessage);
 
             return ranking;
         }

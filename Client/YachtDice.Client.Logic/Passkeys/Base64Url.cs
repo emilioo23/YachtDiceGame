@@ -18,16 +18,16 @@ namespace YachtDice.Client.Logic.Passkeys
         /// <summary>
         /// Writes the bytes as base64url without padding.
         /// </summary>
-        /// <param name="data">Bytes to write.</param>
+        /// <param name="bytesToEncode">Bytes to write.</param>
         /// <returns>The base64url text.</returns>
-        public static string Encode(byte[] data)
+        public static string Encode(byte[] bytesToEncode)
         {
-            if (data == null)
+            if (bytesToEncode == null)
             {
-                throw new ArgumentNullException(nameof(data), LogMessages.NullDataMessage);
+                throw new ArgumentNullException(nameof(bytesToEncode), LogMessages.NullDataMessage);
             }
 
-            return Convert.ToBase64String(data)
+            return Convert.ToBase64String(bytesToEncode)
                 .TrimEnd(Padding)
                 .Replace(StandardPlus, UrlMinus)
                 .Replace(StandardSlash, UrlUnderscore);
@@ -37,13 +37,13 @@ namespace YachtDice.Client.Logic.Passkeys
         /// Reads a base64url text, with or without padding.
         /// </summary>
         /// <param name="encodedText">Text to read.</param>
-        /// <param name="data">The bytes, or null if the text is not valid.</param>
+        /// <param name="decodedBytes">The bytes, or null if the text is not valid.</param>
         /// <returns>True if the text is valid base64url.</returns>
-        public static bool TryDecode(string encodedText, out byte[] data)
+        public static bool TryDecode(string encodedText, out byte[] decodedBytes)
         {
             var isValid = false;
 
-            data = null;
+            decodedBytes = null;
 
             if (!string.IsNullOrEmpty(encodedText))
             {
@@ -52,12 +52,14 @@ namespace YachtDice.Client.Logic.Passkeys
 
                 try
                 {
-                    data = Convert.FromBase64String(standard.PadRight(standard.Length + missingPadding, Padding));
+                    string paddedText = standard.PadRight(standard.Length + missingPadding, Padding);
+
+                    decodedBytes = Convert.FromBase64String(paddedText);
                     isValid = true;
                 }
                 catch (FormatException)
                 {
-                    data = null;
+                    decodedBytes = null;
                 }
             }
 

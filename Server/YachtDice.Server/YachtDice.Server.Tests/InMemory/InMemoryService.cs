@@ -43,12 +43,12 @@ namespace YachtDice.Server.Tests.InMemory
         /// <summary>
         /// Runs an operation that needs data from the client.
         /// </summary>
-        /// <param name="data">Data that the client sent.</param>
+        /// <param name="clientData">Data that the client sent.</param>
         /// <param name="operation">Operation to run.</param>
         /// <returns>The result of the operation.</returns>
-        public string RunWithData(string data, Func<string> operation)
+        public string RunWithData(string clientData, Func<string> operation)
         {
-            return Execute(data, operation);
+            return Execute(clientData, operation);
         }
     }
 }
