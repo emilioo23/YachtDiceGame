@@ -68,6 +68,7 @@ namespace YachtDice.Views
             _actions = actions ?? throw new ArgumentNullException(nameof(actions), LogMessages.NullDependencyMessage);
             LanguageSwitcherControl.ReopenWindowFunc = ReopenWindow;
             _roomGateway.RoomChanged += HandleRoomChanged;
+            _roomGateway.Session.Services.ConnectionLoss.ReturningToLogin += HandleReturnToLogin;
             Closed += HandleWindowClosed;
 
             _chatSession = new ChatSession(_chat, _roomGateway.PlayerId);
@@ -194,6 +195,11 @@ namespace YachtDice.Views
         private static int ParseMaxPlayers(ComboBoxItem maxPlayersComboBoxItem)
         {
             return (int)maxPlayersComboBoxItem.Tag;
+        }
+
+        private void HandleReturnToLogin()
+        {
+            _isLeavingOnClose = false;
         }
 
         private Window ReopenWindow()
@@ -450,6 +456,7 @@ namespace YachtDice.Views
         {
             _isClosed = true;
             _roomGateway.RoomChanged -= HandleRoomChanged;
+            _roomGateway.Session.Services.ConnectionLoss.ReturningToLogin -= HandleReturnToLogin;
             _chatSession.Detach();
             _friendsPanel.Stop();
             _invitationListener.Stop();

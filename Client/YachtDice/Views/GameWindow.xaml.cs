@@ -59,6 +59,7 @@ namespace YachtDice.Views
         private readonly AppLogger _logger = new AppLogger(typeof(GameWindow));
 
         private bool _isLeavingOnClose = true;
+        private bool _isReturningToLogin;
         private bool _isClosed;
         private bool _isCloseAllowed;
         private bool _isAskingToClose;
@@ -151,6 +152,7 @@ namespace YachtDice.Views
         private void HandleReturnToLogin()
         {
             _isCloseAllowed = true;
+            _isReturningToLogin = true;
         }
 
         private void SwitchTo(Window nextWindow)
@@ -615,7 +617,7 @@ namespace YachtDice.Views
             _gameGateway.GameChanged -= HandleGameChanged;
             await _gameGateway.CloseAsync();
 
-            if (_isLeavingOnClose)
+            if (_isLeavingOnClose && !_isReturningToLogin)
             {
                 await LobbyNavigator.LeaveRoomAsync(_chat, _roomGateway);
             }
