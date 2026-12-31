@@ -17,25 +17,12 @@ namespace YachtDice.Utils
         private readonly AppLogger _logger = new AppLogger(typeof(PreferencesStore));
 
         /// <summary>
-        /// Reads the preferences saved in the last session without blocking the window that is open.
+        /// Reads the preferences saved in the last session. The game reads them when it starts, before any window
+        /// is open and without waiting for another task, so the language is set in the thread of the windows and
+        /// stays set.
         /// </summary>
         /// <returns>The saved preferences, checked, or the default ones when they cannot be read.</returns>
-        public async Task<UserPreferences> LoadAsync()
-        {
-            return await Task.Run(Load);
-        }
-
-        /// <summary>
-        /// Saves the preferences so the next session starts with them, without blocking the window that is open.
-        /// </summary>
-        /// <param name="preferences">Current preferences of the player.</param>
-        /// <returns>A task that ends when the preferences are written.</returns>
-        public async Task SaveAsync(UserPreferences preferences)
-        {
-            await Task.Run(() => Save(preferences));
-        }
-
-        private UserPreferences Load()
+        public UserPreferences Load()
         {
             var preferences = new UserPreferences();
 
@@ -59,6 +46,16 @@ namespace YachtDice.Utils
             }
 
             return preferences.Normalize();
+        }
+
+        /// <summary>
+        /// Saves the preferences so the next session starts with them, without blocking the window that is open.
+        /// </summary>
+        /// <param name="preferences">Current preferences of the player.</param>
+        /// <returns>A task that ends when the preferences are written.</returns>
+        public async Task SaveAsync(UserPreferences preferences)
+        {
+            await Task.Run(() => Save(preferences));
         }
 
         private void Save(UserPreferences preferences)

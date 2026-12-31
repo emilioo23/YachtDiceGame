@@ -96,7 +96,7 @@ namespace YachtDice
             base.OnExit(e);
         }
 
-        private async void App_Startup(object sender, StartupEventArgs e)
+        private void App_Startup(object sender, StartupEventArgs e)
         {
             _logger.Info(LogMessages.StartedLogMessage);
             DispatcherUnhandledException += HandleDispatcherUnhandledException;
@@ -106,7 +106,7 @@ namespace YachtDice
             _provider = ClientRegistration.CreateProvider();
             _services = _provider.GetRequiredService<ClientServices>();
             _clickSounds = new SoundEffectPlayer(_services.Audio);
-            ApplyPreferences(await _preferencesStore.LoadAsync());
+            ApplyPreferences(_preferencesStore.Load());
             EventManager.RegisterClassHandler(
                 typeof(ButtonBase),
                 ButtonBase.ClickEvent,
