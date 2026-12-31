@@ -356,6 +356,13 @@
         public const string JoinFailedLogMessage = "The player could not join the chat of the room.";
 
         /// <summary>
+        /// Log entry format: The language of the saved preferences and the language of the window thread after
+        /// applying it.
+        /// </summary>
+        public const string LanguageAppliedLogFormat =
+            "Language of the saved preferences: {0}. Language of the window thread after applying it: {1}.";
+
+        /// <summary>
         /// Log entry: The saved preferences could not be read, the defaults are used.
         /// </summary>
         public const string LoadFailedLogMessage = "The saved preferences could not be read, the defaults are used.";

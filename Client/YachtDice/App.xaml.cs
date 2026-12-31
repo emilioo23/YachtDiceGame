@@ -144,6 +144,11 @@ namespace YachtDice
         private void ApplyPreferences(UserPreferences preferences)
         {
             SetCulture(preferences.CultureCode);
+            _logger.Info(string.Format(
+                CultureInfo.InvariantCulture,
+                LogMessages.LanguageAppliedLogFormat,
+                preferences.CultureCode,
+                CurrentCultureCode));
             SetTheme(preferences.IsDarkTheme);
             _services.Audio.SetEffectsEnabled(preferences.AreEffectsEnabled);
             _services.Audio.SetMusicMuted(preferences.IsMusicMuted);
