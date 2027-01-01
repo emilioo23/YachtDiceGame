@@ -199,28 +199,26 @@ namespace YachtDice.Server.Data.Repositories
 
         private static void SaveEntry(YachtDiceContext context, Scorecard scorecard, ScoreRecord score)
         {
-            Func<Category, bool> hasName = candidate => candidate.Name == score.CategoryName;
-            Category category = context.Category.Local.FirstOrDefault(hasName);
+            Func<ScorecardEntry, bool> isOfCategory =
+                scorecardEntry => scorecardEntry.Category.Name == score.CategoryName;
+            ScorecardEntry savedEntry = scorecard.ScorecardEntry.FirstOrDefault(isOfCategory);
 
-            if (category != null)
+            if (savedEntry == null)
             {
-                Func<ScorecardEntry, bool> isOfCategory = scorecardEntry => scorecardEntry.CategoryId == category.Id;
-                ScorecardEntry savedEntry = scorecard.ScorecardEntry.FirstOrDefault(isOfCategory);
+                Func<Category, bool> hasName = candidate => candidate.Name == score.CategoryName;
+                Category category = context.Category.Local.FirstOrDefault(hasName)
+                    ?? context.Category.Add(new Category { Name = score.CategoryName });
 
-                if (savedEntry == null)
+                scorecard.ScorecardEntry.Add(new ScorecardEntry
                 {
-                    scorecard.ScorecardEntry.Add(new ScorecardEntry
-                    {
-                        Category = category,
-                        CategoryId = category.Id,
-                        Points = score.Points,
-                        IsUsed = true
-                    });
-                }
-                else
-                {
-                    savedEntry.Points = score.Points;
-                }
+                    Category = category,
+                    Points = score.Points,
+                    IsUsed = true
+                });
+            }
+            else
+            {
+                savedEntry.Points = score.Points;
             }
         }
 

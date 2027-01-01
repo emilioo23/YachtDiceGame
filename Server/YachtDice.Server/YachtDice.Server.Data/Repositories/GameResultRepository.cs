@@ -47,17 +47,15 @@ namespace YachtDice.Server.Data.Repositories
             foreach (ScoreRecord score in player.Scores)
             {
                 Func<Category, bool> hasName = category => category.Name == score.CategoryName;
-                Category savedCategory = context.Category.Local.FirstOrDefault(hasName);
+                Category savedCategory = context.Category.Local.FirstOrDefault(hasName)
+                    ?? context.Category.Add(new Category { Name = score.CategoryName });
 
-                if (savedCategory != null)
+                scorecard.ScorecardEntry.Add(new ScorecardEntry
                 {
-                    scorecard.ScorecardEntry.Add(new ScorecardEntry
-                    {
-                        Category = savedCategory,
-                        Points = score.Points,
-                        IsUsed = score.IsUsed
-                    });
-                }
+                    Category = savedCategory,
+                    Points = score.Points,
+                    IsUsed = score.IsUsed
+                });
             }
 
             context.Scorecard.Add(scorecard);
