@@ -107,6 +107,7 @@
     <Compile Include="Repositories\FriendRepository.cs" />
     <Compile Include="Repositories\FriendshipStatus.cs" />
     <Compile Include="Repositories\GameHistoryRepository.cs" />
+    <Compile Include="Repositories\GameResultRepository.cs" />
     <Compile Include="Repositories\CheckpointPlayerRecord.cs" />
     <Compile Include="Repositories\GameCheckpointRecord.cs" />
     <Compile Include="Repositories\GameCheckpointRepository.cs" />
