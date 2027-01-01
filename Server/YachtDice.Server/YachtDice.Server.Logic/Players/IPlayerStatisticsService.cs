@@ -28,7 +28,7 @@ namespace YachtDice.Server.Logic.Players
         /// </summary>
         /// <param name="playerName">Name of the player who asks.</param>
         /// <param name="gameId">Identifier of the game.</param>
-        /// <returns>The scorecards of the registered players; an empty list if the player did not take part.</returns>
+        /// <returns>The scorecards of the players; an empty list if the player did not take part.</returns>
         /// <exception cref="DataAccessException">The scorecards could not be read.</exception>
         List<SavedScorecard> GetScorecards(string playerName, int gameId);
     }

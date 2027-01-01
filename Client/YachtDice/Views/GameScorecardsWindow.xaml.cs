@@ -11,7 +11,7 @@ using YachtDice.PlayerServiceReference;
 namespace YachtDice.Views
 {
     /// <summary>
-    /// Dialog that shows the scorecards of every registered player of a past game.
+    /// Dialog that shows the scorecards of every player of a past game.
     /// </summary>
     public partial class GameScorecardsWindow : Window
     {

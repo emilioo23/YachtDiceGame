@@ -13,6 +13,7 @@ namespace YachtDice.Server.Data.Repositories
         /// </summary>
         /// <param name="playerId">Identifier of the player.</param>
         /// <returns>The results of the player, or an empty list if there are none.</returns>
+        /// <exception cref="DataAccessException">The database could not be queried.</exception>
         List<GameHistoryPlayer> FindByPlayerId(int playerId);
 
         /// <summary>
@@ -34,10 +35,11 @@ namespace YachtDice.Server.Data.Repositories
         List<PlayedGameRecord> FindRecentGames(int playerId, int maxGames);
 
         /// <summary>
-        /// Finds the saved scorecards of a game, one for each registered player.
+        /// Finds the saved scorecards of a game, one for each player. The name is null in the ones of the computer.
         /// </summary>
         /// <param name="gameId">Identifier of the game.</param>
         /// <returns>The scorecards, or an empty list if the game has none.</returns>
+        /// <exception cref="DataAccessException">The database could not be queried.</exception>
         List<ScorecardRecord> FindScorecards(int gameId);
     }
 }

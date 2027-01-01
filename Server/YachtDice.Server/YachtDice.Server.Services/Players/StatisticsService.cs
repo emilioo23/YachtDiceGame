@@ -80,7 +80,7 @@ namespace YachtDice.Server.Services.Players
         /// </summary>
         /// <param name="sessionToken">Token of the session of the player who asks.</param>
         /// <param name="gameId">Identifier of the game.</param>
-        /// <returns>The scorecards of the registered players, or an empty list.</returns>
+        /// <returns>The scorecards of the players, or an empty list.</returns>
         public List<Contracts.SavedScorecard> GetGameScorecards(string sessionToken, int gameId)
         {
             List<Contracts.SavedScorecard> scorecards = ExecuteForPlayer(
