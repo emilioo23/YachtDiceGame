@@ -11,9 +11,10 @@ namespace YachtDice.Server.Services.Players
     using LogicAuth = YachtDice.Server.Logic.Authentication;
 
     /// <summary>
-    /// Implements the player registration service contract for the server.
+    /// Implements the player registration service contract for the server. Several players can register at the same
+    /// time, so a slow email server does not stop the others.
     /// </summary>
-    [ServiceBehavior(InstanceContextMode = InstanceContextMode.Single, ConcurrencyMode = ConcurrencyMode.Single)]
+    [ServiceBehavior(InstanceContextMode = InstanceContextMode.Single, ConcurrencyMode = ConcurrencyMode.Multiple)]
     public class PlayerRegistrationService : ServiceBase, Contracts.IPlayerRegistrationService
     {
         private readonly LogicAuth.IRegistrationService _registrationLogic;

@@ -12,6 +12,8 @@ namespace YachtDice.Server.Data.Repositories
     /// </summary>
     public class PlayerRegistrationRepository : IPlayerRegistrationRepository
     {
+        private const string DefaultAvatarImage = "avatar_01";
+
         private readonly AccountEraser _accountEraser = new AccountEraser();
 
         /// <summary>
@@ -49,7 +51,7 @@ namespace YachtDice.Server.Data.Repositories
         }
 
         /// <summary>
-        /// Saves a new player in the database.
+        /// Saves a new player in the database. The avatar of the player is added when the table does not have it.
         /// </summary>
         /// <param name="player">Player entity to save.</param>
         /// <exception cref="DataAccessException">The player could not be saved.</exception>
@@ -60,7 +62,7 @@ namespace YachtDice.Server.Data.Repositories
                 throw new ArgumentNullException(nameof(player), LogMessages.NullPlayerMessage);
             }
 
-            DatabaseOperation.Save(context => context.Player.Add(player), LogMessages.PlayerSaveFailedMessage);
+            DatabaseOperation.Save(context => AddWithAvatar(context, player), LogMessages.PlayerSaveFailedMessage);
         }
 
         /// <summary>
@@ -82,6 +84,13 @@ namespace YachtDice.Server.Data.Repositories
                 LogMessages.PlayerDeleteFailedMessage);
 
             return playerIds.Count;
+        }
+
+        private static void AddWithAvatar(YachtDiceContext context, Player player)
+        {
+            player.Avatar = context.Avatar.Find(player.AvatarId)
+                ?? context.Avatar.Add(new Avatar { ImageUrl = DefaultAvatarImage });
+            context.Player.Add(player);
         }
 
         private static List<int> SelectUnverifiedIds(

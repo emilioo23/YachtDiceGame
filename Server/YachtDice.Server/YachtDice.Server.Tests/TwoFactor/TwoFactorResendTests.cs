@@ -78,9 +78,9 @@ namespace YachtDice.Server.Tests.TwoFactor
         }
 
         [Fact]
-        public void ResendPlayerCode_ChallengeNotIssuedByTheServer_ReturnsCodeSentWithoutSendingAnything()
+        public void ResendPlayerCode_ChallengeNotIssuedByTheServer_ReturnsPlayerNotFoundWithoutSendingAnything()
         {
-            var outcomeExpected = new { Status = ResendCodeStatus.CodeSent, SentCount = 0 };
+            var outcomeExpected = new { Status = ResendCodeStatus.PlayerNotFound, SentCount = 0 };
             CodeDelivery delivery = CreateDelivery();
             delivery.OwnerName = string.Empty;
 

@@ -17,7 +17,7 @@
         /// <summary>A new code was generated but the email could not be sent.</summary>
         CodeSendFailed,
 
-        /// <summary>There is no player registered with the given email.</summary>
+        /// <summary>No player is waiting for a code with the given challenge or email.</summary>
         PlayerNotFound
     }
 }

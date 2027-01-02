@@ -726,6 +726,9 @@
   <data name="TwoFactor_ErrorCodeExpired" xml:space="preserve">
     <value>El código expiró. Solicita uno nuevo con el enlace de reenvío.</value>
   </data>
+  <data name="TwoFactor_ErrorVerificationEnded" xml:space="preserve">
+    <value>Esta verificación ya no es válida. Vuelve al inicio de sesión y entra con tu cuenta para recibir otro código.</value>
+  </data>
   <data name="TwoFactor_ErrorResendTooSoon" xml:space="preserve">
     <value>Espera unos segundos antes de solicitar otro código.</value>
   </data>

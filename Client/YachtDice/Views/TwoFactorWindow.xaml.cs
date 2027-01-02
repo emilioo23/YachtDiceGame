@@ -305,6 +305,9 @@ namespace YachtDice.Views
                 case AuthResendResult.ResendTooSoon:
                     CustomDialogWindow.ShowMessage(this, Strings.TwoFactor_ErrorResendTooSoon);
                     break;
+                case AuthResendResult.PlayerNotFound:
+                    CustomDialogWindow.ShowMessage(this, Strings.TwoFactor_ErrorVerificationEnded);
+                    break;
                 case AuthResendResult.VerificationLocked:
                     CustomDialogWindow.ShowMessage(this, Strings.Dialogs_TooManyAttempts);
                     break;

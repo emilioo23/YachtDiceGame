@@ -4093,6 +4093,15 @@ namespace YachtDice.Resources {
         }
         
         /// <summary>
+        ///   Busca una cadena traducida similar a Esta verificación ya no es válida. Vuelve al inicio de sesión y entra con tu cuenta para recibir otro código..
+        /// </summary>
+        public static string TwoFactor_ErrorVerificationEnded {
+            get {
+                return ResourceManager.GetString("TwoFactor_ErrorVerificationEnded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Busca una cadena traducida similar a Reenviar.
         /// </summary>
         public static string TwoFactor_LinkResend {

@@ -24,7 +24,7 @@ namespace YachtDice.Server.Contracts.TwoFactor
         [EnumMember]
         CodeSendFailed,
 
-        /// <summary>There is no player registered with the given email.</summary>
+        /// <summary>No player is waiting for a code with the given challenge or email.</summary>
         [EnumMember]
         PlayerNotFound
     }

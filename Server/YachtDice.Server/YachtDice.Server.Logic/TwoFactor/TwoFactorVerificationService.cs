@@ -143,7 +143,8 @@ namespace YachtDice.Server.Logic.TwoFactor
         /// <param name="email">The player's email address.</param>
         /// <param name="delivery">The session challenge and the culture name for email localization.</param>
         /// <returns>
-        /// Result status of the resend process. A code is only sent when the challenge was issued to that email;
+        /// Result status of the resend process. The player is not found when the server does not know the challenge,
+        /// for example after a restart. A code is only sent when the challenge was issued to that email;
         /// for any other email the answer is the same as for a sent code, so the screen cannot be used to find
         /// out which emails have an account (section 8.8 of the standard).
         /// </returns>
@@ -158,7 +159,11 @@ namespace YachtDice.Server.Logic.TwoFactor
             Player player = _playerRepository.FindByEmail(email).FirstOrDefault();
             ResendCodeStatus status = ResendCodeStatus.CodeSent;
 
-            if (IsOwnerOfTheChallenge(player, delivery))
+            if (string.IsNullOrEmpty(delivery.OwnerName))
+            {
+                status = ResendCodeStatus.PlayerNotFound;
+            }
+            else if (IsOwnerOfTheChallenge(player, delivery))
             {
                 status = ResendTo(player, delivery);
             }
@@ -215,10 +220,7 @@ namespace YachtDice.Server.Logic.TwoFactor
 
         private static bool IsOwnerOfTheChallenge(Player player, CodeDelivery delivery)
         {
-            bool hasOwner = !string.IsNullOrEmpty(delivery.OwnerName);
-            bool isSameName = string.Equals(player?.DisplayName, delivery.OwnerName, StringComparison.Ordinal);
-
-            return hasOwner && isSameName;
+            return string.Equals(player?.DisplayName, delivery.OwnerName, StringComparison.Ordinal);
         }
 
         private ResendCodeStatus ResendTo(Player player, CodeDelivery delivery)
