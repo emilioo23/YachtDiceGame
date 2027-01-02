@@ -90,7 +90,7 @@ namespace YachtDice.Server.Data.Repositories
             DateTime registeredBefore)
         {
             Expression<Func<Player, bool>> isExpiredUnverified =
-                player => player.State == unverifiedState && player.RegDate < registeredBefore;
+                player => player.State == unverifiedState && player.RegistrationDate < registeredBefore;
 
             return context.Player.Where(isExpiredUnverified).Select(player => player.Id).ToList();
         }

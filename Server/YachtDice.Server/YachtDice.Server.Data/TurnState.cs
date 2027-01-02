@@ -23,7 +23,7 @@ namespace YachtDice.Server.Data
         public int Id { get; set; }
         public int GameId { get; set; }
         public int PlayerId { get; set; }
-        public Nullable<int> RollNum { get; set; }
+        public Nullable<int> RollNumber { get; set; }
     
         public virtual GameHistory GameHistory { get; set; }
         public virtual Player Player { get; set; }

@@ -41,7 +41,7 @@ namespace YachtDice.Server.Data.Repositories
             {
                 GameHistory = game,
                 UpperBonus = player.HasUpperBonus,
-                YachtBonusCt = player.YachtBonusCount
+                YachtBonusCount = player.YachtBonusCount
             };
 
             foreach (ScoreRecord score in player.Scores)

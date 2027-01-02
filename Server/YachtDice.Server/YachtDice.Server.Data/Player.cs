@@ -42,7 +42,7 @@ namespace YachtDice.Server.Data
         public string Email { get; set; }
         public string PwdHash { get; set; }
         public string State { get; set; }
-        public Nullable<System.DateTime> RegDate { get; set; }
+        public Nullable<System.DateTime> RegistrationDate { get; set; }
         public Nullable<int> XP { get; set; }
         public string DisplayName { get; set; }
         public Nullable<System.DateTime> LastUserChange { get; set; }

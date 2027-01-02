@@ -858,7 +858,7 @@
           <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="PwdHash" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="State" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
-          <Property Name="RegDate" Type="DateTime" Precision="3" />
+          <Property Name="RegistrationDate" Type="DateTime" Precision="3" />
           <Property Name="XP" Type="Int32" />
           <Property Name="DisplayName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="LastUserChange" Type="DateTime" Precision="3" />
@@ -907,10 +907,10 @@
           </Key>
           <Property Name="PlayerId" Type="Int32" Nullable="false" />
           <Property Name="Title" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="BgColor" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="BackgroundColor" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
           <Property Name="Bio" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-          <Property Name="ThemePref" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Name="LangPref" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="ThemePreference" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="LanguagePreference" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
           <Property Name="FlagCode" Type="String" MaxLength="2" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Player" Relationship="Self.FK__PLAYER_SE__Playe__1BC821DD" FromRole="PlayerSettings" ToRole="Player" />
         </EntityType>
@@ -996,7 +996,7 @@
           <Property Name="PlayerId" Type="Int32" />
           <Property Name="GameId" Type="Int32" Nullable="false" />
           <Property Name="UpperBonus" Type="Boolean" />
-          <Property Name="YachtBonusCt" Type="Int32" />
+          <Property Name="YachtBonusCount" Type="Int32" />
           <NavigationProperty Name="GameHistory" Relationship="Self.FK__SCORECARD__GameI__5D95E53A" FromRole="Scorecard" ToRole="GameHistory" />
           <NavigationProperty Name="Player" Relationship="Self.FK__SCORECARD__Playe__5E8A0973" FromRole="Scorecard" ToRole="Player" />
           <NavigationProperty Name="ScorecardEntry" Relationship="Self.FK__SCORECARD__Score__2645B050" FromRole="Scorecard" ToRole="ScorecardEntry" />
@@ -1020,7 +1020,7 @@
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="GameId" Type="Int32" Nullable="false" />
           <Property Name="PlayerId" Type="Int32" Nullable="false" />
-          <Property Name="RollNum" Type="Int32" />
+          <Property Name="RollNumber" Type="Int32" />
           <NavigationProperty Name="GameHistory" Relationship="Self.FK__TURN_STAT__GameI__6166761E" FromRole="TurnState" ToRole="GameHistory" />
           <NavigationProperty Name="Player" Relationship="Self.FK__TURN_STAT__Playe__625A9A57" FromRole="TurnState" ToRole="Player" />
           <NavigationProperty Name="RolledDie" Relationship="Self.FK_RolledDie_TurnState" FromRole="TurnState" ToRole="RolledDie" />
@@ -1663,7 +1663,7 @@
                 <ScalarProperty Name="Email" ColumnName="Email" />
                 <ScalarProperty Name="PwdHash" ColumnName="PwdHash" />
                 <ScalarProperty Name="State" ColumnName="State" />
-                <ScalarProperty Name="RegDate" ColumnName="RegDate" />
+                <ScalarProperty Name="RegistrationDate" ColumnName="RegDate" />
                 <ScalarProperty Name="XP" ColumnName="XP" />
                 <ScalarProperty Name="DisplayName" ColumnName="DisplayName" />
                 <ScalarProperty Name="LastUserChange" ColumnName="LastUserChange" />
@@ -1691,10 +1691,10 @@
               <MappingFragment StoreEntitySet="PlayerSettings">
                 <ScalarProperty Name="PlayerId" ColumnName="PlayerId" />
                 <ScalarProperty Name="Title" ColumnName="Title" />
-                <ScalarProperty Name="BgColor" ColumnName="BgColor" />
+                <ScalarProperty Name="BackgroundColor" ColumnName="BgColor" />
                 <ScalarProperty Name="Bio" ColumnName="Bio" />
-                <ScalarProperty Name="ThemePref" ColumnName="ThemePref" />
-                <ScalarProperty Name="LangPref" ColumnName="LangPref" />
+                <ScalarProperty Name="ThemePreference" ColumnName="ThemePref" />
+                <ScalarProperty Name="LanguagePreference" ColumnName="LangPref" />
                 <ScalarProperty Name="FlagCode" ColumnName="FlagCode" />
               </MappingFragment>
             </EntityTypeMapping>
@@ -1773,7 +1773,7 @@
                 <ScalarProperty Name="PlayerId" ColumnName="PlayerId" />
                 <ScalarProperty Name="GameId" ColumnName="GameId" />
                 <ScalarProperty Name="UpperBonus" ColumnName="UpperBonus" />
-                <ScalarProperty Name="YachtBonusCt" ColumnName="YachtBonusCt" />
+                <ScalarProperty Name="YachtBonusCount" ColumnName="YachtBonusCt" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -1803,7 +1803,7 @@
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="GameId" ColumnName="GameId" />
                 <ScalarProperty Name="PlayerId" ColumnName="PlayerId" />
-                <ScalarProperty Name="RollNum" ColumnName="RollNum" />
+                <ScalarProperty Name="RollNumber" ColumnName="RollNum" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

@@ -275,7 +275,7 @@ namespace YachtDice.Server.Tests.InMemory
         public int RemoveUnverifiedAccounts(string unverifiedState, DateTime registeredBefore)
         {
             Func<Player, bool> isExpiredUnverified =
-                player => player.State == unverifiedState && player.RegDate < registeredBefore;
+                player => player.State == unverifiedState && player.RegistrationDate < registeredBefore;
             List<Player> expired = _players.Where(isExpiredUnverified).ToList();
 
             foreach (Player player in expired)

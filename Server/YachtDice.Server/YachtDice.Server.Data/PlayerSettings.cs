@@ -16,10 +16,10 @@ namespace YachtDice.Server.Data
     {
         public int PlayerId { get; set; }
         public string Title { get; set; }
-        public string BgColor { get; set; }
+        public string BackgroundColor { get; set; }
         public string Bio { get; set; }
-        public string ThemePref { get; set; }
-        public string LangPref { get; set; }
+        public string ThemePreference { get; set; }
+        public string LanguagePreference { get; set; }
         public string FlagCode { get; set; }
     
         public virtual Player Player { get; set; }

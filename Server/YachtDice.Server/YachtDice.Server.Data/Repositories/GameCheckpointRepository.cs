@@ -156,7 +156,7 @@ namespace YachtDice.Server.Data.Repositories
                     Player = accounts[playerIndex],
                     PlayerId = accounts[playerIndex].Id,
                     UpperBonus = false,
-                    YachtBonusCt = NoYachtBonus
+                    YachtBonusCount = NoYachtBonus
                 });
             }
 
@@ -188,7 +188,7 @@ namespace YachtDice.Server.Data.Repositories
 
                 roomPlayer.Status = status.ToString();
                 scorecard.UpperBonus = player.HasUpperBonus;
-                scorecard.YachtBonusCt = player.YachtBonusCount;
+                scorecard.YachtBonusCount = player.YachtBonusCount;
 
                 foreach (ScoreRecord score in player.Scores.Where(isUsed))
                 {
@@ -243,7 +243,7 @@ namespace YachtDice.Server.Data.Repositories
 
                 turn.Player = currentPlayer.Player;
                 turn.PlayerId = currentPlayer.PlayerId;
-                turn.RollNum = checkpoint.RollsMade;
+                turn.RollNumber = checkpoint.RollsMade;
                 SaveDice(context, turn, checkpoint.Dice);
             }
         }
@@ -338,7 +338,7 @@ namespace YachtDice.Server.Data.Repositories
             if (turn != null)
             {
                 checkpointRecord.CurrentPlayerName = turn.Player.DisplayName;
-                checkpointRecord.RollsMade = turn.RollNum ?? NoRolls;
+                checkpointRecord.RollsMade = turn.RollNumber ?? NoRolls;
                 checkpointRecord.Dice = turn.RolledDie
                     .OrderBy(savedDie => savedDie.DiePosition)
                     .Select(ToDieRecord)
@@ -362,7 +362,7 @@ namespace YachtDice.Server.Data.Repositories
             if (scorecard != null)
             {
                 playerRecord.HasUpperBonus = scorecard.UpperBonus ?? false;
-                playerRecord.YachtBonusCount = scorecard.YachtBonusCt ?? NoYachtBonus;
+                playerRecord.YachtBonusCount = scorecard.YachtBonusCount ?? NoYachtBonus;
                 playerRecord.Scores = scorecard.ScorecardEntry.Select(ToScoreRecord).ToList();
             }
 

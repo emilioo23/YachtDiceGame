@@ -143,7 +143,7 @@ namespace YachtDice.Server.Data.Repositories
                         .Select(historyPlayer => historyPlayer.FinalScore)
                         .FirstOrDefault(),
                     HasUpperBonus = scorecard.UpperBonus ?? false,
-                    YachtBonusCount = scorecard.YachtBonusCt ?? NoYachtBonus,
+                    YachtBonusCount = scorecard.YachtBonusCount ?? NoYachtBonus,
                     Scores = scorecard.ScorecardEntry
                         .OrderBy(scorecardEntry => scorecardEntry.CategoryId)
                         .Select(scorecardEntry => new ScoreRecord

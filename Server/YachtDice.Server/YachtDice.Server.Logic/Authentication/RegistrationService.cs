@@ -247,7 +247,7 @@ namespace YachtDice.Server.Logic.Authentication
             player.Email = player.Email.Trim();
             player.PwdHash = PasswordHasher.ComputeHash(plainPassword);
             player.State = PlayerState.Unverified.ToString();
-            player.RegDate = DateTime.UtcNow;
+            player.RegistrationDate = DateTime.UtcNow;
             player.XP = InitialExperience;
             player.DisplayName = player.Username;
             player.FirstName = player.FirstName.Trim();
