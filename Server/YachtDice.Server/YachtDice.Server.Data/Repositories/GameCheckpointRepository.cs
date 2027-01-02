@@ -155,7 +155,7 @@ namespace YachtDice.Server.Data.Repositories
                 {
                     Player = accounts[playerIndex],
                     PlayerId = accounts[playerIndex].Id,
-                    UpperBonus = false,
+                    HasUpperBonus = false,
                     YachtBonusCount = NoYachtBonus
                 });
             }
@@ -187,7 +187,7 @@ namespace YachtDice.Server.Data.Repositories
                     player.HasForfeited ? RoomPlayerRecordStatus.Forfeited : RoomPlayerRecordStatus.Playing;
 
                 roomPlayer.Status = status.ToString();
-                scorecard.UpperBonus = player.HasUpperBonus;
+                scorecard.HasUpperBonus = player.HasUpperBonus;
                 scorecard.YachtBonusCount = player.YachtBonusCount;
 
                 foreach (ScoreRecord score in player.Scores.Where(isUsed))
@@ -361,7 +361,7 @@ namespace YachtDice.Server.Data.Repositories
 
             if (scorecard != null)
             {
-                playerRecord.HasUpperBonus = scorecard.UpperBonus ?? false;
+                playerRecord.HasUpperBonus = scorecard.HasUpperBonus ?? false;
                 playerRecord.YachtBonusCount = scorecard.YachtBonusCount ?? NoYachtBonus;
                 playerRecord.Scores = scorecard.ScorecardEntry.Select(ToScoreRecord).ToList();
             }

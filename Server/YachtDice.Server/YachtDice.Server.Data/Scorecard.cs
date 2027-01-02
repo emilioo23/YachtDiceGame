@@ -23,7 +23,7 @@ namespace YachtDice.Server.Data
         public int Id { get; set; }
         public Nullable<int> PlayerId { get; set; }
         public int GameId { get; set; }
-        public Nullable<bool> UpperBonus { get; set; }
+        public Nullable<bool> HasUpperBonus { get; set; }
         public Nullable<int> YachtBonusCount { get; set; }
     
         public virtual GameHistory GameHistory { get; set; }

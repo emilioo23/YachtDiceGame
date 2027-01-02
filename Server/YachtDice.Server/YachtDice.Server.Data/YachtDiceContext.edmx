@@ -995,7 +995,7 @@
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="PlayerId" Type="Int32" />
           <Property Name="GameId" Type="Int32" Nullable="false" />
-          <Property Name="UpperBonus" Type="Boolean" />
+          <Property Name="HasUpperBonus" Type="Boolean" />
           <Property Name="YachtBonusCount" Type="Int32" />
           <NavigationProperty Name="GameHistory" Relationship="Self.FK__SCORECARD__GameI__5D95E53A" FromRole="Scorecard" ToRole="GameHistory" />
           <NavigationProperty Name="Player" Relationship="Self.FK__SCORECARD__Playe__5E8A0973" FromRole="Scorecard" ToRole="Player" />
@@ -1772,7 +1772,7 @@
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="PlayerId" ColumnName="PlayerId" />
                 <ScalarProperty Name="GameId" ColumnName="GameId" />
-                <ScalarProperty Name="UpperBonus" ColumnName="UpperBonus" />
+                <ScalarProperty Name="HasUpperBonus" ColumnName="UpperBonus" />
                 <ScalarProperty Name="YachtBonusCount" ColumnName="YachtBonusCt" />
               </MappingFragment>
             </EntityTypeMapping>

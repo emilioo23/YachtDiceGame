@@ -40,7 +40,7 @@ namespace YachtDice.Server.Data.Repositories
             var scorecard = new Scorecard
             {
                 GameHistory = game,
-                UpperBonus = player.HasUpperBonus,
+                HasUpperBonus = player.HasUpperBonus,
                 YachtBonusCount = player.YachtBonusCount
             };
 
