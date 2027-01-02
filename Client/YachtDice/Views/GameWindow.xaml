@@ -270,7 +270,7 @@
                                 CornerRadius="165"
                                 Background="{StaticResource BrushWoodRing}"
                                 Effect="{StaticResource ShadowCard}"
-                                Margin="0,0,0,24">
+                                Margin="0,0,0,50">
 
                             <Border Width="290"
                                     Height="290"
@@ -292,7 +292,7 @@
                             HorizontalAlignment="Center"
                             FontSize="20"
                             Padding="40,12"
-                            Margin="0,20,0,2"
+                            Margin="0,24,0,2"
                             Click="RollButton_Click"/>
 
                         <TextBlock
